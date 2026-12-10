@@ -32,7 +32,7 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 ## Beta de custo zero (agora)
 Para testar com o sócio sem pagar nada: sem servidor, sem WhatsApp pago, sem domínio.
 - Coleta: migration `coleta_gratis`. O próprio Supabase (extensões `http` e `pg_cron`, plano grátis) roda `coletar_gratis()` todo dia às 04:20 UTC.
-  - Coin Metrics Community API (CC BY-NC 4.0: uso não comercial, com atribuição): preço, MVRV, capitalização, oferta, hashrate; dificuldade, blocos e emissão se a API liberar (senão, emissão estimada pelos halvings).
+  - Coin Metrics Community API (CC BY-NC 4.0: uso não comercial, com atribuição): preço, MVRV, capitalização, oferta, hashrate; blocos e emissão. A dificuldade (DiffLast) não está no plano aberto (403): o gráfico de dificuldade fica em "Em breve" até o nó.
   - BGeometrics, plano grátis: custo dos holders de curto e longo prazo (desde 2022, uns 7 dias de atraso).
   - Grava com `fonte = 'coinmetrics-community'` e nunca sobrescreve linha do nó próprio (`no-proprio`). Resultado de cada dia em `coleta_log`.
   - Rodar na hora: `select public.coletar_gratis();` no SQL Editor.
