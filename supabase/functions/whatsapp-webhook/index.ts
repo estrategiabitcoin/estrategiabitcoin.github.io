@@ -12,5 +12,5 @@ Deno.serve(criarHandlerWhatsapp({
   whatsapp: criarWhatsapp({ token: env("WHATSAPP_TOKEN"), numeroId: env("WHATSAPP_NUMERO_ID"), modelo: env("WHATSAPP_MODELO") }),
   segredoApp: env("WHATSAPP_APP_SECRET"),
   tokenVerificacao: env("WHATSAPP_VERIFICACAO"),
-  siteUrl: env("SITE_URL") || "https://estrategiabitcoin.github.io/",
+  siteUrl: env("SITE_URL") || "https://estrategiabitcoin.com.br/",
 }));

@@ -39,7 +39,7 @@ Para testar com o sócio sem pagar nada: sem servidor, sem WhatsApp pago, sem do
 - Indicadores no beta: preço realizado, custos STH/LTH, MVRV/Zona Richter, Z-Score, NUPL, hashrate e Hash Ribbons, dificuldade, Puell, média de 200 semanas, Pi Cycle. A página cita a fonte. Oferta em lucro e ondas HODL ficam em "Em breve" (só o nó calcula).
 - Site: páginas Pro no GitHub Pages, sem link no menu e com `noindex`. Entrada pelo botão do beta em /pro/.
 - Login: o SMTP padrão do Supabase só envia link mágico para quem é da equipe da organização no Supabase. Para o sócio entrar, configure um SMTP grátis (Gmail com senha de app, ou Brevo grátis) em Authentication > Emails > SMTP. Não convide o sócio para a organização: ela também tem o projeto do CE.
-- Authentication > URL Configuration: Site URL `https://estrategiabitcoin.github.io/` e Redirect URL `https://estrategiabitcoin.github.io/**`.
+- Authentication > URL Configuration (10/12/2026): Site URL `https://estrategiabitcoin.com.br`; Redirect URLs `https://estrategiabitcoin.com.br/**`, `https://www.estrategiabitcoin.com.br/**` e o antigo `https://estrategiabitcoin.github.io/**`.
 
 ## Plano futuro (melhorias, depois do beta)
 1. Nó próprio: servidor Hetzner CX33 (~€9/mês) com `scripts/onchain/servidor/cloud-init.yaml`; segredo INGERIR_TOKEN = saída de `eb-token`. Traz oferta em lucro, ondas HODL, custos STH/LTH sem atraso e histórico desde 2009, sem depender de licença. Os dados do nó substituem os da coleta grátis sozinhos.
@@ -47,7 +47,7 @@ Para testar com o sócio sem pagar nada: sem servidor, sem WhatsApp pago, sem do
 3. Derivativos e fluxos no estilo Bitcoin Counterflow: funding, juros em aberto, liquidações, fluxo dos ETFs, modelo de regime. Exige dado de corretoras (API paga ou coleta própria).
 4. Taxas e uso da rede (transações por dia, taxas em BTC/US$), do nó.
 5. Alertas pelo WhatsApp (Cloud API da Meta, ~R$ 0,035 por mensagem de utilidade): número dedicado, modelo "alerta_richter"; segredos WHATSAPP_TOKEN, WHATSAPP_NUMERO_ID, WHATSAPP_MODELO, WHATSAPP_APP_SECRET, WHATSAPP_VERIFICACAO, ALERTAS_TOKEN, RESEND_API_KEY, EMAIL_REMETENTE, SITE_URL; deploy de `alertas` e `whatsapp-webhook`; `WHATSAPP_NUMERO` em assets/pro/config.js; agendamento abaixo.
-6. Domínio estrategiabitcoin.com.br no Cloudflare Pages (GitHub Pages proíbe venda), SMTP com o domínio (Resend).
+6. Domínio: estrategiabitcoin.com.br no ar desde 10/12/2026 (DNS no Cloudflare, conta contato.estrategiabitcoin@gmail.com, proxy ligado, SSL Full, sempre HTTPS; site ainda servido pelo GitHub Pages com o arquivo CNAME). Antes de vender: hospedar no Cloudflare Pages (o GitHub Pages proíbe venda; precisa instalar o app do Cloudflare na conta GitHub estrategiabitcoin) e SMTP com o domínio (Resend).
 7. Venda (2027, com CNPJ): gateway, `checkout` e `asaas-webhook`; publicar `pro-fundador`/`pro-anual`; fechar o beta com `venda_ate`.
 
 ## Motor de alertas
