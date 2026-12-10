@@ -75,3 +75,43 @@ def calcular(por_altura, tempo_bloco, precos, preco_atual, momento):
         "oferta_lucro": round(100 * em_lucro / oferta, 2),
         "ondas": {k: round(100 * v / oferta, 3) for k, v in ondas.items()},
     }
+
+
+# ---------------------------------------------------------------------------
+# Rede e mineração (só cabeçalhos dos blocos: o nó podado guarda todos).
+# Hashrate estimado = soma das dificuldades dos blocos do dia × 2^32 / 86400 s.
+# Emissão = subsídio de cada bloco (50 BTC, metade a cada 210.000 blocos).
+# Preço do dia (fechamento) vai junto para os indicadores de preço e o Puell.
+# ---------------------------------------------------------------------------
+def subsidio_sats(altura):
+    eras = altura // 210000
+    return (50 * 10**8) >> eras if eras < 64 else 0
+
+
+def rede_diaria(tempos, dificuldades, precos, ate_dia=None):
+    """tempos/dificuldades: listas por altura. Devolve linhas por dia UTC (dias completos, antes de ate_dia)."""
+    dias = {}
+    for h, (t, d) in enumerate(zip(tempos, dificuldades)):
+        dia = datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d")
+        x = dias.get(dia)
+        if x is None:
+            x = dias[dia] = [0, 0.0, 0, 0.0, 0]
+        x[0] += 1
+        x[1] += d
+        x[2] += subsidio_sats(h)
+        x[3] = d
+        x[4] = h
+    out = []
+    for dia in sorted(dias):
+        if ate_dia and dia >= ate_dia:
+            continue
+        blocos, soma_dif, emissao, dif, altura = dias[dia]
+        p = precos.get(dia)
+        out.append({
+            "dia": dia, "altura": altura, "blocos": blocos,
+            "hashrate_ehs": round(soma_dif * 2**32 / DIA / 1e18, 6),
+            "dificuldade": round(dif, 2),
+            "emissao_btc": round(emissao / 1e8, 8),
+            "preco": round(p, 2) if p else None,
+        })
+    return out

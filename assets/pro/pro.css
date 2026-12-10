@@ -76,3 +76,7 @@ footer{border-top:1px solid var(--linha);padding:28px 0;font-size:.85rem;color:v
 .legenda i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .ind-texto{margin-top:20px;max-width:68ch}
 @media(max-width:820px){.ind{grid-template-columns:minmax(0,1fr)}.ind-lista{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}.ind-lista button{flex:none}}
+.ind-grupo{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave);margin:14px 12px 2px}
+.ind-grupo:first-child{margin-top:0}
+.ind-breve{font-size:.85rem;color:#6b6b6b;padding:4px 12px}
+@media(max-width:820px){.ind-grupo,.ind-breve{display:none}}

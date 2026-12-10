@@ -17,7 +17,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -67,19 +67,21 @@ class RPC:
         return [x["result"] for x in r]
 
 
-def tempos_dos_blocos(rpc, topo):
-    """Horário (mediantime) de cada bloco, em cache. O nó podado guarda todos os cabeçalhos."""
-    arq = PASTA / "tempos.json"
-    tempos = json.loads(arq.read_text()) if arq.exists() else []
+def cabecalhos(rpc, topo):
+    """Horário (mediantime) e dificuldade de cada bloco, em cache. O nó podado guarda todos os cabeçalhos."""
+    arq = PASTA / "cabecalhos.json"
+    cab = json.loads(arq.read_text()) if arq.exists() else {"tempos": [], "difs": []}
+    tempos, difs = cab["tempos"], cab["difs"]
     while len(tempos) <= topo:
         ini, fim = len(tempos), min(topo, len(tempos) + 1999)
         hashes = rpc.lote([("getblockhash", [h]) for h in range(ini, fim + 1)])
         cabs = rpc.lote([("getblockheader", [hs]) for hs in hashes])
         tempos.extend(c["mediantime"] for c in cabs)
+        difs.extend(c["difficulty"] for c in cabs)
         if ini % 100000 < 2000:
             log("cabeçalhos", fim)
-    arq.write_text(json.dumps(tempos))
-    return tempos
+    arq.write_text(json.dumps({"tempos": tempos, "difs": difs}))
+    return tempos, difs
 
 
 def precos_diarios():
@@ -129,6 +131,19 @@ def enviar(dia):
         return json.loads(r.read())
 
 
+def enviar_rede(linhas):
+    """Manda as linhas de rede/mineração ainda não enviadas (a 1ª vez, o histórico inteiro, em lotes)."""
+    marca = PASTA / "rede_enviada_ate.txt"
+    ate = marca.read_text().strip() if marca.exists() else ""
+    # reenvia os 3 últimos dias já enviados (o preço do dia pode ter mudado)
+    novas = [l for l in linhas if not ate or l["dia"] > (datetime.strptime(ate, "%Y-%m-%d") - timedelta(days=3)).strftime("%Y-%m-%d")]
+    for i in range(0, len(novas), 1000):
+        lote = novas[i:i + 1000]
+        enviar({"tipo": "rede", "linhas": lote})
+        marca.write_text(lote[-1]["dia"])
+    return len(novas)
+
+
 def main():
     PASTA.mkdir(parents=True, exist_ok=True)
     rpc = RPC(DATADIR)
@@ -144,7 +159,7 @@ def main():
     except RuntimeError:
         d = rpc("dumptxoutset", str(retrato), timeout=7200)  # versões antigas não têm o 2º parâmetro
     altura, momento = d["base_height"], rpc("getblockheader", d["base_hash"])["time"]
-    tempos = tempos_dos_blocos(rpc, altura)
+    tempos, difs = cabecalhos(rpc, altura)
     log("lendo", d["coins_written"], "moedas do bloco", altura)
     r = utxo.ler_retrato(retrato)
     retrato.unlink(missing_ok=True)
@@ -159,8 +174,12 @@ def main():
     dia["altura"] = altura
     (PASTA / f"dia-{dia['dia']}.json").write_text(json.dumps(dia, indent=1))
     log("calculado:", json.dumps({k: dia[k] for k in ("dia", "preco", "preco_realizado", "custo_curto", "custo_longo", "mvrv", "zona")}))
+    hoje_utc = datetime.fromtimestamp(momento, timezone.utc).strftime("%Y-%m-%d")
+    rede = metricas.rede_diaria(tempos, difs, precos, ate_dia=hoje_utc)
+    (PASTA / "rede.json").write_text(json.dumps(rede[-30:], indent=1))
     if "--sem-enviar" not in sys.argv:
         log("enviado:", enviar(dia))
+        log("rede: enviadas", enviar_rede(rede), "linhas")
     return 0
 
 

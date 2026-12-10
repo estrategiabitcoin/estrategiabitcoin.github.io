@@ -9,6 +9,7 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 | `supabase/migrations/` | Núcleo (produtos com prazo, acessos, pedidos, pagamentos, conteúdos, lista de espera, Painel Richter, alertas) e arquivo de conteúdo |
 | `supabase/tests/nucleo_teste.sql` | 31 verificações de acesso; rodam e desfazem tudo (saída esperada: `TESTES_OK 31`) |
 | `supabase/tests/alertas_teste.sql` | 31 verificações do motor de alertas e do WhatsApp (`TESTES_OK 31`) |
+| `supabase/tests/rede_teste.sql` | 10 verificações da rede/mineração (`TESTES_OK 10`) |
 | `supabase/tests/beta_teste.sql` | 23 verificações da entrada do dado do nó e do beta grátis (`TESTES_OK 23`) |
 | `supabase/functions/alertas`, `whatsapp-webhook` | Busca o preço, pede ao banco os alertas novos e envia (WhatsApp por modelo aprovado e e-mail); webhook que liga o número à conta ("ATIVAR código") e desliga ("PARAR"). Testes: `node --experimental-transform-types supabase/functions/tests/alertas.test.ts` (10) |
 | `supabase/functions/ingerir` | Recebe o dia calculado pelo nó (cabeçalho `x-ingerir-token`) e grava por `ingerir_richter`. Testes: `tests/ingerir.test.ts` (4) |
@@ -16,7 +17,7 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 | `scripts/onchain/servidor/` | `instalar.sh` monta o servidor do nó sozinho; `cloud-init.yaml` é o texto colado na Hetzner |
 | `supabase/functions/checkout`, `asaas-webhook` | Iguais às do CE, com o nome do EB; ainda NÃO publicadas (faltam as chaves do Asaas) |
 | `assets/pro/` | Cliente (login por link mágico, RPC, checkout), CSS no brand kit do EB, scripts das páginas |
-| `membros/indicadores/` + `assets/pro/indicadores.js` | Indicadores on-chain no estilo Glassnode: preço realizado, custos de curto/longo prazo, MVRV com as zonas, oferta em lucro e ondas HODL, com período e leitura no toque. Dado por `serie_indicadores` (aplicada em 10/12) |
+| `membros/indicadores/` + `assets/pro/indicadores.js` | Indicadores no estilo Glassnode/LookIntoBitcoin, em 4 grupos: valor e custo (preço realizado, custos de curto/longo prazo, oferta em lucro, ondas HODL), ciclo (MVRV/Zona Richter, MVRV Z-Score, NUPL), mineração (hashrate e Hash Ribbons, dificuldade, Puell) e preço (média de 200 semanas, Pi Cycle). Dado por `serie_indicadores` (aplicada) e `serie_rede` (migration `rede_mineracao`, a aplicar). Em breve: derivativos (funding, juros em aberto, liquidações, estilo Counterflow), fluxo dos ETFs, taxas e uso da rede |
 | `entrar/`, `membros/`, `membros/conteudo/`, `pro/` | Páginas: login, área Pro, texto, lista de espera provisória |
 
 ## Regras de acesso (testadas)

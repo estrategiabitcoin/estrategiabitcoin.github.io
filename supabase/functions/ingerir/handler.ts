@@ -28,16 +28,26 @@ export function criarHandlerIngerir(deps: DepsIngerir) {
     let corpo: Record<string, unknown>;
     try {
       const texto = await req.text();
-      if (texto.length > 20000) return json({ erro: "grande_demais" }, 413);
+      if (texto.length > 400000) return json({ erro: "grande_demais" }, 413);
       corpo = JSON.parse(texto);
       if (!corpo || typeof corpo !== "object" || Array.isArray(corpo)) throw new Error();
     } catch (_) {
       return json({ erro: "json_invalido" }, 400);
     }
-    const dia: Record<string, unknown> = {};
-    for (const k of CAMPOS) if (k in corpo) dia[k] = corpo[k];
+    let fn = "ingerir_richter", args: Record<string, unknown>;
+    if (corpo.tipo === "rede") {
+      // lote de dias de rede/mineração (hashrate, dificuldade, emissão, preço)
+      if (!Array.isArray(corpo.linhas) || corpo.linhas.length > 2000) return json({ erro: "lote_invalido" }, 400);
+      fn = "ingerir_rede";
+      args = { p_linhas: corpo.linhas };
+    } else {
+      if (JSON.stringify(corpo).length > 20000) return json({ erro: "grande_demais" }, 413);
+      const dia: Record<string, unknown> = {};
+      for (const k of CAMPOS) if (k in corpo) dia[k] = corpo[k];
+      args = { p: dia };
+    }
     try {
-      const r = await deps.banco.rpc("ingerir_richter", { p: dia });
+      const r = await deps.banco.rpc(fn, args);
       return json(r, 200);
     } catch (e) {
       if (e instanceof ErroBanco && e.codigo === "22023") return json({ erro: e.message }, 422);

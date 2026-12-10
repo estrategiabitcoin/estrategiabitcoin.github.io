@@ -163,4 +163,19 @@ confere(abs(sum(m["ondas"].values()) - 100) < 0.01, "ondas somam 100")
 confere(m["dia"] == "2026-12-10" and m["oferta_btc"] == 5.0, "dia e oferta")
 confere(metricas.zona(0.9) == "acumulacao" and metricas.zona(3.1) == "euforia", "zonas extremas")
 
+# 6. rede: hashrate, emissão e halvings
+confere(metricas.subsidio_sats(0) == 50 * 10**8 and metricas.subsidio_sats(210000) == 25 * 10**8
+        and metricas.subsidio_sats(840000) == 3.125 * 10**8 and metricas.subsidio_sats(64 * 210000) == 0, "subsídio")
+base = int(datetime(2024, 4, 19, tzinfo=timezone.utc).timestamp())
+alturas = range(839856, 839856 + 288)   # 2 dias de 144 blocos, cruzando o halving 840000
+tempos_r = [0] * 839856 + [base + (i // 144) * DIA + (i % 144) * 600 for i in range(288)]
+difs = [1.0] * 839856 + [86e12] * 288
+linhas = metricas.rede_diaria(tempos_r[839856:] and tempos_r, difs, {"2024-04-19": 63000.0}, ate_dia="2024-04-21")
+d19 = [l for l in linhas if l["dia"] == "2024-04-19"][0]
+d20 = [l for l in linhas if l["dia"] == "2024-04-20"][0]
+confere(d19["blocos"] == 144 and abs(d19["hashrate_ehs"] - 144 * 86e12 * 2**32 / 86400 / 1e18) < 1e-3, "hashrate")
+confere(d19["emissao_btc"] == 144 * 6.25 and d20["emissao_btc"] == 144 * 3.125, "emissão e halving")
+confere(d19["preco"] == 63000.0 and d20["preco"] is None and d19["altura"] == 839999, "preço e altura")
+confere(not any(l["dia"] >= "2024-04-21" for l in linhas), "corta dia incompleto")
+
 print("TESTES_OK", ok)
