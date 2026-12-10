@@ -86,16 +86,38 @@
   var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("role", "img");
   fig.appendChild(svg); fig.appendChild(dica);
 
-  GRUPOS.forEach(function(g){
-    lista.appendChild(el("p", {class:"ind-grupo", text:g.nome}));
-    g.itens.forEach(function(m){
-      var b = el("button", {type:"button", text:m.nome, "data-id":m.id});
-      b.addEventListener("click", function(){ estado.m = m; desenharTudo(); });
-      lista.appendChild(b);
+  // Métrica sem nenhum dado (ex.: oferta em lucro e ondas HODL, que só o nó próprio calcula) vai para "Em breve".
+  function temDado(m){
+    var d = dadosDe(m); if(!d.length) return false;
+    if(m.ondas) return d.some(function(r){ return r[7] && r[7].length; });
+    return m.linhas(d).some(function(l){ return l.v.some(function(v){ return v != null && isFinite(v); }); });
+  }
+  function montarLista(){
+    var futuras = [];
+    lista.innerHTML = "";
+    GRUPOS.forEach(function(g){
+      var com = g.itens.filter(temDado);
+      g.itens.forEach(function(m){ if(!temDado(m)) futuras.push(m.nome + " (com o nó próprio do EB)"); });
+      if(!com.length) return;
+      lista.appendChild(el("p", {class:"ind-grupo", text:g.nome}));
+      com.forEach(function(m){
+        var b = el("button", {type:"button", text:m.nome, "data-id":m.id});
+        b.addEventListener("click", function(){ estado.m = m; desenharTudo(); });
+        lista.appendChild(b);
+      });
     });
-  });
-  lista.appendChild(el("p", {class:"ind-grupo", text:"Em breve"}));
-  EM_BREVE.forEach(function(t){ lista.appendChild(el("span", {class:"ind-breve", text:t})); });
+    lista.appendChild(el("p", {class:"ind-grupo", text:"Em breve"}));
+    futuras.concat(EM_BREVE).forEach(function(t){ lista.appendChild(el("span", {class:"ind-breve", text:t})); });
+  }
+  var FONTES = {
+    "no-proprio": "nó próprio do EB",
+    "coinmetrics-community": "Coin Metrics Community (CC BY-NC 4.0)"
+  };
+  function fonteDe(m){
+    var f = m.fonte === "rede" ? estado.fonteRede : estado.fonteOn, nome = FONTES[f] || f || "nó próprio do EB";
+    if(m.id === "custos" && f === "coinmetrics-community") nome += " e BGeometrics";
+    return nome;
+  }
   PERIODOS.forEach(function(p){
     var b = el("button", {type:"button", text:p[0], "data-d":String(p[1])});
     b.addEventListener("click", function(){ estado.dias = p[1]; desenharTudo(); });
@@ -212,7 +234,7 @@
     if(ult){
       if(m.ondas){ var v = 0; (ult[7] || []).forEach(function(x, k){ if(k >= 6) v += Number(x); }); valor.textContent = pct(v) + " parado há 1 ano ou mais"; }
       else { var ls = m.linhas(d), l = ls[m.destaque != null ? m.destaque : ls.length - 1], vv = null; for(var i = l.v.length - 1; i >= 0 && vv == null; i--) vv = l.v[i]; valor.textContent = m.fmt(vv); }
-      quando.textContent = "Último dado: " + dataCurta(ult[0], true) + " · nó próprio do EB";
+      quando.textContent = "Último dado: " + dataCurta(ult[0], true) + " · fonte: " + fonteDe(m);
     }
     legenda.innerHTML = "";
     (m.ondas ? estado.faixas.map(function(f, k){ return {nome:f.replace("<", "menos de ").replace(">", "mais de "), cor:ONDAS_COR[k], bloco:true}; }) : (d.length ? m.linhas(d) : [])).forEach(function(l){
@@ -224,12 +246,18 @@
 
   function montar(on, rede){
     estado.on = (on && on.serie) || []; estado.faixas = (on && on.faixas) || []; estado.rede = (rede && rede.serie) || [];
+    estado.fonteOn = on && on.fonte; estado.fonteRede = rede && rede.fonte;
+    var gratis = estado.fonteOn === "coinmetrics-community";
     box.innerHTML = "";
     box.appendChild(el("p", {class:"rotulo", text:"EB Pro · indicadores on-chain"}));
-    box.appendChild(el("h1", {class:"disp", text:"Indicadores do nó do EB"}));
-    box.appendChild(el("p", {class:"suave", style:"max-width:68ch", text:"Calculados todo dia a partir do nó de Bitcoin do próprio EB: o conjunto de moedas não gastas para valor e custo, e os cabeçalhos de todos os blocos para a mineração."}));
-    if(!estado.on.length && !estado.rede.length){ box.appendChild(el("div", {class:"aviso-box", style:"margin-top:16px", text:"Os gráficos aparecem aqui assim que o nó do EB entregar o primeiro dia de dados."})); return; }
-    if(!dadosDe(estado.m).length) estado.m = TODAS.filter(function(m){ return dadosDe(m).length; })[0];
+    box.appendChild(el("h1", {class:"disp", text:gratis ? "Indicadores on-chain" : "Indicadores do nó do EB"}));
+    box.appendChild(el("p", {class:"suave", style:"max-width:68ch", text:gratis
+      ? "Versão beta: dados abertos da Coin Metrics Community (licença CC BY-NC 4.0) e da BGeometrics, atualizados uma vez por dia. Os indicadores que dependem do nó próprio do EB aparecem em \u201cEm breve\u201d."
+      : "Calculados todo dia a partir do nó de Bitcoin do próprio EB: o conjunto de moedas não gastas para valor e custo, e os cabeçalhos de todos os blocos para a mineração."}));
+    if(!estado.on.length && !estado.rede.length){ box.appendChild(el("div", {class:"aviso-box", style:"margin-top:16px", text:"Os gráficos aparecem aqui assim que chegar o primeiro dia de dados."})); return; }
+    montarLista();
+    if(!temDado(estado.m)) estado.m = TODAS.filter(temDado)[0];
+    if(!estado.m){ box.appendChild(el("div", {class:"aviso-box", style:"margin-top:16px", text:"Os gráficos aparecem aqui assim que chegar o primeiro dia de dados."})); return; }
     var principal = el("div", {}, [el("div", {class:"ind-topo"}, [el("div", {}, [titulo, valor, quando]), periodos]), fig, legenda, texto]);
     box.appendChild(el("div", {class:"ind", style:"margin-top:24px"}, [lista, principal]));
     var ro = new ResizeObserver(function(){ desenhar(); }); ro.observe(fig);

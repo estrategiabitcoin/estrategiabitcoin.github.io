@@ -29,14 +29,26 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 - Beta grátis: produto `pro-beta` (dá Pro, 100 vagas, acesso até 30/06/2027 em `oferta.acesso_ate`), NÃO publicado. Publicar = abrir o beta; `venda_ate` fecha a entrada de novos sem tirar quem já entrou.
 - O dado do Painel Richter só entra por `ingerir_richter` (service_role), que recusa MVRV ou zona incoerentes.
 
-## Falta (ordem)
-1. Segredo INGERIR_TOKEN no Supabase do EB = saída de `eb-token` no servidor (sem ele, `ingerir` recusa tudo).
-2. Servidor do nó (Hetzner CX33, ~€9/mês): criar com `scripts/onchain/servidor/cloud-init.yaml`. Sincroniza em 1 a 3 dias; a coleta roda às 00:30 UTC.
-3. Supabase > Authentication: Site URL e Redirect URLs; SMTP próprio (Resend/Brevo) para o link mágico.
-4. WhatsApp: número dedicado na Cloud API da Meta, modelo "alerta_richter" (categoria utilidade, corpo com {{1}}); segredos WHATSAPP_TOKEN, WHATSAPP_NUMERO_ID, WHATSAPP_MODELO, WHATSAPP_APP_SECRET, WHATSAPP_VERIFICACAO, ALERTAS_TOKEN, RESEND_API_KEY, EMAIL_REMETENTE, SITE_URL; deploy de `alertas` e `whatsapp-webhook`; `WHATSAPP_NUMERO` em assets/pro/config.js; agendamento abaixo.
-5. Abrir o beta: publicar `pro-beta`.
-6. Venda (2027, com CNPJ): domínio estrategiabitcoin.com.br no Cloudflare Pages (GitHub Pages proíbe venda); gateway; `checkout` e `asaas-webhook`.
-7. Histórico do Painel (anos anteriores): exige reprocessar a cadeia inteira; fica para depois do diário estável.
+## Beta de custo zero (agora)
+Para testar com o sócio sem pagar nada: sem servidor, sem WhatsApp pago, sem domínio.
+- Coleta: migration `coleta_gratis`. O próprio Supabase (extensões `http` e `pg_cron`, plano grátis) roda `coletar_gratis()` todo dia às 04:20 UTC.
+  - Coin Metrics Community API (CC BY-NC 4.0: uso não comercial, com atribuição): preço, MVRV, capitalização, oferta, hashrate; dificuldade, blocos e emissão se a API liberar (senão, emissão estimada pelos halvings).
+  - BGeometrics, plano grátis: custo dos holders de curto e longo prazo (desde 2022, uns 7 dias de atraso).
+  - Grava com `fonte = 'coinmetrics-community'` e nunca sobrescreve linha do nó próprio (`no-proprio`). Resultado de cada dia em `coleta_log`.
+  - Rodar na hora: `select public.coletar_gratis();` no SQL Editor.
+- Indicadores no beta: preço realizado, custos STH/LTH, MVRV/Zona Richter, Z-Score, NUPL, hashrate e Hash Ribbons, dificuldade, Puell, média de 200 semanas, Pi Cycle. A página cita a fonte. Oferta em lucro e ondas HODL ficam em "Em breve" (só o nó calcula).
+- Site: páginas Pro no GitHub Pages, sem link no menu e com `noindex`. Entrada pelo botão do beta em /pro/.
+- Login: o SMTP padrão do Supabase só envia link mágico para quem é da equipe da organização no Supabase. Para o sócio entrar, configure um SMTP grátis (Gmail com senha de app, ou Brevo grátis) em Authentication > Emails > SMTP. Não convide o sócio para a organização: ela também tem o projeto do CE.
+- Authentication > URL Configuration: Site URL `https://estrategiabitcoin.github.io/` e Redirect URL `https://estrategiabitcoin.github.io/**`.
+
+## Plano futuro (melhorias, depois do beta)
+1. Nó próprio: servidor Hetzner CX33 (~€9/mês) com `scripts/onchain/servidor/cloud-init.yaml`; segredo INGERIR_TOKEN = saída de `eb-token`. Traz oferta em lucro, ondas HODL, custos STH/LTH sem atraso e histórico desde 2009, sem depender de licença. Os dados do nó substituem os da coleta grátis sozinhos.
+2. Licença dos dados abertos: Coin Metrics Community é não comercial e o plano grátis da BGeometrics também; antes de cobrar, ou o nó cobre tudo, ou compra-se licença.
+3. Derivativos e fluxos no estilo Bitcoin Counterflow: funding, juros em aberto, liquidações, fluxo dos ETFs, modelo de regime. Exige dado de corretoras (API paga ou coleta própria).
+4. Taxas e uso da rede (transações por dia, taxas em BTC/US$), do nó.
+5. Alertas pelo WhatsApp (Cloud API da Meta, ~R$ 0,035 por mensagem de utilidade): número dedicado, modelo "alerta_richter"; segredos WHATSAPP_TOKEN, WHATSAPP_NUMERO_ID, WHATSAPP_MODELO, WHATSAPP_APP_SECRET, WHATSAPP_VERIFICACAO, ALERTAS_TOKEN, RESEND_API_KEY, EMAIL_REMETENTE, SITE_URL; deploy de `alertas` e `whatsapp-webhook`; `WHATSAPP_NUMERO` em assets/pro/config.js; agendamento abaixo.
+6. Domínio estrategiabitcoin.com.br no Cloudflare Pages (GitHub Pages proíbe venda), SMTP com o domínio (Resend).
+7. Venda (2027, com CNPJ): gateway, `checkout` e `asaas-webhook`; publicar `pro-fundador`/`pro-anual`; fechar o beta com `venda_ate`.
 
 ## Motor de alertas
 Regras no banco (`avaliar_alertas`): níveis do dia em `richter_diario` (preço realizado = MVRV 1, 3x ele = MVRV 3, custo do curto e do longo prazo); o cruzamento só vale depois de 1 hora do lado novo; cada nível dispara no máximo 1 vez a cada 24 h; pré-alerta a 5% (só WhatsApp, 1 por dia por nível); boletim das 7h (`boletim_diario`). O texto descreve e nunca recomenda.
