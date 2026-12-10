@@ -1,0 +1,69 @@
+# EB Pro · área de membros, dado próprio e beta (10/12/2026)
+
+Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não foi alterado.
+
+## Onde está
+| Onde | O quê |
+|---|---|
+| Supabase `estrategiabitcoin` (ref zufdshtgqfosnxvjyoms, São Paulo) | Banco do EB Pro. Aplicadas: `nucleo_pro`, `arquivo_conteudo`, `motor_alertas` (WhatsApp), `dado_proprio_beta`. Função `ingerir` publicada |
+| `supabase/migrations/` | Núcleo (produtos com prazo, acessos, pedidos, pagamentos, conteúdos, lista de espera, Painel Richter, alertas) e arquivo de conteúdo |
+| `supabase/tests/nucleo_teste.sql` | 31 verificações de acesso; rodam e desfazem tudo (saída esperada: `TESTES_OK 31`) |
+| `supabase/tests/alertas_teste.sql` | 31 verificações do motor de alertas e do WhatsApp (`TESTES_OK 31`) |
+| `supabase/tests/rede_teste.sql` | 10 verificações da rede/mineração (`TESTES_OK 10`) |
+| `supabase/tests/beta_teste.sql` | 23 verificações da entrada do dado do nó e do beta grátis (`TESTES_OK 23`) |
+| `supabase/functions/alertas`, `whatsapp-webhook` | Busca o preço, pede ao banco os alertas novos e envia (WhatsApp por modelo aprovado e e-mail); webhook que liga o número à conta ("ATIVAR código") e desliga ("PARAR"). Testes: `node --experimental-transform-types supabase/functions/tests/alertas.test.ts` (10) |
+| `supabase/functions/ingerir` | Recebe o dia calculado pelo nó (cabeçalho `x-ingerir-token`) e grava por `ingerir_richter`. Testes: `tests/ingerir.test.ts` (4) |
+| `scripts/onchain/` | Dado próprio: `utxo.py` lê o retrato do UTXO do Bitcoin Core, `metricas.py` calcula preço realizado, custo do curto/longo prazo, MVRV, zona, oferta em lucro e ondas HODL, `coletar.py` roda no servidor todo dia. Testes: `python3 scripts/onchain/teste_onchain.py` (30) |
+| `scripts/onchain/servidor/` | `instalar.sh` monta o servidor do nó sozinho; `cloud-init.yaml` é o texto colado na Hetzner |
+| `supabase/functions/checkout`, `asaas-webhook` | Iguais às do CE, com o nome do EB; ainda NÃO publicadas (faltam as chaves do Asaas) |
+| `assets/pro/` | Cliente (login por link mágico, RPC, checkout), CSS no brand kit do EB, scripts das páginas |
+| `membros/indicadores/` + `assets/pro/indicadores.js` | Indicadores no estilo Glassnode/LookIntoBitcoin, em 4 grupos: valor e custo (preço realizado, custos de curto/longo prazo, oferta em lucro, ondas HODL), ciclo (MVRV/Zona Richter, MVRV Z-Score, NUPL), mineração (hashrate e Hash Ribbons, dificuldade, Puell) e preço (média de 200 semanas, Pi Cycle). Dado por `serie_indicadores` (aplicada) e `serie_rede` (migration `rede_mineracao`, aplicada em 10/12; `ingerir` v2 aceita `tipo:"rede"`). Em breve: derivativos (funding, juros em aberto, liquidações, estilo Counterflow), fluxo dos ETFs, taxas e uso da rede |
+| `entrar/`, `membros/`, `membros/conteudo/`, `pro/` | Páginas: login, área Pro, texto, lista de espera provisória |
+
+## Regras de acesso (testadas)
+- Visitante vê só a zona do dia, os planos publicados e os alertas com 7 dias de atraso.
+- Painel Richter completo, textos Pro e arquivos: só com acesso ativo e no prazo a um plano com `da_pro`.
+- O acesso só é liberado pelo webhook do pagamento; estorno revoga; evento repetido não duplica.
+- Lote de fundador: para de vender no fim do prazo (`venda_ate`) ou quando as vagas acabam.
+- Planos `pro-fundador` (R$ 199, 100 vagas) e `pro-anual` (R$ 249) criados como NÃO publicados.
+- Beta grátis: produto `pro-beta` (dá Pro, 100 vagas, acesso até 30/06/2027 em `oferta.acesso_ate`), NÃO publicado. Publicar = abrir o beta; `venda_ate` fecha a entrada de novos sem tirar quem já entrou.
+- O dado do Painel Richter só entra por `ingerir_richter` (service_role), que recusa MVRV ou zona incoerentes.
+
+## Beta de custo zero (agora)
+Para testar com o sócio sem pagar nada: sem servidor, sem WhatsApp pago, sem domínio.
+- Coleta: migration `coleta_gratis`. O próprio Supabase (extensões `http` e `pg_cron`, plano grátis) roda `coletar_gratis()` todo dia às 04:20 UTC.
+  - Coin Metrics Community API (CC BY-NC 4.0: uso não comercial, com atribuição): preço, MVRV, capitalização, oferta, hashrate; dificuldade, blocos e emissão se a API liberar (senão, emissão estimada pelos halvings).
+  - BGeometrics, plano grátis: custo dos holders de curto e longo prazo (desde 2022, uns 7 dias de atraso).
+  - Grava com `fonte = 'coinmetrics-community'` e nunca sobrescreve linha do nó próprio (`no-proprio`). Resultado de cada dia em `coleta_log`.
+  - Rodar na hora: `select public.coletar_gratis();` no SQL Editor.
+- Indicadores no beta: preço realizado, custos STH/LTH, MVRV/Zona Richter, Z-Score, NUPL, hashrate e Hash Ribbons, dificuldade, Puell, média de 200 semanas, Pi Cycle. A página cita a fonte. Oferta em lucro e ondas HODL ficam em "Em breve" (só o nó calcula).
+- Site: páginas Pro no GitHub Pages, sem link no menu e com `noindex`. Entrada pelo botão do beta em /pro/.
+- Login: o SMTP padrão do Supabase só envia link mágico para quem é da equipe da organização no Supabase. Para o sócio entrar, configure um SMTP grátis (Gmail com senha de app, ou Brevo grátis) em Authentication > Emails > SMTP. Não convide o sócio para a organização: ela também tem o projeto do CE.
+- Authentication > URL Configuration: Site URL `https://estrategiabitcoin.github.io/` e Redirect URL `https://estrategiabitcoin.github.io/**`.
+
+## Plano futuro (melhorias, depois do beta)
+1. Nó próprio: servidor Hetzner CX33 (~€9/mês) com `scripts/onchain/servidor/cloud-init.yaml`; segredo INGERIR_TOKEN = saída de `eb-token`. Traz oferta em lucro, ondas HODL, custos STH/LTH sem atraso e histórico desde 2009, sem depender de licença. Os dados do nó substituem os da coleta grátis sozinhos.
+2. Licença dos dados abertos: Coin Metrics Community é não comercial e o plano grátis da BGeometrics também; antes de cobrar, ou o nó cobre tudo, ou compra-se licença.
+3. Derivativos e fluxos no estilo Bitcoin Counterflow: funding, juros em aberto, liquidações, fluxo dos ETFs, modelo de regime. Exige dado de corretoras (API paga ou coleta própria).
+4. Taxas e uso da rede (transações por dia, taxas em BTC/US$), do nó.
+5. Alertas pelo WhatsApp (Cloud API da Meta, ~R$ 0,035 por mensagem de utilidade): número dedicado, modelo "alerta_richter"; segredos WHATSAPP_TOKEN, WHATSAPP_NUMERO_ID, WHATSAPP_MODELO, WHATSAPP_APP_SECRET, WHATSAPP_VERIFICACAO, ALERTAS_TOKEN, RESEND_API_KEY, EMAIL_REMETENTE, SITE_URL; deploy de `alertas` e `whatsapp-webhook`; `WHATSAPP_NUMERO` em assets/pro/config.js; agendamento abaixo.
+6. Domínio estrategiabitcoin.com.br no Cloudflare Pages (GitHub Pages proíbe venda), SMTP com o domínio (Resend).
+7. Venda (2027, com CNPJ): gateway, `checkout` e `asaas-webhook`; publicar `pro-fundador`/`pro-anual`; fechar o beta com `venda_ate`.
+
+## Motor de alertas
+Regras no banco (`avaliar_alertas`): níveis do dia em `richter_diario` (preço realizado = MVRV 1, 3x ele = MVRV 3, custo do curto e do longo prazo); o cruzamento só vale depois de 1 hora do lado novo; cada nível dispara no máximo 1 vez a cada 24 h; pré-alerta a 5% (só WhatsApp, 1 por dia por nível); boletim das 7h (`boletim_diario`). O texto descreve e nunca recomenda.
+
+Agendamento (SQL Editor, depois do deploy; o token fica no Vault, não no código):
+```sql
+select vault.create_secret('<o mesmo ALERTAS_TOKEN>', 'alertas_token');
+select cron.schedule('eb-alertas', '*/10 * * * *', $$
+  select net.http_post(url := 'https://zufdshtgqfosnxvjyoms.supabase.co/functions/v1/alertas',
+    headers := jsonb_build_object('Content-Type','application/json','x-alertas-token',
+      (select decrypted_secret from vault.decrypted_secrets where name = 'alertas_token')),
+    body := '{"modo":"alertas"}'::jsonb) $$);
+select cron.schedule('eb-boletim', '0 10 * * *', $$   -- 10h UTC = 7h em Brasília
+  select net.http_post(url := 'https://zufdshtgqfosnxvjyoms.supabase.co/functions/v1/alertas',
+    headers := jsonb_build_object('Content-Type','application/json','x-alertas-token',
+      (select decrypted_secret from vault.decrypted_secrets where name = 'alertas_token')),
+    body := '{"modo":"boletim"}'::jsonb) $$);
+```

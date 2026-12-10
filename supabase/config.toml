@@ -1,0 +1,21 @@
+# Configuração mínima para a CLI do Supabase (supabase link / db push / functions deploy).
+project_id = "estrategiabitcoin"
+
+[functions.checkout]
+verify_jwt = true
+
+[functions.asaas-webhook]
+# O Asaas não envia JWT do Supabase: a função confere o token do webhook (cabeçalho asaas-access-token).
+verify_jwt = false
+
+[functions.alertas]
+# Quem chama é o pg_cron, com o cabeçalho x-alertas-token (segredo ALERTAS_TOKEN).
+verify_jwt = false
+
+[functions.whatsapp-webhook]
+# Quem chama é a Meta; a função confere a assinatura X-Hub-Signature-256 (segredo WHATSAPP_APP_SECRET).
+verify_jwt = false
+
+[functions.ingerir]
+# Quem chama é o servidor do nó do EB, com o cabeçalho x-ingerir-token (segredo INGERIR_TOKEN).
+verify_jwt = false
