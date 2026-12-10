@@ -7,3 +7,11 @@ verify_jwt = true
 [functions.asaas-webhook]
 # O Asaas não envia JWT do Supabase: a função confere o token do webhook (cabeçalho asaas-access-token).
 verify_jwt = false
+
+[functions.alertas]
+# Quem chama é o pg_cron, com o cabeçalho x-alertas-token (segredo ALERTAS_TOKEN).
+verify_jwt = false
+
+[functions.telegram-webhook]
+# Quem chama é o Telegram, com o cabeçalho X-Telegram-Bot-Api-Secret-Token (segredo TELEGRAM_WEBHOOK_SECRET).
+verify_jwt = false

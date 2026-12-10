@@ -51,9 +51,22 @@
       EB.rpc("atualizar_perfil", {p_nome:p.nome, p_consent_eb:!!p.consent_eb, p_alertas:v})
         .then(function(){ msg.textContent = "Salvo."; }).catch(function(){ msg.textContent = "Não foi possível salvar. Tente de novo."; });
     }
-    var tg = p.telegram_ligado
-      ? el("p", {class:"pequeno"}, ["Telegram ligado."])
-      : el("p", {class:"pequeno suave", text:"Ligar o Telegram: o botão chega junto com o robô de alertas."});
+    var robo = ((window.EB_CONFIG || {}).TELEGRAM_BOT || "").replace(/^@/, "");
+    var tg;
+    if(p.telegram_ligado) tg = el("p", {class:"pequeno"}, ["Telegram ligado. Para desligar, mande /parar ao robô."]);
+    else if(!robo) tg = el("p", {class:"pequeno suave", text:"O robô do Telegram entra em breve."});
+    else {
+      tg = el("button", {class:"btn", type:"button", style:"margin-top:8px", text:"Ligar o Telegram"});
+      tg.addEventListener("click", function(){
+        tg.disabled = true;
+        var janela = window.open("", "_blank");   // abre já no clique, para o navegador não bloquear
+        EB.rpc("gerar_vinculo_telegram").then(function(r){
+          var u = "https://t.me/" + encodeURIComponent(robo) + "?start=" + encodeURIComponent(r.token);
+          if(janela) janela.location.href = u; else location.href = u;
+          tg.textContent = "Toque em Iniciar no Telegram";
+        }).catch(function(){ if(janela) janela.close(); tg.disabled = false; tg.textContent = "Tentar de novo"; });
+      });
+    }
     return el("div", {class:"cartao"}, [el("p", {class:"rotulo", text:"Seus alertas"}), f, tg]);
   }
 
