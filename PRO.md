@@ -16,7 +16,7 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 | `scripts/onchain/servidor/` | `instalar.sh` monta o servidor do nó sozinho; `cloud-init.yaml` é o texto colado na Hetzner |
 | `supabase/functions/checkout`, `asaas-webhook` | Iguais às do CE, com o nome do EB; ainda NÃO publicadas (faltam as chaves do Asaas) |
 | `assets/pro/` | Cliente (login por link mágico, RPC, checkout), CSS no brand kit do EB, scripts das páginas |
-| `membros/indicadores/` + `assets/pro/indicadores.js` | Indicadores on-chain no estilo Glassnode: preço realizado, custos de curto/longo prazo, MVRV com as zonas, oferta em lucro e ondas HODL, com período e leitura no toque. Dado por `serie_indicadores` (migration `serie_indicadores`, a aplicar) |
+| `membros/indicadores/` + `assets/pro/indicadores.js` | Indicadores on-chain no estilo Glassnode: preço realizado, custos de curto/longo prazo, MVRV com as zonas, oferta em lucro e ondas HODL, com período e leitura no toque. Dado por `serie_indicadores` (aplicada em 10/12) |
 | `entrar/`, `membros/`, `membros/conteudo/`, `pro/` | Páginas: login, área Pro, texto, lista de espera provisória |
 
 ## Regras de acesso (testadas)
