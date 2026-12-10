@@ -13,7 +13,7 @@ begin
   r := public.avaliar_alertas(88000, t0 + interval '10 min'); if jsonb_array_length(r) <> 0 then raise exception 'A3 cruzou sem esperar 1h %', r; end if; n:=n+1;
   r := public.avaliar_alertas(91000, t0 + interval '40 min');
   if jsonb_array_length(r) <> 1 or r->0->>'tipo' <> 'pre_alerta' then raise exception 'A4 pré-alerta %', r; end if; n:=n+1;
-  if (r->0->'canais') <> '["telegram"]'::jsonb then raise exception 'A5 pré-alerta só Telegram'; end if; n:=n+1;
+  if (r->0->'canais') <> '["whatsapp"]'::jsonb then raise exception 'A5 pré-alerta só WhatsApp'; end if; n:=n+1;
   r := public.avaliar_alertas(91500, t0 + interval '45 min'); if jsonb_array_length(r) <> 0 then raise exception 'A6 pré-alerta repetido %', r; end if; n:=n+1;
   r := public.avaliar_alertas(88000, t0 + interval '50 min'); if jsonb_array_length(r) <> 0 then raise exception 'A7'; end if; n:=n+1;
   r := public.avaliar_alertas(88500, t0 + interval '100 min'); if jsonb_array_length(r) <> 0 then raise exception 'A8 confirmou com 50 min'; end if; n:=n+1;
@@ -37,7 +37,7 @@ begin
   if jsonb_array_length(r) <> 1 or r->0->>'texto' not like '%MVRV: 1,90 · Zona: Intermediária%Curto prazo: US$ 90.000 (5,6% acima)%' then raise exception 'A17 boletim %', r->0->>'texto'; end if; n:=n+1;
   r := public.boletim_diario(95000, t0 + interval '50 hours 30 min'); if jsonb_array_length(r) <> 0 then raise exception 'A18 boletim 2x no dia'; end if; n:=n+1;
 
-  -- destinatários e Telegram
+  -- destinatários e WhatsApp
   perform set_config('role', 'postgres', true);
   insert into auth.users (id, email, instance_id, aud, role) values
     (m, 'pro@exemplo.com', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
@@ -48,22 +48,29 @@ begin
 
   perform set_config('role', 'authenticated', true);
   perform set_config('request.jwt.claims', json_build_object('sub', x, 'role', 'authenticated')::text, true);
-  begin perform public.gerar_vinculo_telegram(); raise exception 'A19 sem Pro gerou código'; exception when insufficient_privilege then n:=n+1; end;
+  begin perform public.gerar_vinculo_whatsapp(); raise exception 'A19 sem Pro gerou código'; exception when insufficient_privilege then n:=n+1; end;
   begin perform public.avaliar_alertas(1); raise exception 'A20 membro chamou o motor'; exception when insufficient_privilege then n:=n+1; end;
   perform set_config('request.jwt.claims', json_build_object('sub', m, 'role', 'authenticated')::text, true);
-  tok := public.gerar_vinculo_telegram()->>'token'; if length(tok) <> 36 then raise exception 'A21 código'; end if; n:=n+1;
+  tok := public.gerar_vinculo_whatsapp()->>'codigo'; if tok !~ '^[0-9A-F]{10}$' then raise exception 'A21 código'; end if; n:=n+1;
 
   perform set_config('role', 'service_role', true);
-  r := public.vincular_telegram('codigo-errado', 123); if (r->>'ok')::boolean then raise exception 'A22 código errado'; end if; n:=n+1;
-  r := public.vincular_telegram(tok, 123); if not (r->>'ok')::boolean then raise exception 'A23 vincular %', r; end if; n:=n+1;
-  r := public.vincular_telegram(tok, 123); if (r->>'ok')::boolean then raise exception 'A24 código usado 2x'; end if; n:=n+1;
+  r := public.vincular_whatsapp('codigo-errado', '5551999990000'); if (r->>'ok')::boolean then raise exception 'A22 código errado'; end if; n:=n+1;
+  r := public.vincular_whatsapp(lower(tok), '5551999990000'); if not (r->>'ok')::boolean then raise exception 'A23 vincular %', r; end if; n:=n+1;
+  r := public.vincular_whatsapp(lower(tok), '5551999990000'); if (r->>'ok')::boolean then raise exception 'A24 código usado 2x'; end if; n:=n+1;
   r := public.destinatarios_alerta('custo_curto');
-  if jsonb_array_length(r) <> 1 or r->0->>'email' <> 'pro@exemplo.com' or not (r->0->>'telegram_ok')::boolean or not (r->0->>'email_ok')::boolean then raise exception 'A25 %', r; end if; n:=n+1;
+  if jsonb_array_length(r) <> 1 or r->0->>'email' <> 'pro@exemplo.com' or not (r->0->>'whatsapp_ok')::boolean or not (r->0->>'email_ok')::boolean then raise exception 'A25 %', r; end if; n:=n+1;
   r := public.destinatarios_alerta('pre_alerta');
-  if (r->0->>'telegram_ok')::boolean or (r->0->>'email_ok')::boolean then raise exception 'A26 preferência de pré-alerta %', r; end if; n:=n+1;
+  if (r->0->>'whatsapp_ok')::boolean or (r->0->>'email_ok')::boolean then raise exception 'A26 preferência de pré-alerta %', r; end if; n:=n+1;
   r := public.destinatarios_alerta('boletim'); if (r->0->>'email_ok')::boolean then raise exception 'A27 boletim por e-mail'; end if; n:=n+1;
-  perform public.desvincular_telegram(123);
-  r := public.destinatarios_alerta('custo_curto'); if (r->0->>'telegram_ok')::boolean then raise exception 'A28 /parar'; end if; n:=n+1;
+  perform public.desvincular_whatsapp('5551999990000');
+  r := public.destinatarios_alerta('custo_curto'); if (r->0->>'whatsapp_ok')::boolean then raise exception 'A28 PARAR'; end if; n:=n+1;
+  r := public.vincular_whatsapp('ABCDEF0123', '+55 51'); if (r->>'ok')::boolean or r->>'erro' <> 'numero_invalido' then raise exception 'A29 número inválido'; end if; n:=n+1;
+  perform set_config('role', 'authenticated', true);
+  perform set_config('request.jwt.claims', json_build_object('sub', m, 'role', 'authenticated')::text, true);
+  r := public.atualizar_perfil('Pro', true, '{"whatsapp": false, "telegram": true, "x": 1}');
+  if (r->'alertas'->>'whatsapp')::boolean or r->'alertas' ? 'telegram' or r ? 'telegram_ligado' then raise exception 'A30 preferências %', r; end if; n:=n+1;
+  begin perform public.vincular_whatsapp('ABCDEF0123', '5551999990000'); raise exception 'A31 membro chamou vincular';
+  exception when insufficient_privilege then n:=n+1; end;
 
   raise exception 'TESTES_OK %', n;
 end $$;

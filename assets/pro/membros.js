@@ -38,7 +38,7 @@
 
   function preferencias(p){
     var a = p.alertas || {};
-    var opcoes = [["email", "Alertas por e-mail"], ["telegram", "Alertas no Telegram"], ["pre_alerta", "Pré-alertas (preço a 5% de um nível, só Telegram)"], ["boletim", "Boletim das 7h (só Telegram)"]];
+    var opcoes = [["email", "Alertas por e-mail"], ["whatsapp", "Alertas no WhatsApp"], ["pre_alerta", "Pré-alertas (preço a 5% de um nível, só WhatsApp)"], ["boletim", "Boletim das 7h (só WhatsApp)"]];
     var caixas = {}, msg = el("p", {class:"pequeno suave", role:"status"});
     var f = el("form", {class:"form"}, opcoes.map(function(o){
       var c = el("input", {type:"checkbox", name:o[0]}); c.checked = a[o[0]] !== false; caixas[o[0]] = c;
@@ -51,23 +51,23 @@
       EB.rpc("atualizar_perfil", {p_nome:p.nome, p_consent_eb:!!p.consent_eb, p_alertas:v})
         .then(function(){ msg.textContent = "Salvo."; }).catch(function(){ msg.textContent = "Não foi possível salvar. Tente de novo."; });
     }
-    var robo = ((window.EB_CONFIG || {}).TELEGRAM_BOT || "").replace(/^@/, "");
-    var tg;
-    if(p.telegram_ligado) tg = el("p", {class:"pequeno"}, ["Telegram ligado. Para desligar, mande /parar ao robô."]);
-    else if(!robo) tg = el("p", {class:"pequeno suave", text:"O robô do Telegram entra em breve."});
+    var numero = ((window.EB_CONFIG || {}).WHATSAPP_NUMERO || "").replace(/\D/g, "");
+    var wa;
+    if(p.whatsapp_ligado) wa = el("p", {class:"pequeno"}, ["WhatsApp ligado no número com final " + (p.whatsapp_final || "") + ". Para desligar, mande PARAR para o número do EB."]);
+    else if(!numero) wa = el("p", {class:"pequeno suave", text:"Os alertas no WhatsApp entram em breve."});
     else {
-      tg = el("button", {class:"btn", type:"button", style:"margin-top:8px", text:"Ligar o Telegram"});
-      tg.addEventListener("click", function(){
-        tg.disabled = true;
+      wa = el("button", {class:"btn", type:"button", style:"margin-top:8px", text:"Ligar o WhatsApp"});
+      wa.addEventListener("click", function(){
+        wa.disabled = true;
         var janela = window.open("", "_blank");   // abre já no clique, para o navegador não bloquear
-        EB.rpc("gerar_vinculo_telegram").then(function(r){
-          var u = "https://t.me/" + encodeURIComponent(robo) + "?start=" + encodeURIComponent(r.token);
+        EB.rpc("gerar_vinculo_whatsapp").then(function(r){
+          var u = "https://wa.me/" + numero + "?text=" + encodeURIComponent("ATIVAR " + r.codigo);
           if(janela) janela.location.href = u; else location.href = u;
-          tg.textContent = "Toque em Iniciar no Telegram";
-        }).catch(function(){ if(janela) janela.close(); tg.disabled = false; tg.textContent = "Tentar de novo"; });
+          wa.textContent = "Envie a mensagem que abriu no WhatsApp";
+        }).catch(function(){ if(janela) janela.close(); wa.disabled = false; wa.textContent = "Tentar de novo"; });
       });
     }
-    return el("div", {class:"cartao"}, [el("p", {class:"rotulo", text:"Seus alertas"}), f, tg]);
+    return el("div", {class:"cartao"}, [el("p", {class:"rotulo", text:"Seus alertas"}), f, wa]);
   }
 
   function conteudos(lista){
@@ -95,9 +95,29 @@
                                           : "Sua conta está criada, mas o Pro ainda não está ativo neste e-mail."}));
       box.appendChild(el("p", {class:"pequeno suave", text:"Comprou com outro e-mail? Saia e entre com o e-mail da compra."}));
     }
-    box.appendChild(el("a", {class:"btn btn-grande", style:"margin-top:12px", href:EB.raiz + "pro/", text: "Conhecer o EB Pro"}));
+    var acoes = el("div", {style:"margin-top:12px"}, [el("a", {class:"btn btn-grande", href:EB.raiz + "pro/", text: "Conhecer o EB Pro"})]);
+    box.appendChild(acoes);
+    oferecerBeta(acoes);
     box.appendChild(el("h2", {class:"disp", text:"Textos recentes"}));
     box.appendChild(conteudos(area.conteudos || []));
+  }
+
+  var MSG_BETA = {beta_lotado:"As vagas do beta acabaram. Você continua na lista e avisamos quando abrir o lote de fundador.",
+                  beta_fechado:"O beta está fechado agora.", acesso_revogado:"Este e-mail não pode entrar no beta. Fale com a gente."};
+  function oferecerBeta(acoes){
+    EB.rpc("planos").then(function(ps){
+      var b = (ps || []).filter(function(x){ return x.slug === "pro-beta" && x.gratuito && x.vagas_restantes !== 0; })[0];
+      if(!b) return;
+      var erro = el("p", {class:"erro-form", role:"alert"});
+      var bt = el("button", {class:"btn btn-grande", type:"button", style:"margin-left:8px", text:"Ativar meu beta grátis"});
+      bt.addEventListener("click", function(){
+        bt.disabled = true; bt.textContent = "Ativando…";
+        EB.rpc("entrar_beta").then(function(){ EB.track("beta", {}); location.href = EB.raiz + "membros/"; })
+          .catch(function(e){ bt.disabled = false; bt.textContent = "Ativar meu beta grátis"; erro.textContent = MSG_BETA[e && e.codigo] || "Não foi possível ativar agora. Tente de novo."; });
+      });
+      acoes.appendChild(bt); acoes.appendChild(erro);
+      if(new URLSearchParams(location.search).get("beta") === "1") bt.focus();
+    }).catch(function(){});
   }
 
   function telaPro(area){

@@ -1,15 +1,19 @@
-# EB Pro · área de membros (núcleo, 10/12/2026)
+# EB Pro · área de membros, dado próprio e beta (10/12/2026)
 
 Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não foi alterado.
 
 ## Onde está
 | Onde | O quê |
 |---|---|
-| Supabase `estrategiabitcoin` (ref zufdshtgqfosnxvjyoms, São Paulo) | Banco do EB Pro, já com as migrations abaixo aplicadas |
+| Supabase `estrategiabitcoin` (ref zufdshtgqfosnxvjyoms, São Paulo) | Banco do EB Pro. Aplicadas: `nucleo_pro`, `arquivo_conteudo`. A aplicar (com o OK do dono): `motor_alertas` (WhatsApp), `dado_proprio_beta` |
 | `supabase/migrations/` | Núcleo (produtos com prazo, acessos, pedidos, pagamentos, conteúdos, lista de espera, Painel Richter, alertas) e arquivo de conteúdo |
 | `supabase/tests/nucleo_teste.sql` | 31 verificações de acesso; rodam e desfazem tudo (saída esperada: `TESTES_OK 31`) |
-| `supabase/tests/alertas_teste.sql` | 28 verificações do motor de alertas e do Telegram (`TESTES_OK 28`) |
-| `supabase/functions/alertas`, `telegram-webhook` | Busca o preço, pede ao banco os alertas novos e envia; robô que liga o Telegram à conta. Testes: `node --experimental-transform-types supabase/functions/tests/alertas.test.ts` (9) |
+| `supabase/tests/alertas_teste.sql` | 31 verificações do motor de alertas e do WhatsApp (`TESTES_OK 31`) |
+| `supabase/tests/beta_teste.sql` | 23 verificações da entrada do dado do nó e do beta grátis (`TESTES_OK 23`) |
+| `supabase/functions/alertas`, `whatsapp-webhook` | Busca o preço, pede ao banco os alertas novos e envia (WhatsApp por modelo aprovado e e-mail); webhook que liga o número à conta ("ATIVAR código") e desliga ("PARAR"). Testes: `node --experimental-transform-types supabase/functions/tests/alertas.test.ts` (10) |
+| `supabase/functions/ingerir` | Recebe o dia calculado pelo nó (cabeçalho `x-ingerir-token`) e grava por `ingerir_richter`. Testes: `tests/ingerir.test.ts` (4) |
+| `scripts/onchain/` | Dado próprio: `utxo.py` lê o retrato do UTXO do Bitcoin Core, `metricas.py` calcula preço realizado, custo do curto/longo prazo, MVRV, zona, oferta em lucro e ondas HODL, `coletar.py` roda no servidor todo dia. Testes: `python3 scripts/onchain/teste_onchain.py` (30) |
+| `scripts/onchain/servidor/` | `instalar.sh` monta o servidor do nó sozinho; `cloud-init.yaml` é o texto colado na Hetzner |
 | `supabase/functions/checkout`, `asaas-webhook` | Iguais às do CE, com o nome do EB; ainda NÃO publicadas (faltam as chaves do Asaas) |
 | `assets/pro/` | Cliente (login por link mágico, RPC, checkout), CSS no brand kit do EB, scripts das páginas |
 | `entrar/`, `membros/`, `membros/conteudo/`, `pro/` | Páginas: login, área Pro, texto, lista de espera provisória |
@@ -20,18 +24,20 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 - O acesso só é liberado pelo webhook do pagamento; estorno revoga; evento repetido não duplica.
 - Lote de fundador: para de vender no fim do prazo (`venda_ate`) ou quando as vagas acabam.
 - Planos `pro-fundador` (R$ 199, 100 vagas) e `pro-anual` (R$ 249) criados como NÃO publicados.
+- Beta grátis: produto `pro-beta` (dá Pro, 100 vagas, acesso até 30/06/2027 em `oferta.acesso_ate`), NÃO publicado. Publicar = abrir o beta; `venda_ate` fecha a entrada de novos sem tirar quem já entrou.
+- O dado do Painel Richter só entra por `ingerir_richter` (service_role), que recusa MVRV ou zona incoerentes.
 
 ## Falta (ordem)
-1. Acesso de escrita ao repositório do EB para subir estas pastas numa branch.
-2. Domínio do EB no Cloudflare Pages (GitHub Pages proíbe venda), como foi feito no CE.
-3. Supabase > Authentication: Site URL e Redirect URLs do domínio; SMTP próprio (Resend/Brevo) para o link mágico.
-4. Conta Asaas (mesmo CNPJ do CE ou outro, conforme o contador): segredos ASAAS_API_KEY, ASAAS_AMBIENTE, ASAAS_WEBHOOK_TOKEN, SITE_ORIGINS e deploy das duas funções.
-5. Fase 2: carga diária do dado licenciado em `richter_diario` (depende da licença BGeometrics).
-6. Alertas: segredos ALERTAS_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, RESEND_API_KEY, EMAIL_REMETENTE, SITE_URL; deploy de `alertas` e `telegram-webhook`; `setWebhook` do robô; `TELEGRAM_BOT` em assets/pro/config.js; agendamento abaixo.
-7. Mensal recorrente (assinatura do Asaas).
+1. Aplicar `motor_alertas` e `dado_proprio_beta` no Supabase do EB; publicar `ingerir` (segredo INGERIR_TOKEN = saída de `eb-token` no servidor).
+2. Servidor do nó (Hetzner CX33, ~€9/mês): criar com `scripts/onchain/servidor/cloud-init.yaml`. Sincroniza em 1 a 3 dias; a coleta roda às 00:30 UTC.
+3. Supabase > Authentication: Site URL e Redirect URLs; SMTP próprio (Resend/Brevo) para o link mágico.
+4. WhatsApp: número dedicado na Cloud API da Meta, modelo "alerta_richter" (categoria utilidade, corpo com {{1}}); segredos WHATSAPP_TOKEN, WHATSAPP_NUMERO_ID, WHATSAPP_MODELO, WHATSAPP_APP_SECRET, WHATSAPP_VERIFICACAO, ALERTAS_TOKEN, RESEND_API_KEY, EMAIL_REMETENTE, SITE_URL; deploy de `alertas` e `whatsapp-webhook`; `WHATSAPP_NUMERO` em assets/pro/config.js; agendamento abaixo.
+5. Abrir o beta: publicar `pro-beta`.
+6. Venda (2027, com CNPJ): domínio estrategiabitcoin.com.br no Cloudflare Pages (GitHub Pages proíbe venda); gateway; `checkout` e `asaas-webhook`.
+7. Histórico do Painel (anos anteriores): exige reprocessar a cadeia inteira; fica para depois do diário estável.
 
 ## Motor de alertas
-Regras no banco (`avaliar_alertas`): níveis do dia em `richter_diario` (preço realizado = MVRV 1, 3x ele = MVRV 3, custo do curto e do longo prazo); o cruzamento só vale depois de 1 hora do lado novo; cada nível dispara no máximo 1 vez a cada 24 h; pré-alerta a 5% (só Telegram, 1 por dia por nível); boletim das 7h (`boletim_diario`). O texto descreve e nunca recomenda.
+Regras no banco (`avaliar_alertas`): níveis do dia em `richter_diario` (preço realizado = MVRV 1, 3x ele = MVRV 3, custo do curto e do longo prazo); o cruzamento só vale depois de 1 hora do lado novo; cada nível dispara no máximo 1 vez a cada 24 h; pré-alerta a 5% (só WhatsApp, 1 por dia por nível); boletim das 7h (`boletim_diario`). O texto descreve e nunca recomenda.
 
 Agendamento (SQL Editor, depois do deploy; o token fica no Vault, não no código):
 ```sql

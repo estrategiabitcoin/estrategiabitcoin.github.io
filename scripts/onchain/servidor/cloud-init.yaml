@@ -1,0 +1,7 @@
+#cloud-config
+# Cole este texto no campo "Cloud config" (user data) ao criar o servidor na Hetzner (Ubuntu 24.04, CX33).
+# Ele baixa e roda o instalador do repositório público do EB. Acompanhe com: eb-status
+package_update: true
+runcmd:
+  - curl -fsSL https://raw.githubusercontent.com/estrategiabitcoin/estrategiabitcoin.github.io/eb-pro-membros/scripts/onchain/servidor/instalar.sh -o /root/instalar.sh
+  - bash /root/instalar.sh

@@ -3,18 +3,18 @@
 // (avaliar_alertas e boletim_diario); aqui só busca o preço, pede os alertas novos e envia.
 import { json } from "../_shared/http.ts";
 import type { Banco } from "../_shared/supabase.ts";
-import type { BuscarPreco, EnviarEmail, EnviarTelegram } from "../_shared/avisos/index.ts";
+import type { BuscarPreco, EnviarEmail, EnviarWhatsapp } from "../_shared/avisos/index.ts";
 
 export interface DepsAlertas {
   banco: Banco;
   buscarPreco: BuscarPreco;
-  telegram: EnviarTelegram;
+  whatsapp: EnviarWhatsapp;
   email: EnviarEmail;
   token: string;          // ALERTAS_TOKEN: só o agendador conhece
 }
 
 interface Novo { id: string; tipo: string; texto: string; canais: string[] }
-interface Destino { email: string; telegram_chat_id: number | null; email_ok: boolean; telegram_ok: boolean }
+interface Destino { email: string; whatsapp_id: string | null; email_ok: boolean; whatsapp_ok: boolean }
 
 const ASSUNTOS: Record<string, string> = {
   zona: "Alerta Richter: mudança de zona",
@@ -35,20 +35,20 @@ export function criarHandlerAlertas(deps: DepsAlertas) {
       return json({ erro: "preco_indisponivel" }, 503);
     }
     const novos = await deps.banco.rpc<Novo[]>(modo === "boletim" ? "boletim_diario" : "avaliar_alertas", { p_preco: preco });
-    const resumo: { id: string; tipo: string; telegram: number; email: number }[] = [];
+    const resumo: { id: string; tipo: string; whatsapp: number; email: number }[] = [];
     for (const a of novos ?? []) {
       const dest = await deps.banco.rpc<Destino[]>("destinatarios_alerta", { p_tipo: a.tipo });
-      let tg = 0, em = 0;
+      let wa = 0, em = 0;
       for (const d of dest ?? []) {
-        if (a.canais.includes("telegram") && d.telegram_ok && d.telegram_chat_id) {
-          try { if (await deps.telegram(d.telegram_chat_id, a.texto)) tg++; } catch (_) { /* segue para o próximo */ }
+        if (a.canais.includes("whatsapp") && d.whatsapp_ok && d.whatsapp_id) {
+          try { if (await deps.whatsapp(d.whatsapp_id, a.texto, "modelo")) wa++; } catch (_) { /* segue para o próximo */ }
         }
         if (a.canais.includes("email") && d.email_ok) {
           try { if (await deps.email(d.email, ASSUNTOS[a.tipo] ?? "Alerta Richter", a.texto)) em++; } catch (_) { /* segue */ }
         }
       }
-      await deps.banco.rpc("registrar_envio_alerta", { p_id: a.id, p_telegram: tg, p_email: em });
-      resumo.push({ id: a.id, tipo: a.tipo, telegram: tg, email: em });
+      await deps.banco.rpc("registrar_envio_alerta", { p_id: a.id, p_whatsapp: wa, p_email: em });
+      resumo.push({ id: a.id, tipo: a.tipo, whatsapp: wa, email: em });
     }
     return json({ ok: true, modo, preco, alertas: resumo }, 200);
   };

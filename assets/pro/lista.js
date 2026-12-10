@@ -25,4 +25,16 @@
       .catch(function(){ bt.disabled = false; bt.textContent = "Entrar na lista de espera"; erro.textContent = "Não foi possível enviar agora. Tente de novo."; });
   });
   box.appendChild(f);
+
+  // Beta grátis: aparece só quando o produto "pro-beta" estiver publicado e com vaga
+  EB.rpc("planos").then(function(ps){
+    var b = (ps || []).filter(function(x){ return x.slug === "pro-beta" && x.gratuito && x.vagas_restantes !== 0; })[0];
+    if(!b) return;
+    var vagas = b.vagas_restantes == null ? "" : " Restam " + b.vagas_restantes + " vagas.";
+    box.insertBefore(el("div", {class:"aviso-box", style:"margin-bottom:24px"}, [
+      el("b", {text:"Beta grátis aberto."}),
+      " Use o EB Pro de graça até o lançamento e diga o que achou." + vagas,
+      el("div", {style:"margin-top:12px"}, [el("a", {class:"btn btn-grande", href:EB.raiz + "membros/?beta=1", text:"Entrar no beta grátis"})])
+    ]), box.firstChild);
+  }).catch(function(){ /* sem beta: fica só a lista */ });
 })();
