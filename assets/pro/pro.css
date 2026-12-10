@@ -54,3 +54,25 @@ h3{font-family:var(--display);font-size:1.2rem;margin:28px 0 8px}
 .educativo{margin-top:40px;font-size:.82rem;color:var(--texto-suave);border-top:1px solid var(--linha);padding-top:16px}
 footer{border-top:1px solid var(--linha);padding:28px 0;font-size:.85rem;color:var(--texto-suave)}
 @media (max-width:640px){.top nav{display:none} main{padding-top:32px}}
+/* Indicadores Pro (/membros/indicadores/) */
+.ind{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.ind-lista{display:flex;flex-direction:column;gap:6px;position:sticky;top:84px}
+.ind-lista button{font:inherit;font-size:.95rem;text-align:left;color:var(--texto-suave);background:transparent;border:1px solid transparent;border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer}
+.ind-lista button:hover{color:var(--texto);background:var(--superficie)}
+.ind-lista button[aria-pressed=true]{color:var(--texto);background:var(--superficie);border-color:var(--linha)}
+.ind-lista button:focus-visible,.periodos button:focus-visible{outline:2px solid var(--verde-destaque);outline-offset:1px}
+.ind-topo{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+.ind-topo h2{margin:0}
+.ind-valor{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.periodos{display:flex;gap:4px;background:var(--superficie);border:1px solid var(--linha);border-radius:999px;padding:3px}
+.periodos button{font:inherit;font-size:.85rem;font-weight:600;color:var(--texto-suave);background:transparent;border:0;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.periodos button[aria-pressed=true]{background:var(--texto);color:var(--fundo)}
+.grafico{position:relative;height:clamp(300px,52vh,460px);background:var(--superficie);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+.grafico svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grafico svg text{font-family:var(--mono);font-size:11px;fill:var(--texto-suave)}
+.dica{position:absolute;pointer-events:none;background:rgba(23,23,23,.95);border:1px solid var(--linha);border-radius:8px;padding:8px 10px;font-size:.8rem;line-height:1.45;white-space:nowrap;display:none;z-index:2}
+.dica b{font-family:var(--mono);font-weight:500;color:var(--texto-suave);display:block;margin-bottom:2px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--texto-suave)}
+.legenda i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ind-texto{margin-top:20px;max-width:68ch}
+@media(max-width:820px){.ind{grid-template-columns:minmax(0,1fr)}.ind-lista{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}.ind-lista button{flex:none}}
