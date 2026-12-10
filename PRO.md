@@ -5,7 +5,7 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 ## Onde está
 | Onde | O quê |
 |---|---|
-| Supabase `estrategiabitcoin` (ref zufdshtgqfosnxvjyoms, São Paulo) | Banco do EB Pro. Aplicadas: `nucleo_pro`, `arquivo_conteudo`. A aplicar (com o OK do dono): `motor_alertas` (WhatsApp), `dado_proprio_beta` |
+| Supabase `estrategiabitcoin` (ref zufdshtgqfosnxvjyoms, São Paulo) | Banco do EB Pro. Aplicadas: `nucleo_pro`, `arquivo_conteudo`, `motor_alertas` (WhatsApp), `dado_proprio_beta`. Função `ingerir` publicada |
 | `supabase/migrations/` | Núcleo (produtos com prazo, acessos, pedidos, pagamentos, conteúdos, lista de espera, Painel Richter, alertas) e arquivo de conteúdo |
 | `supabase/tests/nucleo_teste.sql` | 31 verificações de acesso; rodam e desfazem tudo (saída esperada: `TESTES_OK 31`) |
 | `supabase/tests/alertas_teste.sql` | 31 verificações do motor de alertas e do WhatsApp (`TESTES_OK 31`) |
@@ -28,7 +28,7 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 - O dado do Painel Richter só entra por `ingerir_richter` (service_role), que recusa MVRV ou zona incoerentes.
 
 ## Falta (ordem)
-1. Aplicar `motor_alertas` e `dado_proprio_beta` no Supabase do EB; publicar `ingerir` (segredo INGERIR_TOKEN = saída de `eb-token` no servidor).
+1. Segredo INGERIR_TOKEN no Supabase do EB = saída de `eb-token` no servidor (sem ele, `ingerir` recusa tudo).
 2. Servidor do nó (Hetzner CX33, ~€9/mês): criar com `scripts/onchain/servidor/cloud-init.yaml`. Sincroniza em 1 a 3 dias; a coleta roda às 00:30 UTC.
 3. Supabase > Authentication: Site URL e Redirect URLs; SMTP próprio (Resend/Brevo) para o link mágico.
 4. WhatsApp: número dedicado na Cloud API da Meta, modelo "alerta_richter" (categoria utilidade, corpo com {{1}}); segredos WHATSAPP_TOKEN, WHATSAPP_NUMERO_ID, WHATSAPP_MODELO, WHATSAPP_APP_SECRET, WHATSAPP_VERIFICACAO, ALERTAS_TOKEN, RESEND_API_KEY, EMAIL_REMETENTE, SITE_URL; deploy de `alertas` e `whatsapp-webhook`; `WHATSAPP_NUMERO` em assets/pro/config.js; agendamento abaixo.
