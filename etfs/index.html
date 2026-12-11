@@ -163,6 +163,9 @@ tbody tr:last-child td{border-bottom:0}
 .metodo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
 .metodo2 p{color:#404040;margin-bottom:12px;font-size:.95rem}
 .metodo2 h3{font-family:var(--display);font-weight:800;font-size:1.2rem;margin-bottom:10px}
+.kpis4{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:4px}
+@media (max-width:960px){.kpis4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabela td.txt,.tabela th.txt{text-align:left;white-space:normal;min-width:16em}
 @media (max-width:960px){.topo,.g2,.metodo2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.kpis{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -218,6 +221,25 @@ tbody tr:last-child td{border-bottom:0}
       <div><h3 style="font-family:var(--display);font-weight:800;font-size:1.25rem">Pregão a pregão</h3><p style="color:var(--texto-suave);font-size:.9rem">Os 20 últimos dias com dado.</p></div>
     </div>
     <div class="tabela"><table id="tab"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="brasil" aria-labelledby="t-br">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="rotulo">Brasil · fundos de bitcoin</p><h2 class="disp" id="t-br">O investidor brasileiro está comprando?</h2>
+      <p>Dinheiro que entra e sai, todo dia, dos fundos de bitcoin abertos ao público no Brasil, como os da Hashdex, Itaú, BTG, Bradesco e BB. Os números vêm do Informe Diário que os fundos entregam à CVM.</p></div>
+    </div>
+    <div class="kpis kpis4" id="br-kpis"><div><p class="rotulo">Carregando</p><div class="v">–</div></div></div>
+    <div class="g2">
+      <div class="g-card"><h3>Entrada líquida por semana</h3><p>Aplicações menos resgates, em reais, somando todos os fundos. Verde: entrou mais do que saiu.</p><div class="fig fig-s" id="g-br-fluxo"></div></div>
+      <div class="g-card"><h3>Patrimônio e cotistas</h3><p>Quanto os fundos guardam, em reais, e quantas pessoas investem neles.</p><div class="fig fig-s" id="g-br-pl"></div><div class="p-leg" id="leg-br-pl"></div></div>
+    </div>
+    <div class="sub-head"><div><h3>Fundo a fundo</h3><p>Fundos de cotas e fundos-mestre ficam de fora para o mesmo dinheiro não ser contado duas vezes.</p></div></div>
+    <div class="tabela"><table id="tab-br-fundos"></table></div>
+    <div class="sub-head"><div><h3>ETFs de bitcoin na B3</h3><p>Os ETFs de bitcoin registrados na CVM. A CVM não publica o fluxo diário dos ETFs e a cotação da B3 exige licença paga; por isso aqui fica a lista, atualizada pelo cadastro oficial.</p></div></div>
+    <div class="tabela"><table id="tab-br-etfs"></table></div>
+    <p class="atualizado" id="br-fonte"></p>
   </div>
 </section>
 
@@ -439,6 +461,38 @@ var EBLive=(function(){
       desenhar();});});
     desenhar();
   }).catch(function(e){console.error(e);document.getElementById("kpis").innerHTML='<div><p>Não foi possível carregar os dados dos ETFs agora. Tente recarregar a página.</p></div>';});
+})();
+</script>
+<script>
+/* Brasil: fundos de bitcoin (CVM, Informe Diário) e ETFs registrados */
+(function(){
+  var br=EBC.br, dm=EBC.dm;
+  function reais(v){var a=Math.abs(v),s=v<0?"−":"";if(a>=1e9)return s+"R$ "+br(a/1e9,2)+" bi";if(a>=1e6)return s+"R$ "+br(a/1e6,1)+" mi";if(a>=1e3)return s+"R$ "+br(a/1e3,0)+" mil";return s+"R$ "+br(a,0);}
+  function sreais(v){return (v>0?"+":"")+reais(v);}
+  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function titulo(n){return esc(n.toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase();}).replace(/\b(De|Da|Do|Das|Dos|E|Em)\b/g,function(m){return m.toLowerCase();}));}
+  fetch("../ferramentas/brasil.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(B){
+    var c=B.diario_cols, D=B.diario.map(function(a){var o={};c.forEach(function(k,i){o[k]=a[i];});return o;});
+    if(!D.length)throw new Error("sem dados");
+    var u=D[D.length-1], ini=new Date(u.d+"T12:00:00Z");ini.setUTCDate(ini.getUTCDate()-30);var c30=ini.toISOString().slice(0,10);
+    var liq30=D.filter(function(r){return r.d>c30;}).reduce(function(s,r){return s+r.liquido;},0);
+    var k=[["Patrimônio dos fundos",reais(u.patrimonio),"em "+dm(u.d)],["Cotistas",br(u.cotistas,0),"somando os fundos"],
+      ["Entrada líquida em 30 dias",sreais(liq30),liq30>=0?"entrou mais do que saiu":"saiu mais do que entrou"],["No último dia",sreais(u.liquido),dm(u.d)]];
+    document.getElementById("br-kpis").innerHTML=k.map(function(x){return "<div><p class='rotulo'>"+x[0]+"</p><div class='v'>"+x[1]+"</div><p class='d'>"+x[2]+"</p></div>";}).join("");
+    /* semanas (segunda a domingo) */
+    var sem={},ord=[];D.forEach(function(r){var d=new Date(r.d+"T12:00:00Z"),wd=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-wd);var kk=d.toISOString().slice(0,10);
+      if(!sem[kk]){sem[kk]={d:kk,liquido:0,patrimonio:0,cotistas:0};ord.push(kk);}sem[kk].liquido+=r.liquido;sem[kk].patrimonio=r.patrimonio;sem[kk].cotistas=r.cotistas;});
+    var S=ord.map(function(kk){return sem[kk];}).slice(-53);
+    EBC.chart(document.getElementById("g-br-fluxo"),S,{bars:true,rotulo:function(r){return "Semana de "+dm(r.d);},series:[{k:"liquido",n:"Entrada líquida",c:"#4cbf7a",f:sreais}],fy:function(v){return reais(v);}});
+    var P=D.slice(-370).map(function(r){return {d:r.d,patrimonio:r.patrimonio,cot:r.cotistas,cot_m:r.cotistas};});
+    EBC.chart(document.getElementById("g-br-pl"),P,{series:[{k:"patrimonio",n:"Patrimônio",c:"#fddd10",w:2.2,f:reais}],extra:[{k:"cot",n:"Cotistas",c:"#a3a3a3",f:function(v){return br(v,0);}}],fy:function(v){return reais(v);}});
+    EBC.legenda("leg-br-pl",[{n:"Patrimônio (R$)",c:"#fddd10"}]);
+    document.getElementById("tab-br-fundos").innerHTML="<thead><tr><th class='txt'>Fundo</th><th>Patrimônio</th><th>Cotistas</th><th>Entrada líquida em 30 dias</th></tr></thead><tbody>"+
+      B.fundos.map(function(f){return "<tr><td class='txt'>"+titulo(f.nome)+"</td><td>"+reais(f.pl)+"</td><td>"+br(f.cotistas,0)+"</td><td class='"+(f.liquido_30d>0?"pos":f.liquido_30d<0?"neg":"")+"'>"+sreais(f.liquido_30d)+"</td></tr>";}).join("")+"</tbody>";
+    document.getElementById("tab-br-etfs").innerHTML="<thead><tr><th class='txt'>Código</th><th class='txt'>Fundo</th><th class='txt'>Situação na CVM</th></tr></thead><tbody>"+
+      B.etfs.map(function(e){return "<tr><td class='txt' style='min-width:5em'><b>"+(e.ticker||"–")+"</b></td><td class='txt'>"+titulo(e.nome)+"</td><td class='txt'>"+esc(e.situacao||"")+"</td></tr>";}).join("")+"</tbody>";
+    document.getElementById("br-fonte").textContent="Fonte: Portal Dados Abertos da CVM (licença ODbL), Informe Diário e cadastro de fundos. Dados até "+dm(u.d)+"; atualizado todo dia. Conteúdo educacional; não é recomendação de investimento.";
+  }).catch(function(e){console.error(e);document.getElementById("br-kpis").innerHTML="<div><p>Os dados dos fundos brasileiros ainda não estão disponíveis. Tente mais tarde.</p></div>";});
 })();
 </script>
 </body>

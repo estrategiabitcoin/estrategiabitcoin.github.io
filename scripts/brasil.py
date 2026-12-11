@@ -211,7 +211,7 @@ def camara():
         st = d.get("statusProposicao") or {}
         sit = st.get("descricaoSituacao") or ""
         out.append({
-            "casa": "Câmara", "sigla": d.get("siglaTipo"), "numero": d.get("numero"), "ano": d.get("ano"),
+            "casa": "Câmara", "direto": relevante(d.get("ementa")), "sigla": d.get("siglaTipo"), "numero": d.get("numero"), "ano": d.get("ano"),
             "ementa": (d.get("ementa") or "").strip(), "apresentacao": (d.get("dataApresentacao") or "")[:10],
             "situacao": sit or None, "andamento": (st.get("descricaoTramitacao") or "").strip() or None,
             "despacho": (st.get("despacho") or "").strip()[:300] or None,
@@ -254,49 +254,67 @@ def pega(f, *nomes):
     return None
 
 def senado():
-    candidatos = [
-        "https://legis.senado.leg.br/dadosabertos/materia/pesquisa/lista.json?palavraChave={q}&tramitando=S",
-        "https://legis.senado.leg.br/dadosabertos/processo.json?termo={q}&tramitando=S",
-        "https://legis.senado.leg.br/dadosabertos/processo?termo={q}&tramitando=S",
-    ]
-    vistos, out, amostras = set(), [], []
-    for modelo in candidatos:
-        achou = 0
-        for k in ("criptoativos", "ativos virtuais", "criptomoedas", "bitcoin"):
-            url = modelo.format(q=urllib.parse.quote(k))
-            try:
-                raw = get(url, "application/json")
-                txt = raw.decode("utf-8", "replace")
-                if len(amostras) < 3:
-                    amostras.append(f"{url} -> {txt[:700]}")
-                j = json.loads(txt)
-            except Exception as e:
-                amostras.append(f"{url} -> erro {str(e)[:120]}")
+    """Serviço /dadosabertos/processo (o antigo materia/pesquisa foi desativado em 2026).
+    Lista os processos em tramitação por tipo e filtra pela ementa."""
+    base = "https://legis.senado.leg.br/dadosabertos/processo"
+    out, amostras, vistos = [], [], set()
+    for sigla in ("PL", "PLP", "PEC", "MPV", "PDL", "PRS"):
+        url = f"{base}?sigla={sigla}&tramitando=S"
+        try:
+            txt = get(url, "application/json", 180).decode("utf-8", "replace")
+            j = json.loads(txt)
+        except Exception as e:
+            amostras.append(f"{url} -> erro {str(e)[:150]}")
+            continue
+        itens = achar_materias(j, [])
+        if len(amostras) < 2:
+            amostras.append(f"{url} -> {len(itens)} itens; exemplo: {json.dumps(itens[0], ensure_ascii=False)[:600] if itens else txt[:400]}")
+        for m in itens:
+            f = plano(m)
+            ementa = str(pega(f, "ementa") or "").strip()
+            if not relevante(ementa):
                 continue
-            for m in achar_materias(j, []):
-                f = plano(m)
-                sigla = pega(f, "siglasubtipomateria", "sigla", "siglatipo")
-                numero = pega(f, "numeromateria", "numero")
-                ano = pega(f, "anomateria", "ano")
-                ementa = pega(f, "ementamateria", "ementa") or ""
-                chave = f"{sigla}{numero}/{ano}"
-                if not (sigla and numero) or chave in vistos or not relevante(ementa):
-                    continue
-                vistos.add(chave); achou += 1
-                cod = pega(f, "codigomateria", "codigo", "id")
-                sit = pega(f, "descricaosituacao", "situacao") or None
-                out.append({
-                    "casa": "Senado", "sigla": sigla, "numero": numero, "ano": ano, "ementa": str(ementa).strip(),
-                    "apresentacao": str(pega(f, "dataapresentacao", "data") or "")[:10],
-                    "situacao": sit, "andamento": None, "despacho": None,
-                    "orgao": pega(f, "siglacolegiado", "siglaorgao", "localatual"),
-                    "data": str(pega(f, "dataultimaatualizacao", "ultimaatualizacao", "datasituacao") or "")[:10],
-                    "tramitando": True if "tramitando=S" in modelo and not sit else not any(x in sem_acento(str(sit)) for x in ENCERRADO),
-                    "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{cod}" if cod else None,
-                })
-            time.sleep(0.3)
-        if achou:
-            break
+            ident = str(pega(f, "identificacao", "identificacaoprocesso") or "")
+            mm = re.search(r"([A-Z]{2,4})\s*(\d+)\s*/\s*(\d{4})", ident)
+            sg = pega(f, "sigla", "siglasubtipo") or (mm.group(1) if mm else sigla)
+            numero = pega(f, "numero") or (mm.group(2) if mm else None)
+            ano = pega(f, "ano") or (mm.group(3) if mm else None)
+            chave = f"{sg}{numero}/{ano}"
+            if chave in vistos:
+                continue
+            vistos.add(chave)
+            pid = pega(f, "id", "idprocesso")
+            cod = pega(f, "codigomateria")
+            out.append({
+                "casa": "Senado", "direto": True, "sigla": sg, "numero": numero, "ano": ano, "ementa": ementa,
+                "apresentacao": str(pega(f, "dataapresentacao") or "")[:10],
+                "situacao": pega(f, "descricaosituacao", "situacaoatual", "situacao"), "andamento": None, "despacho": None,
+                "orgao": pega(f, "siglaorgao", "siglacolegiado", "localatual"),
+                "data": str(pega(f, "datasituacao", "dataultimaatualizacao", "dataultimaacao") or "")[:10],
+                "tramitando": True, "id": pid,
+                "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{cod}" if cod else None,
+            })
+        time.sleep(0.3)
+    # detalhe de cada matéria achada: situação atual e data
+    for p in out:
+        if not p.get("id"):
+            continue
+        try:
+            d = json.loads(get(f"{base}/{p['id']}", "application/json").decode("utf-8", "replace"))
+            f = plano(d) if isinstance(d, dict) else {}
+            if len(amostras) < 3:
+                amostras.append(f"detalhe {p['id']} -> chaves: {sorted(f)[:80]}")
+            p["situacao"] = p["situacao"] or pega(f, "descricaosituacao", "situacaoatual.descricao", "situacao")
+            p["data"] = p["data"] or str(pega(f, "datasituacao", "dataultimaatualizacao", "datainicio") or "")[:10]
+            p["orgao"] = p["orgao"] or pega(f, "siglaorgao", "siglacolegiado", "siglalocal")
+            cod = pega(f, "codigomateria")
+            if cod and not p.get("url"):
+                p["url"] = f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{cod}"
+            sit = sem_acento(str(p["situacao"] or ""))
+            p["tramitando"] = not any(x in sit for x in ENCERRADO)
+        except Exception as e:
+            amostras.append(f"detalhe {p['id']}: erro {str(e)[:100]}")
+        time.sleep(0.2)
     return out, amostras
 
 def leis(saida):

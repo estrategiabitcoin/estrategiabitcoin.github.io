@@ -78,6 +78,21 @@ img{max-width:100%;display:block}
 .ferr a[aria-current]{color:#171717;background:#fff;border-color:#fff}
 @media (max-width:1100px){.nav{display:none}.top .btn{margin-left:auto}.ferr{display:block}}
 /* Página Brasil: leis e impostos */
+.proj-kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.proj-kpis span{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;border:1px solid var(--linha);border-radius:999px;padding:5px 12px;color:var(--texto-suave)}
+.proj-kpis b{color:#fff;font-weight:600}
+.projetos{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.projetos li{background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:16px 18px}
+.projetos li.vazio{color:var(--texto-suave)}
+.projetos .id{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--amarelo-ouro)}
+.projetos .id em{font-style:normal;color:var(--texto-suave);margin-left:8px}
+.projetos p.em{margin:6px 0 8px;color:#e5e5e5;max-width:60em}
+.projetos .st{font-size:.88rem;color:var(--texto-suave)}
+.projetos .st b{color:#d4d4d4;font-weight:600}
+.projetos a{color:var(--amarelo-ouro);font-size:.88rem;font-weight:600}
+.proj-mais{margin-top:18px}
+.proj-mais summary{cursor:pointer;color:var(--texto-suave);font-weight:600;margin-bottom:12px}
+
 .hero{padding:56px 0 40px;border-bottom:1px solid var(--linha)}
 .hero h1{font-size:clamp(2.1rem,5vw,3.4rem);margin-top:12px;max-width:16em}
 .hero-sub{color:var(--texto-suave);font-size:1.08rem;max-width:40em;margin-top:16px}
@@ -118,7 +133,7 @@ img{max-width:100%;display:block}
   <div class="wrap">
     <p class="rotulo">Brasil · leis e impostos</p>
     <h1 class="disp" id="t-hero">O que a lei brasileira <span class="u">diz sobre o Bitcoin</span></h1>
-    <p class="hero-sub">As regras que valem hoje para quem compra, guarda e vende bitcoin no Brasil, em português simples e com o link para o texto oficial. A página é revisada a cada quinze dias.</p>
+    <p class="hero-sub">As regras que valem hoje para quem compra, guarda e vende bitcoin no Brasil, em português simples e com o link para o texto oficial, e os projetos que estão andando no Congresso, atualizados todo dia.</p>
   </div>
 </section>
 
@@ -151,6 +166,18 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
+<section class="sec" id="projetos" aria-labelledby="t-proj">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="rotulo">Congresso · atualizado todo dia</p><h2 class="disp" id="t-proj">Projetos em tramitação</h2>
+      <p>Projetos de lei sobre criptoativos e bitcoin que ainda estão andando na Câmara e no Senado, com a situação e o último passo de cada um. A lista vem direto dos dados abertos das duas casas.</p></div></div>
+    <div class="proj-kpis" id="proj-kpis"></div>
+    <ol class="projetos" id="lista-proj"><li class="vazio">Carregando os projetos…</li></ol>
+    <details class="proj-mais" id="proj-tema" hidden><summary>Outros projetos em tramitação que tocam no tema (por exemplo, mudanças no Código Penal que incluem criptoativos)</summary><ol class="projetos" id="lista-tema"></ol></details>
+    <details class="proj-mais" id="proj-mais" hidden><summary>Ver também os projetos arquivados ou encerrados</summary><ol class="projetos" id="lista-enc"></ol></details>
+    <p class="p-fonte" id="proj-fonte"></p>
+  </div>
+</section>
+
 <section class="sec" id="imposto" aria-labelledby="t-imp">
   <div class="wrap">
     <div class="sec-head"><div><p class="rotulo">Imposto de Renda · pessoa física</p><h2 class="disp" id="t-imp">Quanto se paga ao vender</h2>
@@ -167,5 +194,29 @@ img{max-width:100%;display:block}
 </section>
 </main>
 <footer class="foot"><div class="wrap"><span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span><span>Revisada a cada quinze dias. Última conferência: 11/12/2026.</span></div></footer>
+<script>
+(function(){
+  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function dm(iso){if(!iso)return "";var p=String(iso).slice(0,10).split("-");return p.length<3?iso:p[2]+"/"+p[1]+"/"+p[0];}
+  function item(p){
+    var st=[];if(p.situacao)st.push("<b>"+esc(p.situacao)+"</b>");if(p.orgao)st.push(esc(p.orgao));if(p.data)st.push("último andamento em "+dm(p.data));
+    var and=p.andamento?" · "+esc(p.andamento):"";
+    return "<li><span class='id'>"+esc(p.sigla)+" "+esc(p.numero)+"/"+esc(p.ano)+"<em>"+esc(p.casa)+"</em></span><p class='em'>"+esc(p.ementa)+"</p><p class='st'>"+st.join(" · ")+and+"</p>"+(p.url?"<a href='"+esc(p.url)+"' target='_blank' rel='noopener'>Ver a tramitação</a>":"")+"</li>";
+  }
+  fetch("projetos.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(J){
+    var todos=(J.camara||[]).concat(J.senado||[]);
+    var ord=function(a,b){return (b.data||"").localeCompare(a.data||"");};
+    var tram=todos.filter(function(p){return p.tramitando&&p.direto!==false;}).sort(ord);
+    var tema=todos.filter(function(p){return p.tramitando&&p.direto===false;}).sort(ord);
+    var enc=todos.filter(function(p){return !p.tramitando;}).sort(function(a,b){return (b.data||"").localeCompare(a.data||"");});
+    var nc=tram.filter(function(p){return p.casa==="Câmara";}).length, ns=tram.filter(function(p){return p.casa==="Senado";}).length;
+    document.getElementById("proj-kpis").innerHTML="<span><b>"+tram.length+"</b> projetos sobre cripto em tramitação</span><span>Câmara: <b>"+nc+"</b></span><span>Senado: <b>"+ns+"</b></span>";
+    if(tema.length){document.getElementById("lista-tema").innerHTML=tema.map(item).join("");document.getElementById("proj-tema").hidden=false;}
+    document.getElementById("lista-proj").innerHTML=tram.length?tram.map(item).join(""):"<li class='vazio'>Nenhum projeto em tramitação encontrado hoje.</li>";
+    if(enc.length){document.getElementById("lista-enc").innerHTML=enc.map(item).join("");document.getElementById("proj-mais").hidden=false;}
+    document.getElementById("proj-fonte").textContent="Fontes: dados abertos da Câmara dos Deputados e do Senado Federal. Busca pelos termos criptoativo, ativo virtual, criptomoeda, moeda virtual, stablecoin e bitcoin. Atualizado em "+dm(J.gerado_em)+".";
+  }).catch(function(e){console.error(e);document.getElementById("lista-proj").innerHTML="<li class='vazio'>A lista de projetos não carregou agora. Tente recarregar a página.</li>";});
+})();
+</script>
 </body>
 </html>
