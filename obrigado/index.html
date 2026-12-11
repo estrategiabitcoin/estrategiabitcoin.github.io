@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu relatório está pronto · Estratégia Bitcoin</title>
+<meta name="theme-color" content="#171717">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/pro/pro.css">
+<style>
+  .passo{background:var(--superficie);border:1px solid var(--linha);border-radius:14px;padding:24px;margin-top:20px}
+  .passo.pro{border-left:4px solid var(--amarelo-ouro)}
+  .passo h2{font-family:var(--display);font-size:1.35rem;margin:6px 0 8px}
+  .passo ul{padding-left:20px;margin:12px 0}
+  .passo li{margin-bottom:6px}
+  .num-passo{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
+  .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../"><b>Estratégia Bitcoin</b></a>
+    <nav aria-label="Principal"><a href="../indicadores/">Indicadores</a><a href="../relatorio/">Relatório 2027</a><a href="../#textos">Textos</a><a href="../biblioteca/">Biblioteca</a><a href="../pro/">EB Pro</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap estreito">
+    <p class="rotulo">Relatório grátis · edição 2027</p>
+    <h1 class="disp">Pronto. O relatório é seu.</h1>
+    <p>O download começou. Se não começou, use o botão abaixo. Guarde o PDF: os oito sinais do relatório são os mesmos que mostramos nos indicadores ao longo do ano.</p>
+    <div class="acoes"><a class="btn btn-grande" id="baixar" href="../relatorio/pdf/estrategia-bitcoin-outlook-2027.pdf" download>Baixar o PDF</a></div>
+
+    <section class="passo pro" id="passo-pro" aria-labelledby="t-pro">
+      <p class="num-passo">Próximo passo · EB Pro</p>
+      <h2 id="t-pro">Você já está na lista do lote de fundador.</h2>
+      <p class="suave">Os sinais do relatório mudam toda semana. O EB Pro avisa quando mudam, para você não precisar ficar olhando o gráfico:</p>
+      <ul>
+        <li>alerta na hora quando a Zona Richter muda e quando o preço cruza o custo de quem chegou agora ou de quem guarda há anos;</li>
+        <li>o Painel Richter completo, com a distância até cada nível e o histórico;</li>
+        <li>os textos de análise de quarta e sexta inteiros.</li>
+      </ul>
+      <p class="suave pequeno">O lote de fundador terá 100 vagas. Quem está na lista recebe o aviso por e-mail antes de todo mundo.</p>
+      <div class="acoes"><a class="btn btn-contorno" href="../pro/?utm_source=site&amp;utm_medium=obrigado&amp;utm_campaign=outlook-2027">Conhecer o EB Pro</a></div>
+    </section>
+
+    <section class="passo" id="passo-zap" hidden aria-labelledby="t-zap">
+      <p class="num-passo">Alertas</p>
+      <h2 id="t-zap">Receba os alertas no WhatsApp</h2>
+      <p class="suave">Entre no canal e seja avisado quando a Zona Richter mudar.</p>
+      <div class="acoes"><a class="btn btn-contorno" id="zap" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a></div>
+    </section>
+
+    <section class="passo" aria-labelledby="t-news">
+      <p class="num-passo">Enquanto isso</p>
+      <h2 id="t-news">Veja como o Bitcoin está hoje</h2>
+      <p class="suave">A Zona Richter, o Termômetro e o fluxo dos ETFs, atualizados todo dia, sem cadastro.</p>
+      <div class="acoes">
+        <a class="btn btn-contorno" href="../indicadores/?utm_source=site&amp;utm_medium=obrigado">Ver os indicadores</a>
+        <a class="link" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=obrigado&amp;utm_campaign=outlook-2027" target="_blank" rel="noopener">Receber os textos da newsletter no e-mail</a>
+      </div>
+    </section>
+
+    <p class="educativo">Conteúdo educativo, não é recomendação de investimento. Você pode sair da lista quando quiser.</p>
+  </div>
+</main>
+<footer><div class="wrap">Estratégia Bitcoin · conteúdo educativo, não é recomendação de investimento.</div></footer>
+<script src="../assets/pro/config.js"></script>
+<script src="../assets/pro/cliente.js" defer data-raiz="../"></script>
+<script defer>
+/* /obrigado/: download automático, convite do Pro (beta quando houver vaga) e WhatsApp se configurado */
+document.addEventListener("DOMContentLoaded", function(){
+  var q = new URLSearchParams(location.search), b = document.getElementById("baixar");
+  if(q.get("baixar") === "1"){
+    try{ var a = document.createElement("a"); a.href = b.href; a.download = ""; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+    try{ history.replaceState(null, "", location.pathname); }catch(e){}
+  }
+  var cfg = window.EB_CONFIG || {};
+  if(cfg.WHATSAPP_NUMERO){
+    document.getElementById("zap").href = "https://wa.me/" + cfg.WHATSAPP_NUMERO;
+    document.getElementById("passo-zap").hidden = false;
+  }
+  var EB = window.EB;
+  if(EB && EB.configurado && EB.configurado()){
+    EB.rpc("planos").then(function(ps){
+      var x = (ps || []).filter(function(p){ return p.slug === "pro-beta" && p.gratuito && p.vagas_restantes !== 0; })[0];
+      if(!x) return;
+      var box = document.getElementById("passo-pro");
+      box.querySelector("h2").textContent = "O beta grátis do EB Pro está aberto.";
+      var acoes = box.querySelector(".acoes");
+      acoes.innerHTML = "";
+      var a = document.createElement("a"); a.className = "btn"; a.href = EB.raiz + "membros/?beta=1"; a.textContent = "Entrar no beta grátis";
+      acoes.appendChild(a);
+      if(x.vagas_restantes != null){ var s = document.createElement("small"); s.className = "suave"; s.textContent = "Restam " + x.vagas_restantes + " vagas."; acoes.appendChild(s); }
+    }).catch(function(){});
+  }
+});
+</script>
+</body>
+</html>

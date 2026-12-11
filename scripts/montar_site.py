@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent.parent
 INDEX = RAIZ / "index.html"
+BIBLIOTECA = RAIZ / "biblioteca" / "index.html"  # acervo, kits e destaques moram aqui desde o P0 (dez/2026)
 LIVROS = RAIZ / "dados" / "livros.json"
 CONFIG_POSTS = RAIZ / "dados" / "posts.json"
 SUBSTACK = "https://estrategiabitcoin.substack.com"
@@ -234,33 +235,39 @@ def contador(h, nome, valor):
 
 
 def main():
-    h = INDEX.read_text(encoding="utf-8")
     livros = carregar_livros()
     cfg = json.loads(CONFIG_POSTS.read_text(encoding="utf-8")) if CONFIG_POSTS.exists() else {}
-
-    h = trocar_bloco(h, "ACERVO", bloco_acervo(livros))
-    h = capas_destaques(h, livros)
     npdf = sum(bool(b.get("pdf")) for b in livros)
-    h = contador(h, "livros", len(livros))
-    h = contador(h, "pdfs", npdf)
-    h = re.sub(r"\b\d+ clássicos em PDF grátis", f"{npdf} clássicos em PDF grátis", h)
     print(f"Livros: {len(livros)} ({npdf} com PDF grátis)")
 
+    posts = None
     try:
-        bloco, n = bloco_posts(cfg)
-        h = trocar_bloco(h, "POSTS", bloco)
-        print(f"Textos recentes: {n} do feed do Substack")
+        posts = bloco_posts(cfg)
+        print(f"Textos recentes: {posts[1]} do feed do Substack")
     except Exception as ex:  # o site continua com a lista anterior
         print(f"AVISO: não consegui ler o feed do Substack ({ex}). Lista de textos mantida.")
+    t = None
     try:
         t = total_textos()
-        if t:
-            h = contador(h, "textos", t)
-            print(f"Textos publicados: {t}")
+        print(f"Textos publicados: {t}")
     except Exception as ex:
         print(f"AVISO: não consegui contar os textos ({ex}).")
 
-    INDEX.write_text(h, encoding="utf-8")
+    for arq in (INDEX, BIBLIOTECA):
+        if not arq.exists():
+            continue
+        h = arq.read_text(encoding="utf-8")
+        if "<!-- ACERVO:INICIO" in h:
+            h = trocar_bloco(h, "ACERVO", bloco_acervo(livros))
+        h = capas_destaques(h, livros)
+        h = contador(h, "livros", len(livros))
+        h = contador(h, "pdfs", npdf)
+        h = re.sub(r"\b\d+ clássicos em PDF grátis", f"{npdf} clássicos em PDF grátis", h)
+        if posts and "<!-- POSTS:INICIO" in h:
+            h = trocar_bloco(h, "POSTS", posts[0])
+        if t:
+            h = contador(h, "textos", t)
+        arq.write_text(h, encoding="utf-8")
 
 
 if __name__ == "__main__":
