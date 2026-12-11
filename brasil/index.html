@@ -205,7 +205,9 @@ img{max-width:100%;display:block}
     return "<li><span class='id'>"+esc(p.sigla)+" "+esc(p.numero)+"/"+esc(p.ano)+"<em>"+esc(p.casa)+"</em></span><p class='em'>"+esc(p.ementa)+"</p><p class='st'>"+st.join(" · ")+and+"</p>"+(p.url?"<a href='"+esc(p.url)+"' target='_blank' rel='noopener'>Ver a tramitação</a>":"")+"</li>";
   }
   fetch("projetos.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(J){
-    var todos=(J.camara||[]).concat(J.senado||[]);
+    /* o mesmo projeto aparece nas duas casas quando muda de casa: fica o registro com o andamento mais recente */
+    var porId={};(J.camara||[]).concat(J.senado||[]).forEach(function(p){var k=p.sigla+" "+p.numero+"/"+p.ano,a=porId[k];if(!a||(p.data||"")>(a.data||""))porId[k]=p;});
+    var todos=Object.keys(porId).map(function(k){return porId[k];});
     var ord=function(a,b){return (b.data||"").localeCompare(a.data||"");};
     var tram=todos.filter(function(p){return p.tramitando&&p.direto!==false;}).sort(ord);
     var tema=todos.filter(function(p){return p.tramitando&&p.direto===false;}).sort(ord);
