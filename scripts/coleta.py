@@ -26,7 +26,8 @@ def get(url, as_json=True):
     return json.loads(raw) if as_json else raw
 
 # ---------------------------------------------------------------- dados brutos
-CM_METRICS = ["PriceUSD", "CapMVRVCur", "CapMrktCurUSD", "SplyCur", "HashRate"]
+CM_METRICS = ["PriceUSD", "CapMVRVCur", "CapMrktCurUSD", "SplyCur", "HashRate",
+              "IssTotUSD", "AdrActCnt", "TxCnt"]  # as três últimas: Puell e atividade da rede (painel)
 
 def coinmetrics_api():
     url = ("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"

@@ -67,6 +67,21 @@ def montar(cm, sth, lth, anterior):
     real = [c / float(r["SplyCur"]) for c, r in zip(rc, cm)]
     mm200s = coleta.sma(preco, 1400)
 
+    def num(r, k):
+        v = r.get(k)
+        return float(v) if v not in (None, "") else None
+    def media_movel(vals, n):  # média dos últimos n dias; aceita até 10% de dias sem dado
+        out = []
+        for i in range(len(vals)):
+            jan = [v for v in vals[max(0, i - n + 1):i + 1] if v is not None] if i >= n - 1 else []
+            out.append(sum(jan) / len(jan) if len(jan) >= 0.9 * n else None)
+        return out
+    iss = [num(r, "IssTotUSD") for r in cm]
+    iss365 = media_movel(iss, 365)
+    puell = [iss[i] / iss365[i] if iss[i] is not None and iss365[i] else None for i in range(len(cm))]
+    adr7 = media_movel([num(r, "AdrActCnt") for r in cm], 7)
+    tx7 = media_movel([num(r, "TxCnt") for r in cm], 7)
+
     # STH e LTH: usa o último valor conhecido até cada data (a fonte tem atraso)
     def preencher(serie):
         out, ult, ult_d = [], None, None
@@ -80,7 +95,8 @@ def montar(cm, sth, lth, anterior):
     def linha(i):
         rcv = (rc[i] / rc[i - 7] - 1) * 100 if i >= 7 else None
         return [datas[i], r2(preco[i]), r2(real[i]), r2(mvrv[i], 3),
-                round(mm200s[i]) if mm200s[i] else None, r2(rcv, 2), sth_d[i], lth_d[i]]
+                round(mm200s[i]) if mm200s[i] else None, r2(rcv, 2), sth_d[i], lth_d[i],
+                r2(puell[i], 3), round(adr7[i]) if adr7[i] else None, round(tx7[i]) if tx7[i] else None]
 
     n = len(datas)
     semanal = [linha(i) for i in range(n) if date.fromisoformat(datas[i]).weekday() == 6 or i == n - 1]
@@ -94,6 +110,8 @@ def montar(cm, sth, lth, anterior):
         "desvio_pct": r2((preco[i] / real[i] - 1) * 100, 1), "zona": zona(mvrv[i]),
         "mm200s": round(mm200s[i]) if mm200s[i] else None,
         "rc_var_sem": linha(i)[5],
+        "puell": r2(next((v for v in reversed(puell) if v is not None), None), 3),
+        "adr7": next((round(v) for v in reversed(adr7) if v), None), "tx7": next((round(v) for v in reversed(tx7) if v), None),
         "sth": sth.get(sth_ult) if sth_ult else None, "sth_data": sth_ult,
         "lth": lth.get(lth_ult) if lth_ult else None, "lth_data": lth_ult,
     }
@@ -102,10 +120,10 @@ def montar(cm, sth, lth, anterior):
         "data_ref": datas[i],
         "ultimo": ultimo,
         "zonas": [{"id": z, "nome": nome, "ate": corte, "texto": txt} for corte, z, nome, txt in ZONAS],
-        "cols": ["d", "preco", "realizado", "mvrv", "mm200s", "rc_var_sem", "sth", "lth"],
+        "cols": ["d", "preco", "realizado", "mvrv", "mm200s", "rc_var_sem", "sth", "lth", "puell", "adr", "tx"],
         "semanal": semanal,
         "diario": diario,
-        "fontes": "Coin Metrics Community (CC BY-NC 4.0): preço, MVRV e capitalização realizada. BGeometrics: custo dos holders de curto e de longo prazo (desde 2022, cerca de 7 dias de atraso).",
+        "fontes": "Coin Metrics Community (CC BY-NC 4.0): preço, MVRV, capitalização realizada, emissão (Puell), endereços ativos e transações. BGeometrics: custo dos holders de curto e de longo prazo (desde 2022, cerca de 7 dias de atraso).",
         "avisos": AVISOS,
     }
 

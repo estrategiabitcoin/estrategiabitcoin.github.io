@@ -421,6 +421,8 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
     <div class="g-grid">
       <div class="g-card"><h3>MVRV e as zonas da Escala de Richter</h3><p>Valor de mercado dividido pelo valor realizado. Abaixo de 1, acumulação; de 3 a 4 ou mais, euforia.</p><div class="fig fig-s" id="g-mvrv"></div></div>
       <div class="g-card"><h3>NUPL: lucro ou prejuízo não realizado</h3><p>A parte do valor de mercado que é lucro de papel (1 − 1/MVRV). Abaixo de 0, a rede inteira está no prejuízo; acima de 0,67, é a mesma euforia do MVRV 3.</p><div class="fig fig-s" id="g-nupl"></div></div>
+      <div class="g-card"><h3>Múltiplo de Puell: a receita dos mineradores</h3><p>Emissão do dia em dólares dividida pela média de um ano. Abaixo de 0,5, mineradores apertados, comum perto de fundos; muito acima de 2, receita esticada, comum perto de topos.</p><div class="fig fig-s" id="g-puell"></div></div>
+      <div class="g-card"><h3>Atividade da rede</h3><p>Endereços ativos e transações por dia, em média de 7 dias. Mostra se mais gente está usando a rede, independente do preço.</p><div class="fig fig-s" id="g-ativ"></div><div class="p-leg" id="leg-ativ"></div></div>
       <div class="g-card g-wide"><h3>Capitalização realizada: variação semanal</h3><p>Subidas fortes indicam realização de lucros; quedas indicam moedas trocando de mãos com prejuízo, sinal de capitulação.</p><div class="fig fig-s" id="g-rcv"></div></div>
       <div class="g-card g-wide"><h3>Preço e média de 200 semanas</h3><p>A média dos últimos quatro anos de preço. Não é piso: é memória de onde o preço esteve.</p><div class="fig fig-s" id="g-mm"></div><div class="p-leg" id="leg-mm"></div></div>
     </div>
@@ -474,7 +476,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
       <div>
         <h3>Fontes</h3>
         <ul class="fontes">
-          <li><a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener">Coin Metrics Community</a> (CC BY-NC 4.0): preço, MVRV, preço e capitalização realizados, oferta e hashrate. O NUPL é calculado a partir do MVRV.</li>
+          <li><a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener">Coin Metrics Community</a> (CC BY-NC 4.0): preço, MVRV, preço e capitalização realizados, oferta e hashrate. Emissão diária (base do múltiplo de Puell), endereços ativos e transações. O NUPL é calculado a partir do MVRV.</li>
           <li><a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a>: Fear &amp; Greed.</li>
           <li>BGeometrics: custo dos holders de curto e de longo prazo (desde 2022).</li>
           <li><a href="https://dadosabertos.bcb.gov.br/" target="_blank" rel="noopener">Banco Central (SGS)</a> e <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>: juros, inflação e dólar.</li>
@@ -867,6 +869,7 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
     document.getElementById("r-fonte").textContent="Fontes: "+S.fontes+" Dados até "+dm(S.data_ref)+". Conteúdo educacional; não é recomendação de investimento.";
     var LR=[{k:"preco",n:"Preço spot",c:"#ffffff",w:1.8},{k:"realizado",n:"Preço realizado",c:"#fddd10",w:2.6},{k:"sth",n:"Custo curto prazo (STH)",c:"#4cbf7a",w:1.8,dash:"6 4"},{k:"lth",n:"Custo longo prazo (LTH)",c:"#5b8def",w:1.8,dash:"6 4"}];
     legenda("leg-richter",LR.concat([{n:"Zona de acumulação",c:ZC.acumulacao,area:1},{n:"Zona de euforia",c:ZC.euforia,area:1}]));
+    legenda("leg-ativ",[{n:"Endereços ativos",c:"#fddd10"},{n:"Transações",c:"#4cbf7a"}]);
     legenda("leg-mm",[{n:"Preço",c:"#ffffff"},{n:"Média de 200 semanas",c:"#fddd10"}]);
     function periodo(p){ if(p==="1a")return dia.slice(-365); if(p==="4a")return sem.slice(-209); return sem.filter(function(r){return r.d>="2012-01-01";}); }
     EB.onPer(function(p){
@@ -874,6 +877,8 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
       chart(document.getElementById("g-richter"),rows,{log:true,series:LR,zonas:zs,extra:[{k:"mvrv",n:"MVRV",c:"#a3a3a3",f:function(v){return br(v,2);}}],fy:function(v){return v>=1000?br(v/1000,0)+" mil":br(v,v<1?2:0);}});
       chart(document.getElementById("g-mvrv"),rows,{log:false,series:[{k:"mvrv",n:"MVRV",c:"#ffffff",w:1.8,f:function(v){return br(v,2);}}],zonas:zs,hl:[{v:1,t:"1: acumulação",c:"#6f9cf0"},{v:3,t:"3: euforia",c:"#e5534b"}],fy:function(v){return br(v,1);}});
       chart(document.getElementById("g-nupl"),rows,{log:false,series:[{k:"nupl",n:"NUPL",c:"#ffffff",w:1.8,f:function(v){return br(v,2);}}],zonas:zs,hl:[{v:0,t:"0: rede no prejuízo",c:"#6f9cf0"},{v:2/3,t:"0,67: euforia",c:"#e5534b"}],fy:function(v){return br(v,2);}});
+      chart(document.getElementById("g-puell"),rows,{log:false,series:[{k:"puell",n:"Puell",c:"#ffffff",w:1.8,f:function(v){return br(v,2);}}],hl:[{v:0.5,t:"0,5: mineradores apertados",c:"#6f9cf0"},{v:2,t:"2: receita esticada",c:"#e5534b"}],fy:function(v){return br(v,1);}});
+      chart(document.getElementById("g-ativ"),rows.filter(function(r){return r.d>="2010-01-01";}),{log:false,series:[{k:"adr",n:"Endereços ativos",c:"#fddd10",w:1.8,f:function(v){return br(v/1000,0)+" mil";}},{k:"tx",n:"Transações",c:"#4cbf7a",w:1.8,f:function(v){return br(v/1000,0)+" mil";}}],fy:function(v){return br(v/1000,0)+" mil";}});
       chart(document.getElementById("g-rcv"),rows,{bars:true,series:[{k:"rc_var_sem",n:"Variação semanal",c:"#4cbf7a",f:function(v){return (v>0?"+":"")+br(v,2)+"%";}}],fy:function(v){return br(v,1)+"%";}});
       chart(document.getElementById("g-mm"),rows,{log:p!=="1a",series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.8},{k:"mm200s",n:"Média de 200 semanas",c:"#fddd10",w:2.4}],fy:function(v){return v>=1000?br(v/1000,0)+" mil":br(v,0);}});
     });
