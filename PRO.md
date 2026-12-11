@@ -47,7 +47,7 @@ Para testar com o sócio sem pagar nada: sem servidor, sem WhatsApp pago, sem do
 3. Derivativos e fluxos no estilo Bitcoin Counterflow: funding, juros em aberto, liquidações, fluxo dos ETFs, modelo de regime. Exige dado de corretoras (API paga ou coleta própria).
 4. Taxas e uso da rede (transações por dia, taxas em BTC/US$), do nó.
 5. Alertas pelo WhatsApp (Cloud API da Meta, ~R$ 0,035 por mensagem de utilidade): número dedicado, modelo "alerta_richter"; segredos WHATSAPP_TOKEN, WHATSAPP_NUMERO_ID, WHATSAPP_MODELO, WHATSAPP_APP_SECRET, WHATSAPP_VERIFICACAO, ALERTAS_TOKEN, RESEND_API_KEY, EMAIL_REMETENTE, SITE_URL; deploy de `alertas` e `whatsapp-webhook`; `WHATSAPP_NUMERO` em assets/pro/config.js; agendamento abaixo.
-6. Domínio: estrategiabitcoin.com.br no ar desde 10/12/2026 (DNS no Cloudflare, conta contato.estrategiabitcoin@gmail.com, proxy ligado, SSL Full, sempre HTTPS; site ainda servido pelo GitHub Pages com o arquivo CNAME). Antes de vender: hospedar no Cloudflare Pages (o GitHub Pages proíbe venda; precisa instalar o app do Cloudflare na conta GitHub estrategiabitcoin) e SMTP com o domínio (Resend).
+6. Domínio e hospedagem (11/12/2026): estrategiabitcoin.com.br servido pelo Cloudflare Pages (projeto `estrategiabitcoin`, conta contato.estrategiabitcoin@gmail.com, ligado a este repositório, branch main, sem build; cada commit publica sozinho). www redireciona para a raiz por Redirect Rule. O arquivo CNAME continua no repositório só para o GitHub Pages redirecionar estrategiabitcoin.github.io para o domínio. Falta: SMTP com o domínio (Resend).
 7. Venda (2027, com CNPJ): gateway, `checkout` e `asaas-webhook`; publicar `pro-fundador`/`pro-anual`; fechar o beta com `venda_ate`.
 
 ## Motor de alertas

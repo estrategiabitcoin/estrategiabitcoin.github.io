@@ -1,6 +1,6 @@
 # Estratégia Bitcoin · site
 
-Endereço: https://estrategiabitcoin.com.br (o antigo https://estrategiabitcoin.github.io redireciona para ele; o arquivo CNAME liga o domínio ao GitHub Pages).
+Endereço: https://estrategiabitcoin.com.br, hospedado no Cloudflare Pages (projeto `estrategiabitcoin`; cada commit na main publica sozinho). O antigo https://estrategiabitcoin.github.io continua no GitHub Pages só para redirecionar: não apague o arquivo CNAME.
 
 - `index.html`: site com a Biblioteca.
 - `dados/livros.json`: **lista de livros do acervo** (é aqui que se adiciona ou corrige livro).
