@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca gratuita · Estratégia Bitcoin</title>
+<meta name="description" content="Curadoria de livros sobre dinheiro, economia e Bitcoin, com kits de leitura por nível e clássicos em PDF para baixar de graça.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Estratégia Bitcoin: newsletter e biblioteca gratuita">
+<meta property="og:description" content="Newsletter e biblioteca gratuita para entender o Bitcoin a partir dos livros que explicam o dinheiro. 12 clássicos em PDF grátis e textos novos às quartas e sextas.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#171717">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  /* Brand kit Estratégia Bitcoin. Layout: faixas alternando fundo escuro do Substack e seções claras; coluna de 1180px. */
+  --fundo:#171717;
+  --superficie:#232323;
+  --texto:#ffffff;
+  --texto-suave:#a3a3a3;
+  --linha:#333333;
+  --tinta:#171717;
+  --claro:#ffffff;
+  --claro-sup:#f5f5f4;
+  --claro-suave:#525252;
+  --claro-linha:#e5e5e5;
+  --verde-bandeira:#27934b;
+  --verde-destaque:#16a34a;
+  --verde-claro:#15803d;
+  --verde-botao:#15803d;
+  --amarelo-ouro:#fddd10;
+  --azul-anil:#21428b;
+  --display:"Inter Tight","SF Pro Display",system-ui,-apple-system,sans-serif;
+  --sans:Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1180px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--amarelo-ouro);outline-offset:3px;border-radius:4px}
+.light :focus-visible{outline-color:var(--verde-botao)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.disp{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+.rotulo{font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave)}
+.light .rotulo{color:var(--claro-suave)}
+.u{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:.09em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.ar{display:inline-block;margin-left:.35em;transition:transform .2s ease}
+a:hover .ar{transform:translate(2px,-2px)}
+.light{background:var(--claro);color:var(--tinta);color-scheme:light}
+
+/* Disco azul com ₿ (brand kit, elemento 2) */
+.disc{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:9999px;background:var(--azul-anil);color:#fff;font-family:Georgia,serif;font-weight:700;font-size:.95rem;line-height:1;box-shadow:0 0 0 2px #fff}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:50px;padding:0 24px;font-family:var(--sans);font-weight:700;font-size:.875rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid transparent;transition:background .2s ease,border-color .2s ease}
+.btn-green{background:var(--verde-botao);color:#fff}
+.btn-green:hover{background:#166534}
+.btn-line{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.light .btn-line{border-color:var(--tinta);color:var(--tinta)}
+.light .btn-line:hover{background:rgba(23,23,23,.05)}
+.btn-sm{min-height:42px;padding:0 16px;font-size:.8rem}
+
+/* Cabeçalho */
+.top{position:sticky;top:0;z-index:30;background:rgba(23,23,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:40px;height:auto;border-radius:2px}
+.logo b{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{font-weight:600;font-size:.92rem;text-decoration:none;color:var(--texto-suave)}
+.nav a:hover{color:#fff}
+
+/* Hero */
+.hero{padding:80px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.hero h1{margin-top:20px;font-size:clamp(2.9rem,6.6vw,5.4rem)}
+.hero h1 .u{color:var(--texto)}
+.lede{margin-top:26px;max-width:33em;font-size:1.15rem;color:#d4d4d4}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-logo img{width:100%;height:auto;max-width:460px;margin-left:auto;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1px solid var(--linha)}
+.stat{display:flex;align-items:center;gap:18px;padding:28px 24px;border-left:1px solid var(--linha)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--texto-suave);max-width:13em;line-height:1.4}
+/* Losango amarelo (brand kit, elemento 3) */
+.losango{position:relative;display:inline-grid;place-items:center;width:104px;height:72px;flex:none}
+.losango::before{content:"";position:absolute;inset:0;background:var(--amarelo-ouro);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.losango b{position:relative;color:var(--tinta);font-size:2.2rem}
+
+/* Seções */
+.sec{padding:104px 0}
+.sec-head{max-width:720px}
+.sec-head h2{margin-top:14px;font-size:clamp(2.3rem,5vw,3.6rem)}
+.sec-head p{margin-top:18px;font-size:1.1rem;color:var(--texto-suave)}
+.light .sec-head p{color:var(--claro-suave)}
+.sub-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-top:88px;padding-bottom:16px;border-bottom:2px solid var(--tinta)}
+.sub-head h3{font-size:clamp(1.6rem,3vw,2.1rem)}
+.sub-head p{max-width:34em;color:var(--claro-suave)}
+
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.perks div{padding:22px 24px;background:var(--claro-sup);border-radius:8px}
+.perks b{display:block;font-family:var(--display);font-weight:800;font-size:1.3rem}
+.perks b em{font-style:normal;color:var(--verde-claro)}
+.perks span{display:block;margin-top:6px;font-size:.95rem;color:var(--claro-suave)}
+
+/* Capas da casa */
+.cover{position:relative;flex:none;background:var(--bg);color:var(--fg);border-radius:4px;box-shadow:0 10px 24px rgba(23,23,23,.22),inset 5px 0 0 rgba(0,0,0,.14);overflow:hidden}
+.cover.white{box-shadow:0 10px 24px rgba(23,23,23,.16),inset 0 0 0 1px var(--claro-linha)}
+.cover .free{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:.58rem;font-weight:500;letter-spacing:.08em;padding:3px 6px;border-radius:4px;background:var(--amarelo-ouro);color:var(--tinta)}
+.cover.yellow .free{background:var(--tinta);color:var(--amarelo-ouro)}
+.cover-lg{width:172px;height:254px;padding:42px 18px 18px 22px;display:flex;flex-direction:column}
+.cover-lg .ct{font-family:var(--display);font-weight:800;font-size:1.32rem;line-height:1.05;letter-spacing:-.01em;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.cover-lg .ca{margin-top:10px;font-size:.78rem;font-weight:600;opacity:.85}
+.cover-lg .cf{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:.62rem}
+.cover-sm{width:68px;height:100px;padding:10px 8px;display:flex;flex-direction:column;justify-content:space-between}
+.cover-sm .cc{font-family:var(--display);font-weight:800;font-size:1rem;line-height:1}
+.cover-sm .disc{width:20px;height:20px;font-size:.7rem;box-shadow:0 0 0 1.5px #fff}
+.cover-sm .free{top:auto;bottom:8px;right:6px;font-size:.5rem;padding:2px 4px}
+
+/* Destaques */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.feat{display:flex;flex-direction:column;background:var(--claro-sup);border-radius:8px;overflow:hidden}
+.feat-art{display:grid;place-items:center;padding:34px 0 30px}
+.feat-body{display:flex;flex-direction:column;flex:1;padding:4px 24px 24px}
+.meta{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--claro-suave)}
+.feat h4{margin-top:8px;font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1.15}
+.feat .au{color:var(--claro-suave)}
+.feat .why{margin-top:12px}
+.cited{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px;background:var(--azul-anil);color:#fff;border-radius:8px;font-size:.92rem;line-height:1.4;text-decoration:none}
+.cited small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amarelo-ouro);margin-bottom:3px}
+.cited strong{font-weight:600}
+.cited:hover strong{text-decoration:underline;text-decoration-color:var(--amarelo-ouro)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}
+.acts .btn{flex:1 1 auto}
+
+/* Kits */
+.ctas-nota{margin-top:12px;font-size:.84rem;color:rgba(255,255,255,.7)}
+.kit-cta{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:20px}
+.kit-cta .btn{align-self:stretch}
+.kit-cta small{font-size:.8rem;color:var(--claro-suave)}
+.colecao{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:56px;padding:28px;border:1.5px solid var(--tinta);border-radius:8px}
+.colecao h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin-top:6px;max-width:22em}
+.colecao p{margin-top:8px;color:var(--claro-suave);max-width:40em}
+.leitura-toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:60;width:min(640px,calc(100% - 24px));background:#171717;color:#fff;border-radius:10px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 12px 32px rgba(0,0,0,.35);transition:transform .3s ease}
+.leitura-toast.on{transform:translate(-50%,0)}
+.leitura-toast p{flex:1 1 260px;font-size:.92rem;margin:0}
+.leitura-toast .x{background:none;border:0;color:#bbb;font-size:1.3rem;cursor:pointer;padding:4px 8px}
+.kits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.kit{display:flex;flex-direction:column;border:1.5px solid var(--claro-linha);border-radius:8px;overflow:hidden}
+.kit-art{display:flex;align-items:flex-end;gap:8px;height:116px;padding:0 22px 18px;background:var(--claro-sup)}
+.kit-art i{display:block;width:44px;height:64px;border-radius:3px;background:var(--bg);box-shadow:0 6px 14px rgba(23,23,23,.18),inset 3px 0 0 rgba(0,0,0,.14)}
+.kit-art i.white{box-shadow:0 6px 14px rgba(23,23,23,.12),inset 0 0 0 1px var(--claro-linha)}
+.kit-art i:nth-child(even){height:72px}
+.kit-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.kit .lv{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kit .lv b{font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:9999px;background:var(--tinta);color:#fff}
+.kit .lv span{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--claro-suave)}
+.kit h4{margin-top:14px;font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1.1}
+.kit p{margin-top:8px;color:var(--claro-suave);font-size:.96rem}
+.kit ol{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--claro-linha)}
+.kit li{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--claro-linha)}
+.kit li i{width:10px;height:30px;border-radius:2px;background:var(--bg);box-shadow:inset 0 0 0 1px rgba(23,23,23,.12)}
+.kit li .t{font-weight:600;line-height:1.25;font-size:.96rem}
+.kit li .t small{display:block;font-weight:400;font-size:.82rem;color:var(--claro-suave)}
+.kit li a{font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:6px 9px;border-radius:4px;border:1px solid var(--claro-linha);color:var(--tinta)}
+.kit li a.f{background:var(--amarelo-ouro);border-color:var(--amarelo-ouro)}
+.kit li a:hover{border-color:var(--tinta)}
+
+/* Acervo */
+.search{display:flex;align-items:center;gap:10px;min-height:52px;margin-top:28px;padding:0 16px;background:var(--claro-sup);border:1.5px solid var(--claro-linha);border-radius:8px}
+.search:focus-within{border-color:var(--verde-botao)}
+.search svg{flex:none;width:18px;height:18px;color:var(--claro-suave)}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--tinta);outline:none}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.chip{font-family:var(--sans);font-weight:600;font-size:.86rem;padding:8px 14px;border-radius:9999px;border:1.5px solid var(--claro-linha);background:transparent;color:var(--tinta);cursor:pointer}
+.chip span{font-weight:400;color:var(--claro-suave);margin-left:4px}
+.chip:hover{border-color:var(--tinta)}
+.chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.chip[aria-pressed="true"] span{color:#bdbdbd}
+.chip.pdf[aria-pressed="true"]{background:var(--amarelo-ouro);border-color:var(--amarelo-ouro);color:var(--tinta)}
+.chip.pdf[aria-pressed="true"] span{color:var(--tinta)}
+.count{margin-left:auto;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--claro-suave)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:22px}
+.bk{display:grid;grid-template-columns:68px 1fr;gap:18px;padding:18px;border:1.5px solid var(--claro-linha);border-radius:8px;scroll-margin-top:96px}
+.bk[hidden]{display:none}
+.bk:target{border-color:var(--verde-botao);box-shadow:0 0 0 3px rgba(21,128,61,.2)}
+.bk h4{margin-top:6px;font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.2}
+.bk .au{font-size:.9rem;color:var(--claro-suave)}
+.bk .why{margin-top:8px;font-size:.92rem;line-height:1.5}
+.bk .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-family:var(--mono);font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;background:var(--claro-sup);color:var(--tinta);text-decoration:none}
+.tag.free{background:var(--amarelo-ouro)}
+.tag.cit{background:var(--azul-anil);color:#fff}
+.bk .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bk .links a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:38px;padding:0 12px;font-weight:700;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid var(--tinta);color:var(--tinta)}
+.bk .links a.f{background:var(--verde-botao);border-color:var(--verde-botao);color:#fff}
+.bk .links a:hover{background:rgba(23,23,23,.05)}
+.bk .links a.f:hover{background:#166534}
+.more{display:flex;justify-content:center;margin-top:26px}
+.more[hidden]{display:none}
+.notes{margin-top:30px;display:grid;gap:6px;font-size:.88rem;color:var(--claro-suave)}
+
+/* Newsletter */
+.toc{list-style:none;margin:48px 0 0;padding:0;border-top:2px solid #fff}
+.toc a{display:grid;grid-template-columns:56px minmax(0,auto) 1fr auto;align-items:end;gap:14px;padding:22px 0;border-bottom:1px solid var(--linha);text-decoration:none}
+.toc .no{font-family:var(--mono);font-size:.8rem;color:var(--verde-destaque);align-self:start;padding-top:6px}
+.toc .ti{max-width:640px}
+.toc .tg{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave)}
+.toc .tt{display:block;margin-top:4px;font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.25}
+.toc .sm{display:block;margin-top:6px;font-size:.96rem;color:#c7c7c7}
+.toc .ld{border-bottom:2px dotted #4a4a4a;margin-bottom:8px;min-width:24px}
+.toc time{font-family:var(--mono);font-size:.78rem;color:var(--texto-suave);padding-bottom:3px;white-space:nowrap}
+.toc a:hover .tt{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:3px;text-underline-offset:4px}
+.toc-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+
+/* Sobre */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+.about-quote img{width:84px;height:84px}
+.about-quote blockquote{margin:26px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.about-quote cite{display:block;margin-top:20px;font-style:normal}
+.about-text p{color:#3f3f3f}
+.about-text p+p{margin-top:14px}
+.about-text .close{margin-top:22px;font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--verde-claro)}
+.about-text dl{margin:28px 0 0;border-top:2px solid var(--tinta)}
+.about-text dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--claro-linha)}
+.about-text dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--claro-suave);padding-top:3px}
+.about-text dd{margin:0;overflow-wrap:anywhere}
+.about-text dd a{font-weight:600;text-decoration:underline;text-decoration-color:var(--verde-botao);text-underline-offset:3px}
+
+/* Dúvidas */
+.faq{background:var(--superficie)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.qa{border-top:2px solid #fff}
+.qa details{border-bottom:1px solid #3a3a3a}
+.qa summary{display:grid;grid-template-columns:44px 1fr 22px;gap:10px;align-items:baseline;padding:22px 0;cursor:pointer;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .no{font-family:var(--mono);font-size:.78rem;color:var(--verde-destaque)}
+.qa summary h3{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.35}
+.qa summary .pl{font-family:var(--mono);color:var(--texto-suave);transition:transform .2s ease}
+.qa details[open] .pl{transform:rotate(45deg)}
+.qa .a{padding:0 32px 24px 54px;color:#cfcfcf;max-width:42em}
+
+/* Chamada final: faixa azul */
+.cta{background:var(--azul-anil);padding:104px 0}
+.cta .rotulo{color:var(--amarelo-ouro)}
+.cta h2{margin-top:16px;max-width:18em;font-size:clamp(2.2rem,5vw,3.8rem)}
+.cta p{margin-top:20px;max-width:32em;font-size:1.12rem;color:#e6eaf4}
+.cta .ctas{margin-top:34px}
+
+/* Rodapé */
+.foot{background:var(--fundo);padding:64px 0 32px;border-top:1px solid var(--linha)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:36px}
+.foot-grid p{margin-top:16px;max-width:22em;color:var(--texto-suave);font-size:.95rem}
+.foot h4{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave)}
+.foot ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.foot ul a{text-decoration:none;font-size:.95rem}
+.foot ul a:hover{color:var(--amarelo-ouro)}
+.foot ul span{font-size:.82rem;color:var(--texto-suave);overflow-wrap:anywhere}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:52px;padding-top:22px;border-top:1px solid var(--linha);font-size:.84rem;color:var(--texto-suave)}
+
+@media (max-width:1000px){
+  .hero-grid,.about,.faq-grid{grid-template-columns:1fr;gap:44px}
+  .hero-logo img{margin-left:0;max-width:380px}
+  .feats,.kits{grid-template-columns:1fr}
+  .feat{display:grid;grid-template-columns:220px 1fr}
+  .feat-body{padding:24px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .top .btn{margin-left:auto}
+  .sec,.cta{padding:80px 0}
+  .stats{grid-template-columns:1fr}
+  .stat{border-left:0;padding-left:0;border-top:1px solid var(--linha)}
+  .stat:first-child{border-top:0}
+  .perks{grid-template-columns:1fr}
+  .feat{display:flex}
+  .toc a{grid-template-columns:40px 1fr auto}
+  .toc .ld{display:none}
+  .count{margin-left:0;width:100%}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .logo b{font-size:1rem}
+  .top .btn{padding:0 12px;font-size:.72rem}
+  .ctas .btn,.toc-ctas .btn{width:100%}
+  .bk{grid-template-columns:56px 1fr;gap:14px;padding:16px}
+  .cover-sm{width:56px;height:84px}
+  .toc a{grid-template-columns:1fr auto}
+  .toc .no{display:none}
+  .qa summary{grid-template-columns:34px 1fr 18px}
+  .qa .a{padding:0 0 22px 44px}
+  .foot-grid{grid-template-columns:1fr}
+  .about-text dl div{grid-template-columns:1fr;gap:2px}
+}
+/* Capas reais */
+.cover.foto{display:block;padding:0;background:#e9e7e4;text-decoration:none}
+.cover.foto img{display:block;width:100%;height:100%;object-fit:cover}
+a.cover.foto{transition:transform .15s ease,box-shadow .15s ease}
+a.cover.foto:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(23,23,23,.28)}
+.cover-lg.foto{width:180px;height:270px}
+.cover-sm.foto{width:96px;height:142px}
+.bk{grid-template-columns:96px 1fr}
+.kit-art:has(img){height:148px}
+.kit-art img{display:block;width:60px;height:88px;object-fit:cover;border-radius:3px;box-shadow:0 6px 14px rgba(23,23,23,.2)}
+.kit-art img:nth-child(even){height:98px}
+.kit li{grid-template-columns:24px 1fr auto}
+.kit li img.mini{display:block;width:24px;height:36px;object-fit:cover;border-radius:2px;box-shadow:0 2px 6px rgba(23,23,23,.18)}
+.chip:disabled{opacity:.38;cursor:default}
+.chip:disabled:hover{border-color:var(--claro-linha)}
+.vazio{margin-top:22px;padding:28px;border:1.5px dashed var(--claro-linha);border-radius:8px;text-align:center;color:var(--claro-suave)}
+.vazio button{margin-left:8px;font:inherit;font-weight:700;color:var(--tinta);background:none;border:0;text-decoration:underline;cursor:pointer}
+@media (max-width:480px){
+  .bk{grid-template-columns:76px 1fr}
+  .cover-sm.foto{width:76px;height:112px}
+  .cover-lg.foto{width:150px;height:225px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ar,.btn{transition:none}
+}
+
+/* ===== Home comercial (26/11/2026): menu curto, cartão ao vivo, faixa de confiança, ferramentas, caminhos, passos ===== */
+.nav{gap:24px}
+.menu-btn{display:none;margin-left:4px;width:42px;height:42px;border-radius:8px;border:1.5px solid var(--linha);background:transparent;color:#fff;cursor:pointer;place-items:center}
+.menu-mob{border-top:1px solid var(--linha);background:var(--fundo)}
+.menu-mob a{display:block;padding:14px 24px;border-bottom:1px solid var(--linha);font-weight:600;text-decoration:none}
+.zona{display:block;text-decoration:none;background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--zc,#7a7a7a);border-radius:14px;padding:26px;transition:border-color .15s,transform .15s}
+.zona:hover{border-color:#4a4a4a;border-top-color:var(--zc,#7a7a7a);transform:translateY(-2px)}
+.zona-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.zona-top .rotulo{display:flex;align-items:center;gap:8px}
+.vivo-dot{width:9px;height:9px;border-radius:50%;background:#7a7a7a;flex:none}
+.vivo-dot.on{background:#4cbf7a;animation:pulso 2s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(76,191,122,.55)}70%{box-shadow:0 0 0 8px rgba(76,191,122,0)}100%{box-shadow:0 0 0 0 rgba(76,191,122,0)}}
+.zchip{font-family:var(--mono);font-size:.74rem;padding:4px 10px;border-radius:999px;background:#2e2e2e;color:#ddd;white-space:nowrap}
+.zona-nome{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5.4vw,3.6rem);line-height:.95;letter-spacing:-.03em;margin-top:14px;color:var(--zt,#fff)}
+.zona-sub{color:var(--texto-suave);font-size:.95rem;margin-top:12px}
+.zbar{position:relative;display:grid;grid-template-columns:1fr 2fr 1fr;gap:2px;height:12px;margin-top:22px}
+.zbar span{display:block}.zbar .za{background:#3d74e0;border-radius:6px 0 0 6px}.zbar .zi{background:#7a7a7a}.zbar .ze{background:#e5534b;border-radius:0 6px 6px 0}
+.zbar i{position:absolute;top:-8px;width:4px;height:28px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px var(--superficie);left:25%;transition:left .4s}
+.zlab{display:grid;grid-template-columns:1fr 2fr 1fr;margin-top:8px;font-family:var(--mono);font-size:.66rem;color:var(--texto-suave)}
+.zlab span:nth-child(2){text-align:center}.zlab span:nth-child(3){text-align:right}
+.zmini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:22px 0 0;background:var(--linha);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+.zmini div{background:var(--fundo);padding:12px 14px}
+.zmini dt{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-suave)}
+.zmini dd{margin:4px 0 0;font-family:var(--display);font-weight:800;font-size:1.12rem;white-space:nowrap}
+.zona .ver{display:block;margin-top:18px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amarelo-ouro)}
+.num{font-variant-numeric:tabular-nums}
+.pos{color:#86d39b}.neg{color:#f19a94}
+.faixa-selos{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:20px 0;background:#0f0f0f}
+.selos{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;font-size:.92rem;color:var(--texto-suave)}
+.selos b{color:#fff;font-weight:600}
+.produtos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.produto{background:var(--claro-sup);border-radius:12px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start;border:1px solid var(--claro-linha)}
+.produto .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--verde-claro);font-weight:500}
+.produto h3{font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.02em;margin-top:6px;line-height:1.15}
+.produto p{color:var(--claro-suave);font-size:.95rem;margin-top:8px;max-width:30em}
+.produto .link-seta{display:inline-block;margin-top:14px;font-weight:700;color:var(--tinta);text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:3px;text-underline-offset:4px}
+.produto .big{font-family:var(--display);font-weight:800;font-size:2.5rem;line-height:1;letter-spacing:-.04em;color:var(--tinta);white-space:nowrap;text-align:right}
+.produto .big small{display:block;margin-top:8px;font-family:var(--mono);font-size:.62rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--claro-suave);white-space:normal;max-width:12em;margin-left:auto;line-height:1.35}
+.zmini .zu{display:block;font-family:var(--mono);font-size:.6rem;color:var(--texto-suave);margin-top:2px}
+.caminhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.caminho{display:flex;flex-direction:column;gap:10px;text-decoration:none;background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:26px;transition:border-color .15s,transform .15s}
+.caminho:hover{border-color:var(--amarelo-ouro);transform:translateY(-2px)}
+.caminho .quem{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
+.caminho b{font-family:var(--display);font-weight:800;font-size:1.4rem;letter-spacing:-.02em;line-height:1.15}
+.caminho>span:not(.quem){color:var(--texto-suave);font-size:.95rem}
+.caminho em{font-style:normal;font-weight:700;color:var(--amarelo-ouro);margin-top:auto;padding-top:8px;font-size:.92rem}
+.cta .passos{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:p;max-width:920px}
+.cta .passos li{counter-increment:p;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:20px}
+.cta .passos li::before{content:"0" counter(p);display:block;font-family:var(--mono);color:var(--amarelo-ouro);margin-bottom:8px}
+.cta .passos b{display:block;font-size:1.05rem}
+.cta .passos span{color:#dbe4f7;font-size:.92rem}
+@media (max-width:1000px){
+  .nav{display:none}
+  .top .btn{margin-left:auto}
+  .menu-btn{display:grid}
+  .produtos,.caminhos{grid-template-columns:1fr}
+  .zona{max-width:560px}
+}
+@media (max-width:760px){
+  .cta .passos{grid-template-columns:1fr}
+  .selos{flex-direction:column}
+}
+@media (max-width:480px){
+  .btn{white-space:normal;text-align:center;line-height:1.25;padding-top:10px;padding-bottom:10px}
+  .produto .big small{margin-left:0}
+  .produto{grid-template-columns:1fr}
+  .produto .big{text-align:left}
+  .zmini{grid-template-columns:1fr}
+  .menu-btn{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){.vivo-dot.on{animation:none}.zona,.caminho{transition:none}}
+
+/* P0: bloco do EB Pro e faixa da biblioteca */
+.pro-bloco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;background:var(--superficie);border:1px solid var(--linha);border-left:4px solid var(--amarelo-ouro);border-radius:16px;padding:36px}
+.pro-bloco h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-top:10px}
+.pro-bloco p.lead{color:var(--texto-suave);margin-top:12px;max-width:34em}
+.pro-lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pro-lista li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.pro-lista li i{font-style:normal;font-family:var(--mono);font-size:.78rem;color:#171717;background:var(--amarelo-ouro);border-radius:6px;text-align:center;line-height:24px;height:24px}
+.pro-lista b{display:block}
+.pro-lista span{color:var(--texto-suave);font-size:.94rem}
+.pro-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.pro-ctas small{color:var(--texto-fraco)}
+.bib-faixa .perks{margin-top:0}
+.bib-faixa .ctas{margin-top:24px}
+@media (max-width:900px){.pro-bloco{grid-template-columns:minmax(0,1fr);padding:24px}}
+</style>
+</head>
+<body id="topo">
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Estratégia Bitcoin, início"><img src="data:image/png;base64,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" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../indicadores/">Indicadores</a><a href="../relatorio/">Relatório 2027</a><a href="../#textos">Textos</a><a href="../biblioteca/" aria-current="page">Biblioteca</a><a href="../pro/">EB Pro</a>
+    </nav>
+    <a class="btn btn-green btn-sm" href="../relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=cta-topo">Relatório grátis</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav class="menu-mob" id="menu-mob" aria-label="Menu" hidden><a href="../indicadores/">Indicadores ao vivo</a><a href="../relatorio/">Relatório Bitcoin 2027 (grátis)</a><a href="../#textos">Textos da newsletter</a><a href="../biblioteca/">Biblioteca gratuita</a><a href="../pro/">EB Pro</a><a href="../etfs/">ETFs de Bitcoin</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/">Leis e impostos no Brasil</a></nav>
+</header>
+<main id="topo">
+
+<section class="sec light" id="biblioteca" aria-labelledby="bib-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="rotulo">Biblioteca gratuita</p>
+      <h2 class="disp" id="bib-title">Bem-vindo(a) à <span class="u">nossa biblioteca.</span></h2>
+      <p>Uma curadoria de livros para entender liberdade financeira, tecnologia e os fundamentos que estão moldando o futuro, com destaque para o Bitcoin. <span data-n="pdfs">12</span> você baixa agora, de graça. Os outros têm link direto para a edição física.</p>
+    </div>
+    <div class="perks">
+      <div><b><em data-n="pdfs">12</em> PDFs grátis</b><span>Clássicos liberados para download, sem cadastro.</span></div>
+      <div><b>Um motivo por livro</b><span>Cada título diz em uma frase por que vale a leitura.</span></div>
+      <div><b>Ligados aos textos</b><span>Os livros aparecem e são comentados na newsletter.</span></div>
+    </div>
+
+    <div class="sub-head"><h3 class="disp">Comentados na newsletter</h3><p>Leia o livro e depois o texto que o comenta, ou o contrário.</p></div>
+    <div class="feats">
+      <article class="feat">
+        <div class="feat-art"><a class="cover cover-lg foto" href="https://amzn.to/4m138u5" target="_blank" rel="noopener" aria-label="Desestatização do dinheiro: ver o livro"><img src="https://m.media-amazon.com/images/I/71a9nDmdfpL._SY600_.jpg" alt="Capa do livro Desestatização do dinheiro" width="180" height="270" loading="lazy" decoding="async"><span class="free">PDF GRÁTIS</span></a></div>
+        <div class="feat-body">
+          <p class="meta">EB-013 · Economia</p>
+          <h4>Desestatização do dinheiro</h4>
+          <p class="au">Friedrich Hayek</p>
+          <p class="why">A proposta de Hayek, de 1976, para acabar com o monopólio estatal da moeda. Parece escrita para o Bitcoin.</p>
+          <a class="cited" href="https://estrategiabitcoin.substack.com/p/hayek-ja-tinha-o-diagnostico-o-bitcoin" target="_blank" rel="noopener"><span class="disc" aria-hidden="true">₿</span><span><small>Comentado na newsletter</small><strong>Hayek já tinha o diagnóstico. O Bitcoin é a proteção.</strong></span></a>
+          <div class="acts"><a class="btn btn-green btn-sm" href="https://rothbardbrasil.com/wp-content/uploads/arquivos/dinheiro.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a class="btn btn-line btn-sm" href="https://amzn.to/4m138u5" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="feat-art"><a class="cover cover-lg foto" href="https://amzn.to/4sT9crd" target="_blank" rel="noopener" aria-label="A origem do dinheiro: ver o livro"><img src="https://m.media-amazon.com/images/I/81IOn7f4ugL._SY600_.jpg" alt="Capa do livro A origem do dinheiro" width="180" height="270" loading="lazy" decoding="async"><span class="free">PDF GRÁTIS</span></a></div>
+        <div class="feat-body">
+          <p class="meta">EB-008 · Economia</p>
+          <h4>A origem do dinheiro</h4>
+          <p class="au">Carl Menger</p>
+          <p class="why">O ensaio clássico de Menger que explica como o dinheiro surge sozinho, das próprias trocas.</p>
+          <a class="cited" href="https://estrategiabitcoin.substack.com/p/ninguem-inventou-o-dinheiro-ele-emergiu" target="_blank" rel="noopener"><span class="disc" aria-hidden="true">₿</span><span><small>Comentado na newsletter</small><strong>Ninguém inventou o dinheiro. Ele emergiu.</strong></span></a>
+          <div class="acts"><a class="btn btn-green btn-sm" href="https://rothbardbrasil.com/wp-content/uploads/2017/08/Sobre-A-Origem-Do-Dinheiro-Carl-Menger-1.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a class="btn btn-line btn-sm" href="https://amzn.to/4sT9crd" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="feat-art"><a class="cover cover-lg foto" href="https://amzn.to/4sFSXxD" target="_blank" rel="noopener" aria-label="Broken Money: ver o livro"><img src="https://m.media-amazon.com/images/I/81WR94BwU7L._SY600_.jpg" alt="Capa do livro Broken Money" width="180" height="270" loading="lazy" decoding="async"></a></div>
+        <div class="feat-body">
+          <p class="meta">EB-003 · Bitcoin</p>
+          <h4>Broken Money</h4>
+          <p class="au">Lyn Alden</p>
+          <p class="why">A história do dinheiro como uma sucessão de tecnologias, e por que o sistema financeiro atual está falhando.</p>
+          <a class="cited" href="https://estrategiabitcoin.substack.com/p/o-dinheiro-e-uma-tecnologia-e-tecnologias" target="_blank" rel="noopener"><span class="disc" aria-hidden="true">₿</span><span><small>Comentado na newsletter</small><strong>O dinheiro é uma tecnologia. E tecnologias são substituídas.</strong></span></a>
+          <div class="acts"><a class="btn btn-green btn-sm" href="https://amzn.to/4sFSXxD" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div>
+        </div>
+      </article></div>
+
+    <div class="sub-head" id="kits"><h3 class="disp">Kits de leitura</h3><p>Três caminhos prontos, do mais curto ao mais denso. Comece pelo seu momento.</p></div>
+    <div class="kits">
+      <article class="kit">
+        <div class="kit-art" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/61h7Y-shOZL._SY600_.jpg" alt="" width="44" height="64" loading="lazy"><img src="https://m.media-amazon.com/images/I/81larf0Y1fL._SY600_.jpg" alt="" width="44" height="64" loading="lazy"><img src="https://m.media-amazon.com/images/I/61IRtj-3OcL._SY600_.jpg" alt="" width="44" height="64" loading="lazy"></div>
+        <div class="kit-body">
+          <p class="lv"><b>Iniciante</b><span>3 livros · 2 grátis</span></p>
+          <h4>Primeiro contato</h4>
+          <p>Para quem está chegando: o que é o Bitcoin e por que o dinheiro importa.</p>
+          <ol><li><img class="mini" src="https://m.media-amazon.com/images/I/61h7Y-shOZL._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">Bitcoin: a moeda na era digital<small>Fernando Ulrich</small></span><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2020/01/Bitcoin-A-Moeda-na-Era-Digital.pdf" target="_blank" rel="noopener">PDF grátis</a></li><li><img class="mini" src="https://m.media-amazon.com/images/I/81larf0Y1fL._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">Economia em uma única lição<small>Henry Hazlitt</small></span><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/arquivos/economialicao.pdf" target="_blank" rel="noopener">PDF grátis</a></li><li><img class="mini" src="https://m.media-amazon.com/images/I/61IRtj-3OcL._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">O Padrão Bitcoin<small>Saifedean Ammous</small></span><a href="https://amzn.to/3Of87uJ" target="_blank" rel="noopener">Amazon<span class="ar" aria-hidden="true">↗</span></a></li></ol>
+          <div class="kit-cta"><a class="btn btn-green btn-sm" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=kit-iniciante" target="_blank" rel="noopener">Começar minha jornada<span class="ar" aria-hidden="true">↗</span></a><small>Leia o kit e receba na newsletter os textos que comentam estes livros.</small></div>
+        </div>
+      </article>
+      <article class="kit">
+        <div class="kit-art" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/81IOn7f4ugL._SY600_.jpg" alt="" width="44" height="64" loading="lazy"><img src="https://m.media-amazon.com/images/I/71a9nDmdfpL._SY600_.jpg" alt="" width="44" height="64" loading="lazy"><img src="https://m.media-amazon.com/images/I/71M-fsD472L._SY600_.jpg" alt="" width="44" height="64" loading="lazy"><img src="https://m.media-amazon.com/images/I/61l-VYRxRkL._SY600_.jpg" alt="" width="44" height="64" loading="lazy"><img src="https://m.media-amazon.com/images/I/81WR94BwU7L._SY600_.jpg" alt="" width="44" height="64" loading="lazy"></div>
+        <div class="kit-body">
+          <p class="lv"><b>Intermediário</b><span>5 livros · 3 grátis</span></p>
+          <h4>Por que o dinheiro perde valor</h4>
+          <p>De onde vem o dinheiro, quem controla a oferta e o que acontece quando ela cresce sem limite.</p>
+          <ol><li><img class="mini" src="https://m.media-amazon.com/images/I/81IOn7f4ugL._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">A origem do dinheiro<small>Carl Menger</small></span><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2017/08/Sobre-A-Origem-Do-Dinheiro-Carl-Menger-1.pdf" target="_blank" rel="noopener">PDF grátis</a></li><li><img class="mini" src="https://m.media-amazon.com/images/I/71a9nDmdfpL._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">Desestatização do dinheiro<small>Friedrich Hayek</small></span><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/arquivos/dinheiro.pdf" target="_blank" rel="noopener">PDF grátis</a></li><li><img class="mini" src="https://m.media-amazon.com/images/I/71M-fsD472L._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">As Seis Lições<small>Ludwig von Mises</small></span><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/arquivos/seis-licoes.pdf" target="_blank" rel="noopener">PDF grátis</a></li><li><img class="mini" src="https://m.media-amazon.com/images/I/61l-VYRxRkL._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">O Padrão Fiduciário<small>Saifedean Ammous</small></span><a href="https://amzn.to/4lZ8aY2" target="_blank" rel="noopener">Amazon<span class="ar" aria-hidden="true">↗</span></a></li><li><img class="mini" src="https://m.media-amazon.com/images/I/81WR94BwU7L._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">Broken Money<small>Lyn Alden</small></span><a href="https://amzn.to/4sFSXxD" target="_blank" rel="noopener">Amazon<span class="ar" aria-hidden="true">↗</span></a></li></ol>
+          <div class="kit-cta"><a class="btn btn-green btn-sm" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=kit-intermediario" target="_blank" rel="noopener">Entender o dinheiro<span class="ar" aria-hidden="true">↗</span></a><small>Leia o kit e receba na newsletter os textos que comentam estes livros.</small></div>
+        </div>
+      </article>
+      <article class="kit">
+        <div class="kit-art" aria-hidden="true"><img src="https://m.media-amazon.com/images/I/61MxLc9JQWL._SY600_.jpg" alt="" width="44" height="64" loading="lazy"><img src="https://m.media-amazon.com/images/I/81vu4hyPcEL._SY600_.jpg" alt="" width="44" height="64" loading="lazy"><img src="https://m.media-amazon.com/images/I/811MdWYqv9L._SY600_.jpg" alt="" width="44" height="64" loading="lazy"><img src="https://m.media-amazon.com/images/I/613rv0VjzcL._SY600_.jpg" alt="" width="44" height="64" loading="lazy"></div>
+        <div class="kit-body">
+          <p class="lv"><b>Avançado</b><span>4 livros · 3 grátis</span></p>
+          <h4>Para ir fundo</h4>
+          <p>Os tratados que sustentam a escola austríaca. Leitura longa, para fazer com calma.</p>
+          <ol><li><img class="mini" src="https://m.media-amazon.com/images/I/61MxLc9JQWL._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">Ação Humana<small>Ludwig von Mises</small></span><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/arquivos/acao-humana.pdf" target="_blank" rel="noopener">PDF grátis</a></li><li><img class="mini" src="https://m.media-amazon.com/images/I/81vu4hyPcEL._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">Homem, economia e estado<small>Murray Rothbard</small></span><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2022/07/Homem-Economia-e-Estado-IR.pdf" target="_blank" rel="noopener">PDF grátis</a></li><li><img class="mini" src="https://m.media-amazon.com/images/I/811MdWYqv9L._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">A ciência econômica e o método austríaco<small>Hans-Hermann Hoppe</small></span><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2022/03/A-Ciencia-Economica-e-o-Metodo-Austriaco-IR.pdf" target="_blank" rel="noopener">PDF grátis</a></li><li><img class="mini" src="https://m.media-amazon.com/images/I/613rv0VjzcL._SY600_.jpg" alt="" width="24" height="36" loading="lazy"><span class="t">Principles of Economics<small>Saifedean Ammous</small></span><a href="https://amzn.to/415wnT6" target="_blank" rel="noopener">Amazon<span class="ar" aria-hidden="true">↗</span></a></li></ol>
+          <div class="kit-cta"><a class="btn btn-green btn-sm" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=kit-avancado" target="_blank" rel="noopener">Aprofundar meus estudos<span class="ar" aria-hidden="true">↗</span></a><small>Leia o kit e receba na newsletter os textos que comentam estes livros.</small></div>
+        </div>
+      </article></div>
+
+    <div class="colecao">
+      <div><p class="rotulo">Edições físicas</p><h3 class="disp">Construa sua biblioteca sobre dinheiro, economia e liberdade.</h3><p>Os <span data-n="livros">32</span> livros têm link para a edição física. Comprando pelos links, você apoia o Estratégia Bitcoin sem pagar nada a mais.</p></div>
+      <a class="btn btn-line" href="#acervo">Ver todos os livros recomendados</a>
+    </div>
+
+    <div class="sub-head" id="acervo"><h3 class="disp">Acervo completo</h3><p>Busque por título ou autor, ou filtre por estante.</p></div>
+    <label class="search" for="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="busca" placeholder="Buscar: Hayek, dinheiro, Bitcoin..." autocomplete="off" aria-label="Buscar livro por título ou autor"></label>
+    <!-- ACERVO:INICIO (gerado por scripts/montar_site.py a partir de dados/livros.json) -->
+    <div class="chips" role="group" aria-label="Filtrar por estante"><button class="chip" type="button" id="f-todos" data-cat="Todos" aria-pressed="true">Todos<span>32</span></button><button class="chip" type="button" id="f-1" data-cat="Bitcoin" aria-pressed="false">Bitcoin<span>5</span></button><button class="chip" type="button" id="f-2" data-cat="Economia" aria-pressed="false">Economia<span>9</span></button><button class="chip" type="button" id="f-3" data-cat="Escola Austríaca" aria-pressed="false">Escola Austríaca<span>4</span></button><button class="chip" type="button" id="f-4" data-cat="Negócios e finanças" aria-pressed="false">Negócios e finanças<span>5</span></button><button class="chip" type="button" id="f-5" data-cat="Literatura" aria-pressed="false">Literatura<span>6</span></button><button class="chip" type="button" id="f-6" data-cat="Outros" aria-pressed="false">Outros<span>3</span></button><button class="chip pdf" type="button" id="f-pdf" aria-pressed="false">Só PDF grátis<span>12</span></button><span class="count" id="count" aria-live="polite">32 livros</span></div>
+    <div class="books" id="books"><article class="bk" id="livro-eb-001" data-cat="Bitcoin" data-pdf="0" data-q="O Padrão Bitcoin Saifedean Ammous Bitcoin"><a class="cover cover-sm foto" href="https://amzn.to/3Of87uJ" target="_blank" rel="noopener" aria-label="O Padrão Bitcoin: ver o livro"><img src="https://m.media-amazon.com/images/I/61IRtj-3OcL._SY600_.jpg" alt="Capa do livro O Padrão Bitcoin" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-001 · Bitcoin</p><h4>O Padrão Bitcoin</h4><p class="au">Saifedean Ammous</p><p class="why">Do escambo ao ouro e ao papel-moeda: a história do dinheiro contada para mostrar por que o Bitcoin pode ser dinheiro forte.</p><div class="links"><a class="f" href="https://amzn.to/3Of87uJ" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-002" data-cat="Bitcoin" data-pdf="1" data-q="Bitcoin: a moeda na era digital Fernando Ulrich Bitcoin"><a class="cover cover-sm foto" href="https://amzn.to/4uSEPCC" target="_blank" rel="noopener" aria-label="Bitcoin: a moeda na era digital: ver o livro"><img src="https://m.media-amazon.com/images/I/61h7Y-shOZL._SY600_.jpg" alt="Capa do livro Bitcoin: a moeda na era digital" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-002 · Bitcoin</p><h4>Bitcoin: a moeda na era digital</h4><p class="au">Fernando Ulrich</p><p class="why">Introdução curta e didática ao Bitcoin, escrita por um brasileiro. Ideal para o primeiro contato.</p><div class="tags"><span class="tag free">PDF grátis</span></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2020/01/Bitcoin-A-Moeda-na-Era-Digital.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://amzn.to/4uSEPCC" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-003" data-cat="Bitcoin" data-pdf="0" data-q="Broken Money Lyn Alden Bitcoin"><a class="cover cover-sm foto" href="https://amzn.to/4sFSXxD" target="_blank" rel="noopener" aria-label="Broken Money: ver o livro"><img src="https://m.media-amazon.com/images/I/81WR94BwU7L._SY600_.jpg" alt="Capa do livro Broken Money" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-003 · Bitcoin</p><h4>Broken Money</h4><p class="au">Lyn Alden</p><p class="why">A história do dinheiro como uma sucessão de tecnologias, e por que o sistema financeiro atual está falhando.</p><div class="tags"><a class="tag cit" href="https://estrategiabitcoin.substack.com/p/o-dinheiro-e-uma-tecnologia-e-tecnologias" target="_blank" rel="noopener">Comentado na newsletter<span class="ar" aria-hidden="true">↗</span></a></div><div class="links"><a class="f" href="https://amzn.to/4sFSXxD" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-004" data-cat="Bitcoin" data-pdf="0" data-q="The Internet of Money Andreas Antonopoulos Bitcoin"><a class="cover cover-sm foto" href="https://amzn.to/47ABAWA" target="_blank" rel="noopener" aria-label="The Internet of Money: ver o livro"><img src="https://m.media-amazon.com/images/I/51l4w7dVlNL._SY600_.jpg" alt="Capa do livro The Internet of Money" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-004 · Bitcoin</p><h4>The Internet of Money</h4><p class="au">Andreas Antonopoulos</p><p class="why">Palestras de Andreas Antonopoulos sobre por que o Bitcoin importa muito além do preço.</p><div class="links"><a class="f" href="https://amzn.to/47ABAWA" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-005" data-cat="Bitcoin" data-pdf="0" data-q="The Treasury of Michael Saylor Anil Patel Bitcoin"><a class="cover cover-sm foto" href="https://amzn.to/4cgPgZs" target="_blank" rel="noopener" aria-label="The Treasury of Michael Saylor: ver o livro"><img src="https://m.media-amazon.com/images/I/71F6rd%2B4HHL._SY600_.jpg" alt="Capa do livro The Treasury of Michael Saylor" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-005 · Bitcoin</p><h4>The Treasury of Michael Saylor</h4><p class="au">Anil Patel</p><p class="why">As ideias de Michael Saylor sobre o papel do Bitcoin para pessoas, empresas e países.</p><div class="links"><a class="f" href="https://amzn.to/4cgPgZs" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-006" data-cat="Economia" data-pdf="1" data-q="As Seis Lições Ludwig von Mises Economia"><a class="cover cover-sm foto" href="https://amzn.to/4153PJo" target="_blank" rel="noopener" aria-label="As Seis Lições: ver o livro"><img src="https://m.media-amazon.com/images/I/71M-fsD472L._SY600_.jpg" alt="Capa do livro As Seis Lições" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-006 · Economia</p><h4>As Seis Lições</h4><p class="au">Ludwig von Mises</p><p class="why">Seis palestras curtas de Mises sobre capitalismo, inflação e intervenção do Estado. Um ótimo primeiro Mises.</p><div class="tags"><span class="tag free">PDF grátis</span></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/arquivos/seis-licoes.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://amzn.to/4153PJo" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-007" data-cat="Economia" data-pdf="0" data-q="O Padrão Fiduciário Saifedean Ammous Economia"><a class="cover cover-sm foto" href="https://amzn.to/4lZ8aY2" target="_blank" rel="noopener" aria-label="O Padrão Fiduciário: ver o livro"><img src="https://m.media-amazon.com/images/I/61l-VYRxRkL._SY600_.jpg" alt="Capa do livro O Padrão Fiduciário" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-007 · Economia</p><h4>O Padrão Fiduciário</h4><p class="au">Saifedean Ammous</p><p class="why">O que o dinheiro de papel fez com a economia, o trabalho e o horizonte das pessoas.</p><div class="links"><a class="f" href="https://amzn.to/4lZ8aY2" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-008" data-cat="Economia" data-pdf="1" data-q="A origem do dinheiro Carl Menger Economia"><a class="cover cover-sm foto" href="https://amzn.to/4sT9crd" target="_blank" rel="noopener" aria-label="A origem do dinheiro: ver o livro"><img src="https://m.media-amazon.com/images/I/81IOn7f4ugL._SY600_.jpg" alt="Capa do livro A origem do dinheiro" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-008 · Economia</p><h4>A origem do dinheiro</h4><p class="au">Carl Menger</p><p class="why">O ensaio clássico de Menger que explica como o dinheiro surge sozinho, das próprias trocas.</p><div class="tags"><span class="tag free">PDF grátis</span><a class="tag cit" href="https://estrategiabitcoin.substack.com/p/ninguem-inventou-o-dinheiro-ele-emergiu" target="_blank" rel="noopener">Comentado na newsletter<span class="ar" aria-hidden="true">↗</span></a></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2017/08/Sobre-A-Origem-Do-Dinheiro-Carl-Menger-1.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://amzn.to/4sT9crd" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-009" data-cat="Economia" data-pdf="0" data-q="Principles of Economics Saifedean Ammous Economia"><a class="cover cover-sm foto" href="https://www.amazon.com.br/dp/B0HR54WJ95?tag=richter04-20" target="_blank" rel="noopener" aria-label="Principles of Economics: ver o livro"><img src="https://m.media-amazon.com/images/I/613rv0VjzcL._SY600_.jpg" alt="Capa do livro Principles of Economics" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-009 · Economia</p><h4>Principles of Economics</h4><p class="au">Saifedean Ammous</p><p class="why">Um curso completo de economia pela ótica austríaca, do autor de O Padrão Bitcoin.</p><div class="links"><a class="f" href="https://www.amazon.com.br/dp/B0HR54WJ95?tag=richter04-20" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-010" data-cat="Economia" data-pdf="1" data-q="Ação Humana Ludwig von Mises Economia"><a class="cover cover-sm foto" href="https://amzn.to/4bVIarP" target="_blank" rel="noopener" aria-label="Ação Humana: ver o livro"><img src="https://m.media-amazon.com/images/I/61MxLc9JQWL._SY600_.jpg" alt="Capa do livro Ação Humana" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-010 · Economia</p><h4>Ação Humana</h4><p class="au">Ludwig von Mises</p><p class="why">A obra máxima de Mises: um tratado completo de economia a partir da ação individual.</p><div class="tags"><span class="tag free">PDF grátis</span></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/arquivos/acao-humana.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://amzn.to/4bVIarP" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-011" data-cat="Economia" data-pdf="1" data-q="Homem, economia e estado Murray Rothbard Economia"><a class="cover cover-sm foto" href="https://amzn.to/4dUSrXX" target="_blank" rel="noopener" aria-label="Homem, economia e estado: ver o livro"><img src="https://m.media-amazon.com/images/I/81vu4hyPcEL._SY600_.jpg" alt="Capa do livro Homem, economia e estado" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-011 · Economia</p><h4>Homem, economia e estado</h4><p class="au">Murray Rothbard</p><p class="why">O tratado de Rothbard, da escolha individual ao funcionamento dos mercados e do dinheiro.</p><div class="tags"><span class="tag free">PDF grátis</span></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2022/07/Homem-Economia-e-Estado-IR.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://amzn.to/4dUSrXX" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-012" data-cat="Economia" data-pdf="1" data-q="Economia em uma única lição Henry Hazlitt Economia"><a class="cover cover-sm foto" href="https://www.amazon.com.br/dp/6586029147?tag=richter04-20" target="_blank" rel="noopener" aria-label="Economia em uma única lição: ver o livro"><img src="https://m.media-amazon.com/images/I/81larf0Y1fL._SY600_.jpg" alt="Capa do livro Economia em uma única lição" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-012 · Economia</p><h4>Economia em uma única lição</h4><p class="au">Henry Hazlitt</p><p class="why">Olhar os efeitos de longo prazo, para todos: a lição de Hazlitt que desmonta a maioria das falácias econômicas.</p><div class="tags"><span class="tag free">PDF grátis</span></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/arquivos/economialicao.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://www.amazon.com.br/dp/6586029147?tag=richter04-20" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-013" data-cat="Economia" data-pdf="1" data-q="Desestatização do dinheiro Friedrich Hayek Economia"><a class="cover cover-sm foto" href="https://amzn.to/4m138u5" target="_blank" rel="noopener" aria-label="Desestatização do dinheiro: ver o livro"><img src="https://m.media-amazon.com/images/I/71a9nDmdfpL._SY600_.jpg" alt="Capa do livro Desestatização do dinheiro" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-013 · Economia</p><h4>Desestatização do dinheiro</h4><p class="au">Friedrich Hayek</p><p class="why">A proposta de Hayek, de 1976, para acabar com o monopólio estatal da moeda. Parece escrita para o Bitcoin.</p><div class="tags"><span class="tag free">PDF grátis</span><a class="tag cit" href="https://estrategiabitcoin.substack.com/p/hayek-ja-tinha-o-diagnostico-o-bitcoin" target="_blank" rel="noopener">Comentado na newsletter<span class="ar" aria-hidden="true">↗</span></a></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/arquivos/dinheiro.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://amzn.to/4m138u5" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-014" data-cat="Economia" data-pdf="1" data-q="A ciência econômica e o método austríaco Hans-Hermann Hoppe Economia"><a class="cover cover-sm foto" href="https://amzn.to/4timddC" target="_blank" rel="noopener" aria-label="A ciência econômica e o método austríaco: ver o livro"><img src="https://m.media-amazon.com/images/I/811MdWYqv9L._SY600_.jpg" alt="Capa do livro A ciência econômica e o método austríaco" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-014 · Economia</p><h4>A ciência econômica e o método austríaco</h4><p class="au">Hans-Hermann Hoppe</p><p class="why">Como a escola austríaca chega às suas conclusões: pela lógica da ação humana.</p><div class="tags"><span class="tag free">PDF grátis</span></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2022/03/A-Ciencia-Economica-e-o-Metodo-Austriaco-IR.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://amzn.to/4timddC" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-015" data-cat="Escola Austríaca" data-pdf="1" data-q="Uma breve história do homem: progresso e declínio Hans-Hermann Hoppe Escola Austríaca"><a class="cover cover-sm foto" href="https://amzn.to/4s5Ic6M" target="_blank" rel="noopener" aria-label="Uma breve história do homem: progresso e declínio: ver o livro"><img src="https://m.media-amazon.com/images/I/61UrsJzsmGL._SY600_.jpg" alt="Capa do livro Uma breve história do homem: progresso e declínio" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-015 · Escola Austríaca</p><h4>Uma breve história do homem: progresso e declínio</h4><p class="au">Hans-Hermann Hoppe</p><p class="why">Três ensaios de Hoppe sobre propriedade, família, Revolução Industrial e o crescimento do Estado.</p><div class="tags"><span class="tag free">PDF grátis</span></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2020/07/HOPPE-Hans-Hermann-Uma-Breve-Hist%C3%B3ria-do-Homem.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://amzn.to/4s5Ic6M" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-016" data-cat="Escola Austríaca" data-pdf="1" data-q="A Lei Frédéric Bastiat Escola Austríaca"><a class="cover cover-sm foto" href="https://amzn.to/4dgBU0g" target="_blank" rel="noopener" aria-label="A Lei: ver o livro"><img src="https://m.media-amazon.com/images/I/81k3hynIp2L._SY600_.jpg" alt="Capa do livro A Lei" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-016 · Escola Austríaca</p><h4>A Lei</h4><p class="au">Frédéric Bastiat</p><p class="why">O livreto de 1850 sobre o que a lei deve proteger e quando ela vira instrumento de saque.</p><div class="tags"><span class="tag free">PDF grátis</span></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2022/04/A-Lei-miolo-capa-brochura.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://amzn.to/4dgBU0g" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-017" data-cat="Escola Austríaca" data-pdf="1" data-q="A anatomia do estado Murray Rothbard Escola Austríaca"><a class="cover cover-sm foto" href="https://amzn.to/4bJhmfO" target="_blank" rel="noopener" aria-label="A anatomia do estado: ver o livro"><img src="https://m.media-amazon.com/images/I/71-wZmQh-WL._SY600_.jpg" alt="Capa do livro A anatomia do estado" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-017 · Escola Austríaca</p><h4>A anatomia do estado</h4><p class="au">Murray Rothbard</p><p class="why">Ensaio curto de Rothbard sobre o que o Estado é e como ele se mantém.</p><div class="tags"><span class="tag free">PDF grátis</span></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2021/10/A-anatomia-do-estado_new.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://amzn.to/4bJhmfO" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-018" data-cat="Escola Austríaca" data-pdf="1" data-q="A mentalidade anticapitalista Ludwig von Mises Escola Austríaca"><a class="cover cover-sm foto" href="https://amzn.to/4s43Wja" target="_blank" rel="noopener" aria-label="A mentalidade anticapitalista: ver o livro"><img src="https://m.media-amazon.com/images/I/61%2ByiR4s4TL._SY600_.jpg" alt="Capa do livro A mentalidade anticapitalista" width="96" height="142" loading="lazy" decoding="async"><span class="free">PDF</span></a><div><p class="meta">EB-018 · Escola Austríaca</p><h4>A mentalidade anticapitalista</h4><p class="au">Ludwig von Mises</p><p class="why">Por que tanta gente rejeita o sistema que a enriqueceu, na leitura de Mises.</p><div class="tags"><span class="tag free">PDF grátis</span></div><div class="links"><a class="f" href="https://rothbardbrasil.com/wp-content/uploads/2022/04/A-Mentalidade-Anticapitalista-WEB.pdf" target="_blank" rel="noopener">Baixar PDF grátis</a><a href="https://amzn.to/4s43Wja" target="_blank" rel="noopener">Comprar<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-019" data-cat="Negócios e finanças" data-pdf="0" data-q="Princípios Ray Dalio Negócios e finanças"><a class="cover cover-sm foto" href="https://amzn.to/3OdXPej" target="_blank" rel="noopener" aria-label="Princípios: ver o livro"><img src="https://m.media-amazon.com/images/I/71C6VKadfKL._SY600_.jpg" alt="Capa do livro Princípios" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-019 · Negócios e finanças</p><h4>Princípios</h4><p class="au">Ray Dalio</p><p class="why">As regras de vida e de trabalho que Ray Dalio usou para construir a Bridgewater.</p><div class="links"><a class="f" href="https://amzn.to/3OdXPej" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-020" data-cat="Negócios e finanças" data-pdf="0" data-q="De zero a um Peter Thiel Negócios e finanças"><a class="cover cover-sm foto" href="https://amzn.to/3NRgP2e" target="_blank" rel="noopener" aria-label="De zero a um: ver o livro"><img src="https://m.media-amazon.com/images/I/71nURqHifwL._SY600_.jpg" alt="Capa do livro De zero a um" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-020 · Negócios e finanças</p><h4>De zero a um</h4><p class="au">Peter Thiel</p><p class="why">Peter Thiel sobre construir empresas que criam algo realmente novo.</p><div class="links"><a class="f" href="https://amzn.to/3NRgP2e" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-021" data-cat="Negócios e finanças" data-pdf="0" data-q="Business Model Generation Alexander Osterwalder e Yves Pigneur Negócios e finanças"><a class="cover cover-sm foto" href="https://amzn.to/4teweZk" target="_blank" rel="noopener" aria-label="Business Model Generation: ver o livro"><img src="https://m.media-amazon.com/images/I/61%2BA4-XALIL._SY600_.jpg" alt="Capa do livro Business Model Generation" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-021 · Negócios e finanças</p><h4>Business Model Generation</h4><p class="au">Alexander Osterwalder e Yves Pigneur</p><p class="why">O quadro de modelo de negócios (Canvas) explicado de forma visual e prática.</p><div class="links"><a class="f" href="https://amzn.to/4teweZk" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-022" data-cat="Negócios e finanças" data-pdf="0" data-q="Comece errado. Mas, comece! Cláudio Zini Negócios e finanças"><a class="cover cover-sm foto" href="https://amzn.to/4s2GAKR" target="_blank" rel="noopener" aria-label="Comece errado. Mas, comece!: ver o livro"><img src="https://m.media-amazon.com/images/I/61rgLXFW8EL._SY600_.jpg" alt="Capa do livro Comece errado. Mas, comece!" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-022 · Negócios e finanças</p><h4>Comece errado. Mas, comece!</h4><p class="au">Cláudio Zini</p><p class="why">Sobre tirar ideias do papel antes de se sentir pronto.</p><div class="links"><a class="f" href="https://amzn.to/4s2GAKR" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-023" data-cat="Negócios e finanças" data-pdf="0" data-q="6 caminhos para o seu dinheiro render muito mais Felipe Miranda Negócios e finanças"><a class="cover cover-sm foto" href="https://amzn.to/4sIZWpn" target="_blank" rel="noopener" aria-label="6 caminhos para o seu dinheiro render muito mais: ver o livro"><img src="https://m.media-amazon.com/images/I/81R13tHN4HL._SY600_.jpg" alt="Capa do livro 6 caminhos para o seu dinheiro render muito mais" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-023 · Negócios e finanças</p><h4>6 caminhos para o seu dinheiro render muito mais</h4><p class="au">Felipe Miranda</p><p class="why">Felipe Miranda apresenta seis caminhos de investimento para o investidor brasileiro.</p><div class="links"><a class="f" href="https://amzn.to/4sIZWpn" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-024" data-cat="Literatura" data-pdf="0" data-q="A revolta de Atlas Ayn Rand Literatura"><a class="cover cover-sm foto" href="https://amzn.to/4tg79gE" target="_blank" rel="noopener" aria-label="A revolta de Atlas: ver o livro"><img src="https://m.media-amazon.com/images/I/81lPeYIbhqL._SY600_.jpg" alt="Capa do livro A revolta de Atlas" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-024 · Literatura</p><h4>A revolta de Atlas</h4><p class="au">Ayn Rand</p><p class="why">O romance sobre o que acontece quando quem produz decide parar.</p><div class="links"><a class="f" href="https://amzn.to/4tg79gE" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-025" data-cat="Literatura" data-pdf="0" data-q="1984 George Orwell Literatura"><a class="cover cover-sm foto" href="https://amzn.to/4tlvNws" target="_blank" rel="noopener" aria-label="1984: ver o livro"><img src="https://m.media-amazon.com/images/I/819js3EQwbL._SY600_.jpg" alt="Capa do livro 1984" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-025 · Literatura</p><h4>1984</h4><p class="au">George Orwell</p><p class="why">O clássico sobre vigilância, controle da informação e da linguagem.</p><div class="links"><a class="f" href="https://amzn.to/4tlvNws" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-026" data-cat="Literatura" data-pdf="0" data-q="A revolução dos bichos George Orwell Literatura"><a class="cover cover-sm foto" href="https://amzn.to/3PHmoRm" target="_blank" rel="noopener" aria-label="A revolução dos bichos: ver o livro"><img src="https://m.media-amazon.com/images/I/91BsZhxCRjL._SY600_.jpg" alt="Capa do livro A revolução dos bichos" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-026 · Literatura</p><h4>A revolução dos bichos</h4><p class="au">George Orwell</p><p class="why">A fábula curta sobre como uma revolução vira tirania.</p><div class="links"><a class="f" href="https://amzn.to/3PHmoRm" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-027" data-cat="Literatura" data-pdf="0" data-q="O Hobbit J.R.R. Tolkien Literatura"><a class="cover cover-sm foto" href="https://amzn.to/4846ZRk" target="_blank" rel="noopener" aria-label="O Hobbit: ver o livro"><img src="https://m.media-amazon.com/images/I/91wfHwESyfL._SY600_.jpg" alt="Capa do livro O Hobbit" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-027 · Literatura</p><h4>O Hobbit</h4><p class="au">J.R.R. Tolkien</p><p class="why">A aventura que abriu a Terra-média de Tolkien.</p><div class="links"><a class="f" href="https://amzn.to/4846ZRk" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-028" data-cat="Literatura" data-pdf="0" data-q="O Senhor dos Anéis J.R.R. Tolkien Literatura"><a class="cover cover-sm foto" href="https://amzn.to/4sKJIMM" target="_blank" rel="noopener" aria-label="O Senhor dos Anéis: ver o livro"><img src="https://m.media-amazon.com/images/I/81JNmLpyArL._SY600_.jpg" alt="Capa do livro O Senhor dos Anéis" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-028 · Literatura</p><h4>O Senhor dos Anéis</h4><p class="au">J.R.R. Tolkien</p><p class="why">A jornada para destruir o anel do poder, num dos maiores épicos já escritos.</p><div class="links"><a class="f" href="https://amzn.to/4sKJIMM" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-029" data-cat="Literatura" data-pdf="0" data-q="Cosmos Carl Sagan Literatura"><a class="cover cover-sm foto" href="https://amzn.to/4sKWCKr" target="_blank" rel="noopener" aria-label="Cosmos: ver o livro"><img src="https://m.media-amazon.com/images/I/81i3QCLGUzL._SY600_.jpg" alt="Capa do livro Cosmos" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-029 · Literatura</p><h4>Cosmos</h4><p class="au">Carl Sagan</p><p class="why">Carl Sagan explica o universo, da origem das estrelas à nossa.</p><div class="links"><a class="f" href="https://amzn.to/4sKWCKr" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-030" data-cat="Outros" data-pdf="0" data-q="Enciclopédia de Fisiculturismo e Musculação Arnold Schwarzenegger Outros"><a class="cover cover-sm foto" href="https://amzn.to/3PSsgao" target="_blank" rel="noopener" aria-label="Enciclopédia de Fisiculturismo e Musculação: ver o livro"><img src="https://m.media-amazon.com/images/I/81YxND9S7kL._SY600_.jpg" alt="Capa do livro Enciclopédia de Fisiculturismo e Musculação" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-030 · Outros</p><h4>Enciclopédia de Fisiculturismo e Musculação</h4><p class="au">Arnold Schwarzenegger</p><p class="why">O guia completo de treino de Arnold Schwarzenegger.</p><div class="links"><a class="f" href="https://amzn.to/3PSsgao" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-031" data-cat="Outros" data-pdf="0" data-q="Dieta Flexível e Nutrição Caio Bottura Outros"><a class="cover cover-sm foto" href="https://amzn.to/47BJL4R" target="_blank" rel="noopener" aria-label="Dieta Flexível e Nutrição: ver o livro"><img src="https://m.media-amazon.com/images/I/51t0HBNFXEL._SY600_.jpg" alt="Capa do livro Dieta Flexível e Nutrição" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-031 · Outros</p><h4>Dieta Flexível e Nutrição</h4><p class="au">Caio Bottura</p><p class="why">Um guia de nutrição a partir da dieta flexível.</p><div class="links"><a class="f" href="https://amzn.to/47BJL4R" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article><article class="bk" id="livro-eb-032" data-cat="Outros" data-pdf="0" data-q="Psycho-Cybernetics Maxwell Maltz Outros"><a class="cover cover-sm foto" href="https://amzn.to/4vlOIsR" target="_blank" rel="noopener" aria-label="Psycho-Cybernetics: ver o livro"><img src="https://m.media-amazon.com/images/I/71dKL5THnGL._SY600_.jpg" alt="Capa do livro Psycho-Cybernetics" width="96" height="142" loading="lazy" decoding="async"></a><div><p class="meta">EB-032 · Outros</p><h4>Psycho-Cybernetics</h4><p class="au">Maxwell Maltz</p><p class="why">Como a autoimagem molda os resultados que você alcança.</p><div class="links"><a class="f" href="https://amzn.to/4vlOIsR" target="_blank" rel="noopener">Ver na Amazon<span class="ar" aria-hidden="true">↗</span></a></div></div></article></div>
+    <!-- ACERVO:FIM -->
+    <p class="vazio" id="vazio" hidden>Nenhum livro com esses filtros. <button type="button" id="limpar">Ver todos os livros</button></p>
+    <div class="more" id="more" hidden><button class="btn btn-line" type="button" id="more-btn">Ver os <span data-n="livros">32</span> livros</button></div>
+    <div class="notes">
+      <p>Os PDFs gratuitos são os arquivos publicados pelo Instituto Rothbard Brasil.</p>
+      <p>Os links da Amazon são links de indicação: comprando por eles, você apoia a biblioteca sem pagar nada a mais.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap">
+    <p class="rotulo">Relatório grátis · edição 2027</p>
+    <h2 class="disp" id="cta-title">Comece pelo <span class="u">relatório de 2027.</span></h2>
+    <p>O que os bancos esperam para o ano, onde o Bitcoin está pelos dados da rede e os oito sinais que vamos acompanhar. Grátis, em PDF.</p>
+    <ol class="passos">
+      <li><b>Deixe seu e-mail</b><span>Só isso. Leva menos de um minuto.</span></li>
+      <li><b>Baixe o PDF</b><span>O download começa na hora, sem cartão.</span></li>
+      <li><b>Acompanhe os sinais</b><span>Os indicadores mostram a leitura de hoje; o EB Pro avisa quando muda.</span></li>
+    </ol>
+    <div class="ctas">
+      <a class="btn btn-green" href="../relatorio/?utm_source=site&amp;utm_medium=biblioteca&amp;utm_campaign=cta-final">Baixar o relatório grátis</a>
+      <a class="btn btn-line" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=biblioteca&amp;utm_campaign=cta-final" target="_blank" rel="noopener">Receber os textos no e-mail<span class="ar" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="../"><img src="data:image/png;base64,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" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
+        <p>Ideias que impulsionam liberdade, prosperidade e inovação.</p>
+      </div>
+      <div><h4>Ferramentas grátis</h4><ul>
+        <li><a href="../indicadores/">Indicadores ao vivo</a></li>
+        <li><a href="../etfs/">ETFs de Bitcoin</a></li>
+        <li><a href="../dca/">Calculadora DCA</a></li>
+        <li><a href="../brasil/">Leis e impostos no Brasil</a></li>
+        <li><a href="../relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape">Relatório Bitcoin 2027</a></li>
+      </ul></div>
+      <div><h4>Biblioteca</h4><ul>
+        <li><a href="../biblioteca/#acervo">Acervo completo</a></li>
+        <li><a href="../biblioteca/#kits">Kits de leitura</a></li>
+        <li><a href="../biblioteca/">PDFs grátis</a></li>
+      </ul></div>
+      <div><h4>Newsletter</h4><ul>
+        <li><a href="../#textos">Últimos textos</a></li><li><a href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape">EB Pro</a></li>
+        <li><a href="https://estrategiabitcoin.substack.com/archive" target="_blank" rel="noopener">Arquivo completo</a></li>
+        <li><a href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape" target="_blank" rel="noopener">Assinar grátis</a></li>
+      </ul></div>
+      <div><h4>Contato</h4><ul>
+        <li><a href="https://www.instagram.com/estrategiabitcoin.insta/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="mailto:contato.estrategiabitcoin@gmail.com">Anuncie no Estratégia Bitcoin</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span>
+      <span>Curadoria de Ricardo Richter</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var books = Array.prototype.slice.call(document.querySelectorAll('.bk'));
+  var chips = document.querySelectorAll('.chip[data-cat]');
+  var pdfChip = document.getElementById('f-pdf');
+  var input = document.getElementById('busca');
+  var count = document.getElementById('count');
+  var more = document.getElementById('more');
+  var moreBtn = document.getElementById('more-btn');
+  var LIMIT = 12;
+  var st = {cat:'Todos', pdf:false, q:'', all:false};
+  function norm(s){ return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+  books.forEach(function(b){ b._q = norm(b.dataset.q); });
+  var vazio = document.getElementById('vazio');
+  var limpar = document.getElementById('limpar');
+  function conta(cat, pdf){
+    var n = 0;
+    books.forEach(function(b){ if ((cat === 'Todos' || b.dataset.cat === cat) && (!pdf || b.dataset.pdf === '1')) n++; });
+    return n;
+  }
+  function contadores(){
+    chips.forEach(function(c){
+      var n = conta(c.dataset.cat, st.pdf);
+      c.querySelector('span').textContent = n;
+      c.disabled = n === 0 && c.dataset.cat !== 'Todos';
+    });
+    pdfChip.querySelector('span').textContent = conta(st.cat, true);
+  }
+  function apply(){
+    var q = norm(st.q).trim(), n = 0, shown = 0;
+    var filtering = st.cat !== 'Todos' || st.pdf || q;
+    books.forEach(function(b){
+      var ok = (st.cat === 'Todos' || b.dataset.cat === st.cat) && (!st.pdf || b.dataset.pdf === '1') && (!q || b._q.indexOf(q) > -1);
+      if (ok) n++;
+      var vis = ok && (filtering || st.all || n <= LIMIT);
+      b.hidden = !vis; if (vis) shown++;
+    });
+    more.hidden = filtering || st.all || n <= LIMIT;
+    vazio.hidden = n !== 0;
+    contadores();
+    count.textContent = n === 0 ? 'Nenhum livro encontrado' : (shown < n ? 'Mostrando ' + shown + ' de ' + n + ' livros' : (n === 1 ? '1 livro' : n + ' livros'));
+  }
+  function todos(){
+    st = {cat:'Todos', pdf:false, q:'', all:st.all}; input.value = '';
+    chips.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.cat === 'Todos' ? 'true' : 'false'); });
+    pdfChip.setAttribute('aria-pressed','false');
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      st.cat = c.dataset.cat;
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  pdfChip.addEventListener('click', function(){
+    st.pdf = !st.pdf;
+    if (st.pdf && conta(st.cat, true) === 0){ st.cat = 'Todos'; chips.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.cat === 'Todos' ? 'true' : 'false'); }); }
+    pdfChip.setAttribute('aria-pressed', st.pdf ? 'true' : 'false'); apply();
+  });
+  limpar.addEventListener('click', function(){ todos(); apply(); });
+  input.addEventListener('input', function(){ st.q = input.value; apply(); });
+  moreBtn.addEventListener('click', function(){ st.all = true; apply(); });
+  function reveal(){
+    var id = location.hash.slice(1);
+    if (id.indexOf('livro-') !== 0) return;
+    var el = document.getElementById(id);
+    if (el && el.hidden){
+      st = {cat:'Todos', pdf:false, q:'', all:true}; input.value = '';
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.cat === 'Todos' ? 'true' : 'false'); });
+      pdfChip.setAttribute('aria-pressed','false');
+      apply(); el.scrollIntoView({block:'center'});
+    }
+  }
+  window.addEventListener('hashchange', reveal);
+  apply(); reveal();
+})();
+</script>
+<div class="leitura-toast" id="leitura-toast" role="status" aria-live="polite">
+  <p><b>Boa leitura!</b> Quer o próximo passo? O relatório de 2027 mostra onde o Bitcoin está e o que vem.</p>
+  <a class="btn btn-green btn-sm" href="../relatorio/?utm_source=site&amp;utm_medium=biblioteca&amp;utm_campaign=pos-pdf">Baixar o relatório grátis</a>
+  <button class="x" type="button" aria-label="Fechar">×</button>
+</div>
+<script>
+(function(){
+  var t=document.getElementById('leitura-toast'); if(!t) return;
+  var visto=false; try{visto=sessionStorage.getItem('eb-toast')==='1'}catch(e){}
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href$=".pdf"]');
+    if(!a||visto) return;
+    visto=true; try{sessionStorage.setItem('eb-toast','1')}catch(e){}
+    setTimeout(function(){t.classList.add('on')},600);
+  });
+  t.querySelector('.x').addEventListener('click',function(){t.classList.remove('on')});
+})();
+</script>
+<script>
+(function(){var btn=document.querySelector('.menu-btn'),mob=document.getElementById('menu-mob');
+  if(btn&&mob){btn.addEventListener('click',function(){var a=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',a?'false':'true');mob.hidden=a;});
+    mob.addEventListener('click',function(e){if(e.target.tagName==='A'){mob.hidden=true;btn.setAttribute('aria-expanded','false');}});}})();
+</script>
+</body>
+</html>

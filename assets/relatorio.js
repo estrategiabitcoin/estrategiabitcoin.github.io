@@ -1,5 +1,5 @@
 /* Estratégia Bitcoin · página do relatório grátis (/relatorio/), produto de entrada do EB Pro.
-   Formulário curto: grava o e-mail na lista de espera do EB Pro (origem "outlook-2027") e libera o PDF na hora.
+   Formulário curto: grava o e-mail na lista de espera do EB Pro (origem "outlook-2027") e leva a /obrigado/, que baixa o PDF.
    Regra de ouro, igual ao CE: o download NUNCA depende do Supabase. Sem chaves, com erro de rede
    ou com e-mail repetido, o PDF é liberado do mesmo jeito. */
 (function(){
@@ -25,34 +25,9 @@
   box.appendChild(f);
 
   function liberar(){
+    // P0 (dez/2026): depois do formulário, o lead vai para /obrigado/, que baixa o PDF e mostra o próximo passo (EB Pro)
     EB.track("relatorio_download", {edicao: ORIGEM});
-    box.innerHTML = "";
-    var baixar = el("a", {class:"btn btn-grande btn-bloco", href:PDF, download:"", text:"Baixar o PDF"});
-    var pro = el("div", {class:"aviso-box", style:"margin-top:20px"}, [
-      el("b", {text:"Próximo passo: o EB Pro."}),
-      " Os oito sensores do relatório mudam toda semana. O EB Pro mostra o Painel Richter completo e avisa quando o preço cruza as linhas que separam os cenários. Você já está na lista.",
-      el("div", {style:"margin-top:12px"}, [el("a", {class:"btn btn-contorno", href:EB.raiz + "pro/?utm_source=site&utm_medium=relatorio&utm_campaign=" + ORIGEM, text:"Conhecer o EB Pro"})])
-    ]);
-    box.appendChild(el("div", {class:"liberado"}, [
-      el("h2", {text:"Pronto. O relatório é seu."}),
-      el("p", {class:"suave pequeno", text:"Se o download não começar sozinho, use o botão abaixo."}),
-      baixar, pro,
-      el("p", {class:"pequeno suave", style:"margin-top:16px"}, ["Quer o Painel on-chain todo domingo? ",
-        el("a", {class:"link", href:((window.EB_CONFIG || {}).LINKS || {}).newsletter || "https://estrategiabitcoin.substack.com/subscribe", target:"_blank", rel:"noopener", text:"Assine a newsletter grátis"}), "."])
-    ]));
-    // Beta grátis: aparece só quando o produto "pro-beta" estiver publicado e com vaga
-    if(EB.configurado()){
-      EB.rpc("planos").then(function(ps){
-        var b = (ps || []).filter(function(x){ return x.slug === "pro-beta" && x.gratuito && x.vagas_restantes !== 0; })[0];
-        if(!b) return;
-        var vagas = b.vagas_restantes == null ? "" : " Restam " + b.vagas_restantes + " vagas.";
-        pro.innerHTML = "";
-        pro.appendChild(el("b", {text:"Beta grátis do EB Pro aberto."}));
-        pro.appendChild(document.createTextNode(" Use o Painel Richter completo e os alertas de graça até o lançamento." + vagas));
-        pro.appendChild(el("div", {style:"margin-top:12px"}, [el("a", {class:"btn", href:EB.raiz + "membros/?beta=1", text:"Entrar no beta grátis"})]));
-      }).catch(function(){ /* sem beta: fica o convite da lista */ });
-    }
-    try{ var a = document.createElement("a"); a.href = PDF; a.download = ""; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+    location.assign(EB.raiz + "obrigado/?baixar=1");
   }
 
   f.addEventListener("submit", function(ev){
