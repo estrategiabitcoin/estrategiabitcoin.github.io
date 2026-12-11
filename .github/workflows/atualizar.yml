@@ -30,11 +30,6 @@ jobs:
         if: github.event.schedule != '47 */3 * * *'
         continue-on-error: true
         run: python scripts/sondar_coinmetrics.py --saida painel/sondagem_coinmetrics.json
-      - name: Sondagem dos dados abertos da CVM (ETFs de bitcoin da B3)
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        continue-on-error: true
-        timeout-minutes: 8
-        run: python scripts/sondar_cvm.py --saida painel/sondagem_cvm.json
       - name: Livros e textos do Substack
         run: python scripts/montar_site.py
       - name: Publicar
