@@ -1,0 +1,71 @@
+{
+ "gerado_em": "2026-12-11T17:40+00:00",
+ "fonte": "Coin Metrics Community API (CC BY-NC 4.0)",
+ "metricas": {
+  "IssTotUSD": {
+   "descricao": "emissão diária em US$ (base do Puell)",
+   "ok": true,
+   "data": "2026-12-10",
+   "valor": "20273216.0288134575"
+  },
+  "IssTotNtv": {
+   "descricao": "emissão diária em BTC",
+   "ok": true,
+   "data": "2026-12-10",
+   "valor": "431.25"
+  },
+  "FeeTotUSD": {
+   "descricao": "taxas pagas no dia em US$",
+   "ok": false,
+   "erro": "HTTP 403: {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'FeeTotUSD' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}"
+  },
+  "RevUSD": {
+   "descricao": "receita dos mineradores em US$",
+   "ok": false,
+   "erro": "HTTP 403: {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'RevUSD' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}"
+  },
+  "AdrActCnt": {
+   "descricao": "endereços ativos",
+   "ok": true,
+   "data": "2026-12-10",
+   "valor": "664662"
+  },
+  "TxCnt": {
+   "descricao": "transações por dia",
+   "ok": true,
+   "data": "2026-12-10",
+   "valor": "576160"
+  },
+  "TxTfrValAdjUSD": {
+   "descricao": "valor transferido ajustado em US$ (base do NVT)",
+   "ok": false,
+   "erro": "HTTP 403: {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'TxTfrValAdjUSD' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}"
+  },
+  "NVTAdj": {
+   "descricao": "NVT ajustado",
+   "ok": false,
+   "erro": "HTTP 403: {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'NVTAdj' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}"
+  },
+  "SplyAct1yr": {
+   "descricao": "oferta que se moveu em 1 ano",
+   "ok": false,
+   "erro": "HTTP 403: {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'SplyAct1yr' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}"
+  },
+  "CapRealUSD": {
+   "descricao": "capitalização realizada",
+   "ok": false,
+   "erro": "HTTP 403: {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'CapRealUSD' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}"
+  },
+  "BlkCnt": {
+   "descricao": "blocos por dia",
+   "ok": true,
+   "data": "2026-12-10",
+   "valor": "138"
+  },
+  "SplyAdrBal1in100K": {
+   "descricao": "endereços com mais de 1/100 mil da oferta",
+   "ok": false,
+   "erro": "HTTP 403: {\"error\":{\"type\":\"forbidden\",\"message\":\"Requested metric 'SplyAdrBal1in100K' with frequency '1d' for asset 'btc' is not available with supplied credentials.\"}}"
+  }
+ }
+}
