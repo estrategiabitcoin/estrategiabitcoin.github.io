@@ -232,8 +232,8 @@ tbody tr:last-child td{border-bottom:0}
     </div>
     <div class="kpis kpis4" id="br-kpis"><div><p class="rotulo">Carregando</p><div class="v">–</div></div></div>
     <div class="g2">
-      <div class="g-card"><h3>Entrada líquida por semana</h3><p>Aplicações menos resgates, em reais, somando todos os fundos. Verde: entrou mais do que saiu.</p><div class="fig fig-s" id="g-br-fluxo"></div></div>
-      <div class="g-card"><h3>Patrimônio e cotistas</h3><p>Quanto os fundos guardam, em reais, e quantas pessoas investem neles.</p><div class="fig fig-s" id="g-br-pl"></div><div class="p-leg" id="leg-br-pl"></div></div>
+      <div class="g-card"><h3>Entrada líquida por semana (R$)</h3><p>Aplicações menos resgates, somando todos os fundos. Verde: entrou mais do que saiu.</p><div class="fig fig-s" id="g-br-fluxo"></div></div>
+      <div class="g-card"><h3>Patrimônio dos fundos (R$)</h3><p>Quanto os fundos guardam somados. Passe o mouse para ver também o número de cotistas.</p><div class="fig fig-s" id="g-br-pl"></div><div class="p-leg" id="leg-br-pl"></div></div>
     </div>
     <div class="sub-head"><div><h3>Fundo a fundo</h3><p>Fundos de cotas e fundos-mestre ficam de fora para o mesmo dinheiro não ser contado duas vezes.</p></div></div>
     <div class="tabela"><table id="tab-br-fundos"></table></div>
@@ -470,7 +470,13 @@ var EBLive=(function(){
   function reais(v){var a=Math.abs(v),s=v<0?"−":"";if(a>=1e9)return s+"R$ "+br(a/1e9,2)+" bi";if(a>=1e6)return s+"R$ "+br(a/1e6,1)+" mi";if(a>=1e3)return s+"R$ "+br(a/1e3,0)+" mil";return s+"R$ "+br(a,0);}
   function sreais(v){return (v>0?"+":"")+reais(v);}
   function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  function titulo(n){return esc(n.toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase();}).replace(/\b(De|Da|Do|Das|Dos|E|Em)\b/g,function(m){return m.toLowerCase();}));}
+  var SIGLAS={BB:1,BTG:1,QR:1,USD:1,CME:1,CF:1,ETF:1,FIF:1,BRL:1,AUVP:1,DEX:1,NU:1,BTC:1,FI:1};
+  function titulo(n){
+    n=n.replace(/\s*-?\s*(de\s+)?(responsabilidade limitad[ao]?|resp\.? limitada|resp\.? ltda)\s*$/i,"").replace(/\s+/g," ").trim();
+    var t=n.toLowerCase().split(" ").map(function(w,i){var W=w.toUpperCase();if(SIGLAS[W])return W;if(i>0&&/^(de|da|do|das|dos|e|em|no|na)$/.test(w))return w;return w.charAt(0).toUpperCase()+w.slice(1);}).join(" ");
+    return esc(t.replace(/Oranjebtc/,"OranjeBTC"));
+  }
+  function curto(v){var a=Math.abs(v),s=v<0?"−":"";if(a>=1e9)return s+br(a/1e9,1)+" bi";if(a>=1e6)return s+br(a/1e6,0)+" mi";if(a>=1e3)return s+br(a/1e3,0)+" mil";return s+br(a,0);}
   fetch("../ferramentas/brasil.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(B){
     var c=B.diario_cols, D=B.diario.map(function(a){var o={};c.forEach(function(k,i){o[k]=a[i];});return o;});
     if(!D.length)throw new Error("sem dados");
@@ -483,9 +489,9 @@ var EBLive=(function(){
     var sem={},ord=[];D.forEach(function(r){var d=new Date(r.d+"T12:00:00Z"),wd=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-wd);var kk=d.toISOString().slice(0,10);
       if(!sem[kk]){sem[kk]={d:kk,liquido:0,patrimonio:0,cotistas:0};ord.push(kk);}sem[kk].liquido+=r.liquido;sem[kk].patrimonio=r.patrimonio;sem[kk].cotistas=r.cotistas;});
     var S=ord.map(function(kk){return sem[kk];}).slice(-53);
-    EBC.chart(document.getElementById("g-br-fluxo"),S,{bars:true,rotulo:function(r){return "Semana de "+dm(r.d);},series:[{k:"liquido",n:"Entrada líquida",c:"#4cbf7a",f:sreais}],fy:function(v){return reais(v);}});
+    EBC.chart(document.getElementById("g-br-fluxo"),S,{bars:true,rotulo:function(r){return "Semana de "+dm(r.d);},series:[{k:"liquido",n:"Entrada líquida",c:"#4cbf7a",f:sreais}],fy:curto});
     var P=D.slice(-370).map(function(r){return {d:r.d,patrimonio:r.patrimonio,cot:r.cotistas,cot_m:r.cotistas};});
-    EBC.chart(document.getElementById("g-br-pl"),P,{series:[{k:"patrimonio",n:"Patrimônio",c:"#fddd10",w:2.2,f:reais}],extra:[{k:"cot",n:"Cotistas",c:"#a3a3a3",f:function(v){return br(v,0);}}],fy:function(v){return reais(v);}});
+    EBC.chart(document.getElementById("g-br-pl"),P,{series:[{k:"patrimonio",n:"Patrimônio",c:"#fddd10",w:2.2,f:reais}],extra:[{k:"cot",n:"Cotistas",c:"#a3a3a3",f:function(v){return br(v,0);}}],fy:curto});
     EBC.legenda("leg-br-pl",[{n:"Patrimônio (R$)",c:"#fddd10"}]);
     document.getElementById("tab-br-fundos").innerHTML="<thead><tr><th class='txt'>Fundo</th><th>Patrimônio</th><th>Cotistas</th><th>Entrada líquida em 30 dias</th></tr></thead><tbody>"+
       B.fundos.map(function(f){return "<tr><td class='txt'>"+titulo(f.nome)+"</td><td>"+reais(f.pl)+"</td><td>"+br(f.cotistas,0)+"</td><td class='"+(f.liquido_30d>0?"pos":f.liquido_30d<0?"neg":"")+"'>"+sreais(f.liquido_30d)+"</td></tr>";}).join("")+"</tbody>";

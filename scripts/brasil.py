@@ -222,6 +222,12 @@ def camara():
         time.sleep(0.15)
     return out
 
+def frase(t):
+    """'AGUARDANDO DESIGNAÇÃO DO RELATOR' -> 'Aguardando designação do relator'"""
+    if not t or not isinstance(t, str):
+        return t or None
+    return t[:1].upper() + t[1:].lower() if t.isupper() else t
+
 def achar_materias(obj, acc):
     """Percorre a resposta do Senado (o formato muda entre versões) e junta tudo que parece uma matéria."""
     if isinstance(obj, dict):
@@ -247,6 +253,9 @@ def plano(d, prefix=""):
     return out
 
 def pega(f, *nomes):
+    for n in nomes:  # nome exato primeiro (evita "datasituacaoatual" no lugar de "situacaoatual")
+        if f.get(n.lower()) not in (None, ""):
+            return f[n.lower()]
     for n in nomes:
         for k, v in f.items():
             if k.endswith(n.lower()) and v not in (None, ""):
@@ -288,9 +297,9 @@ def senado():
             out.append({
                 "casa": "Senado", "direto": True, "sigla": sg, "numero": numero, "ano": ano, "ementa": ementa,
                 "apresentacao": str(pega(f, "dataapresentacao") or "")[:10],
-                "situacao": pega(f, "descricaosituacao", "situacaoatual", "situacao"), "andamento": None, "despacho": None,
+                "situacao": frase(pega(f, "situacaoatual", "descricaosituacao")), "andamento": None, "despacho": None,
                 "orgao": pega(f, "siglaorgao", "siglacolegiado", "localatual"),
-                "data": str(pega(f, "datasituacao", "dataultimaatualizacao", "dataultimaacao") or "")[:10],
+                "data": str(pega(f, "datasituacaoatual", "datasituacao", "dataultimaatualizacao") or "")[:10],
                 "tramitando": True, "id": pid,
                 "url": f"https://www25.senado.leg.br/web/atividade/materias/-/materia/{cod}" if cod else None,
             })
@@ -304,8 +313,8 @@ def senado():
             f = plano(d) if isinstance(d, dict) else {}
             if len(amostras) < 3:
                 amostras.append(f"detalhe {p['id']} -> chaves: {sorted(f)[:80]}")
-            p["situacao"] = p["situacao"] or pega(f, "descricaosituacao", "situacaoatual.descricao", "situacao")
-            p["data"] = p["data"] or str(pega(f, "datasituacao", "dataultimaatualizacao", "datainicio") or "")[:10]
+            p["situacao"] = p["situacao"] or frase(pega(f, "situacaoatual", "situacaoatual.descricao", "descricaosituacao"))
+            p["data"] = p["data"] or str(pega(f, "datasituacaoatual", "datasituacao", "dataultimaatualizacao") or "")[:10]
             p["orgao"] = p["orgao"] or pega(f, "siglaorgao", "siglacolegiado", "siglalocal")
             cod = pega(f, "codigomateria")
             if cod and not p.get("url"):

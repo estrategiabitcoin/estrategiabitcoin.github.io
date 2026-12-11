@@ -172,6 +172,7 @@ img{max-width:100%;display:block}
       <p>Projetos de lei sobre criptoativos e bitcoin que ainda estão andando na Câmara e no Senado, com a situação e o último passo de cada um. A lista vem direto dos dados abertos das duas casas.</p></div></div>
     <div class="proj-kpis" id="proj-kpis"></div>
     <ol class="projetos" id="lista-proj"><li class="vazio">Carregando os projetos…</li></ol>
+    <details class="proj-mais" id="proj-resto" hidden><summary></summary><ol class="projetos"></ol></details>
     <details class="proj-mais" id="proj-tema" hidden><summary>Outros projetos em tramitação que tocam no tema (por exemplo, mudanças no Código Penal que incluem criptoativos)</summary><ol class="projetos" id="lista-tema"></ol></details>
     <details class="proj-mais" id="proj-mais" hidden><summary>Ver também os projetos arquivados ou encerrados</summary><ol class="projetos" id="lista-enc"></ol></details>
     <p class="p-fonte" id="proj-fonte"></p>
@@ -212,7 +213,8 @@ img{max-width:100%;display:block}
     var nc=tram.filter(function(p){return p.casa==="Câmara";}).length, ns=tram.filter(function(p){return p.casa==="Senado";}).length;
     document.getElementById("proj-kpis").innerHTML="<span><b>"+tram.length+"</b> projetos sobre cripto em tramitação</span><span>Câmara: <b>"+nc+"</b></span><span>Senado: <b>"+ns+"</b></span>";
     if(tema.length){document.getElementById("lista-tema").innerHTML=tema.map(item).join("");document.getElementById("proj-tema").hidden=false;}
-    document.getElementById("lista-proj").innerHTML=tram.length?tram.map(item).join(""):"<li class='vazio'>Nenhum projeto em tramitação encontrado hoje.</li>";
+    document.getElementById("lista-proj").innerHTML=tram.length?tram.slice(0,12).map(item).join(""):"<li class='vazio'>Nenhum projeto em tramitação encontrado hoje.</li>";
+    if(tram.length>12){var rest=document.getElementById("proj-resto");rest.querySelector("summary").textContent="Ver mais "+(tram.length-12)+" projetos sobre cripto em tramitação";rest.querySelector("ol").innerHTML=tram.slice(12).map(item).join("");rest.hidden=false;}
     if(enc.length){document.getElementById("lista-enc").innerHTML=enc.map(item).join("");document.getElementById("proj-mais").hidden=false;}
     document.getElementById("proj-fonte").textContent="Fontes: dados abertos da Câmara dos Deputados e do Senado Federal. Busca pelos termos criptoativo, ativo virtual, criptomoeda, moeda virtual, stablecoin e bitcoin. Atualizado em "+dm(J.gerado_em)+".";
   }).catch(function(e){console.error(e);document.getElementById("lista-proj").innerHTML="<li class='vazio'>A lista de projetos não carregou agora. Tente recarregar a página.</li>";});
