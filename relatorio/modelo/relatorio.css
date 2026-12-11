@@ -1,0 +1,110 @@
+/* Estratégia Bitcoin · modelo de relatório em PDF (A4).
+   Usado por capa.html e corpo.html; o PDF sai de gerar_pdf.py (Chrome headless). */
+@font-face{font-family:"Inter Tight";font-weight:700;src:url(fontes/inter-tight-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:800;src:url(fontes/inter-tight-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;src:url(fontes/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-style:italic;src:url(fontes/inter-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;src:url(fontes/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;src:url(fontes/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url(fontes/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url(fontes/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+
+:root{
+  --preto:#171717; --grafite:#2b2b2b; --texto:#1f1f1f; --suave:#5f5f5f; --linha:#dedede; --fundo-claro:#f5f4ef;
+  --verde:#27934b; --verde-escuro:#15803d; --amarelo:#fddd10; --azul:#21428b; --vermelho:#c2412d;
+  --display:"Inter Tight",sans-serif; --sans:"Inter",sans-serif; --mono:"IBM Plex Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:var(--sans);color:var(--texto);font-size:10.4pt;line-height:1.55;font-feature-settings:"tnum" 1}
+a{color:var(--verde-escuro);text-decoration:none;border-bottom:1px solid rgba(21,128,61,.35)}
+p{margin:0 0 9pt}
+b,strong{font-weight:600}
+.mono{font-family:var(--mono)}
+
+/* ---------- miolo ---------- */
+@page{size:A4;margin:20mm 19mm 20mm 19mm}
+.secao{break-before:page}
+.cab{break-inside:avoid;break-after:avoid}
+.secao.continua{break-before:auto;margin-top:26pt}
+.kicker{font-family:var(--mono);font-size:7.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-escuro);margin:0 0 6pt}
+.kicker .n{display:inline-block;background:var(--amarelo);color:var(--preto);padding:1pt 5pt;margin-right:6pt;letter-spacing:.04em}
+h1,h2,h3{font-family:var(--display);color:var(--preto);break-after:avoid}
+h2{font-size:21pt;line-height:1.12;font-weight:800;margin:0 0 12pt;letter-spacing:-.01em}
+h3{font-size:12pt;font-weight:700;margin:16pt 0 6pt}
+.abre{font-size:12pt;line-height:1.5;color:var(--grafite)}
+.sublinha{background:linear-gradient(transparent 62%,var(--amarelo) 62%,var(--amarelo) 92%,transparent 92%)}
+.nota{font-size:8.2pt;line-height:1.45;color:var(--suave)}
+.fonte{font-size:7.8pt;color:var(--suave);margin-top:4pt}
+
+/* resumo */
+.resumo{background:var(--preto);color:#fff;border-radius:6pt;padding:16pt 18pt 8pt;margin:16pt 0 6pt;break-inside:avoid}
+.resumo .kicker{color:var(--amarelo)}
+.resumo ol{list-style:none;margin:8pt 0 0;padding:0;counter-reset:r}
+.resumo li{counter-increment:r;position:relative;padding:0 0 9pt 26pt;font-size:9.8pt;line-height:1.5;color:#ececec}
+.resumo li::before{content:counter(r);position:absolute;left:0;top:0;font-family:var(--mono);color:var(--amarelo);font-size:9pt}
+
+/* tabelas */
+table{width:100%;border-collapse:collapse;font-size:8.6pt;line-height:1.4;margin:10pt 0 4pt}
+thead{display:table-header-group}
+th{font-family:var(--mono);font-weight:500;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);text-align:left;padding:0 7pt 5pt 0;border-bottom:1.5pt solid var(--preto);vertical-align:bottom}
+td{padding:6pt 7pt 6pt 0;border-bottom:.6pt solid var(--linha);vertical-align:top}
+tr{break-inside:avoid}
+td.casa{font-weight:600;width:18%}
+td.num{font-family:var(--mono);white-space:nowrap}
+.tab-pequena td{padding:4.5pt 7pt 4.5pt 0}
+
+/* figuras */
+figure{margin:14pt 0 8pt;break-inside:avoid}
+figure .titulo-fig{font-family:var(--display);font-weight:700;font-size:10.5pt;margin:0 0 1pt}
+figure .sub-fig{font-size:8pt;color:var(--suave);margin:0 0 6pt}
+svg text{font-family:var(--sans)}
+svg .m{font-family:var(--mono)}
+
+/* cenários */
+.cenario{border:1pt solid var(--linha);border-top:4pt solid var(--cor,#999);border-radius:4pt;padding:10pt 13pt 2pt;margin:0 0 9pt;break-inside:avoid}
+.cenario h3{margin:0 0 6pt;font-size:12.5pt}
+.cenario h3 small{font-family:var(--mono);font-weight:500;font-size:7.4pt;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-left:6pt}
+.cenario .grade{display:grid;grid-template-columns:1fr 1fr;gap:4pt 16pt}
+.cenario .rot{font-family:var(--mono);font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 2pt}
+.cenario p{font-size:9.3pt;line-height:1.48}
+.cenario .paralelo{grid-column:1 / -1;border-top:.6pt dashed var(--linha);padding-top:5pt}
+
+/* riscos */
+.riscos{display:grid;grid-template-columns:1fr 1fr;gap:10pt 18pt;margin:12pt 0}
+.risco{break-inside:avoid;border-left:2.5pt solid var(--vermelho);padding-left:9pt}
+.risco h3{font-size:10.5pt;margin:0 0 3pt}
+.risco p{font-size:9.3pt;line-height:1.48;margin:0}
+
+/* caixa Pro */
+.pro{background:var(--preto);color:#eee;border-radius:6pt;padding:20pt 22pt 12pt;margin-top:6pt;break-inside:avoid}
+.pro h2{color:#fff;font-size:18pt}
+.pro .kicker{color:var(--amarelo)}
+.pro ul{margin:6pt 0 10pt;padding-left:14pt}
+.pro li{margin-bottom:5pt;font-size:9.8pt}
+.pro a{color:var(--amarelo);border-bottom-color:rgba(253,221,16,.4)}
+.perguntas{counter-reset:q;list-style:none;padding:0;margin:10pt 0 0}
+.perguntas li{counter-increment:q;position:relative;padding:8pt 0 8pt 30pt;border-top:.6pt solid var(--linha);font-size:10.4pt}
+.perguntas li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:8pt;font-family:var(--mono);color:var(--verde-escuro);font-size:9pt}
+.livros{list-style:none;padding:0;margin:8pt 0}
+.livros li{padding:7pt 0;border-top:.6pt solid var(--linha);font-size:9.6pt}
+.fontes{columns:2;column-gap:18pt;font-size:8pt;line-height:1.45;padding-left:12pt;margin:6pt 0}
+.fontes li{break-inside:avoid;margin-bottom:3pt}
+.fim{margin-top:18pt;padding-top:12pt;border-top:1.5pt solid var(--preto);font-size:9pt;color:var(--suave)}
+
+/* ---------- capa (página sem margem) ---------- */
+.capa-pagina{width:210mm;height:297mm;background:var(--preto);color:#fff;position:relative;overflow:hidden;padding:24mm 20mm 18mm}
+.capa-pagina .faixa{position:absolute;left:0;right:0;top:0;height:5mm;display:flex}
+.capa-pagina .faixa i{flex:1}
+.capa-pagina .rot{font-family:var(--mono);font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--amarelo);margin:14mm 0 10mm}
+.capa-pagina h1{color:#fff;font-size:52pt;line-height:.98;letter-spacing:-.02em;margin:0 0 10mm;font-weight:800}
+.capa-pagina h1 span{color:var(--amarelo)}
+.capa-pagina .sub{font-size:13pt;line-height:1.45;color:#d6d6d6;max-width:112mm}
+.capa-pagina .nums{position:absolute;left:20mm;right:20mm;bottom:52mm;display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;border-top:.8pt solid #444;padding-top:7mm}
+.capa-pagina .nums b{display:block;font-family:var(--display);font-size:22pt;font-weight:800;color:var(--amarelo);line-height:1.1;margin-bottom:2mm}
+.capa-pagina .nums span{font-size:8.5pt;line-height:1.4;color:#bdbdbd}
+.capa-pagina .pe{position:absolute;left:20mm;right:20mm;bottom:16mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:8.5pt;color:#a3a3a3}
+.capa-pagina .marca{font-family:var(--display);font-weight:800;font-size:13pt;color:#fff}
+.capa-pagina .marca small{display:block;font-family:var(--mono);font-weight:400;font-size:8pt;color:#a3a3a3;margin-top:1mm}
+.capa-pagina .anel{position:absolute;right:-78mm;top:40mm;width:150mm;height:150mm;border-radius:50%;border:16mm solid var(--azul);opacity:.55}
+.capa-pagina .anel::after{content:"";position:absolute;inset:14mm;border-radius:50%;border:1pt dashed rgba(253,221,16,.5)}

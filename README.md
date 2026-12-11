@@ -33,3 +33,12 @@ Endereço: https://estrategiabitcoin.com.br, hospedado no Cloudflare Pages (proj
 Se algo estiver errado no arquivo (vírgula faltando, estante com nome diferente), a atualização para e o site continua como estava. A aba **Actions** mostra o erro.
 
 Conteúdo educacional; não é recomendação de investimento.
+
+## Relatório anual em PDF (/relatorio/)
+
+O PDF de `relatorio/pdf/` sai do modelo em `relatorio/modelo/`: `capa.html` (capa), `corpo.html` (texto, tabelas e gráficos em SVG) e `relatorio.css` (identidade do EB, fontes em `fontes/`). Para mudar o texto, edite `corpo.html` e gere de novo:
+
+    pip install playwright pypdf && python -m playwright install chromium
+    python relatorio/modelo/gerar_pdf.py
+
+O nome do arquivo não muda, para não quebrar links já enviados. Para uma edição nova, copie os dois HTML, troque o texto e ajuste `SAIDA` e `TITULO` em `gerar_pdf.py`.
