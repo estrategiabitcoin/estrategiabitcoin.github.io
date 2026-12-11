@@ -1,10 +1,11 @@
 {
- "gerado_em": "2026-12-11T18:27+00:00",
+ "gerado_em": "2026-12-11T18:30+00:00",
  "fontes": "Câmara dos Deputados e Senado Federal, dados abertos.",
  "avisos": [],
  "camara": [
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 3807,
    "ano": 2025,
@@ -20,6 +21,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PL",
    "numero": 6084,
    "ano": 2026,
@@ -35,6 +37,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 5297,
    "ano": 2026,
@@ -50,6 +53,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PL",
    "numero": 3545,
    "ano": 2026,
@@ -65,6 +69,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PL",
    "numero": 4614,
    "ano": 2025,
@@ -80,6 +85,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PL",
    "numero": 3812,
    "ano": 2026,
@@ -95,6 +101,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PDL",
    "numero": 926,
    "ano": 2026,
@@ -110,6 +117,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 2946,
    "ano": 2026,
@@ -125,6 +133,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PLP",
    "numero": 221,
    "ano": 2026,
@@ -140,6 +149,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 2324,
    "ano": 2026,
@@ -155,6 +165,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 4308,
    "ano": 2024,
@@ -170,6 +181,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 311,
    "ano": 2025,
@@ -185,6 +197,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PL",
    "numero": 246,
    "ano": 2026,
@@ -200,6 +213,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 4501,
    "ano": 2024,
@@ -215,6 +229,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 746,
    "ano": 2026,
@@ -230,6 +245,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PLP",
    "numero": 44,
    "ano": 2026,
@@ -245,6 +261,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PL",
    "numero": 889,
    "ano": 2024,
@@ -260,6 +277,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 5701,
    "ano": 2025,
@@ -275,6 +293,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PDL",
    "numero": 1013,
    "ano": 2025,
@@ -290,6 +309,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PDL",
    "numero": 1012,
    "ano": 2025,
@@ -305,6 +325,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PDL",
    "numero": 1007,
    "ano": 2025,
@@ -320,6 +341,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 2766,
    "ano": 2025,
@@ -335,6 +357,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PDL",
    "numero": 320,
    "ano": 2025,
@@ -350,6 +373,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 957,
    "ano": 2025,
@@ -365,6 +389,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 3908,
    "ano": 2021,
@@ -380,6 +405,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PLP",
    "numero": 50,
    "ano": 2022,
@@ -395,6 +421,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 4932,
    "ano": 2023,
@@ -410,6 +437,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 4933,
    "ano": 2023,
@@ -425,6 +453,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PL",
    "numero": 5269,
    "ano": 2023,
@@ -440,6 +469,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 2164,
    "ano": 2021,
@@ -455,6 +485,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PDL",
    "numero": 3,
    "ano": 2022,
@@ -470,6 +501,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PL",
    "numero": 4931,
    "ano": 2023,
@@ -485,6 +517,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PL",
    "numero": 2512,
    "ano": 2021,
@@ -500,6 +533,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 462,
    "ano": 2022,
@@ -515,6 +549,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PL",
    "numero": 1600,
    "ano": 2022,
@@ -530,6 +565,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": false,
    "sigla": "PL",
    "numero": 743,
    "ano": 2022,
@@ -545,6 +581,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "MPV",
    "numero": 1303,
    "ano": 2025,
@@ -560,6 +597,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 4401,
    "ano": 2021,
@@ -575,6 +613,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 2060,
    "ano": 2019,
@@ -590,6 +629,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 2234,
    "ano": 2021,
@@ -605,6 +645,7 @@
   },
   {
    "casa": "Câmara",
+   "direto": true,
    "sigla": "PL",
    "numero": 2140,
    "ano": 2021,
@@ -619,10 +660,249 @@
    "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2286445"
   }
  ],
- "senado": [],
+ "senado": [
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "3807",
+   "ano": "2025",
+   "ementa": "Confere o título de Capital Nacional do Bitcoin ao Município de Rolante, no Estado do Rio Grande do Sul.",
+   "apresentacao": "2026-12-09",
+   "situacao": "2026-12-10",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "2026-12-11",
+   "tramitando": true,
+   "id": 9151896,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176930"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "4932",
+   "ano": "2023",
+   "ementa": "Altera a Lei nº 14.478, de 21 de dezembro de 2022, para estabelecer a obrigatoriedade de transferência de recursos entre usuários e prestadoras de serviços de ativos virtuais por meio de contas de depósito ou de pagamento individualizadas, e para determinar a segregação patrimonial entre prestadoras de serviços de ativos virtuais e seus usuários; e altera a Lei nº 13.506, de 13 de novembro de 2017, para proibir a oferta ou a admissão a negociação ou registro de derivativos por prestadoras de serviços de ativos virtuais sem autorização da Comissão de Valores Mobiliários.",
+   "apresentacao": "2024-11-18",
+   "situacao": "2026-12-09",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "2026-12-09",
+   "tramitando": true,
+   "id": 8750990,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/166179"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "5256",
+   "ano": "2025",
+   "ementa": "Disciplina a compra e a venda de ativos virtuais por pessoas físicas residentes e por pessoas jurídicas sediadas no País.",
+   "apresentacao": "2025-10-16",
+   "situacao": "2026-11-11",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "2026-11-11",
+   "tramitando": true,
+   "id": 8933821,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/171072"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "1536",
+   "ano": "2023",
+   "ementa": "Dispõe sobre a prestação de serviços de ativos virtuais (Lei no 14.478 de 28 de dezembro de 2022), de modo a prevenir fraudes contra seus investidores e a agilizar a imediata recuperação desses ativos, no caso de desvios e fraudes.",
+   "apresentacao": "2023-03-30",
+   "situacao": "2026-09-08",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "2026-10-21",
+   "tramitando": true,
+   "id": 8405082,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/156604"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "2451",
+   "ano": "2023",
+   "ementa": "Altera a Lei no 4.478, de 28 de dezembro de 2022, que dispõe sobre a prestação de serviços de ativos virtuais, para prevenir fraudes contra seus investidores e possibilitar a imediata recuperação desses ativos, no caso de desvios e fraudes, com a criação de novos mecanismos de rastreio e identificação dos atores envolvidos e dos valores investidos e responsabilização dos sócios das empresas corretoras e plataformas digitais de investimento (exchanges).",
+   "apresentacao": "2023-05-10",
+   "situacao": "2026-09-08",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "2026-10-21",
+   "tramitando": true,
+   "id": 8446837,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157321"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "1420",
+   "ano": "2022",
+   "ementa": "Altera a Lei nº 7.433, de 18 de dezembro de 1985, para disciplinar a lavratura de escrituras públicas relativas a negócios jurídicos envolvendo a transferência de criptoativos.",
+   "apresentacao": "2022-05-30",
+   "situacao": "2026-07-16",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "2026-07-16",
+   "tramitando": true,
+   "id": 8264883,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/153332"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "3095",
+   "ano": "2023",
+   "ementa": "Dispõe sobre a prestação de serviços de ativos virtuais, para aumentar a transparência e a observância do regime de divulgação de informações sobre esses ativos e dotar a Comissão de Valores Mobiliários (CVM) de instrumentos para identificação de ativos passíveis de tokenização.",
+   "apresentacao": "2023-06-15",
+   "situacao": "2026-07-16",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "2026-07-16",
+   "tramitando": true,
+   "id": 8474085,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/158144"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "4365",
+   "ano": "2023",
+   "ementa": "Altera a Lei nº 14.478, de 21 de dezembro de 2022, para aperfeiçoar o conceito de ativos virtuais e especificar o ecossistema e atores participantes do mercado de ativos virtuais.",
+   "apresentacao": "2023-09-06",
+   "situacao": "2025-11-06",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "2026-07-07",
+   "tramitando": true,
+   "id": 8534285,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/159790"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "3706",
+   "ano": "2021",
+   "ementa": "Acrescenta os arts. 24-A e 24-B na Lei nº 7.492, de 16 de junho de 1986, para tipificar a constituição de pirâmide financeira e a intermediação ou a negociação de criptoativos com o objetivo de praticar crimes.",
+   "apresentacao": "2021-10-21",
+   "situacao": "2024-10-16",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "",
+   "tramitando": true,
+   "id": 8154585,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/150410"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "3876",
+   "ano": "2021",
+   "ementa": "Dispõe sobre a responsabilidade civil referente aos investimentos em criptomoeda.",
+   "apresentacao": "2021-11-03",
+   "situacao": "2023-05-18",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "",
+   "tramitando": true,
+   "id": 8159425,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/150600"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "2681",
+   "ano": "2022",
+   "ementa": "Dispõe sobre emissão, intermediação, custódia, liquidação de ativos virtuais pelas prestadoras de serviços de ativos virtuais e dá outras providências.",
+   "apresentacao": "2022-10-26",
+   "situacao": "2025-03-19",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "",
+   "tramitando": true,
+   "id": 8312415,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/154976"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "1387",
+   "ano": "2025",
+   "ementa": "Dispõe sobre o uso de ativos virtuais no Sistema de Pagamentos Brasileiro.",
+   "apresentacao": "2025-04-01",
+   "situacao": "2025-04-01",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "",
+   "tramitando": true,
+   "id": 8809955,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/167860"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "2528",
+   "ano": "2025",
+   "ementa": "Altera a Lei nº 14.478, de 21 de dezembro de 2022, para prever crimes contra o mercado de ativos virtuais.",
+   "apresentacao": "2025-05-26",
+   "situacao": "2026-03-04",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "",
+   "tramitando": true,
+   "id": 8835808,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/168783"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
+   "numero": "4437",
+   "ano": "2025",
+   "ementa": "Altera a Lei nº 14.478, de 21 de dezembro de 2022, para tornar indubitável a conformidade entre o Marco Legal dos Criptoativos e a legislação específica sobre tokenização de ativos imobiliários, e dá outras providências.",
+   "apresentacao": "2025-09-04",
+   "situacao": "2025-09-04",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "",
+   "tramitando": true,
+   "id": 8902238,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/170298"
+  }
+ ],
  "teste_senado": [
-  "https://legis.senado.leg.br/dadosabertos/materia/pesquisa/lista.json?palavraChave=criptoativos&tramitando=S -> {\n    \"PesquisaBasicaMateria\": {\n        \"Metadados\": {\n    \"Versao\": \"11/12/2026 15:27:59\",\n    \"VersaoServico\": \"7\",\n    \"DataVersaoServico\": \"2021-08-18\",\n \"DescricaoDataSet\": \"Retorna as matérias que satisfazem aos parâmetros informados\"    ,\n    \"Descontinuacao\": {\n        \"DataDepreciacao\": \"2025-03-18\",\n        \"DataDesativacaoCompleta\": \"2026-02-01\",\n        \"UrlServicoSubstituto\": \"https://legis.senado.leg.br/dadosabertos/processo\"\n    }\n\n}\n\n    }\n}\n",
-  "https://legis.senado.leg.br/dadosabertos/materia/pesquisa/lista.json?palavraChave=ativos%20virtuais&tramitando=S -> {\n    \"PesquisaBasicaMateria\": {\n        \"Metadados\": {\n    \"Versao\": \"11/12/2026 15:28:01\",\n    \"VersaoServico\": \"7\",\n    \"DataVersaoServico\": \"2021-08-18\",\n \"DescricaoDataSet\": \"Retorna as matérias que satisfazem aos parâmetros informados\"    ,\n    \"Descontinuacao\": {\n        \"DataDepreciacao\": \"2025-03-18\",\n        \"DataDesativacaoCompleta\": \"2026-02-01\",\n        \"UrlServicoSubstituto\": \"https://legis.senado.leg.br/dadosabertos/processo\"\n    }\n\n}\n\n    }\n}\n",
-  "https://legis.senado.leg.br/dadosabertos/materia/pesquisa/lista.json?palavraChave=criptomoedas&tramitando=S -> {\n    \"PesquisaBasicaMateria\": {\n        \"Metadados\": {\n    \"Versao\": \"11/12/2026 15:28:03\",\n    \"VersaoServico\": \"7\",\n    \"DataVersaoServico\": \"2021-08-18\",\n \"DescricaoDataSet\": \"Retorna as matérias que satisfazem aos parâmetros informados\"    ,\n    \"Descontinuacao\": {\n        \"DataDepreciacao\": \"2025-03-18\",\n        \"DataDesativacaoCompleta\": \"2026-02-01\",\n        \"UrlServicoSubstituto\": \"https://legis.senado.leg.br/dadosabertos/processo\"\n    }\n\n}\n\n    }\n}\n"
+  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PL&tramitando=S -> 5346 itens; exemplo: {\"autoria\": \"Câmara dos Deputados\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 135090, \"dataApresentacao\": \"2018-12-12\", \"dataSituacaoAtual\": \"2021-03-22\", \"ementa\": \"Concede anistia aos militares do Estado do Espírito Santo, aos militares do Estado do Ceará e aos militares, policiais civis e agentes penitenciários do Estado de Minas Gerais por atuação em movimentos reivindicatórios ocorridos de 1º de janeiro de 2011 a 7 de maio de 2018.\", \"enteIdentificador\": \"SF\", \"id\": 7704346, \"identificacao\": \"PL 395/2019\", \"objetivo\": \"Revisora\", \"situacaoAtual\": \"AGUARDANDO DESIGNAÇÃO DO RELATOR\", \"ti",
+  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PLP&tramitando=S -> 344 itens; exemplo: {\"autoria\": \"Senador Alvaro Dias (PODEMOS/PR)\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 135131, \"dataApresentacao\": \"2019-02-05\", \"dataSituacaoAtual\": \"2023-07-07\", \"ementa\": \"Exclui os espetáculos circenses da incidência do Imposto Sobre Serviços de Qualquer Natureza.\", \"enteIdentificador\": \"SF\", \"id\": 7714049, \"identificacao\": \"PLP 17/2019\", \"objetivo\": \"Iniciadora\", \"situacaoAtual\": \"PRONTO PARA DELIBERAÇÃO DO PLENÁRIO\", \"tipoConteudo\": \"Norma Geral\", \"tipoDocumento\": \"Projeto de Lei Complementar\", \"tramitando\": \"Sim\", \"urlDocumento\": \"https://legis.senado.gov.br/sdleg-getter/dadosaber",
+  "detalhe 8154585 -> chaves: ['ano', 'casaidentificadora', 'codigomateria', 'comissaompv', 'conteudo.ementa', 'conteudo.id', 'conteudo.idtipo', 'conteudo.siglatipo', 'conteudo.tipo', 'conteudo.tiponormaindicada', 'datainicioefetivo', 'datasituacaoatual', 'descricaosigla', 'documento.casaleitura', 'documento.dataapresentacao', 'documento.dataleitura', 'documento.id', 'documento.indexacao', 'documento.resumoautoria', 'documento.siglatipo', 'documento.tipo', 'documento.url', 'id', 'identificacao', 'identificacaoprocessoinicial', 'idprocessocasainicial', 'numero', 'objetivo', 'sigla', 'siglacasainiciadora', 'siglaenteidentificador', 'siglasituacaoatual', 'situacaoatual', 'tramitando']"
  ]
 }
