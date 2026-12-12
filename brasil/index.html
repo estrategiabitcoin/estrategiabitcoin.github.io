@@ -229,9 +229,9 @@ img{max-width:100%;display:block}
       <div class="fig" id="g-premio"></div><div class="p-leg" id="leg-premio"></div>
     </div>
     <div class="leitura" id="leitura">
-      <div style="--c:#4cbf7a"><b id="l-alto">Acima da faixa normal</b>Procura brasileira forte: quem compra aqui aceita pagar mais. Costuma aparecer em altas rápidas e quando o real perde valor de repente.</div>
+      <div style="--c:#4cbf7a"><b id="l-alto">Acima da faixa normal</b>Procura brasileira mais forte que o normal: quem compra aqui aceita pagar mais. Costuma aparecer em altas rápidas e quando o real perde valor de repente.</div>
       <div style="--c:#a3a3a3"><b id="l-meio">Na faixa normal</b>A diferença cobre o custo de mandar dinheiro para fora e o spread das corretoras.</div>
-      <div style="--c:#e5534b"><b id="l-baixo">Abaixo da faixa normal</b>Venda brasileira forte ou dinheiro saindo das corretoras locais. Aparece em quedas fortes e em sustos com corretoras.</div>
+      <div style="--c:#e5534b"><b id="l-baixo">Abaixo da faixa normal</b>Procura brasileira mais fraca que o normal, ou venda local mais forte. Aparece em quedas fortes e em sustos com corretoras.</div>
     </div>
   </div>
 </section>
@@ -513,7 +513,7 @@ var EBC=(function(){
     if(!PR)return;var rows=PR;
     if(periodo){var c=new Date(rows[rows.length-1].d+"T12:00:00Z");c.setUTCDate(c.getUTCDate()-periodo);var cs=c.toISOString().slice(0,10);rows=rows.filter(function(r){return r.d>=cs;});}
     EBC.chart(el("g-premio"),rows,{zero:true,series:[{k:"p",n:"Prêmio do dia",c:"#5a5a5a",w:1.2,f:function(v){return pct(v);}},{k:"m30",n:"Mediana de 30 dias",c:"#fddd10",w:2.4,f:function(v){return pct(v);}}],
-      extra:[{k:"brl",n:"Mercado Bitcoin",c:"#a3a3a3",f:function(v){return reais(v,0);}},{k:"glob",n:"Global × PTAX",c:"#a3a3a3",f:function(v){return reais(v,0);}}],fy:function(v){return br(v,1)+"%";}});
+      extra:[{k:"fora",n:"Prêmio do dia (fora da escala)",c:"#5a5a5a",f:function(v){return pct(v);}},{k:"brl",n:"Mercado Bitcoin",c:"#a3a3a3",f:function(v){return reais(v,0);}},{k:"glob",n:"Global × PTAX",c:"#a3a3a3",f:function(v){return reais(v,0);}}],fy:function(v){return br(v,1)+"%";}});
   }
   document.querySelectorAll("#premio .seg button").forEach(function(b){b.addEventListener("click",function(){
     document.querySelectorAll("#premio .seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});periodo=+b.dataset.p;desenharPremio();});});
@@ -564,6 +564,9 @@ var EBC=(function(){
     if(D.premio){
       var c=D.premio.cols, rows=D.premio.linhas.map(function(a){var o={};c.forEach(function(k,i){o[k]=a[i];});return {d:o.d,p:o.premio_pct,brl:o.mb_brl,glob:o.global_usd*o.ptax};});
       rows.forEach(function(r,i){var jan=rows.slice(Math.max(0,i-29),i+1).map(function(x){return x.p;});r.m30=jan.length>=10?mediana(jan):null;});
+      /* dias com negócio isolado e velho distorcem a escala: fora do 1º e do 99º percentil, o ponto sai da linha e aparece só na dica */
+      var ps=rows.map(function(r){return r.p;}),lo=quantil(ps,.01),hi=quantil(ps,.99);
+      rows.forEach(function(r){if(r.p<lo||r.p>hi){r.fora=r.p;r.p=null;}});
       PR=rows;desenharPremio();
       var ms=rows.map(function(r){return r.m30;}).filter(function(v){return v!=null;});
       var p10=quantil(ms,.1),p90=quantil(ms,.9);
