@@ -128,6 +128,13 @@ th:first-child,td:first-child{text-align:left}
 th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-suave)}
 tbody tr:last-child td{border-bottom:0}
 @media (max-width:960px){.fig{height:340px}.fig-s{height:240px}}
+/* Calculadora: operações */
+.ops-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-mais{font:inherit;font-weight:600;font-size:.88rem;margin-top:12px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--linha);background:transparent;color:#fff;cursor:pointer}
+.op-tag{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid var(--c);color:var(--c)}
+.unid{font-size:.8rem;color:var(--texto-suave);line-height:1.3}
+#venda{max-width:90px}
+th.l,td.l{text-align:left}
 /* Calculadora */
 .hero{padding:40px 0 8px}
 .hero h1{margin-top:12px;font-size:clamp(2rem,4.2vw,3.1rem);max-width:17em}
@@ -208,7 +215,7 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
   <form class="painel" id="form" onsubmit="return false" aria-label="Parâmetros da simulação">
     <div class="campo">
       <label for="valor">Aporte base</label>
-      <div class="linha2"><input type="number" id="valor" min="1" step="50" value="500" inputmode="decimal">
+      <div class="linha2"><input type="number" id="valor" min="1" step="10" value="100" inputmode="decimal">
         <div class="seg" role="group" aria-label="Moeda" style="flex:none"><button type="button" data-moeda="BRL" aria-pressed="true">R$</button><button type="button" data-moeda="USD" aria-pressed="false">US$</button></div></div>
     </div>
     <div class="campo"><span class="lab">Frequência</span>
@@ -217,11 +224,14 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
     <div class="campo"><span class="lab">Regra do aporte</span>
       <div class="presets" role="group" aria-label="Regras prontas">
         <button type="button" data-preset="simples">DCA simples</button><button type="button" data-preset="moderado">Richter moderado</button>
-        <button type="button" data-preset="padrao" aria-pressed="true">Richter padrão</button><button type="button" data-preset="agressivo">Richter agressivo</button>
+        <button type="button" data-preset="padrao" aria-pressed="true">Richter padrão</button><button type="button" data-preset="agressivo">Richter agressivo</button><button type="button" data-preset="swing">Swing Richter</button>
       </div></div>
     <div class="campo"><span class="lab">Multiplicador por faixa do MVRV</span>
       <div class="mults" id="mults"></div>
       <small>Aporte do período = aporte base × multiplicador da faixa em que o MVRV estava naquele dia. 0 = não compra.</small></div>
+    <div class="campo"><label for="venda">Realizar lucro na euforia (swing)</label>
+      <div class="linha2"><input type="number" id="venda" min="0" max="100" step="5" value="0" inputmode="decimal"><span class="unid">% do BTC vendido a cada período com MVRV de 3 ou mais</span></div>
+      <small>0 = nunca vende. Com venda, o dinheiro fica em caixa e volta para o bitcoin quando o MVRV cai abaixo de 1, um quarto do caixa por período.</small></div>
   </form>
 
   <div class="res" aria-live="polite">
@@ -233,6 +243,11 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
     <p class="veredito" id="veredito"></p>
     <div class="g-card"><h3>Valor da carteira e total aportado</h3><p>Fundo azul: MVRV abaixo de 1 (acumulação). Fundo vermelho: MVRV de 3 ou mais (euforia).</p><div class="fig" id="g-val"></div><div class="p-leg" id="leg-val"></div></div>
     <div class="g-card"><h3>Quanto a regra aportou em cada período</h3><p id="g-ap-p">Cor da barra = faixa do MVRV no dia da compra.</p><div class="fig fig-s" id="g-ap"></div></div>
+    <div class="g-card"><h3>Onde a regra comprou e vendeu</h3><p id="g-ops-p">Preço do bitcoin com cada operação da regra do Richter.</p><div class="fig" id="g-ops"></div><div class="p-leg" id="leg-ops"></div></div>
+    <div class="g-card" id="swing-card"><h3>Swing trades da regra</h3><p id="swing-p"></p><div class="anos"><table id="swing"></table></div></div>
+    <div class="g-card"><div class="ops-head"><h3>Entradas e saídas, operação por operação</h3>
+      <div class="seg" role="group" aria-label="Filtrar operações"><button type="button" data-ops="todas" aria-pressed="true">Todas</button><button type="button" data-ops="extra">Acumulação, vendas e recompras</button></div></div>
+      <p id="ops-p"></p><div class="anos"><table id="ops"></table></div><button type="button" class="btn-mais" id="ops-mais" hidden>Mostrar todas</button></div>
     <div><h3 style="font-family:var(--display);font-weight:800;font-size:1.1rem;margin-bottom:10px">Ano a ano</h3><div class="anos"><table id="anos"></table></div></div>
   </div>
 </div>
@@ -245,13 +260,14 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
         <h3>A regra</h3>
         <p><b>Escala de Richter.</b> Compara o preço de mercado com o preço realizado, o custo médio de todas as moedas gravado na blockchain. A razão entre os dois é o MVRV. Abaixo de 1, o detentor médio está no prejuízo (acumulação); acima de 3, muito no lucro (euforia).</p>
         <p><b>Faixas.</b> A calculadora divide a zona intermediária em duas (MVRV de 1 a 2 e de 2 a 3) para a regra ter mais graduação. Os multiplicadores são seus: as regras prontas são só pontos de partida.</p>
+        <p><b>Swing.</b> Com "Realizar lucro na euforia" acima de 0, a regra vende essa parte do bitcoin em cada período com MVRV de 3 ou mais e guarda o dinheiro em caixa. Quando o MVRV volta abaixo de 1, um quarto do caixa volta para o bitcoin a cada período. O valor da carteira soma bitcoin e caixa.</p>
         <p><b>Comparação justa.</b> A regra do Richter pode aportar mais ou menos dinheiro que o DCA simples no total. Por isso olhe também o preço médio e a quantidade de BTC por real aportado, que não dependem do total.</p>
       </div>
       <div>
         <h3>Os dados</h3>
         <p><b>Preço e MVRV.</b> Fechamento de domingo, da Coin Metrics Community (CC BY-NC 4.0). No mensal, a compra é feita no primeiro domingo do mês; no semanal, todo domingo.</p>
         <p><b>Reais.</b> Cada aporte em reais é convertido pelo dólar médio do mês (Banco Central, série 3698). O valor de hoje usa o último mês disponível.</p>
-        <p><b>Fica de fora.</b> Taxas da corretora, spread, IOF e imposto de renda. Resultado passado não garante resultado futuro.</p>
+        <p><b>Fica de fora.</b> Taxas da corretora, spread, IOF e imposto de renda, inclusive o imposto sobre o lucro das vendas. Resultado passado não garante resultado futuro.</p>
         <p style="color:#737373;font-size:.88rem" id="m-dados"></p>
       </div>
     </div>
@@ -304,6 +320,10 @@ var EBC=(function(){
       else{o.series.forEach(function(s){var d="",pen=false;rows.forEach(function(r,i){var v=r[s.k];if(v==null||!isFinite(v)||(o.log&&v<=0)){pen=false;return;}d+=(pen?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);pen=true;});
         el("path",{d:d,fill:"none",stroke:s.c,"stroke-width":s.w||2,"stroke-dasharray":s.dash||"","stroke-linejoin":"round"});});}
       if(o.zero&&!o.bars)el("line",{x1:L,x2:R,y1:y(0),y2:y(0),stroke:"#555"});
+      (o.marcas||[]).forEach(function(m){var v=rows[m.i]&&rows[m.i][m.k];if(v==null||(o.log&&v<=0))return;var cx=x(m.i),cy=y(v),r=m.r||4;
+        if(m.f==="v")el("path",{d:"M"+(cx-r)+" "+(cy-r*2.6)+"L"+(cx+r)+" "+(cy-r*2.6)+"L"+cx+" "+(cy-r*0.6)+"Z",fill:m.c,stroke:"#171717","stroke-width":1});
+        else if(m.f==="^")el("path",{d:"M"+(cx-r)+" "+(cy+r*2.6)+"L"+(cx+r)+" "+(cy+r*2.6)+"L"+cx+" "+(cy+r*0.6)+"Z",fill:m.c,stroke:"#171717","stroke-width":1});
+        else el("circle",{cx:cx,cy:cy,r:r,fill:m.c,"fill-opacity":.85,stroke:"#171717","stroke-width":1});});
       var cur=el("line",{x1:0,x2:0,y1:T,y2:B,stroke:"#888","stroke-width":1,opacity:0});
       function mover(ev){var bb=box.getBoundingClientRect(),px=ev.clientX-bb.left;if(px<L-4||px>R+4){sair();return;}
         var i=Math.round((px-L)/(R-L)*(n-1));i=Math.max(0,Math.min(n-1,i));var r=rows[i];
@@ -334,7 +354,8 @@ var EBC=(function(){
     {id:"f2",nome:"Intermediária baixa",faixa:"MVRV de 1 a 2",ate:2,cor:"#8fb0ee"},
     {id:"f3",nome:"Intermediária alta",faixa:"MVRV de 2 a 3",ate:3,cor:"#a3a3a3"},
     {id:"f4",nome:"Euforia",faixa:"MVRV de 3 ou mais",ate:99,cor:"#e5534b"}];
-  var PRESETS={simples:[1,1,1,1],moderado:[1.5,1,0.75,0.25],padrao:[2,1,0.5,0],agressivo:[3,1.25,0.25,0]};
+  var PRESETS={simples:[1,1,1,1],moderado:[1.5,1,0.75,0.25],padrao:[2,1,0.5,0],agressivo:[3,1.25,0.25,0],swing:[3,1.25,0.25,0]};
+  var VENDA_PRESET={swing:10};var RECOMPRA=0.25;
   var MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   function faixaDe(m){for(var i=0;i<FAIXAS.length;i++)if(m<FAIXAS[i].ate)return i;return 3;}
   function fmtX(v){return br(v,v%1?(v*100%10?2:1):0)+"×";}
@@ -346,7 +367,7 @@ var EBC=(function(){
     function fx(d){var k=d.slice(0,7);if(FX[k])return FX[k];var best=null;for(var m in FX){if(m<=k&&(!best||m>best))best=m;}return best?FX[best]:fxUlt;}
     if(!D){document.querySelector('[data-moeda="BRL"]').disabled=true;}
     var u=S.ultimo;
-    var st={moeda:D?"BRL":"USD",freq:"m",preset:"padrao",mult:PRESETS.padrao.slice(),valor:500,inicio:"2018-01"};
+    var st={moeda:D?"BRL":"USD",freq:"m",preset:"padrao",mult:PRESETS.padrao.slice(),valor:100,venda:0,inicio:"2018-01"};
 
     /* Início */
     var sel=document.getElementById("inicio"),ops=[];
@@ -362,58 +383,108 @@ var EBC=(function(){
     document.querySelectorAll("[data-moeda]").forEach(function(b){b.onclick=function(){st.moeda=b.dataset.moeda;marcar("data-moeda",st.moeda);calc();};});
     document.querySelectorAll("[data-freq]").forEach(function(b){b.onclick=function(){st.freq=b.dataset.freq;marcar("data-freq",st.freq);calc();};});
     document.querySelectorAll("[data-preset]").forEach(function(b){b.onclick=function(){st.preset=b.dataset.preset;st.mult=PRESETS[st.preset].slice();marcar("data-preset",st.preset);
+      st.venda=VENDA_PRESET[st.preset]||0;document.getElementById("venda").value=st.venda;
       st.mult.forEach(function(v,i){document.getElementById("m"+i).value=v;});calc();};});
+    document.getElementById("venda").addEventListener("input",function(e){var v=parseFloat(String(e.target.value).replace(",","."));st.venda=isFinite(v)&&v>0?Math.min(v,100):0;
+      if(st.preset==="swing"&&st.venda!==10||st.preset&&st.preset!=="swing"&&st.venda>0){st.preset=null;marcar("data-preset","-");}calc();});
     FAIXAS.forEach(function(f,i){document.getElementById("m"+i).addEventListener("input",function(e){var v=parseFloat(e.target.value.replace(",","."));st.mult[i]=isFinite(v)&&v>=0?Math.min(v,10):0;
-      var p=null;for(var k in PRESETS)if(PRESETS[k].every(function(x,j){return x===st.mult[j];}))p=k;st.preset=p;marcar("data-preset",p||"-");calc();});});
+      var p=null;for(var k in PRESETS)if(PRESETS[k].every(function(x,j){return x===st.mult[j];})&&(VENDA_PRESET[k]||0)===st.venda){p=k;break;}st.preset=p;marcar("data-preset",p||"-");calc();});});
     document.getElementById("valor").addEventListener("input",function(e){var v=parseFloat(e.target.value);st.valor=isFinite(v)&&v>0?v:0;calc();});
     sel.addEventListener("change",function(){st.inicio=sel.value;calc();});
 
     function moeda(v,d){return (st.moeda==="BRL"?"R$ ":"US$ ")+br(v,d==null?(Math.abs(v)<100?2:0):d);}
     function compacto(v){var s=st.moeda==="BRL"?"R$ ":"US$ ";if(Math.abs(v)>=1e6)return s+br(v/1e6,2)+" mi";if(Math.abs(v)>=1e4)return s+br(v/1000,0)+" mil";return s+br(v,0);}
 
+    var opsFiltro="todas",opsTodas=false,OPS=[];
+    document.querySelectorAll("[data-ops]").forEach(function(bt){bt.onclick=function(){opsFiltro=bt.dataset.ops;marcar("data-ops",opsFiltro);opsTodas=false;pintarOps();};});
+    document.getElementById("ops-mais").onclick=function(){opsTodas=true;pintarOps();};
+    var COR_OP={Compra:"#a3a3a3","Compra na acumulação":"#3d74e0",Venda:"#e5534b",Recompra:"#4cbf7a",Pausa:"#5a5a5a"};
+    function pintarOps(){
+      var L=OPS.filter(function(o){return opsFiltro==="todas"||o.tipo!=="Compra"&&o.tipo!=="Pausa";}).slice().reverse();
+      var mostra=opsTodas?L:L.slice(0,24);
+      document.getElementById("ops-mais").hidden=opsTodas||L.length<=24;
+      document.getElementById("ops-mais").textContent="Mostrar todas ("+L.length+")";
+      document.getElementById("ops").innerHTML="<thead><tr><th>Data</th><th class='l'>Operação</th><th class='l'>Faixa (MVRV)</th><th>Preço do BTC</th><th>Valor</th><th>BTC</th><th>Saldo de BTC</th><th>Caixa</th><th>Carteira</th></tr></thead><tbody>"+
+        (mostra.map(function(o){return "<tr><td>"+dm(o.d)+"</td><td class='l'><span class='op-tag' style='--c:"+COR_OP[o.tipo]+"'>"+o.tipo+"</span></td><td class='l'>"+FAIXAS[o.fi].nome+" ("+br(o.mvrv,2)+")</td><td class='num'>"+moeda(o.preco,0)+"</td><td class='num "+(o.tipo==="Venda"?"neg":"")+"'>"+(o.valor?moeda(o.valor,0):"–")+"</td><td class='num'>"+(o.btc?(o.tipo==="Venda"?"−":"+")+br(o.btc,6):"–")+"</td><td class='num'>"+br(o.saldo,6)+"</td><td class='num'>"+moeda(o.caixa,0)+"</td><td class='num'>"+moeda(o.carteira,0)+"</td></tr>";}).join("")||"<tr><td colspan='9'>Nenhuma operação com esse filtro.</td></tr>")+"</tbody>";
+    }
+
     function calc(){
       var rows=sem.filter(function(r){return r.d>=st.inicio+"-01";});
       if(st.freq==="m"){var vist={};rows=rows.filter(function(r){var k=r.d.slice(0,7);if(vist[k])return false;vist[k]=1;return true;});}
-      var A={inv:0,btc:0},B={inv:0,btc:0},serie=[],ap=[],anos={};
-      rows.forEach(function(r){
+      var A={inv:0,btc:0},B={inv:0,btc:0,caixa:0,vendido:0,recomprado:0},serie=[],ap=[],anos={},pr=[],marcas=[],venda=st.venda/100;
+      var SW=[],ep=null;OPS=[];
+      rows.forEach(function(r,i){
         var taxa=st.moeda==="BRL"?fx(r.d):1, preco=r.preco*taxa, fi=faixaDe(r.mvrv), mult=st.mult[fi];
-        var a=st.valor, b=st.valor*mult;
+        var a=st.valor, b=st.valor*mult, nota=[];
         A.inv+=a;A.btc+=a/preco;B.inv+=b;B.btc+=b/preco;
-        serie.push({d:r.d,mvrv:r.mvrv,va:A.btc*preco,vb:B.btc*preco,ia:A.inv,ib:B.inv});
+        if(b>0){OPS.push({d:r.d,tipo:fi===0?"Compra na acumulação":"Compra",fi:fi,mvrv:r.mvrv,preco:preco,valor:b,btc:b/preco});marcas.push({i:i,k:"p",c:FAIXAS[fi].cor,r:Math.min(7,2.5+mult*1.3)});nota.push("compra "+moeda(b,0)+" ("+fmtX(mult)+")");}
+        else{OPS.push({d:r.d,tipo:"Pausa",fi:fi,mvrv:r.mvrv,preco:preco,valor:0,btc:0});nota.push("não compra (0×)");}
+        if(fi===3&&venda>0&&B.btc>0){var q=B.btc*venda,v=q*preco;B.btc-=q;B.caixa+=v;B.vendido+=v;
+          OPS.push({d:r.d,tipo:"Venda",fi:fi,mvrv:r.mvrv,preco:preco,valor:v,btc:q});marcas.push({i:i,k:"p",c:"#e5534b",f:"v",r:5});nota.push("vende "+br(st.venda,0)+"% ("+moeda(v,0)+")");
+          if(!ep||ep.fechado){ep={vIni:r.d,vFim:r.d,btcV:0,valV:0,btcR:0,valR:0,rIni:null,rFim:null,fechado:false,resto:0};SW.push(ep);}
+          ep.resto+=v;
+          ep.vFim=r.d;ep.btcV+=q;ep.valV+=v;}
+        else if(fi===0&&B.caixa>0.01){var c=B.caixa<=st.valor?B.caixa:B.caixa*RECOMPRA,qb=c/preco;B.caixa-=c;B.btc+=qb;B.recomprado+=c;
+          OPS.push({d:r.d,tipo:"Recompra",fi:fi,mvrv:r.mvrv,preco:preco,valor:c,btc:qb});marcas.push({i:i,k:"p",c:"#4cbf7a",f:"^",r:5});nota.push("recompra "+moeda(c,0)+" com o caixa");
+          if(ep)ep.fechado=true;
+          var falta=c;SW.forEach(function(e){if(falta<=0||e.resto<=0)return;var u2=Math.min(e.resto,falta);e.resto-=u2;falta-=u2;e.rIni=e.rIni||r.d;e.rFim=r.d;e.btcR+=u2/preco;e.valR+=u2;});}
+        var cart=B.btc*preco+B.caixa;
+        for(var k=OPS.length-1;k>=0&&OPS[k].d===r.d;k--){OPS[k].saldo=B.btc;OPS[k].caixa=B.caixa;OPS[k].carteira=cart;}
+        serie.push({d:r.d,mvrv:r.mvrv,va:A.btc*preco,vb:cart,ia:A.inv,ib:B.inv});
+        pr.push({d:r.d,p:preco,mvrv:r.mvrv,op:nota.join("; ")});
         ap.push({d:r.d,v:b,fi:fi,mvrv:r.mvrv,mult:mult});
-        var y=r.d.slice(0,4);anos[y]=anos[y]||{ia:0,ib:0,ba:0,bb:0};anos[y].ia+=a;anos[y].ib+=b;anos[y].ba+=a/preco;anos[y].bb+=b/preco;
+        var y=r.d.slice(0,4);anos[y]=anos[y]||{ia:0,ib:0,ba:0,bb:0,vd:0};anos[y].ia+=a;anos[y].ib+=b;anos[y].ba+=a/preco;anos[y].bb+=b/preco;
       });
+      OPS.forEach(function(o){if(o.tipo==="Venda"){var y=o.d.slice(0,4);anos[y].vd+=o.valor;}});
       var taxaHoje=st.moeda==="BRL"?fxUlt:1, pHoje=u.preco*taxaHoje;
-      function bloco(X){var val=X.btc*pHoje,pm=X.btc?X.inv/X.btc:null,ret=X.inv?(val/X.inv-1)*100:null;return {inv:X.inv,btc:X.btc,pm:pm,val:val,ret:ret};}
+      function bloco(X){var val=X.btc*pHoje+(X.caixa||0),pm=X.btc&&!X.vendido?X.inv/X.btc:null,ret=X.inv?(val/X.inv-1)*100:null;return {inv:X.inv,btc:X.btc,pm:pm,val:val,ret:ret,caixa:X.caixa||0,vendido:X.vendido||0,recomprado:X.recomprado||0};}
       var a=bloco(A),b=bloco(B);
       function dl(x){if(!x.inv)return '<dt>Total aportado</dt><dd>'+moeda(0,0)+'</dd><dt colspan="2" style="grid-column:1/-1">A regra não comprou nada no período.</dt>';
-        return '<dt>Total aportado</dt><dd>'+moeda(x.inv,0)+'</dd><dt>BTC acumulado</dt><dd>'+br(x.btc,4)+'</dd><dt>Preço médio pago</dt><dd>'+moeda(x.pm,0)+'</dd><dt>BTC por '+(st.moeda==="BRL"?"R$":"US$")+' 1.000</dt><dd>'+br(x.btc/x.inv*1000,5)+'</dd>'+
+        return '<dt>Total aportado</dt><dd>'+moeda(x.inv,0)+'</dd><dt>BTC acumulado</dt><dd>'+br(x.btc,4)+'</dd>'+(x.pm?'<dt>Preço médio pago</dt><dd>'+moeda(x.pm,0)+'</dd><dt>BTC por '+(st.moeda==="BRL"?"R$":"US$")+' 1.000</dt><dd>'+br(x.btc/x.inv*1000,5)+'</dd>':'')+
+        (x.vendido?'<dt>Vendido na euforia</dt><dd>'+moeda(x.vendido,0)+'</dd><dt>Recomprado na acumulação</dt><dd>'+moeda(x.recomprado,0)+'</dd><dt>Caixa hoje</dt><dd>'+moeda(x.caixa,0)+'</dd>':'')+
         '<div class="grande"><dt>Valor hoje</dt><dd>'+moeda(x.val,0)+'</dd></div><dt>Resultado</dt><dd class="'+(x.ret>=0?"pos":"neg")+'">'+(x.ret>=0?"+":"")+br(x.ret,0)+'%</dd>';}
       document.getElementById("r-dca").innerHTML=dl(a);document.getElementById("r-ric").innerHTML=dl(b);
       var v=document.getElementById("veredito");
-      if(b.inv&&a.inv){var dpm=(b.pm/a.pm-1)*100,dbtc=((b.btc/b.inv)/(a.btc/a.inv)-1)*100;
-        v.className="veredito"+(dpm>0.05?" pior":"");
-        v.innerHTML=Math.abs(dpm)<0.05?"Com esses multiplicadores, a regra do Richter é igual ao DCA simples.":
-          "Com a regra do Richter, o preço médio ficou <b>"+br(Math.abs(dpm),1)+"% "+(dpm<0?"menor":"maior")+"</b> e cada "+(st.moeda==="BRL"?"real":"dólar")+" aportado comprou <b>"+br(Math.abs(dbtc),1)+"% "+(dbtc>=0?"mais":"menos")+" BTC</b>. O total aportado foi "+moeda(b.inv,0)+", contra "+moeda(a.inv,0)+" no DCA simples.";}
+      if(b.inv&&a.inv){var dpm=b.pm&&a.pm?(b.pm/a.pm-1)*100:null,ra=a.val/a.inv,rb=b.val/b.inv,dres=(rb/ra-1)*100;
+        v.className="veredito"+(dres<0?" pior":"");
+        v.innerHTML=(dpm!=null&&Math.abs(dpm)<0.05&&!venda)?"Com esses multiplicadores, a regra do Richter é igual ao DCA simples.":
+          "Cada "+(st.moeda==="BRL"?"real":"dólar")+" aportado pela regra do Richter vale hoje <b>"+br(Math.abs(dres),1)+"% "+(dres>=0?"mais":"menos")+"</b> que no DCA simples"+(dpm!=null?", com preço médio <b>"+br(Math.abs(dpm),1)+"% "+(dpm<0?"menor":"maior")+"</b>":"")+". O total aportado foi "+moeda(b.inv,0)+", contra "+moeda(a.inv,0)+" no DCA simples."+(venda?" As vendas não contam imposto: na vida real, lucro acima da isenção paga IR.":"");}
       else{v.className="veredito pior";v.textContent="Com esses multiplicadores, a regra do Richter não comprou nada no período escolhido.";}
       /* Hoje */
       var fh=faixaDe(u.mvrv),mh=st.mult[fh];document.getElementById("hoje").style.setProperty("--zc",FAIXAS[fh].cor);
       document.getElementById("hoje-r").textContent="Pela sua regra, o aporte "+(st.freq==="m"?"deste mês":"desta semana")+" seria";
       document.getElementById("hoje-v").textContent=moeda(st.valor*mh,0)+" ("+fmtX(mh)+")";
-      document.getElementById("hoje-d").textContent="MVRV de "+br(u.mvrv,2)+" em "+dm(u.data)+": faixa "+FAIXAS[fh].nome.toLowerCase()+" ("+FAIXAS[fh].faixa+"). É a conta da regra que você escolheu, não uma recomendação.";
+      document.getElementById("hoje-d").textContent="MVRV de "+br(u.mvrv,2)+" em "+dm(u.data)+": faixa "+FAIXAS[fh].nome.toLowerCase()+" ("+FAIXAS[fh].faixa+")."+(venda&&fh===3?" A regra também venderia "+br(st.venda,0)+"% do BTC.":venda&&fh===0&&B.caixa>0.01?" A regra também recompraria com o caixa.":"")+" É a conta da regra que você escolheu, não uma recomendação.";
       /* Gráficos */
       var log=serie.length&&serie[serie.length-1].va/Math.max(1,serie[0].ia)>40;
       EBC.chart(document.getElementById("g-val"),serie,{log:log,zonas:[{ate:1,nome:"Acumulação",cor:"#3d74e0"},{ate:2,nome:"Intermediária baixa"},{ate:3,nome:"Intermediária alta"},{ate:99,nome:"Euforia",cor:"#e5534b"}],
         series:[{k:"vb",n:"Valor · Richter",c:"#fddd10",w:2.4,f:compacto},{k:"va",n:"Valor · DCA simples",c:"#ffffff",w:1.8,f:compacto},{k:"ib",n:"Aportado · Richter",c:"#fddd10",w:1.4,dash:"5 4",f:compacto},{k:"ia",n:"Aportado · DCA simples",c:"#a3a3a3",w:1.4,dash:"5 4",f:compacto}],
         extra:[{k:"mvrv",n:"MVRV",c:"#737373",f:function(v){return br(v,2);}}],fy:compacto});
       EBC.legenda("leg-val",[{n:"Valor · Richter",c:"#fddd10"},{n:"Valor · DCA simples",c:"#ffffff"},{n:"Aportado · Richter",c:"#fddd10",dash:1},{n:"Aportado · DCA simples",c:"#a3a3a3",dash:1}]);
+      EBC.chart(document.getElementById("g-ops"),pr,{log:true,zonas:[{ate:1,nome:"Acumulação",cor:"#3d74e0"},{ate:2,nome:"Intermediária baixa"},{ate:3,nome:"Intermediária alta"},{ate:99,nome:"Euforia",cor:"#e5534b"}],
+        series:[{k:"p",n:"Preço do BTC",c:"#ffffff",w:1.4,f:function(v){return moeda(v,0);}}],extra:[{k:"op",n:"Regra",c:"#fddd10",f:String},{k:"mvrv",n:"MVRV",c:"#737373",f:function(v){return br(v,2);}}],marcas:marcas,fy:compacto});
+      var leg=[{n:"Compra (bolinha maior = aporte maior; cor = faixa do MVRV)",c:"#3d74e0"}];if(venda)leg.push({n:"Venda na euforia",c:"#e5534b"},{n:"Recompra com o caixa",c:"#4cbf7a"});
+      EBC.legenda("leg-ops",leg);
+      var nC=OPS.filter(function(o){return /Compra/.test(o.tipo);}).length,nV=OPS.filter(function(o){return o.tipo==="Venda";}).length,nR=OPS.filter(function(o){return o.tipo==="Recompra";}).length,nF=OPS.filter(function(o){return o.tipo==="Compra na acumulação";}).length;
+      document.getElementById("g-ops-p").textContent="Preço do bitcoin em escala logarítmica com cada operação da regra do Richter: "+nC+" compras ("+nF+" na zona de acumulação)"+(venda?", "+nV+" vendas e "+nR+" recompras":"")+". Fundo azul: acumulação; vermelho: euforia.";
       EBC.chart(document.getElementById("g-ap"),ap,{bars:true,series:[{k:"v",n:"Aporte",c:"#fddd10",f:function(v){return moeda(v,0);}}],barCor:function(r){return FAIXAS[r.fi].cor;},
         extra:[{k:"mult",n:"Multiplicador",c:"#737373",f:fmtX},{k:"mvrv",n:"MVRV",c:"#737373",f:function(v){return br(v,2);}}],fy:compacto});
       var zeros=ap.filter(function(r){return r.v===0;}).length;
       document.getElementById("g-ap-p").textContent="Cor da barra = faixa do MVRV no dia da compra. "+ap.length+" compras no período"+(zeros?", "+zeros+" delas puladas (multiplicador 0).":".");
+      /* Swing trades */
+      var sc=document.getElementById("swing-card");
+      if(!venda){sc.hidden=false;document.getElementById("swing-p").innerHTML="A regra escolhida só compra. Para ver os swing trades, coloque um percentual em <b>Realizar lucro na euforia</b> ou escolha a regra pronta <b>Swing Richter</b>.";document.getElementById("swing").innerHTML="";}
+      else if(!SW.length){sc.hidden=false;document.getElementById("swing-p").textContent="No período escolhido o MVRV não chegou a 3, então a regra não vendeu nada. Comece a simulação antes de 2021 para ver uma euforia.";document.getElementById("swing").innerHTML="";}
+      else{sc.hidden=false;
+        document.getElementById("swing-p").textContent="Cada linha é um ciclo: a regra vende na euforia e recompra quando o MVRV volta abaixo de 1. Se a recompra sai mais barata que a venda, o ciclo termina com mais bitcoin do que antes.";
+        document.getElementById("swing").innerHTML="<thead><tr><th>Venda</th><th>BTC vendido</th><th>Preço médio de venda</th><th class='l'>Recompra</th><th>BTC recomprado</th><th>Preço médio de recompra</th><th>Resultado em BTC</th></tr></thead><tbody>"+
+          SW.map(function(e){var pv=e.valV/e.btcV,pr2=e.btcR?e.valR/e.btcR:null,res=e.btcR?(e.btcR/e.btcV-1)*100:null,falta=e.resto;
+            return "<tr><td>"+dm(e.vIni).slice(3)+(e.vFim!==e.vIni?" a "+dm(e.vFim).slice(3):"")+"</td><td class='num'>"+br(e.btcV,5)+"</td><td class='num'>"+moeda(pv,0)+"</td><td class='l'>"+(e.rIni?dm(e.rIni).slice(3)+(e.rFim!==e.rIni?" a "+dm(e.rFim).slice(3):""):"ainda não houve")+"</td><td class='num'>"+(e.btcR?br(e.btcR,5):"–")+"</td><td class='num'>"+(pr2?moeda(pr2,0):"–")+"</td><td class='num "+(res==null?"":res>=0?"pos":"neg")+"'>"+(res==null?"caixa de "+moeda(falta,0)+" esperando":(res>=0?"+":"")+br(res,0)+"% de BTC"+(falta>1?" (resta caixa)":""))+"</td></tr>";}).join("")+"</tbody>";}
+      pintarOps();
+      document.getElementById("ops-p").textContent="Cada compra, venda e recompra da regra do Richter, da mais recente para a mais antiga. Caixa = dinheiro das vendas que ainda não voltou para o bitcoin.";
       /* Ano a ano */
-      document.getElementById("anos").innerHTML="<thead><tr><th>Ano</th><th>Aportado · DCA</th><th>Aportado · Richter</th><th>BTC · DCA</th><th>BTC · Richter</th></tr></thead><tbody>"+
-        Object.keys(anos).sort().map(function(y){var x=anos[y];return "<tr><td>"+y+"</td><td class='num'>"+moeda(x.ia,0)+"</td><td class='num'>"+moeda(x.ib,0)+"</td><td class='num'>"+br(x.ba,4)+"</td><td class='num'>"+br(x.bb,4)+"</td></tr>";}).join("")+"</tbody>";
+      document.getElementById("anos").innerHTML="<thead><tr><th>Ano</th><th>Aportado · DCA</th><th>Aportado · Richter</th><th>BTC · DCA</th><th>BTC comprado · Richter</th>"+(venda?"<th>Vendido · Richter</th>":"")+"</tr></thead><tbody>"+
+        Object.keys(anos).sort().map(function(y){var x=anos[y];return "<tr><td>"+y+"</td><td class='num'>"+moeda(x.ia,0)+"</td><td class='num'>"+moeda(x.ib,0)+"</td><td class='num'>"+br(x.ba,4)+"</td><td class='num'>"+br(x.bb,4)+"</td>"+(venda?"<td class='num'>"+(x.vd?moeda(x.vd,0):"–")+"</td>":"")+"</tr>";}).join("")+"</tbody>";
     }
     marcar("data-moeda",st.moeda);
     document.getElementById("ini-nota").textContent="Dados até "+dm(u.data)+".";
