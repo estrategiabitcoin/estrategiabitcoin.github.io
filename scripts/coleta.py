@@ -284,6 +284,16 @@ if __name__ == "__main__":
     if a.macro: macro = json.load(open(a.macro))
     elif not a.csv: macro = macro_api()
     else: macro = {}
+    # Fonte fora do ar (o Banco Central às vezes responde 502): mantém a série da última atualização boa
+    if isinstance(macro, dict) and not a.csv:
+        try:
+            velho = json.load(open(a.saida)).get("macro") or {}
+        except Exception:
+            velho = {}
+        for k, v in velho.items():
+            if k not in macro and v:
+                macro[k] = v
+                AVISOS.append(f"{k}: mantida a série anterior (até {v[-1]['d']})")
     dados = calcular(cm, fng, {} if isinstance(macro, list) else macro)
     dados["macro_cards"] = macro if isinstance(macro, list) else cartoes_macro(macro)
     dados["avisos"] = AVISOS
