@@ -97,8 +97,21 @@ def main():
             linhas.append([d, F[d], round(pr, 2)])
         etf = {"gerado_em": agora, "data_ref": linhas[-1][0], "preco_atual": round(P[max(P)], 2),
                "preco_data": max(P), "cols": ["d", "fluxo_btc", "preco"], "fluxos": linhas,
-               "fontes": "BGeometrics (fluxo líquido diário dos ETFs de Bitcoin à vista dos EUA, em BTC) e Coin Metrics Community (preço, CC BY-NC 4.0).",
+               "fontes": "BGeometrics (fluxo líquido diário e BTC guardado nos ETFs de Bitcoin à vista dos EUA) e Coin Metrics Community (preço, CC BY-NC 4.0).",
                "avisos": []}
+        # BTC guardado somando todos os ETFs (dez/2026); se falhar, mantém a série anterior
+        try:
+            arr = coleta.get("https://bitcoin-data.com/v1/etf-btc-total")
+            arr = arr if isinstance(arr, list) else arr.get("data", [])
+            saldo = [[x["d"][:10], round(float(x["etfBtcTotal"]))] for x in arr if x.get("etfBtcTotal") not in (None, "")]
+            if len(saldo) < 100:
+                raise ValueError(f"série curta ({len(saldo)})")
+            etf["saldo"] = sorted(saldo)
+        except Exception as e:
+            old = anterior(p_etf) or {}
+            if old.get("saldo"):
+                etf["saldo"] = old["saldo"]
+            etf["avisos"].append(f"saldo total: {e}")
         json.dump(etf, open(p_etf, "w"), ensure_ascii=False, separators=(",", ":"))
         print(f"etf.json: {len(linhas)} pregões até {etf['data_ref']}")
     except Exception as e:

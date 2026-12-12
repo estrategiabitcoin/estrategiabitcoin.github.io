@@ -217,6 +217,8 @@ tbody tr:last-child td{border-bottom:0}
       <div class="g-card"><h3>Entrada líquida acumulada</h3><p>Soma de todas as entradas menos as saídas desde 11/01/2024, em BTC. Quando a linha cai, os fundos estão devolvendo moedas.</p><div class="fig fig-s" id="g-acum"></div></div>
     </div>
 
+    <div class="g-card" id="g-saldo-card" hidden><h3>Bitcoin guardado nos ETFs</h3><p id="g-saldo-p">Quantos bitcoins todos os ETFs à vista dos EUA guardam somados. O saldo por fundo (BlackRock, Fidelity, Grayscale…) entra quando houver uma fonte grátis e confiável.</p><div class="fig fig-s" id="g-saldo"></div></div>
+
     <div class="sub-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:36px 0 0">
       <div><h3 style="font-family:var(--display);font-weight:800;font-size:1.25rem">Pregão a pregão</h3><p style="color:var(--texto-suave);font-size:.9rem">Os 20 últimos dias com dado.</p></div>
     </div>
@@ -258,7 +260,7 @@ tbody tr:last-child td{border-bottom:0}
         <p><b>A conta.</b> Cada dia de entrada líquida é tratado como compra ao preço do dia; cada dia de saída líquida, como venda ao custo médio do momento (que não muda o custo médio). O resultado é o preço médio pago pelas moedas que entraram pelos ETFs desde 11/01/2024.</p>
         <p><b>Limites.</b> É uma estimativa da carteira como um todo, não de cada investidor. Ficam de fora as moedas que o GBTC, da Grayscale, já tinha antes de virar ETF.</p>
         <h3 style="margin-top:20px">Fontes</h3>
-        <ul class="fontes" id="fontes"><li>BGeometrics: fluxo líquido diário dos ETFs, em BTC.</li><li><a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener">Coin Metrics Community</a> (CC BY-NC 4.0): preço diário.</li></ul>
+        <ul class="fontes" id="fontes"><li>BGeometrics: fluxo líquido diário dos ETFs e BTC guardado no total, em BTC.</li><li><a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener">Coin Metrics Community</a> (CC BY-NC 4.0): preço diário.</li></ul>
         <p style="color:#737373;font-size:.88rem;margin-top:12px">Atualizado todo dia às 7h17 (Brasília). Conteúdo educacional; não é recomendação de investimento.</p>
       </div>
     </div>
@@ -451,6 +453,9 @@ var EBLive=(function(){
         rotulo:function(r){return st.g==="m"?MES[+r.d.slice(5,7)-1]+"/"+r.d.slice(0,4):st.g==="s"?"Semana de "+dm(r.d):dm(r.d);},
         fy:function(v){return st.u==="btc"?(Math.abs(v)>=1000?br(v/1000,0)+" mil":br(v,0)):(Math.abs(v)>=1e9?br(v/1e9,1)+" bi":br(v/1e6,0)+" mi");}});
       EBC.chart(document.getElementById("g-custo"),base,{series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.6,f:usdp},{k:"custo",n:"Custo médio estimado",c:"#fddd10",w:2.4,f:usdp}],fy:function(v){return br(v/1000,0)+" mil";}});
+      if(E.saldo&&E.saldo.length){var SD=E.saldo.filter(function(a){return a[0]>=ci;}).map(function(a){return {d:a[0],v:a[1]};});var sb=document.getElementById("g-saldo-card");sb.hidden=false;
+        var us=E.saldo[E.saldo.length-1];document.getElementById("g-saldo-p").textContent="Quantos bitcoins todos os ETFs à vista dos EUA guardam somados: "+br(us[1],0)+" BTC em "+dm(us[0])+", cerca de "+br(us[1]/21e6*100,1)+"% de todo o bitcoin que vai existir. O saldo por fundo (BlackRock, Fidelity, Grayscale…) entra quando houver uma fonte grátis e confiável.";
+        EBC.chart(document.getElementById("g-saldo"),SD,{series:[{k:"v",n:"BTC nos ETFs",c:"#fddd10",w:2.2,f:function(v){return br(v,0)+" BTC";}}],fy:function(v){return br(v/1000,0)+" mil";}});}
       EBC.chart(document.getElementById("g-acum"),base,{series:[{k:"acum",n:"Acumulado",c:"#5b8def",w:2.2,f:function(v){return br(v,0)+" BTC";}}],fy:function(v){return br(v/1000,0)+" mil";}});
     }
     EBC.legenda("leg-custo",[{n:"Preço",c:"#ffffff"},{n:"Custo médio estimado dos ETFs",c:"#fddd10"}]);
