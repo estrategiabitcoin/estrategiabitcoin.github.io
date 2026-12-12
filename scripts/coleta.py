@@ -75,6 +75,8 @@ def macro_api():
         "dolar": lambda: sgs(1, 12),
         "fed": lambda: fred("DFF", 400),
         "us10y": lambda: fred("DGS10", 260),
+        "m2": lambda: fred("M2SL", 200),          # M2 dos EUA, mensal, US$ bilhões
+        "balanco": lambda: fred("WALCL", 700),    # ativos totais do Fed, semanal, US$ milhões
     }.items():
         try:
             m[chave] = fn()
@@ -246,6 +248,20 @@ def cartoes_macro(m):
         ("us10y", "Treasury 10 anos", lambda v: f"{br(v)}%", "rendimento", "FRED (DGS10)",
          "Juro longo dos EUA: a referência de 'retorno sem risco' com que o Bitcoin compete."),
     ]
+    def var12(serie, passos):
+        if len(serie) <= passos: return None
+        return (serie[-1]["v"] / serie[-1 - passos]["v"] - 1) * 100
+    tri = lambda v: f"US$ {br(v, 1)} tri"
+    if m.get("m2"):
+        v = var12(m["m2"], 12)
+        cfg.append(("m2", "Dinheiro em circulação nos EUA (M2)", lambda x: tri(x / 1000),
+                    "em 12 meses: " + (f"{'+' if v >= 0 else ''}{br(v, 1)}%" if v is not None else "sem dado"), "FRED (M2SL)",
+                    "Quando a quantidade de dólares cresce, sobra mais dinheiro procurando ativos escassos como o Bitcoin."))
+    if m.get("balanco"):
+        v = var12(m["balanco"], 52)
+        cfg.append(("balanco", "Balanço do Fed", lambda x: tri(x / 1e6),
+                    "em 12 meses: " + (f"{'+' if v >= 0 else ''}{br(v, 1)}%" if v is not None else "sem dado"), "FRED (WALCL)",
+                    "O Fed imprimindo (balanço subindo) injeta liquidez; enxugando (caindo), retira. O Bitcoin costuma sentir os dois."))
     out = []
     for chave, nome, fmt, un, fonte, leitura in cfg:
         s = m.get(chave)

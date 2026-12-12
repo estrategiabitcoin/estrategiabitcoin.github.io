@@ -182,6 +182,10 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 .g-card>p{color:var(--texto-suave);font-size:.88rem;margin:6px 0 12px}
 .g-card .fig{background:var(--fundo)}
 .g-wide{grid-column:1 / -1}
+.zbr .mini{width:100%;border-collapse:collapse;font-size:.92rem}
+.zbr .mini td{padding:9px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.zbr .mini td.num{text-align:right;font-family:var(--display);font-weight:800;white-space:nowrap;padding-left:12px}
+.zbr .mini-n{color:var(--texto-suave);font-size:.82rem;margin-top:10px}
 
 /* Painel da semana */
 .familias{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -281,7 +285,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 <nav class="ferr" aria-label="Ferramentas"><div class="wrap"><a href="../indicadores/" aria-current="page">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/">Leis no Brasil</a></div></nav>
 <nav class="subnav" aria-label="Seções desta página">
   <div class="wrap">
-    <a href="#termometro">Termômetro</a><a href="#richter">Escala de Richter</a><a href="#painel">Painel da semana</a><a href="#graficos">Gráficos</a><a href="#macro">Macro</a><a href="#metodo">Como funciona</a>
+    <a href="#termometro">Termômetro</a><a href="#richter">Escala de Richter</a><a href="#painel">Painel da semana</a><a href="#graficos">Gráficos</a><a href="#ciclo">Ciclo de preço</a><a href="#macro">Macro</a><a href="#metodo">Como funciona</a>
   </div>
 </nav>
 
@@ -429,6 +433,30 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
   </div>
 </section>
 
+<!-- CICLO DE PREÇO E SINAIS (dez/2026) -->
+<section class="sec" id="ciclo" aria-labelledby="t-ciclo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="rotulo">Ciclo de preço e sinais</p><h2 class="disp" id="t-ciclo">Onde o preço está no ciclo</h2>
+      <p>Modelos que só olham o preço e dois sinais tirados da rede. Nenhum deles prevê o futuro: mostram como os ciclos passados se comportaram e onde o de hoje está nessa régua.</p></div>
+      <div class="per" role="group" aria-label="Período dos gráficos"><button type="button" data-per="1a">1 ano</button><button type="button" data-per="4a">4 anos</button><button type="button" data-per="tudo">Tudo</button></div>
+    </div>
+    <div class="g-grid">
+      <div class="g-card"><h3>Zona Richter em reais</h3><p>O custo médio de todas as moedas da rede (preço realizado) e os limites das zonas da Escala de Richter, convertidos pelo dólar de hoje.</p><div class="zbr" id="zbr"><p class="vazio">Carregando…</p></div></div>
+      <div class="g-card"><h3>A rede agora</h3><p>O próximo ajuste de dificuldade da mineração e o tamanho da rede Lightning, ao vivo.</p><div class="zbr" id="rede"><p class="vazio">Carregando…</p></div></div>
+      <div class="g-card"><h3>Pi Cycle Top</h3><p>Média de 111 dias contra o dobro da média de 350 dias. Quando a curta cruzou a longa para cima, o preço estava perto do topo do ciclo, em 2013, 2017 e 2021.</p><div class="fig fig-s" id="g-pi"></div><div class="p-leg" id="leg-pi"></div></div>
+      <div class="g-card"><h3>Lei de potência</h3><p>A tendência de longo prazo do preço, ajustada pelo EB sobre todo o histórico desde 2011. Em 90% das semanas, o preço ficou entre as duas faixas: perto da de baixo, barato para a história; perto da de cima, caro.</p><div class="fig fig-s" id="g-pl"></div><div class="p-leg" id="leg-pl"></div></div>
+      <div class="g-card"><h3>Queda desde a máxima histórica</h3><p>Quanto o preço está abaixo do maior fechamento até a data. Nos três últimos ciclos, o fundo ficou entre −75% e −83%.</p><div class="fig fig-s" id="g-dd"></div></div>
+      <div class="g-card"><h3>Volatilidade</h3><p>Quanto o preço oscila, em % ao ano: em 30 dias (o momento) e em 1 ano (a tendência). A volatilidade do Bitcoin cai a cada ciclo.</p><div class="fig fig-s" id="g-vol"></div><div class="p-leg" id="leg-vol"></div></div>
+      <div class="g-card g-wide"><h3>Os ciclos lado a lado, desde cada halving</h3><p>Quanto o preço multiplicou desde o dia de cada halving, em escala logarítmica. A linha amarela é o ciclo atual.</p><div class="fig" id="g-ciclos"></div><div class="p-leg" id="leg-ciclos"></div></div>
+      <div class="g-card"><h3>Oscilador de tendência do MVRV</h3><p>O MVRV dividido pela própria média de um ano, menos 1. Verde: o lucro do mercado está acima do normal do último ano, tendência de alta. Vermelho: abaixo, tendência de baixa.</p><div class="fig fig-s" id="g-osc"></div></div>
+      <div class="g-card"><h3>Momentum da adoção</h3><p>Endereços ativos em média de 30 dias contra a média de 1 ano. Curta acima da longa: a rede está ganhando uso. Abaixo: perdendo.</p><div class="fig fig-s" id="g-adoc"></div><div class="p-leg" id="leg-adoc"></div></div>
+      <div class="g-card g-wide"><h3>Leitura congelada da Escala de Richter</h3><p id="cong-p">A zona de cada dia é gravada no próprio dia e nunca mais muda, mesmo que a fonte revise o dado depois. É o registro público do que a Escala dizia em cada data.</p><div class="p-tabela"><table id="tab-cong"></table></div></div>
+    </div>
+    <p class="p-fonte" id="ciclo-fonte" style="color:var(--texto-fraco);font-size:.82rem;margin-top:12px"></p>
+  </div>
+</section>
+
 <!-- MACRO -->
 <section class="sec" id="macro" aria-labelledby="t-macro">
   <div class="wrap">
@@ -437,6 +465,10 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
       <p>Não entram em nenhuma das leituras. Ficam aqui porque o preço do Bitcoin em reais e o apetite por risco dependem deles.</p></div>
     </div>
     <div class="macro" id="macro-cards"></div>
+    <div class="g-grid" id="macro-g" style="margin-top:16px" hidden>
+      <div class="g-card"><h3>Dinheiro em circulação nos EUA (M2)</h3><p>Quanto a quantidade de dólares cresceu ou encolheu em 12 meses. As grandes altas do Bitcoin vieram com o M2 crescendo; em 2022, o M2 encolheu pela primeira vez em décadas.</p><div class="fig fig-s" id="g-m2"></div></div>
+      <div class="g-card"><h3>Balanço do Fed</h3><p>Tudo o que o banco central americano tem de ativos, em trilhões de dólares. Subindo, o Fed injeta dinheiro no sistema; caindo, retira.</p><div class="fig fig-s" id="g-bal"></div></div>
+    </div>
   </div>
 </section>
 
@@ -510,10 +542,12 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 <script>
 /* Carregamento e período compartilhado */
 var EB = (function(){
+  var memo={};
   function carregar(id,url){
     var t=document.getElementById(id), b=t?t.textContent.trim():"";
     if (b && b.charAt(0)==="{") return Promise.resolve(JSON.parse(b));
-    return fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
+    if (!memo[url]) memo[url]=fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
+    return memo[url];
   }
   var per="4a", ouvintes=[];
   function setPer(p){
@@ -882,6 +916,99 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
       chart(document.getElementById("g-rcv"),rows,{bars:true,series:[{k:"rc_var_sem",n:"Variação semanal",c:"#4cbf7a",f:function(v){return (v>0?"+":"")+br(v,2)+"%";}}],fy:function(v){return br(v,1)+"%";}});
       chart(document.getElementById("g-mm"),rows,{log:p!=="1a",series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.8},{k:"mm200s",n:"Média de 200 semanas",c:"#fddd10",w:2.4}],fy:function(v){return v>=1000?br(v/1000,0)+" mil":br(v,0);}});
     });
+    /* ===== Ciclo de preço e sinais (dez/2026) ===== */
+    (function(){
+      var VERDE="#4cbf7a",VERM="#e5534b",AM="#fddd10";
+      function pct(v,d){return (v>0?"+":v<0?"−":"")+br(Math.abs(v),d==null?1:d)+"%";}
+      function mil(v){return v>=1000?br(v/1000,0)+" mil":br(v,v<1?2:0);}
+      /* Lei de potência: log10(preço) = a + b·log10(dias desde 03/01/2009), mínimos quadrados nas semanas desde 2011 */
+      var G=Date.UTC(2009,0,3);function dias(d){return (Date.parse(d+"T00:00:00Z")-G)/864e5;}
+      var base=sem.filter(function(r){return r.d>="2011-01-01"&&r.preco>0;});
+      var X=base.map(function(r){return Math.log10(dias(r.d));}),Y=base.map(function(r){return Math.log10(r.preco);});
+      var mx=X.reduce(function(a,b){return a+b;},0)/X.length,my=Y.reduce(function(a,b){return a+b;},0)/Y.length,sxy=0,sxx=0;
+      X.forEach(function(x,i){sxy+=(x-mx)*(Y[i]-my);sxx+=(x-mx)*(x-mx);});
+      var PB=sxy/sxx,PA=my-PB*mx,res=X.map(function(x,i){return Y[i]-(PA+PB*x);}).sort(function(a,b){return a-b;});
+      var q=function(p){return res[Math.floor((res.length-1)*p)];},R05=q(.05),R95=q(.95);
+      function plaw(r){var t=PA+PB*Math.log10(dias(r.d));r.pl=Math.pow(10,t);r.pl05=Math.pow(10,t+R05);r.pl95=Math.pow(10,t+R95);r.dd=r.ath?(r.preco/r.ath-1)*100:null;r.adoc=r.adr30&&r.adr365?(r.adr30/r.adr365-1)*100:null;}
+      sem.forEach(plaw);dia.forEach(plaw);
+      legenda("leg-pi",[{n:"Preço",c:"#ffffff"},{n:"Média de 111 dias",c:AM},{n:"2 × média de 350 dias",c:VERM}]);
+      legenda("leg-pl",[{n:"Preço",c:"#ffffff"},{n:"Tendência",c:AM},{n:"Faixas de 5% e 95%",c:"#6f9cf0"}]);
+      legenda("leg-vol",[{n:"30 dias",c:"#ffffff"},{n:"1 ano",c:AM}]);
+      legenda("leg-adoc",[{n:"Média de 30 dias",c:AM},{n:"Média de 1 ano",c:"#a3a3a3"}]);
+      EB.onPer(function(p){
+        var rows=periodo(p);
+        chart(document.getElementById("g-pi"),rows,{log:true,series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.4},{k:"pi111",n:"Média de 111 dias",c:AM,w:2},{k:"pi350x2",n:"2 × média de 350 dias",c:VERM,w:2}],fy:mil});
+        chart(document.getElementById("g-pl"),rows,{log:true,series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.4},{k:"pl",n:"Tendência",c:AM,w:2},{k:"pl05",n:"Faixa de baixo",c:"#6f9cf0",w:1.4,dash:"5 4"},{k:"pl95",n:"Faixa de cima",c:"#6f9cf0",w:1.4,dash:"5 4"}],fy:mil});
+        chart(document.getElementById("g-dd"),rows,{log:false,series:[{k:"dd",n:"Abaixo da máxima",c:VERM,w:1.8,f:function(v){return pct(v,0);}}],extra:[{k:"ath",n:"Máxima até a data",c:"#a3a3a3"}],hl:[{v:-80,t:"−80%",c:"#6f9cf0"}],fy:function(v){return br(v,0)+"%";}});
+        chart(document.getElementById("g-vol"),rows.filter(function(r){return r.vol30!=null;}),{log:false,series:[{k:"vol30",n:"30 dias",c:"#ffffff",w:1.4,f:function(v){return br(v,0)+"% ao ano";}},{k:"vol365",n:"1 ano",c:AM,w:2.2,f:function(v){return br(v,0)+"% ao ano";}}],fy:function(v){return br(v,0)+"%";}});
+        chart(document.getElementById("g-osc"),rows.filter(function(r){return r.mvrv_osc!=null;}),{bars:true,series:[{k:"mvrv_osc",n:"Oscilador",c:VERDE,f:function(v){return pct(v*100,0);}}],fy:function(v){return br(v*100,0)+"%";}});
+        chart(document.getElementById("g-adoc"),rows.filter(function(r){return r.adr30!=null&&r.d>="2011-01-01";}),{log:false,series:[{k:"adr30",n:"Média de 30 dias",c:AM,w:2,f:function(v){return br(v/1000,0)+" mil";}},{k:"adr365",n:"Média de 1 ano",c:"#a3a3a3",w:2,f:function(v){return br(v/1000,0)+" mil";}}],extra:[{k:"adoc",n:"Diferença",c:"#ffffff",f:function(v){return pct(v,1);}}],fy:function(v){return v>=1e6?br(v/1e6,1)+" mi":br(v/1000,0)+" mil";}});
+      });
+
+      /* Ciclos desde o halving (gráfico próprio: eixo em dias desde o halving) */
+      var HALV=[["2012-11-28","2012","#5b8def"],["2016-07-09","2016","#4cbf7a"],["2020-05-11","2020","#e5534b"],["2024-04-20","2024 (atual)",AM]];
+      var todos=sem.concat(dia.filter(function(r){return r.d>sem[sem.length-1].d;}));
+      var ciclos=HALV.map(function(h,i){var fim=HALV[i+1]?HALV[i+1][0]:"9999";var rs=todos.filter(function(r){return r.d>=h[0]&&r.d<fim&&r.preco;});if(!rs.length)return null;var p0=rs[0].preco;
+        return {n:h[1],c:h[2],w:i===HALV.length-1?2.8:1.6,pts:rs.map(function(r){return [(Date.parse(r.d)-Date.parse(h[0]))/864e5,r.preco/p0,r.d];})};}).filter(Boolean);
+      legenda("leg-ciclos",ciclos.map(function(c){return {n:"Halving de "+c.n,c:c.c};}));
+      function desenharCiclos(){
+        var box=document.getElementById("g-ciclos");box.innerHTML="";var W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+        var svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);box.appendChild(svg);
+        var tip=document.createElement("div");tip.className="p-tip";box.appendChild(tip);
+        function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+        var narrow=W<520,L=narrow?44:58,R=W-(narrow?10:16),T=14,B=H-26,XM=1460;
+        var ys=[];ciclos.forEach(function(c){c.pts.forEach(function(p){if(p[0]<=XM)ys.push(p[1]);});});
+        var lo=Math.log10(Math.min.apply(null,ys)*0.9),hi=Math.log10(Math.max.apply(null,ys)*1.1);
+        var x=function(d){return L+d/XM*(R-L);},y=function(v){return B-(Math.log10(v)-lo)/(hi-lo)*(B-T);};
+        [0.5,1,2,5,10,20,50,100].forEach(function(v){var t=Math.log10(v);if(t<lo||t>hi)return;el("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:v===1?"#555":"#2b2b2b"});var tx=el("text",{x:L-6,y:y(v)+4,fill:"#737373","font-size":11,"text-anchor":"end","font-family":"Inter"});tx.textContent=br(v,v<1?1:0)+"×";});
+        for(var a=0;a<=4;a++){var tx=el("text",{x:x(a*365),y:H-8,fill:"#737373","font-size":11,"text-anchor":"middle","font-family":"Inter"});tx.textContent=a===0?"halving":"ano "+a;}
+        ciclos.forEach(function(c){var d="";c.pts.forEach(function(p,i){if(p[0]>XM)return;d+=(i?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1);});el("path",{d:d,fill:"none",stroke:c.c,"stroke-width":c.w,"stroke-linejoin":"round"});});
+        var cur=el("line",{x1:0,x2:0,y1:T,y2:B,stroke:"#888",opacity:0});
+        box.onpointermove=box.onpointerdown=function(ev){var bb=box.getBoundingClientRect(),px=ev.clientX-bb.left;if(px<L||px>R){tip.style.display="none";cur.setAttribute("opacity",0);return;}
+          var dd=(px-L)/(R-L)*XM,h="<b>Dia "+br(dd,0)+" depois do halving</b>";
+          ciclos.forEach(function(c){var best=null;c.pts.forEach(function(p){if(!best||Math.abs(p[0]-dd)<Math.abs(best[0]-dd))best=p;});if(best&&Math.abs(best[0]-dd)<10)h+="<br><i style='background:"+c.c+"'></i>"+c.n+": "+br(best[1],2)+"× ("+dm(best[2])+")";});
+          cur.setAttribute("x1",px);cur.setAttribute("x2",px);cur.setAttribute("opacity",.7);tip.innerHTML=h;tip.style.display="block";var tw=tip.offsetWidth,tx=px+12;if(tx+tw>W-4)tx=px-tw-12;tip.style.left=Math.max(4,tx)+"px";tip.style.top=(T+6)+"px";};
+        box.onpointerleave=function(){tip.style.display="none";cur.setAttribute("opacity",0);};
+      }
+      desenharCiclos();var bc=document.getElementById("g-ciclos");if(window.ResizeObserver)new ResizeObserver(desenharCiclos).observe(bc);
+
+      /* Zona Richter em reais: preço realizado e os cortes das zonas × dólar (ao vivo; se não houver, o último dólar mensal) */
+      function zonaReais(dol,fonteDol){
+        if(!dol)return;var R=u.realizado,c3=zs[zs.length-2].ate;
+        var lin=[["Preço do bitcoin em reais (fechamento)",u.preco*dol],["Custo médio da rede · abaixo dele, zona de acumulação",R*dol],["Começo da zona de euforia (MVRV "+br(c3,0)+")",R*c3*dol]];
+        document.getElementById("zbr").innerHTML="<table class='mini'>"+lin.map(function(l){return "<tr><td>"+l[0]+"</td><td class='num'>R$ "+br(l[1],0)+"</td></tr>";}).join("")+"</table><p class='mini-n'>Preço realizado de "+dm(S.data_ref)+" (US$ "+br(R,0)+") × dólar "+fonteDol+" (R$ "+br(dol,4)+"). Zona de hoje: <b>"+zona.nome+"</b>.</p>";
+      }
+      fetch("../ferramentas/dolar.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(dj){var m=dj.mensal[dj.mensal.length-1];if(!EB._dolarVivo)zonaReais(m[1],"médio de "+m[0].slice(5)+"/"+m[0].slice(0,4));}).catch(function(){});
+      if(window.EBLive)EBLive.ouvir(function(st){if(st.dolar&&EB._dolarVivo!==st.dolar){EB._dolarVivo=st.dolar;zonaReais(st.dolar,"de agora");}});
+
+      /* A rede agora: ajuste de dificuldade e Lightning (mempool.space; quando o nó do EB existir, troca o endereço) */
+      var MP=(window.EBLive&&EBLive.fontes&&EBLive.fontes.mempool)||"https://mempool.space";
+      Promise.allSettled([fetch(MP+"/api/v1/difficulty-adjustment").then(function(r){return r.json();}),fetch(MP+"/api/v1/lightning/statistics/latest").then(function(r){return r.json();})]).then(function(rs){
+        var h="<table class='mini'>";
+        if(rs[0].status==="fulfilled"){var a=rs[0].value,dt=new Date(a.estimatedRetargetDate);
+          h+="<tr><td>Próximo ajuste de dificuldade</td><td class='num'>"+pct(a.difficultyChange,2)+"</td></tr><tr><td>Quando</td><td class='num'>em "+br(a.remainingBlocks,0)+" blocos, por volta de "+dt.toLocaleDateString("pt-BR")+"</td></tr><tr><td>Período atual</td><td class='num'>"+br(a.progressPercent,0)+"% concluído</td></tr>";}
+        if(rs[1].status==="fulfilled"){var l=rs[1].value.latest||rs[1].value;
+          h+="<tr><td>Capacidade da Lightning</td><td class='num'>"+br(l.total_capacity/1e8,0)+" BTC</td></tr><tr><td>Canais · nós</td><td class='num'>"+br(l.channel_count,0)+" · "+br(l.node_count,0)+"</td></tr>";}
+        document.getElementById("rede").innerHTML=h+"</table><p class='mini-n'>Fonte: mempool.space, ao vivo. Dificuldade positiva quer dizer que entrou mais poder de mineração na rede.</p>";
+      });
+
+      /* Leitura congelada */
+      fetch("../painel/zonas_dia.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(Z){
+        var c=Z.cols,L=Z.linhas.map(function(a){var o={};c.forEach(function(k,i){o[k]=a[i];});return o;}).reverse(),nome={};zs.forEach(function(z){nome[z.id]=z.nome;});
+        document.getElementById("cong-p").textContent="A zona de cada dia é gravada no próprio dia e nunca mais muda, mesmo que a fonte revise o dado depois. É o registro público do que a Escala dizia em cada data. Gravando desde "+dm(Z.desde)+".";
+        document.getElementById("tab-cong").innerHTML="<thead><tr><th>Dia</th><th>Zona</th><th>MVRV</th><th>Preço</th><th>Preço realizado</th></tr></thead><tbody>"+L.slice(0,14).map(function(r){return "<tr><td>"+dm(r.d)+"</td><td><span style='color:"+ZC[r.zona]+"'>●</span> "+(nome[r.zona]||r.zona)+"</td><td class='num'>"+br(r.mvrv,3)+"</td><td class='num'>"+usd(r.preco)+"</td><td class='num'>"+usd(r.realizado)+"</td></tr>";}).join("")+"</tbody>";
+      }).catch(function(){document.getElementById("tab-cong").innerHTML="<tbody><tr><td class='vazio'>A gravação começa na próxima atualização diária.</td></tr></tbody>";});
+      document.getElementById("ciclo-fonte").textContent="Fontes: Coin Metrics Community (CC BY-NC 4.0) para preço, MVRV e endereços ativos; mempool.space para a rede; Banco Central e AwesomeAPI para o dólar. Lei de potência: ajuste do EB, log do preço contra log dos dias desde 03/01/2009 (b = "+br(PB,2)+"). Conteúdo educacional; não é recomendação de investimento.";
+      /* Macro dos EUA: M2 e balanço do Fed (FRED, gravados pelo Termômetro) */
+      EB.carregar("d-termometro","../termometro/dados.json").then(function(T){
+        var M=(T.macro||{}),m2=M.m2||[],bal=M.balanco||[];if(!m2.length&&!bal.length)return;
+        document.getElementById("macro-g").hidden=false;
+        var r2=m2.map(function(x,i){return {d:x.d,v:x.v/1000,yoy:i>=12?(x.v/m2[i-12].v-1)*100:null};}).filter(function(r){return r.yoy!=null;});
+        var rb=bal.map(function(x,i){return {d:x.d,v:x.v/1e6,yoy:i>=52?(x.v/bal[i-52].v-1)*100:null};});
+        if(r2.length)chart(document.getElementById("g-m2"),r2,{bars:true,series:[{k:"yoy",n:"M2 em 12 meses",c:VERDE,f:function(v){return pct(v,1);}}],extra:[{k:"v",n:"Estoque",c:"#a3a3a3",f:function(v){return "US$ "+br(v,1)+" tri";}}],fy:function(v){return br(v,0)+"%";}});
+        if(rb.length)chart(document.getElementById("g-bal"),rb,{log:false,series:[{k:"v",n:"Balanço do Fed",c:AM,w:2,f:function(v){return "US$ "+br(v,2)+" tri";}}],extra:[{k:"yoy",n:"Em 12 meses",c:"#a3a3a3",f:function(v){return pct(v,1);}}],fy:function(v){return br(v,1)+" tri";}});
+      }).catch(function(e){console.error(e);});
+    })();
   }).catch(function(e){console.error(e);document.getElementById("c-rich-z").textContent="Dados indisponíveis";});
 })();
 </script>
