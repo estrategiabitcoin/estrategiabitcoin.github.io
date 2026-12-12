@@ -35,6 +35,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
         run: python scripts/brasil.py --cvm ferramentas/brasil.json --leis brasil/projetos.json
+      - name: Painel Brasil (Prêmio Brasil, comparador e juros)
+        if: github.event.schedule != '47 */3 * * *'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/painel_brasil.py --saida ferramentas/painel_brasil.json
       - name: Livros e textos do Substack
         run: python scripts/montar_site.py
       - name: Publicar

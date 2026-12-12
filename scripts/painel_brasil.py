@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""
+Painel Brasil · Estratégia Bitcoin
+Grava ferramentas/painel_brasil.json, que a página /brasil/ lê.
+
+  premio   Prêmio Brasil diário: preço de fechamento do BTC no Mercado Bitcoin (R$)
+           dividido pelo preço global (Coinbase, US$) × dólar PTAX de venda do dia, menos 1, em %.
+  mensal   para o comparador "Bitcoin × investimentos": fechamento do BTC em US$ e em R$ no
+           fim de cada mês e o rendimento mensal de CDI, Selic, poupança e IPCA.
+  hoje     Selic meta, IPCA de 12 meses, juro real e a última PTAX.
+
+Uso:
+  python scripts/painel_brasil.py --saida ferramentas/painel_brasil.json
+  python scripts/painel_brasil.py --saida x.json --teste pasta_com_fixtures   (sem internet)
+
+Fontes (gratuitas, sem chave):
+  Coinbase Exchange   /products/BTC-USD/candles  fechamento diário em US$ (00:00 UTC)
+  Mercado Bitcoin     /api/v4/candles BTC-BRL    fechamento diário em R$ (00:00 UTC)
+  Banco Central, SGS  1 (PTAX venda, diária), 3696 (dólar venda, fim de mês), 4391 (CDI no mês),
+                      4390 (Selic no mês), 7828 (poupança no mês), 433 (IPCA no mês), 432 (Selic meta)
+Se uma parte falhar, o script mantém aquela parte do arquivo anterior e registra um aviso.
+"""
+import argparse, json, sys, time
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import coleta
+
+INICIO_MENSAL = "2015-08"      # primeiro mês inteiro com preço diário da Coinbase
+INICIO_PREMIO = "2020-01-01"
+AVISOS = []
+TESTE = None                   # pasta de fixtures (modo teste)
+
+
+def fixture(nome):
+    return json.load(open(Path(TESTE) / nome))
+
+
+def iso(ts):
+    return datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime("%Y-%m-%d")
+
+
+def fechados(d):
+    """Só dias já encerrados: a vela de hoje (UTC) ainda está aberta."""
+    hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    return {k: v for k, v in d.items() if k < hoje}
+
+
+# ---------------------------------------------------------------- preços
+def coinbase_diario(desde="2015-07-20"):
+    """{data: fechamento em US$}. A API devolve no máximo 300 velas por pedido."""
+    if TESTE:
+        arr = fixture("coinbase.json")
+        return fechados({iso(c[0]): float(c[4]) for c in arr})
+    out = {}
+    ini = datetime.strptime(desde, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    hoje = datetime.now(timezone.utc)
+    while ini < hoje:
+        fim = min(ini + timedelta(days=299), hoje)
+        url = ("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400"
+               f"&start={ini:%Y-%m-%dT00:00:00Z}&end={fim:%Y-%m-%dT00:00:00Z}")
+        for c in coleta.get(url):          # [tempo, mínima, máxima, abertura, fechamento, volume]
+            out[iso(c[0])] = float(c[4])
+        ini = fim + timedelta(days=1)
+        time.sleep(0.4)                    # a API pública limita pedidos por segundo
+    out = fechados(out)
+    if len(out) < 1000:
+        raise ValueError(f"poucos dias da Coinbase ({len(out)})")
+    return out
+
+
+def mercado_bitcoin_diario():
+    """{data: fechamento em R$}."""
+    if TESTE:
+        j = fixture("mercadobitcoin.json")
+    else:
+        agora = int(datetime.now(timezone.utc).timestamp())
+        j = coleta.get("https://api.mercadobitcoin.net/api/v4/candles?symbol=BTC-BRL"
+                       f"&resolution=1d&countback=5000&to={agora}")
+    out = fechados({iso(t): float(c) for t, c in zip(j["t"], j["c"])})
+    if len(out) < (50 if TESTE else 500):
+        raise ValueError(f"poucos dias do Mercado Bitcoin ({len(out)})")
+    return out
+
+
+# ---------------------------------------------------------------- Banco Central
+def sgs(serie, inicio=None, fim=None):
+    """[(data ISO, valor)] de uma série do SGS. Séries diárias aceitam no máximo 10 anos por pedido,
+    então o período vai em blocos de 5 anos."""
+    if TESTE:
+        arr = fixture(f"sgs_{serie}.json")
+    else:
+        if inicio is None:
+            arr = coleta.get(f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{serie}/dados/ultimos/1?formato=json")
+        else:
+            arr, a = [], datetime.strptime(inicio, "%Y-%m-%d").date()
+            f = fim or date.today()
+            while a <= f:
+                b = min(date(a.year + 5, a.month, 1) - timedelta(days=1), f)
+                arr += coleta.get(f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{serie}/dados?formato=json"
+                                  f"&dataInicial={a:%d/%m/%Y}&dataFinal={b:%d/%m/%Y}")
+                a = b + timedelta(days=1)
+    out = []
+    for x in arr:
+        try:
+            out.append((datetime.strptime(x["data"], "%d/%m/%Y").strftime("%Y-%m-%d"), float(x["valor"])))
+        except (KeyError, ValueError):
+            continue
+    out.sort()
+    return out
+
+
+def mensal_sgs(serie, inicio):
+    """{AAAA-MM: valor} de uma série mensal."""
+    return {d[:7]: v for d, v in sgs(serie, inicio + "-01")}
+
+
+# ---------------------------------------------------------------- partes do arquivo
+def parte_premio(cb, mb, ptax):
+    """Prêmio diário em %. Fim de semana e feriado usam a última PTAX publicada."""
+    pt = dict(ptax)
+    datas_pt = sorted(pt)
+    linhas, j, ult = [], 0, None
+    for d in sorted(mb):
+        if d < INICIO_PREMIO or d not in cb:
+            continue
+        while j < len(datas_pt) and datas_pt[j] <= d:
+            ult = pt[datas_pt[j]]; j += 1
+        if ult is None:
+            continue
+        glob = cb[d] * ult
+        linhas.append([d, round(mb[d]), round(cb[d], 2), round(ult, 4), round((mb[d] / glob - 1) * 100, 3)])
+    if len(linhas) < (20 if TESTE else 300):
+        raise ValueError(f"série do prêmio curta ({len(linhas)})")
+    return {"cols": ["d", "mb_brl", "global_usd", "ptax", "premio_pct"], "linhas": linhas,
+            "nota": "Fechamento diário às 21h de Brasília (00:00 UTC). A PTAX é do mesmo dia, das 13h, e o dólar anda entre os dois horários: por isso o gráfico mostra também a mediana de 30 dias."}
+
+
+def parte_mensal(cb, ptax):
+    ini = INICIO_MENSAL
+    cdi, selic, poup, ipca, usd = (mensal_sgs(s, ini) for s in (4391, 4390, 7828, 433, 3696))
+    fech = {}
+    for d in sorted(cb):                       # último fechamento de cada mês
+        fech[d[:7]] = (d, cb[d])
+    pt_ult = ptax[-1] if ptax else None
+    linhas = []
+    for m in sorted(fech):
+        if m < ini:
+            continue
+        d, p = fech[m]
+        dol = usd.get(m)
+        if dol is None and pt_ult and pt_ult[0][:7] >= m:
+            dol = pt_ult[1]                    # mês corrente: a série de fim de mês ainda não saiu
+        linhas.append([m, round(p, 2), dol and round(dol, 4), dol and round(p * dol),
+                       cdi.get(m), selic.get(m), poup.get(m), ipca.get(m)])
+    if len(linhas) < (3 if TESTE else 100):
+        raise ValueError(f"série mensal curta ({len(linhas)})")
+    ult = fech[max(fech)][0]
+    return {"cols": ["m", "btc_usd", "dolar", "btc_brl", "cdi", "selic", "poupanca", "ipca"],
+            "linhas": linhas, "ultimo_preco": ult,
+            "nota": "BTC: último fechamento diário do mês na Coinbase × dólar de venda do fim do mês (no mês corrente, a última PTAX). CDI, Selic e poupança: rendimento no mês; no mês corrente, parcial. IPCA: variação no mês, publicada pelo IBGE no mês seguinte."}
+
+
+def parte_hoje(ptax):
+    meta = sgs(432)
+    ip = sgs(433, (date.today().replace(day=1) - timedelta(days=430)).strftime("%Y-%m-01"))
+    ip12 = ip[-12:]
+    acum = 1.0
+    for _, v in ip12:
+        acum *= 1 + v / 100
+    ipca12 = (acum - 1) * 100
+    s = meta[-1][1]
+    real = ((1 + s / 100) / acum - 1) * 100
+    return {"selic_meta": s, "ipca_12m": round(ipca12, 2), "ipca_ate": ip12[-1][0][:7],
+            "juro_real": round(real, 2), "ptax": ptax[-1][1] if ptax else None,
+            "ptax_data": ptax[-1][0] if ptax else None}
+
+
+def anterior(p):
+    try:
+        return json.load(open(p))
+    except Exception:
+        return {}
+
+
+def main():
+    global TESTE
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--saida", default="ferramentas/painel_brasil.json")
+    ap.add_argument("--teste")
+    a = ap.parse_args()
+    TESTE = a.teste
+    saida = Path(a.saida); saida.parent.mkdir(parents=True, exist_ok=True)
+    velho = anterior(saida)
+    agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M+00:00")
+    out = {"gerado_em": agora}
+
+    def tentar(nome, f):
+        try:
+            return f()
+        except Exception as e:
+            AVISOS.append(f"{nome}: {e}; mantida a versão anterior")
+            return velho.get(nome)
+
+    cb = tentar("_coinbase", coinbase_diario) or {}
+    mb = tentar("_mb", mercado_bitcoin_diario) or {}
+    ptax = tentar("_ptax", lambda: sgs(1, "2019-12-01")) or []
+    out["hoje"] = tentar("hoje", lambda: parte_hoje(ptax))
+    out["premio"] = tentar("premio", lambda: parte_premio(cb, mb, ptax))
+    out["mensal"] = tentar("mensal", lambda: parte_mensal(cb, ptax))
+    out["fontes"] = ("Coinbase Exchange (BTC-USD diário), Mercado Bitcoin (BTC-BRL diário) e Banco Central do "
+                     "Brasil, SGS: PTAX (1), dólar fim de mês (3696), CDI (4391), Selic (4390), poupança (7828), "
+                     "IPCA (433) e Selic meta (432).")
+    out["avisos"] = [f"{agora[:10]}: {x}" for x in AVISOS]
+    json.dump(out, open(saida, "w"), ensure_ascii=False, separators=(",", ":"))
+    p, m = out.get("premio") or {}, out.get("mensal") or {}
+    print(f"painel_brasil.json: prêmio {len(p.get('linhas', []))} dias, mensal {len(m.get('linhas', []))} meses")
+    for x in AVISOS:
+        print("AVISO", x)
+
+
+if __name__ == "__main__":
+    main()

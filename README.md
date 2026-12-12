@@ -11,6 +11,8 @@ Endereço: https://estrategiabitcoin.com.br, hospedado no Cloudflare Pages (proj
 - `indicadores/`: página única (piloto) com Termômetro, Escala de Richter e Painel on-chain. Lê os JSON de `termometro/` e `painel/`.
 - `etfs/`: fluxo diário dos ETFs de Bitcoin à vista dos EUA e custo médio estimado. Lê `ferramentas/etf.json`.
 - `dca/`: calculadora DCA com multiplicadores pelas faixas do MVRV (Escala de Richter). Lê `painel/series.json` e `ferramentas/dolar.json`.
+- `brasil/`: Painel Brasil. Preço em reais e Prêmio Brasil ao vivo (Coinbase, AwesomeAPI, Mercado Bitcoin, Binance e Foxbit, direto do navegador), histórico do prêmio, comparador Bitcoin × CDI/Selic/poupança/IPCA/dólar, calculadora de IR, resumo dos fundos da CVM, leis e projetos. Lê `ferramentas/painel_brasil.json`, `ferramentas/brasil.json` e `brasil/projetos.json`.
+- `scripts/painel_brasil.py`: grava `ferramentas/painel_brasil.json` (Coinbase, Mercado Bitcoin e Banco Central/SGS). Teste sem internet: `--teste pasta_de_fixtures`.
 - `scripts/ferramentas.py`: grava `ferramentas/etf.json` (BGeometrics + Coin Metrics) e `ferramentas/dolar.json` (Banco Central, SGS 3698).
 - `scripts/montar_site.py`: monta o acervo, as capas e a lista de textos a partir do feed do Substack.
 - `scripts/coleta.py`: busca os dados públicos do Termômetro (Coin Metrics, alternative.me, Banco Central, FRED).
