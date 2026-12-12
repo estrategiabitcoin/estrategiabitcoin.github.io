@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de métricas: o que cada indicador mede · Estratégia Bitcoin</title>
+<meta name="description" content="Todos os indicadores do Estratégia Bitcoin numa página: o que cada um mede, a conta, como ler, de onde vem o dado, quando atualiza e se é grátis ou do EB Pro.">
+<meta name="theme-color" content="#171717">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  /* Brand kit Estratégia Bitcoin, mundo escuro do Substack. */
+  --fundo:#171717;--superficie:#1f1f1f;--superficie-2:#262626;
+  --texto:#ffffff;--texto-suave:#a3a3a3;--texto-fraco:#737373;--linha:#333333;
+  --verde-botao:#15803d;--amarelo-ouro:#fddd10;--azul-anil:#21428b;
+  /* Zonas de ciclo (Termômetro e Escala de Richter): frio = valor, quente = euforia */
+  --z2:#3d74e0;--z1:#8fb0ee;--z0:#7a7a7a;--zm1:#f2c94c;--zm2:#e5534b;
+  --display:"Inter Tight","SF Pro Display",system-ui,-apple-system,sans-serif;
+  --sans:Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1180px;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--amarelo-ouro);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.disp{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+.rotulo{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave)}
+.num{font-variant-numeric:tabular-nums}
+.u{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:.09em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.neg{color:#f19a94}.pos{color:#86d39b}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:46px;padding:0 20px;font-family:var(--sans);font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid transparent;cursor:pointer}
+.btn-green{background:var(--verde-botao);color:#fff}
+.btn-green:hover{background:#166534}
+.btn-line{border-color:var(--linha);color:#fff;background:transparent}
+.btn-line:hover{border-color:#555}
+.btn-sm{min-height:40px;padding:0 14px;font-size:.76rem}
+
+/* Cabeçalho */
+.top{position:sticky;top:0;z-index:30;background:rgba(23,23,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:38px;height:auto;border-radius:2px}
+.logo b{font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:-.01em;white-space:nowrap}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{font-weight:600;font-size:.9rem;text-decoration:none;color:var(--texto-suave);white-space:nowrap}
+.nav a:hover,.nav a[aria-current]{color:#fff}
+.subnav{border-bottom:1px solid var(--linha);background:var(--fundo)}
+.subnav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.subnav a{flex:none;font-size:.84rem;font-weight:600;text-decoration:none;color:var(--texto-suave);padding:6px 12px;border:1px solid var(--linha);border-radius:999px}
+.subnav a:hover{color:#fff;border-color:#555}
+
+.aviso{background:#2a2608;border-bottom:1px solid #4a420b;color:#f5e9a3;font-size:.86rem}
+.aviso .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
+.aviso b{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:var(--amarelo-ouro);color:#171717;padding:2px 7px;border-radius:4px;flex:none}
+
+/* Seções */
+.sec{padding:56px 0;border-bottom:1px solid var(--linha)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:8px}
+.sec-head p{color:var(--texto-suave);max-width:38em;margin-top:8px}
+.sub-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:36px 0 14px}
+.sub-head h3{font-family:var(--display);font-weight:800;font-size:1.25rem}
+.sub-head p{color:var(--texto-suave);font-size:.9rem;max-width:40em;margin-top:4px}
+.p-fonte{color:var(--texto-fraco);font-size:.82rem;margin-top:10px}
+.ferr{display:none;border-bottom:1px solid var(--linha);background:var(--fundo)}
+.ferr .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.ferr a{flex:none;font-size:.84rem;font-weight:600;text-decoration:none;color:var(--texto-suave);padding:6px 12px;border:1px solid var(--linha);border-radius:999px}
+.ferr a[aria-current]{color:#171717;background:#fff;border-color:#fff}
+@media (max-width:1100px){.nav{display:none}.top .btn{margin-left:auto}.ferr{display:block}}
+/* Catálogo de métricas */
+.hero{padding:56px 0 32px;border-bottom:1px solid var(--linha)}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);margin-top:12px;max-width:16em}
+.hero-sub{color:var(--texto-suave);font-size:1.08rem;max-width:42em;margin-top:16px}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:24px 0 8px}
+.filtros input{font:inherit;color:#fff;background:var(--superficie);border:1.5px solid var(--linha);border-radius:999px;min-height:42px;padding:0 16px;min-width:240px;flex:1;max-width:360px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:inherit;font-weight:600;font-size:.84rem;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--linha);background:transparent;color:var(--texto-suave);cursor:pointer}
+.chips button[aria-pressed="true"]{background:#fff;color:#171717;border-color:#fff}
+.conta{color:var(--texto-fraco);font-size:.86rem;margin:6px 0 18px}
+.met{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.met details{background:var(--superficie);border:1px solid var(--linha);border-radius:12px}
+.met summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 18px}
+.met summary::-webkit-details-marker{display:none}
+.met .g{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amarelo-ouro)}
+.met .n{font-family:var(--display);font-weight:800;font-size:1.15rem;grid-column:1}
+.met .m{color:var(--texto-suave);font-size:.92rem;grid-column:1}
+.met .a{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid #4cbf7a;color:#86d39b;white-space:nowrap}
+.met .a.pro{border-color:#a78bfa;color:#c4b5fd}
+.met dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0;padding:0 18px 18px;font-size:.92rem}
+.met dt{color:var(--texto-suave);font-weight:600}
+.met dd{margin:0;color:#e5e5e5}
+.met dd a{color:var(--amarelo-ouro);font-weight:600}
+.foot{padding:28px 0;color:var(--texto-fraco);font-size:.84rem}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:640px){.met dl{grid-template-columns:1fr}.met .a{grid-row:auto;grid-column:1;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Estratégia Bitcoin, início do site"><img src="data:image/png;base64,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" alt="" width="38" height="28"><b>Estratégia Bitcoin</b></a>
+    <nav class="nav" aria-label="Site"><a href="../#biblioteca">Biblioteca</a><a href="../indicadores/">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/">Painel Brasil</a><a href="../#newsletter">Newsletter</a></nav>
+    <a class="btn btn-green btn-sm" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=brasil-topo" target="_blank" rel="noopener">Assinar grátis</a>
+  </div>
+</header>
+<nav class="ferr" aria-label="Ferramentas"><div class="wrap"><a href="../indicadores/">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/">Painel Brasil</a></div></nav>
+<main id="topo">
+<section class="hero" aria-labelledby="t-hero"><div class="wrap">
+  <p class="rotulo">Catálogo de métricas</p>
+  <h1 class="disp" id="t-hero">O que cada indicador <span class="u">mede de verdade</span></h1>
+  <p class="hero-sub">Todos os números do Estratégia Bitcoin numa página: o que mede, a conta, como ler, de onde vem o dado, quando atualiza e se é grátis ou do EB Pro. Clique num indicador para abrir a ficha.</p>
+</div></section>
+<section class="sec" aria-label="Lista de métricas"><div class="wrap">
+  <div class="filtros"><input type="search" id="busca" placeholder="Buscar: MVRV, halving, dólar…" aria-label="Buscar métrica"><div class="chips" id="chips" role="group" aria-label="Filtrar por grupo"></div></div>
+  <p class="conta" id="conta"></p>
+  <ul class="met" id="lista"></ul>
+  <p class="p-fonte">Licenças: a Coin Metrics Community é para uso não comercial (CC BY-NC 4.0); por isso, tudo o que for do EB Pro passa a vir do nó próprio do EB antes da cobrança. Os dados abertos da CVM são ODbL. Conteúdo educacional; não é recomendação de investimento.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span><span>Catálogo revisado em 12/12/2026.</span></div></footer>
+<script>
+var METRICAS=[
+/* grupo, nome, o que mede, a conta, como ler, fonte, quando atualiza, onde ver, acesso */
+["Ciclo","Escala de Richter (Zona Richter)","A distância entre o preço de hoje e o custo médio de todas as moedas da rede, em três zonas: acumulação, intermediária e euforia.","Zona pelo MVRV: abaixo de 1, acumulação; de 1 a 3, intermediária; 3 ou mais, euforia. Ao vivo, o preço de agora dividido pelo preço realizado do dia.","Acumulação apareceu perto dos fundos de ciclo; euforia, perto dos topos. É o método do EB, publicado em abril de 2026.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17; a zona ao vivo, a cada segundo","../indicadores/#richter","Grátis hoje; a distância até cada nível é do EB Pro"],
+["Ciclo","Leitura congelada da Escala de Richter","O que a Escala de Richter dizia em cada dia, gravado no próprio dia.","Uma linha por dia com zona, MVRV, preço e preço realizado. A linha nunca é reescrita, mesmo que a fonte revise o dado.","Serve para conferir o método sem o benefício de olhar para trás: é o registro do que foi dito na hora.","Escala de Richter do dia","Todo dia às 7h17","../indicadores/#ciclo","Grátis hoje; o histórico completo é do EB Pro"],
+["Ciclo","Preço realizado","O preço médio que a rede pagou por todas as moedas, contando cada uma pelo preço do dia em que se moveu pela última vez.","Capitalização realizada dividida pela quantidade de moedas.","Preço abaixo do realizado: o detentor médio está no prejuízo, situação típica de fundo de ciclo.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#richter","Grátis"],
+["Ciclo","MVRV","Quantas vezes o valor de mercado está acima do valor realizado.","Valor de mercado ÷ valor realizado.","Abaixo de 1, rede no prejuízo; de 3 a 4 ou mais, euforia histórica.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#graficos","Grátis"],
+["Ciclo","MVRV Z-Score","A distância entre valor de mercado e valor realizado em desvios-padrão da história.","(Valor de mercado − valor realizado) ÷ desvio-padrão do valor de mercado.","Abaixo de 0, raro e perto de fundos; acima de 6, perto de topos.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#termometro","Grátis"],
+["Ciclo","NUPL","A parte do valor de mercado que é lucro de papel.","1 − 1 ÷ MVRV.","Abaixo de 0, a rede inteira está no prejuízo; acima de 0,67, a mesma euforia do MVRV 3.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#graficos","Grátis"],
+["Ciclo","Oscilador de tendência do MVRV","Se o lucro do mercado está acima ou abaixo do normal do último ano.","MVRV ÷ média de 365 dias do MVRV − 1.","Positivo: tendência de alta. Negativo: tendência de baixa. A virada de sinal costuma marcar a troca de fase.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#ciclo","Grátis"],
+["Ciclo","Custo de curto e de longo prazo (STH e LTH)","O preço médio pago por quem tem a moeda há menos de 155 dias e por quem tem há mais.","Preço realizado só das moedas de cada grupo.","Preço abaixo do custo de curto prazo: quem chegou recente está no prejuízo e tende a vender. Abaixo do de longo prazo, só em fundos profundos.","BGeometrics (plano grátis, cerca de 7 dias de atraso); depois, o nó do EB","Todo dia às 7h17","../indicadores/#richter","Grátis hoje; alertas e histórico do nó no EB Pro"],
+["Ciclo","Variação semanal da capitalização realizada","Se as moedas estão trocando de mãos com lucro ou com prejuízo.","Capitalização realizada de hoje ÷ a de 7 dias atrás − 1.","Subidas fortes: realização de lucro. Quedas: moedas vendidas com prejuízo, sinal de capitulação.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#graficos","Grátis"],
+["Ciclo","Média de 200 semanas","A memória de onde o preço esteve nos últimos quatro anos.","Média dos fechamentos de 1.400 dias; no Termômetro, preço ÷ essa média.","Abaixo de 1,0x só aconteceu em fundos de ciclo.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#termometro","Grátis"],
+["Ciclo","Múltiplo de Mayer","Quanto o preço está acima da média de 200 dias.","Preço ÷ média de 200 dias.","Acima de 2,4x o mercado costuma estar esticado; abaixo de 0,8x, barato.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#termometro","Grátis"],
+["Ciclo","RSI mensal","A força do movimento nos fechamentos mensais.","Índice de força relativa de 14 meses.","Acima de 80, sobrecompra histórica; abaixo de 30, sobrevenda.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#termometro","Grátis"],
+["Ciclo","Fear & Greed","O humor do mercado, de medo extremo a ganância extrema.","Índice de 0 a 100 calculado pela alternative.me.","Medo extremo costuma coincidir com preços baixos; ganância extrema, com preços esticados.","alternative.me","Todo dia às 7h17","../indicadores/#termometro","Grátis"],
+["Ciclo","Pi Cycle Top","Se o preço subiu rápido demais para o ritmo do ciclo.","Média de 111 dias contra o dobro da média de 350 dias.","Quando a curta cruzou a longa para cima, o preço estava perto do topo, em 2013, 2017 e 2021. Não diz nada sobre fundos.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#ciclo","Grátis"],
+["Ciclo","Lei de potência","A tendência de longo prazo do preço.","Ajuste do EB: log do preço contra log dos dias desde o bloco gênese (03/01/2009), nas semanas desde 2011. As faixas são os percentis 5 e 95 dos desvios.","Perto da faixa de baixo, barato para a história; perto da de cima, caro. É modelo estatístico, não lei da natureza.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#ciclo","Grátis"],
+["Ciclo","Queda desde a máxima histórica","Quanto o preço está abaixo do maior fechamento até a data.","Preço ÷ maior fechamento até o dia − 1.","Nos três últimos ciclos, o fundo ficou entre −75% e −83%.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#ciclo","Grátis"],
+["Ciclo","Volatilidade realizada","Quanto o preço oscila, em % ao ano.","Desvio-padrão dos retornos diários em 30 e em 365 dias, × raiz de 365.","A volatilidade cai a cada ciclo. Volatilidade muito baixa por muito tempo costuma anteceder movimento forte.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#ciclo","Grátis"],
+["Ciclo","Ciclos desde o halving","Como o ciclo atual se compara aos anteriores.","Preço de cada dia ÷ preço do dia do halving, para os halvings de 2012, 2016, 2020 e 2024.","Cada ciclo multiplicou menos que o anterior. Mostra o ritmo, não o destino.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#ciclo","Grátis"],
+["Ciclo","Múltiplo de Puell","A receita dos mineradores contra a média do ano.","Emissão do dia em dólares ÷ média de 365 dias.","Abaixo de 0,5, mineradores apertados, comum em fundos; muito acima de 2, receita esticada, comum em topos.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#graficos","Grátis"],
+["Rede","Endereços ativos e transações","Quanta gente está usando a rede.","Endereços que enviaram ou receberam e transações confirmadas por dia, em média de 7 dias.","Mostra uso, independente do preço. Conta endereços, não pessoas.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#graficos","Grátis"],
+["Rede","Momentum da adoção","Se a rede está ganhando ou perdendo uso.","Endereços ativos em média de 30 dias contra a média de 365 dias.","Curta acima da longa: rede ganhando uso, comum em altas. Abaixo: perdendo.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#ciclo","Grátis"],
+["Rede","Hash Ribbons","Se os mineradores estão desligando máquinas.","Média de 30 dias do hashrate ÷ média de 60 dias.","Abaixo de 1: capitulação dos mineradores. A volta acima de 1 marcou bons pontos de entrada no passado.","Coin Metrics Community (CC BY-NC 4.0)","Todo dia às 7h17","../indicadores/#termometro","Grátis"],
+["Rede","Último bloco, taxas e fila","O estado da rede neste minuto.","Altura do último bloco, taxa recomendada em sat/vB e transações esperando na fila.","Fila cheia e taxa alta: muita gente querendo usar a rede ao mesmo tempo.","mempool.space (depois, o nó do EB)","Ao vivo, a cada 30 segundos","../indicadores/","Grátis"],
+["Rede","Ajuste de dificuldade","Quanto o poder de mineração mudou desde o último ajuste.","Variação estimada da dificuldade no próximo ajuste, que acontece a cada 2.016 blocos.","Positivo: entrou mais poder de mineração. Negativo: mineradores saindo.","mempool.space (depois, o nó do EB)","Ao vivo","../indicadores/#ciclo","Grátis"],
+["Rede","Lightning","O tamanho da rede de pagamentos rápidos sobre o Bitcoin.","Capacidade total em BTC, número de canais e de nós públicos.","Crescimento da capacidade mostra uso da camada de pagamentos.","mempool.space","Ao vivo","../indicadores/#ciclo","Grátis"],
+["ETFs","Fluxo dos ETFs dos EUA","Se os ETFs de bitcoin à vista estão comprando ou vendendo.","Criações menos resgates de cotas de todos os ETFs, convertidos em BTC; em dólar, pelo preço do dia.","Entradas fortes costumam acompanhar altas, mas parte é arbitragem, não convicção.","BGeometrics e Coin Metrics Community","Todo dia às 7h17","../etfs/","Grátis"],
+["ETFs","Custo médio estimado dos ETFs","O preço médio das moedas que entraram pelos ETFs desde 11/01/2024.","Entrada líquida tratada como compra ao preço do dia; saída, como venda ao custo médio.","Preço abaixo do custo médio: quem entrou pelos ETFs está, em média, no prejuízo.","BGeometrics e Coin Metrics Community","Todo dia às 7h17","../etfs/","Grátis hoje; vai para o EB Pro na abertura"],
+["Brasil","Prêmio Brasil","Se o bitcoin está mais caro ou mais barato no Brasil do que lá fora.","Preço nas corretoras brasileiras ÷ (preço global × dólar) − 1. No histórico, a mediana de 30 dias.","Faixa normal desde 2020: de cerca de +0,2% a +1,0%. Acima, procura brasileira forte; abaixo, procura fraca ou venda local.","Mercado Bitcoin, Binance, Foxbit, Coinbase, AwesomeAPI e Banco Central","Ao vivo e todo dia às 7h17","../brasil/#premio","Grátis hoje; o histórico e o alerta são do EB Pro"],
+["Brasil","Zona Richter em reais","O custo médio da rede e o começo da zona de euforia, em reais.","Preço realizado e MVRV 3 × dólar do momento.","Fala direto com quem compra em reais: mostra o nível em que o mercado inteiro empata.","Coin Metrics Community, Banco Central e AwesomeAPI","Todo dia e ao vivo","../indicadores/#ciclo","Grátis"],
+["Brasil","Bitcoin × investimentos brasileiros","Como o bitcoin se saiu contra CDI, Selic, poupança, dólar e inflação.","Valor aplicado no fim de um mês e resgatado no fim de outro, sem imposto nem taxa.","Mostra o resultado e também a queda máxima no caminho, que é o preço de ter bitcoin.","Coinbase e Banco Central (SGS)","Todo dia às 7h17","../brasil/#comparador","Grátis"],
+["Brasil","Fundos de bitcoin no Brasil","Se o investidor brasileiro está aplicando ou resgatando dos fundos de bitcoin.","Captação menos resgate dos fundos abertos ao público, pelo Informe Diário entregue à CVM.","Entrada líquida positiva: dinheiro novo chegando pelos fundos.","CVM, Dados Abertos (ODbL)","Todo dia às 7h17","../etfs/#brasil","Grátis"],
+["Brasil","Calculadora de Imposto de Renda","Quanto imposto se paga ao vender bitcoin.","Corretora no Brasil: isenção até R$ 35 mil de vendas no mês e 15% a 22,5% sobre o lucro acima disso. Exterior: 15% sobre o lucro do ano.","É estimativa. Para o seu caso, fale com um contador.","Leis 13.259/2016 e 14.754/2023","Revisada a cada quinze dias","../brasil/#imposto","Grátis"],
+["Macro","Selic, IPCA e dólar","O custo do dinheiro e a inflação no Brasil.","Selic meta, IPCA de 12 meses e PTAX de venda.","Juro alto concorre com ativos de risco; inflação alta reforça a tese de reserva de valor.","Banco Central (SGS 432, 13522 e 1)","Todo dia às 7h17","../indicadores/#macro","Grátis"],
+["Macro","Juros dos EUA","O custo do dólar no mundo.","Fed funds efetivo e rendimento do Treasury de 10 anos.","Juro americano em queda costuma ajudar ativos de risco.","FRED (DFF e DGS10)","Todo dia às 7h17","../indicadores/#macro","Grátis"],
+["Macro","M2 dos EUA","Quantos dólares existem em circulação.","M2 mensal e a variação em 12 meses.","As grandes altas do Bitcoin vieram com o M2 crescendo.","FRED (M2SL)","Todo dia às 7h17 (o dado é mensal)","../indicadores/#macro","Grátis"],
+["Macro","Balanço do Fed","Quanto o banco central americano está injetando ou retirando.","Ativos totais do Fed, em trilhões de dólares, e a variação em 12 meses.","Balanço subindo: dinheiro entrando no sistema. Caindo: saindo.","FRED (WALCL)","Todo dia às 7h17 (o dado é semanal)","../indicadores/#macro","Grátis"],
+["Aportes","Calculadora DCA guiada pelo MVRV","Quanto teria rendido comprar todo mês ou toda semana, aumentando o aporte quando o MVRV está baixo.","Multiplicadores por faixa do MVRV, editáveis, comparados com o aporte fixo.","Mostra a regra no passado. Resultado passado não garante resultado futuro.","Coin Metrics Community e Banco Central","Todo dia às 7h17","../dca/","Grátis"]
+];
+
+(function(){
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  var GR=["Todos"];METRICAS.forEach(function(m){if(GR.indexOf(m[0])<0)GR.push(m[0]);});
+  var grupo="Todos",q="";
+  var chips=document.getElementById("chips");
+  chips.innerHTML=GR.map(function(g){return "<button type='button' data-g='"+g+"' aria-pressed='"+(g===grupo)+"'>"+g+"</button>";}).join("");
+  chips.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;grupo=b.dataset.g;chips.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b);});pintar();});
+  document.getElementById("busca").addEventListener("input",function(e){q=e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");pintar();});
+  function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  function pintar(){
+    var L=METRICAS.filter(function(m){return (grupo==="Todos"||m[0]===grupo)&&(!q||norm(m.join(" ")).indexOf(q)>=0);});
+    document.getElementById("conta").textContent=L.length+(L.length===1?" métrica":" métricas")+(grupo!=="Todos"?" em "+grupo:"")+".";
+    document.getElementById("lista").innerHTML=L.map(function(m){var pro=/Pro/.test(m[8]);
+      return "<li><details><summary><span class='g'>"+esc(m[0])+"</span><span class='n'>"+esc(m[1])+"</span><span class='m'>"+esc(m[2])+"</span><span class='a"+(pro?" pro":"")+"'>"+(pro?"Grátis + Pro":"Grátis")+"</span></summary><dl>"+
+        "<dt>A conta</dt><dd>"+esc(m[3])+"</dd><dt>Como ler</dt><dd>"+esc(m[4])+"</dd><dt>Fonte</dt><dd>"+esc(m[5])+"</dd><dt>Atualiza</dt><dd>"+esc(m[6])+"</dd><dt>Acesso</dt><dd>"+esc(m[8])+"</dd><dt>Onde ver</dt><dd><a href='"+m[7]+"'>Abrir o gráfico</a></dd></dl></details></li>";}).join("")||"<li class='vazio'>Nenhuma métrica com esse termo.</li>";
+  }
+  pintar();
+})();
+</script>
+</body>
+</html>

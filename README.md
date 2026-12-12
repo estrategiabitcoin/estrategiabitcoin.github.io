@@ -12,6 +12,9 @@ Endereço: https://estrategiabitcoin.com.br, hospedado no Cloudflare Pages (proj
 - `etfs/`: fluxo diário dos ETFs de Bitcoin à vista dos EUA e custo médio estimado. Lê `ferramentas/etf.json`.
 - `dca/`: calculadora DCA com multiplicadores pelas faixas do MVRV (Escala de Richter). Lê `painel/series.json` e `ferramentas/dolar.json`.
 - `brasil/`: Painel Brasil. Preço em reais e Prêmio Brasil ao vivo (Coinbase, AwesomeAPI, Mercado Bitcoin, Binance e Foxbit, direto do navegador), histórico do prêmio, comparador Bitcoin × CDI/Selic/poupança/IPCA/dólar, calculadora de IR, resumo dos fundos da CVM, leis e projetos. Lê `ferramentas/painel_brasil.json`, `ferramentas/brasil.json` e `brasil/projetos.json`.
+- `metricas/`: catálogo de métricas (lista em JavaScript dentro da página: grupo, nome, o que mede, conta, leitura, fonte, atualização, onde ver, acesso). Indicador novo no site = uma linha nova ali.
+- `aprenda/`: Guia do holder em 5 perguntas (respostas calculadas com o dado do dia) e as aulas 1 e 2. Lê `painel/series.json`.
+- `painel/zonas_dia.json`: leitura congelada da Escala de Richter, uma linha por dia gravada por `painel_series.py` e nunca reescrita. Não edite à mão.
 - `scripts/painel_brasil.py`: grava `ferramentas/painel_brasil.json` (Coinbase, Mercado Bitcoin e Banco Central/SGS). Teste sem internet: `--teste pasta_de_fixtures`.
 - `scripts/ferramentas.py`: grava `ferramentas/etf.json` (BGeometrics + Coin Metrics) e `ferramentas/dolar.json` (Banco Central, SGS 3698).
 - `scripts/montar_site.py`: monta o acervo, as capas e a lista de textos a partir do feed do Substack.

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprenda on-chain: Guia do holder e aulas · Estratégia Bitcoin</title>
+<meta name="description" content="Aprenda a ler o Bitcoin pela própria rede: Guia do holder em 5 perguntas respondidas com o dado de hoje, aula de atividade da rede e aula de lucro e prejuízo do mercado.">
+<meta name="theme-color" content="#171717">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  /* Brand kit Estratégia Bitcoin, mundo escuro do Substack. */
+  --fundo:#171717;--superficie:#1f1f1f;--superficie-2:#262626;
+  --texto:#ffffff;--texto-suave:#a3a3a3;--texto-fraco:#737373;--linha:#333333;
+  --verde-botao:#15803d;--amarelo-ouro:#fddd10;--azul-anil:#21428b;
+  /* Zonas de ciclo (Termômetro e Escala de Richter): frio = valor, quente = euforia */
+  --z2:#3d74e0;--z1:#8fb0ee;--z0:#7a7a7a;--zm1:#f2c94c;--zm2:#e5534b;
+  --display:"Inter Tight","SF Pro Display",system-ui,-apple-system,sans-serif;
+  --sans:Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1180px;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--amarelo-ouro);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.disp{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+.rotulo{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave)}
+.num{font-variant-numeric:tabular-nums}
+.u{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:.09em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.neg{color:#f19a94}.pos{color:#86d39b}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:46px;padding:0 20px;font-family:var(--sans);font-weight:700;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid transparent;cursor:pointer}
+.btn-green{background:var(--verde-botao);color:#fff}
+.btn-green:hover{background:#166534}
+.btn-line{border-color:var(--linha);color:#fff;background:transparent}
+.btn-line:hover{border-color:#555}
+.btn-sm{min-height:40px;padding:0 14px;font-size:.76rem}
+
+/* Cabeçalho */
+.top{position:sticky;top:0;z-index:30;background:rgba(23,23,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:38px;height:auto;border-radius:2px}
+.logo b{font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:-.01em;white-space:nowrap}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{font-weight:600;font-size:.9rem;text-decoration:none;color:var(--texto-suave);white-space:nowrap}
+.nav a:hover,.nav a[aria-current]{color:#fff}
+.subnav{border-bottom:1px solid var(--linha);background:var(--fundo)}
+.subnav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.subnav a{flex:none;font-size:.84rem;font-weight:600;text-decoration:none;color:var(--texto-suave);padding:6px 12px;border:1px solid var(--linha);border-radius:999px}
+.subnav a:hover{color:#fff;border-color:#555}
+
+.aviso{background:#2a2608;border-bottom:1px solid #4a420b;color:#f5e9a3;font-size:.86rem}
+.aviso .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
+.aviso b{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:var(--amarelo-ouro);color:#171717;padding:2px 7px;border-radius:4px;flex:none}
+
+/* Seções */
+.sec{padding:56px 0;border-bottom:1px solid var(--linha)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:8px}
+.sec-head p{color:var(--texto-suave);max-width:38em;margin-top:8px}
+.sub-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:36px 0 14px}
+.sub-head h3{font-family:var(--display);font-weight:800;font-size:1.25rem}
+.sub-head p{color:var(--texto-suave);font-size:.9rem;max-width:40em;margin-top:4px}
+.p-fonte{color:var(--texto-fraco);font-size:.82rem;margin-top:10px}
+.ferr{display:none;border-bottom:1px solid var(--linha);background:var(--fundo)}
+.ferr .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.ferr a{flex:none;font-size:.84rem;font-weight:600;text-decoration:none;color:var(--texto-suave);padding:6px 12px;border:1px solid var(--linha);border-radius:999px}
+.ferr a[aria-current]{color:#171717;background:#fff;border-color:#fff}
+@media (max-width:1100px){.nav{display:none}.top .btn{margin-left:auto}.ferr{display:block}}
+/* Painel Brasil: blocos compartilhados com a página de ETFs */
+.fig{position:relative;height:380px;background:var(--fundo);border:1px solid var(--linha);border-radius:12px;overflow:hidden;touch-action:pan-y}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.p-tip{position:absolute;pointer-events:none;background:#0d0d0d;border:1px solid #3a3a3a;border-radius:8px;padding:8px 10px;font-size:.8rem;line-height:1.45;white-space:nowrap;display:none;z-index:2}
+.p-tip b{font-family:var(--mono);font-weight:500;color:var(--texto-suave)}
+.p-tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.p-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.86rem;color:var(--texto-suave)}
+.p-leg span{display:inline-flex;align-items:center;gap:7px}
+.p-leg i{display:inline-block;width:18px;height:3px;border-radius:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:14px;overflow:hidden;margin-top:28px}
+.kpis>div{background:var(--fundo);padding:18px 20px}
+.kpis .v{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,2.8vw,1.9rem);letter-spacing:-.02em;margin-top:4px;white-space:nowrap}
+.kpis .d{color:var(--texto-suave);font-size:.84rem;margin-top:2px}
+.ctrl{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--linha);border-radius:9px;padding:2px;gap:2px}
+.seg button{font:inherit;font-weight:600;font-size:.84rem;min-height:36px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--texto-suave);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:#171717}
+.seg button:hover{color:#fff}.seg button[aria-pressed="true"]:hover{color:#171717}
+.g-card{background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:18px;margin-top:16px}
+.g-card h3{font-family:var(--display);font-weight:800;font-size:1.15rem}
+.g-card>p{color:var(--texto-suave);font-size:.88rem;margin:6px 0 12px;max-width:52em}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tab-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:12px;margin-top:16px}
+.tab-wrap table{border-collapse:collapse;width:100%;font-size:.9rem}
+.tab-wrap th,.tab-wrap td{text-align:right;padding:10px 14px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.tab-wrap th:first-child,.tab-wrap td:first-child{text-align:left}
+.tab-wrap th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-suave)}
+.tab-wrap tbody tr:last-child td{border-bottom:0}
+.tab-wrap td.pos{color:#86d39b}.tab-wrap td.neg{color:#f19a94}
+.tab-wrap tr.ref td{color:var(--texto-suave);font-size:.84rem}
+.tab-wrap tr.btc td:first-child{font-weight:700}
+.leitura{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.leitura div{background:var(--superficie);border:1px solid var(--linha);border-left:4px solid var(--c,#7a7a7a);border-radius:10px;padding:14px 16px;font-size:.9rem;color:#d4d4d4}
+.leitura b{display:block;color:#fff;margin-bottom:4px}
+/* Comparador e calculadora */
+.form{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:16px 18px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:600;color:var(--texto-suave)}
+.form input,.form select{font:inherit;font-size:1rem;color:#fff;background:var(--fundo);border:1.5px solid var(--linha);border-radius:8px;min-height:44px;padding:0 12px;min-width:150px}
+.form input:focus,.form select:focus{border-color:#666}
+.frase{font-family:var(--display);font-weight:800;font-size:clamp(1.2rem,2.4vw,1.6rem);letter-spacing:-.01em;line-height:1.25;margin:22px 0 4px;max-width:34em}
+.frase-sub{color:var(--texto-suave);font-size:.92rem;max-width:46em}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:8px}
+.calc .form{flex-direction:column;align-items:stretch}
+.calc h3{font-family:var(--display);font-weight:800;font-size:1.15rem;color:#fff}
+.calc .sub{color:var(--texto-suave);font-size:.86rem;margin-top:-6px}
+.res{background:var(--fundo);border:1px solid var(--linha);border-radius:10px;padding:14px 16px;font-size:.94rem;color:#e5e5e5}
+.res .grande{font-family:var(--display);font-weight:800;font-size:1.7rem;letter-spacing:-.02em;color:#fff;display:block;margin:2px 0 6px}
+.res ul{margin:8px 0 0;padding-left:18px;color:var(--texto-suave);font-size:.86rem}
+.res .ok{color:#86d39b;font-weight:700}
+/* Método (faixa clara) e chamada final */
+.light{background:#fff;color:#171717;color-scheme:light}
+.light .rotulo{color:#525252}
+.metodo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.metodo2 p{color:#404040;margin-bottom:12px;font-size:.95rem}
+.metodo2 p b{color:#171717}
+.metodo2 h3{font-family:var(--display);font-weight:800;font-size:1.2rem;margin-bottom:10px}
+.fontes{margin:8px 0 0;padding-left:18px;color:#404040;font-size:.9rem}
+.fontes li{margin-bottom:6px}
+.light a{color:#15803d;font-weight:600}
+.cta{background:var(--azul-anil);padding:48px 0}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(1.5rem,3vw,2.1rem);max-width:18em}
+.cta p{color:#dbe4f7;margin-top:8px}
+.vivo{display:inline-flex;align-items:center;gap:6px}
+.vivo::before{content:"";width:8px;height:8px;border-radius:50%;background:#4cbf7a;box-shadow:0 0 0 3px rgba(76,191,122,.2)}
+@media (max-width:960px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.calc,.metodo2,.leitura{grid-template-columns:minmax(0,1fr)}.fig{height:320px}}
+@media (max-width:420px){.kpis{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Aprenda */
+.hero{padding:56px 0 32px;border-bottom:1px solid var(--linha)}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);margin-top:12px;max-width:15em}
+.hero-sub{color:var(--texto-suave);font-size:1.08rem;max-width:42em;margin-top:16px}
+.texto>p,.texto>h3,.texto>ol{max-width:46em}
+.texto>p{color:#d4d4d4;margin-top:14px;font-size:1.02rem}
+.texto h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:8px;max-width:22em}
+.texto h3{font-family:var(--display);font-weight:800;font-size:1.2rem;margin-top:28px}
+.cuidados{padding-left:22px;margin:10px 0 0;color:#d4d4d4}
+.cuidados li{margin-bottom:8px}
+.hoje{background:var(--superficie);border-left:4px solid var(--amarelo-ouro);border-radius:8px;padding:12px 16px;margin-top:20px}
+.hoje b{color:#fff}
+.guia{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.guia li{background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:18px 20px}
+.guia .gq{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.guia .gn{font-family:var(--mono);font-size:.8rem;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--superficie-2);color:var(--amarelo-ouro);flex:none}
+.guia h3{font-family:var(--display);font-weight:800;font-size:1.2rem;flex:1;min-width:14em}
+.guia .gchip{font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px;border:1.5px solid var(--c);color:var(--c)}
+.guia p{color:#d4d4d4;margin:10px 0 8px;max-width:52em}
+.guia a{color:var(--amarelo-ouro);font-weight:600;font-size:.9rem}
+.guia li.vazio{color:var(--texto-suave)}
+.foot{padding:28px 0;color:var(--texto-fraco);font-size:.84rem}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Estratégia Bitcoin, início do site"><img src="data:image/png;base64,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" alt="" width="38" height="28"><b>Estratégia Bitcoin</b></a>
+    <nav class="nav" aria-label="Site"><a href="../#biblioteca">Biblioteca</a><a href="../indicadores/">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/">Painel Brasil</a><a href="../#newsletter">Newsletter</a></nav>
+    <a class="btn btn-green btn-sm" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=brasil-topo" target="_blank" rel="noopener">Assinar grátis</a>
+  </div>
+</header>
+<nav class="ferr" aria-label="Ferramentas"><div class="wrap"><a href="../indicadores/">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/">Painel Brasil</a></div></nav>
+<nav class="subnav" aria-label="Nesta página"><div class="wrap"><a href="#guia">Guia do holder</a><a href="#aula1">Aula 1: atividade da rede</a><a href="#aula2">Aula 2: lucro e prejuízo do mercado</a><a href="#proximas">Próximas aulas</a></div></nav>
+<main id="topo">
+<section class="hero" aria-labelledby="t-hero"><div class="wrap">
+  <p class="rotulo">Aprenda on-chain · grátis</p>
+  <h1 class="disp" id="t-hero">Ler o Bitcoin pela <span class="u">própria rede</span></h1>
+  <p class="hero-sub">O blockchain do Bitcoin é público: dá para ver quanto cada moeda custou, há quanto tempo está parada e quanta gente está usando a rede. Aqui a gente ensina a ler esses dados, com os gráficos atualizados de hoje.</p>
+</div></section>
+
+<section class="sec" id="guia" aria-labelledby="t-guia"><div class="wrap">
+  <div class="sec-head"><div><p class="rotulo">Guia do holder · 5 perguntas</p><h2 class="disp" id="t-guia">O que olhar antes de comprar ou vender</h2>
+    <p>Cinco perguntas que quem guarda bitcoin no longo prazo deveria fazer, cada uma respondida com o dado de hoje. Nenhuma sozinha decide nada; juntas, mostram em que fase o mercado está.</p></div></div>
+  <ol class="guia" id="guia-lista"><li class="vazio">Carregando os dados de hoje…</li></ol>
+  <p class="p-fonte" id="guia-fonte"></p>
+</div></section>
+
+<section class="sec" id="aula1" aria-labelledby="t-a1"><div class="wrap texto">
+  <p class="rotulo">Aula 1</p>
+  <h2 class="disp" id="t-a1">Atividade da rede: mais gente usando, mais valor</h2>
+  <p>Toda vez que alguém mexe na carteira, para mandar ou receber bitcoin, um ou mais endereços aparecem no blockchain. Contar esses endereços por dia dá uma ideia de quanta gente está usando a rede. Contar as transações confirmadas mostra quanto a rede está sendo usada para liquidar valor.</p>
+  <p>A ideia por trás é o efeito de rede: quanto mais gente participa, mais útil a rede fica para cada um. Por isso, períodos de atividade crescendo costumam acompanhar mercados de alta, e períodos de atividade caindo, mercados de baixa.</p>
+  <div class="g-card"><h3>Endereços ativos: média de 30 dias contra a de 1 ano</h3><p id="a1-g-p">Quando a média curta passa da longa, a rede está ganhando uso.</p><div class="fig" id="a1-g"></div><div class="p-leg" id="a1-leg"></div></div>
+  <h3>Três cuidados ao ler</h3>
+  <ol class="cuidados">
+    <li><p>O número oscila muito entre dia de semana e fim de semana. Por isso a gente olha médias, de 7 ou de 30 dias, e não o dado de um dia só.</p></li>
+    <li><p>Endereço não é pessoa. Uma corretora usa milhares de endereços; um holder cuidadoso usa um novo a cada recebimento. O que importa é a tendência, não o valor absoluto.</p></li>
+    <li><p>A tecnologia muda a régua. Corretoras passaram a juntar vários saques numa transação só, o que reduz a contagem sem reduzir o uso. Compare o dado de hoje com o passado recente, não com 2017.</p></li>
+  </ol>
+  <p class="hoje" id="a1-hoje"></p>
+</div></section>
+
+<section class="sec" id="aula2" aria-labelledby="t-a2"><div class="wrap texto">
+  <p class="rotulo">Aula 2</p>
+  <h2 class="disp" id="t-a2">Lucro e prejuízo do mercado: o preço que cada moeda custou</h2>
+  <p>Cada moeda guarda o preço do dia em que se moveu pela última vez. Somando todas as moedas por esse preço, a gente chega na capitalização realizada: quanto a rede inteira pagou pelas moedas que tem. Dividindo pela quantidade de moedas, sai o preço realizado, o custo médio de quem tem bitcoin.</p>
+  <p>Com o custo médio na mão, dá para saber se o mercado está no lucro ou no prejuízo. O MVRV é o preço de mercado dividido por esse custo: MVRV de 2 quer dizer que o holder médio está com o dobro do que pagou; MVRV de 0,85, que está 15% no prejuízo. É a base da Escala de Richter.</p>
+  <div class="g-card"><h3>Preço contra preço realizado</h3><p>Escala logarítmica. Quando a linha branca fica abaixo da amarela, o detentor médio está no prejuízo.</p><div class="fig" id="a2-g"></div><div class="p-leg" id="a2-leg"></div></div>
+  <h3>Como ler</h3>
+  <ol class="cuidados">
+    <li><p>Preço abaixo do preço realizado (MVRV abaixo de 1) aconteceu poucas vezes, sempre perto do fundo de um ciclo. É a zona de acumulação da Escala de Richter.</p></li>
+    <li><p>MVRV de 3 a 4 ou mais aconteceu perto dos topos: o mercado tinha tanto lucro de papel que a vontade de realizar ficou maior que a de comprar.</p></li>
+    <li><p>O NUPL é o mesmo dado visto de outro jeito: a parte do valor de mercado que é lucro não realizado (1 − 1/MVRV). Negativo, a rede inteira está no prejuízo.</p></li>
+  </ol>
+  <p class="hoje" id="a2-hoje"></p>
+</div></section>
+
+<section class="sec" id="proximas" aria-labelledby="t-prox"><div class="wrap texto">
+  <p class="rotulo">Próximas aulas</p>
+  <h2 class="disp" id="t-prox">Quem segura e por quanto tempo</h2>
+  <p>As aulas 3 (dinâmica da oferta: quanto do bitcoin está parado há mais de um ano) e 4 (tempo de vida das moedas: quando moedas antigas voltam a se mexer) usam dados que vêm do nó próprio do Estratégia Bitcoin, previsto para o primeiro trimestre de 2027. Assinantes da newsletter recebem o aviso quando saírem.</p>
+  <p><a class="btn btn-green" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=aprenda" target="_blank" rel="noopener">Assinar grátis</a></p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span><span>Dados: Coin Metrics Community (CC BY-NC 4.0) e BGeometrics, atualizados todo dia.</span></div></footer>
+<script>/* Gráficos do Estratégia Bitcoin (SVG, sem biblioteca). EBC.chart(box, rows, opções) */
+var EBC=(function(){
+  var NS="http://www.w3.org/2000/svg";
+  var ZC={acumulacao:"#3d74e0",intermediaria:"#a3a3a3",euforia:"#e5534b"};
+  function br(n,d){return Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+  function dm(iso){var p=iso.slice(0,10).split("-");return p.length<3?p[1]+"/"+p[0]:p[2]+"/"+p[1]+"/"+p[0];}
+  function usd(v){if(v==null)return "sem dado";if(Math.abs(v)>=1000)return "US$ "+br(v/1000,1)+" mil";return "US$ "+br(v,Math.abs(v)<10?2:0);}
+  function zonaDe(m,zs){for(var i=0;i<zs.length;i++){if(m<zs[i].ate)return zs[i];}return zs[zs.length-1];}
+  function chart(box,rows,o){
+    box.innerHTML="";var svg=document.createElementNS(NS,"svg");box.appendChild(svg);
+    var tip=document.createElement("div");tip.className="p-tip";box.appendChild(tip);
+    function draw(){
+      var W=box.clientWidth,H=box.clientHeight;if(!W||!H||!rows.length)return;
+      while(svg.firstChild)svg.removeChild(svg.firstChild);
+      svg.setAttribute("viewBox","0 0 "+W+" "+H);
+      var narrow=W<520,L=narrow?50:66,R=W-(narrow?10:16),T=14,B=H-26;
+      var vals=[];rows.forEach(function(r){o.series.forEach(function(s){var v=r[s.k];if(v!=null&&isFinite(v)&&(!o.log||v>0))vals.push(v);});});
+      (o.hl||[]).forEach(function(h){vals.push(h.v);}); if(o.bars||o.zero)vals.push(0);
+      if(!vals.length)return;
+      var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
+      if(o.log){lo=Math.log10(lo*0.92);hi=Math.log10(hi*1.08);}else{var pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;if(o.bars&&lo>0)lo=0;}
+      var y=function(v){var t=o.log?Math.log10(v):v;return B-(t-lo)/(hi-lo)*(B-T);};
+      var n=rows.length,x=function(i){return L+(n<2?(R-L)/2:i/(n-1))*(R-L);};
+      function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+      if(o.zonas){for(var i=0;i<n;i++){var r=rows[i];if(r.mvrv==null)continue;var z=zonaDe(r.mvrv,o.zonas);if(!z.cor)continue;
+        var x0=i?(x(i-1)+x(i))/2:L,x1=i<n-1?(x(i)+x(i+1))/2:R;el("rect",{x:x0,y:T,width:Math.max(1,x1-x0),height:B-T,fill:z.cor,opacity:.14});}}
+      var ticks=[];
+      if(o.log){var a=Math.floor(lo),b=Math.ceil(hi);for(var e=a;e<=b;e++){[1,2,5].forEach(function(m){var v=m*Math.pow(10,e);var t=Math.log10(v);if(t>=lo&&t<=hi)ticks.push(v);});}
+        if(ticks.length>7)ticks=ticks.filter(function(v){var m=v/Math.pow(10,Math.floor(Math.log10(v)));return Math.round(m)===1||Math.round(m)===5;});}
+      else{var st=(hi-lo)/4,mag=Math.pow(10,Math.floor(Math.log10(st))),nice=[1,2,2.5,5,10].map(function(k){return k*mag;}).find(function(k){return k>=st;});for(var v=Math.ceil(lo/nice)*nice;v<=hi;v+=nice)ticks.push(+v.toFixed(6));}
+      ticks.forEach(function(v){el("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:"#2b2b2b"});var t=el("text",{x:L-6,y:y(v)+4,fill:"#8a8a8a","font-size":11,"text-anchor":"end","font-family":"Inter"});t.textContent=o.fy?o.fy(v):br(v,Math.abs(v)<10?1:0);});
+      var span=n?(new Date(rows[n-1].d.length<8?rows[n-1].d+"-01":rows[n-1].d)-new Date(rows[0].d.length<8?rows[0].d+"-01":rows[0].d))/864e5:0;
+      var step=span>3000?(narrow?4:2):span>900?1:0,MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+      if(step){var vist={};rows.forEach(function(r,i){var aa=r.d.slice(0,4);if(vist[aa])return;vist[aa]=1;if((+aa)%step)return;if(i===0&&r.d.slice(5,10)!=="01-01"&&n>60)return;var t=el("text",{x:x(i),y:H-8,fill:"#8a8a8a","font-size":11,"text-anchor":"middle","font-family":"Inter"});t.textContent=aa;el("line",{x1:x(i),x2:x(i),y1:B,y2:B+4,stroke:"#444"});});}
+      else{var ult="",cada=span>400?(narrow?6:3):span>120?(narrow?3:1):1;rows.forEach(function(r,i){var m=r.d.slice(0,7);if(m===ult)return;ult=m;var mi=+r.d.slice(5,7);if((mi-1)%cada)return;if(i===0&&n>40)return;var t=el("text",{x:x(i),y:H-8,fill:"#8a8a8a","font-size":11,"text-anchor":"middle","font-family":"Inter"});t.textContent=MES[mi-1]+(mi===1||span<=120?" "+r.d.slice(2,4):"");});}
+      (o.hl||[]).forEach(function(h){el("line",{x1:L,x2:R,y1:y(h.v),y2:y(h.v),stroke:h.c,"stroke-dasharray":"5 5","stroke-width":1.5});var t=el("text",{x:R-4,y:y(h.v)-5,fill:h.c,"font-size":11,"text-anchor":"end","font-family":"Inter"});t.textContent=h.t;});
+      if(o.bars){var s=o.series[0],bw=Math.max(1,(R-L)/n*0.78);rows.forEach(function(r,i){var v=r[s.k];if(v==null)return;var y0=y(0),y1=y(v);
+          el("rect",{x:x(i)-bw/2,y:Math.min(y0,y1),width:bw,height:Math.max(1,Math.abs(y1-y0)),fill:o.barCor?o.barCor(r,v):(v>=0?"#4cbf7a":"#e5534b"),opacity:.9});});
+        el("line",{x1:L,x2:R,y1:y(0),y2:y(0),stroke:"#555"});}
+      else{o.series.forEach(function(s){var d="",pen=false;rows.forEach(function(r,i){var v=r[s.k];if(v==null||!isFinite(v)||(o.log&&v<=0)){pen=false;return;}d+=(pen?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);pen=true;});
+        el("path",{d:d,fill:"none",stroke:s.c,"stroke-width":s.w||2,"stroke-dasharray":s.dash||"","stroke-linejoin":"round"});});}
+      if(o.zero&&!o.bars)el("line",{x1:L,x2:R,y1:y(0),y2:y(0),stroke:"#555"});
+      var cur=el("line",{x1:0,x2:0,y1:T,y2:B,stroke:"#888","stroke-width":1,opacity:0});
+      function mover(ev){var bb=box.getBoundingClientRect(),px=ev.clientX-bb.left;if(px<L-4||px>R+4){sair();return;}
+        var i=Math.round((px-L)/(R-L)*(n-1));i=Math.max(0,Math.min(n-1,i));var r=rows[i];
+        cur.setAttribute("x1",x(i));cur.setAttribute("x2",x(i));cur.setAttribute("opacity",.7);
+        var h="<b>"+(o.rotulo?o.rotulo(r):dm(r.d))+"</b>";o.series.concat(o.extra||[]).forEach(function(s){var v=r[s.k];if(v==null)return;h+="<br><i style='background:"+s.c+"'></i>"+s.n+": "+(s.f?s.f(v):usd(v));});
+        if(o.zonas&&r.mvrv!=null)h+="<br>Faixa: "+zonaDe(r.mvrv,o.zonas).nome;
+        tip.innerHTML=h;tip.style.display="block";var tw=tip.offsetWidth;var tx=x(i)+12;if(tx+tw>W-4)tx=x(i)-tw-12;tip.style.left=Math.max(4,tx)+"px";tip.style.top=(T+6)+"px";}
+      function sair(){tip.style.display="none";cur.setAttribute("opacity",0);}
+      box.onpointermove=mover;box.onpointerdown=mover;box.onpointerleave=sair;
+    }
+    draw();
+    if(box._ro)box._ro.disconnect();box._ro=new ResizeObserver(draw);box._ro.observe(box);
+  }
+  function legenda(id,itens){var e=document.getElementById(id);if(!e)return;e.innerHTML=itens.map(function(s){return "<span><i class='"+(s.area?"area":s.dash?"dash":"")+"' style='"+(s.dash?"border-top:2px dashed "+s.c:"background:"+s.c)+"'></i>"+s.n+"</span>";}).join("");}
+  function carregar(id,url){
+    var t=document.getElementById(id), b=t?t.textContent.trim():"";
+    if (b && b.charAt(0)==="{") return Promise.resolve(JSON.parse(b));
+    return fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
+  }
+  return {chart:chart,legenda:legenda,br:br,dm:dm,usd:usd,carregar:carregar,ZC:ZC};
+})();
+
+</script>
+<script>
+(function(){
+  var br=EBC.br, dm=EBC.dm;
+  function pct(v,d){return (v>0?"+":v<0?"−":"")+br(Math.abs(v),d==null?0:d)+"%";}
+  function usd(v){return "US$ "+br(v/1000,1)+" mil";}
+  function mil(v){return v>=1e6?br(v/1e6,1)+" mi":v>=1000?br(v/1000,0)+" mil":br(v,0);}
+  fetch("../painel/series.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(S){
+    var c=S.cols;function obj(a){var o={};c.forEach(function(k,i){o[k]=a[i];});return o;}
+    var sem=S.semanal.map(obj),dia=S.diario.map(obj),u=dia[dia.length-1],zs=S.zonas;
+    var zona=zs.filter(function(z){return z.id===S.ultimo.zona;})[0]||zs[1];
+    /* lei de potência: mesmo ajuste da página de indicadores */
+    var G=Date.UTC(2009,0,3);function dias(d){return (Date.parse(d+"T00:00:00Z")-G)/864e5;}
+    var base=sem.filter(function(r){return r.d>="2011-01-01"&&r.preco>0;});
+    var X=base.map(function(r){return Math.log10(dias(r.d));}),Y=base.map(function(r){return Math.log10(r.preco);});
+    var mx=X.reduce(function(a,b){return a+b;},0)/X.length,my=Y.reduce(function(a,b){return a+b;},0)/Y.length,sxy=0,sxx=0;
+    X.forEach(function(x,i){sxy+=(x-mx)*(Y[i]-my);sxx+=(x-mx)*(x-mx);});
+    var PB=sxy/sxx,PA=my-PB*mx,res=X.map(function(x,i){return Y[i]-(PA+PB*x);}).sort(function(a,b){return a-b;});
+    var rHoje=Math.log10(u.preco)-(PA+PB*Math.log10(dias(u.d))),pctl=Math.round(res.filter(function(v){return v<=rHoje;}).length/res.length*100);
+
+    var osc=u.mvrv_osc,lth=S.ultimo.lth,nupl=1-1/u.mvrv,pi=u.pi111&&u.pi350x2?(u.pi111/u.pi350x2-1)*100:null,adoc=u.adr30&&u.adr365?(u.adr30/u.adr365-1)*100:null;
+    var P=[
+      {q:"A tendência é de alta ou de baixa?",chip:osc==null?"Sem dado":osc>=0?"Alta":"Baixa",cor:osc>=0?"#4cbf7a":"#e5534b",
+       a:osc==null?"O oscilador ainda não tem dado.":"O MVRV está "+br(Math.abs(osc*100),0)+"% "+(osc>=0?"acima":"abaixo")+" da própria média de um ano. "+(osc>=0?"O lucro do mercado está crescendo mais que o normal recente, típico de alta.":"O lucro do mercado está encolhendo em relação ao último ano, típico de baixa."),
+       l:"../indicadores/#ciclo",lt:"Oscilador de tendência do MVRV"},
+      {q:"Quem guarda há muito tempo está no lucro?",chip:lth?(u.preco>=lth?"Sim":"Não"):"Sem dado",cor:lth&&u.preco>=lth?"#4cbf7a":"#e5534b",
+       a:lth?"O preço (" +usd(u.preco)+") está "+br(Math.abs((u.preco/lth-1)*100),0)+"% "+(u.preco>=lth?"acima":"abaixo")+" do custo médio de quem segura há mais de 155 dias ("+usd(lth)+"). "+(u.preco>=lth?"Holder de longo prazo no lucro não tem pressa de vender.":"Quando até o holder de longo prazo fica no prejuízo, o mercado costuma estar perto de um fundo profundo."):"Sem dado do custo de longo prazo hoje.",
+       l:"../indicadores/#richter",lt:"Custo de longo prazo (LTH)"},
+      {q:"Estamos perto do topo do ciclo?",chip:pi!=null&&pi>-10||nupl>0.6?"Atenção":"Longe",cor:pi!=null&&pi>-10||nupl>0.6?"#f2c94c":"#4cbf7a",
+       a:"O NUPL está em "+(nupl<0?"−":"")+br(Math.abs(nupl),2)+" (topos passados ficaram acima de 0,67)"+(pi!=null?" e a média de 111 dias está "+br(Math.abs(pi),0)+"% "+(pi>=0?"acima":"abaixo")+" da linha do Pi Cycle, que costuma ser cruzada perto do topo":"")+".",
+       l:"../indicadores/#ciclo",lt:"Pi Cycle Top e NUPL"},
+      {q:"O bitcoin está caro ou barato?",chip:zona.nome,cor:EBC.ZC[zona.id]||"#a3a3a3",
+       a:"A Escala de Richter está na zona "+zona.nome.toLowerCase()+" (MVRV "+br(u.mvrv,2)+"). Na lei de potência ajustada pelo EB, a tendência de hoje é de US$ "+br(Math.pow(10,PA+PB*Math.log10(dias(u.d)))/1000,0)+" mil; o preço está "+(rHoje<0?"abaixo":"acima")+" dela"+(rHoje<0?(pctl<=1?", tão abaixo quanto em quase nenhuma semana desde 2011":", e só "+pctl+"% das semanas desde 2011 ficaram ainda mais abaixo"):"")+". O modelo é estatístico: quando o preço fica muito tempo fora da faixa, é a tendência que precisa ser revista.",
+       l:"../indicadores/#richter",lt:"Escala de Richter e lei de potência"},
+      {q:"A adoção está crescendo?",chip:adoc==null?"Sem dado":adoc>=0?"Sim":"Não",cor:adoc>=0?"#4cbf7a":"#e5534b",
+       a:adoc==null?"Sem dado de endereços ativos hoje.":"Os endereços ativos em média de 30 dias ("+mil(u.adr30)+") estão "+pct(adoc,1)+" contra a média de um ano ("+mil(u.adr365)+"). "+(adoc>=0?"A rede está ganhando uso.":"A rede está perdendo uso no curto prazo."),
+       l:"../indicadores/#ciclo",lt:"Momentum da adoção"}
+    ];
+    document.getElementById("guia-lista").innerHTML=P.map(function(p,i){return "<li><div class='gq'><span class='gn'>"+(i+1)+"</span><h3>"+p.q+"</h3><span class='gchip' style='--c:"+p.cor+"'>"+p.chip+"</span></div><p>"+p.a+"</p><a href='"+p.l+"'>Ver o gráfico: "+p.lt+"</a></li>";}).join("");
+    document.getElementById("guia-fonte").textContent="Dados de "+dm(u.d)+". Coin Metrics Community (CC BY-NC 4.0) e BGeometrics (custo de longo prazo, cerca de 7 dias de atraso). Conteúdo educacional; não é recomendação de investimento.";
+
+    var r1=sem.filter(function(r){return r.d>="2012-01-01"&&r.adr30;});
+    EBC.chart(document.getElementById("a1-g"),r1,{series:[{k:"adr30",n:"Média de 30 dias",c:"#fddd10",w:2,f:mil},{k:"adr365",n:"Média de 1 ano",c:"#a3a3a3",w:2,f:mil}],fy:mil});
+    EBC.legenda("a1-leg",[{n:"Média de 30 dias",c:"#fddd10"},{n:"Média de 1 ano",c:"#a3a3a3"}]);
+    if(adoc!=null)document.getElementById("a1-hoje").innerHTML="<b>Hoje ("+dm(u.d)+"):</b> "+mil(u.adr30)+" endereços ativos por dia na média de 30 dias, "+pct(adoc,1)+" contra a média de um ano.";
+    var r2=sem.filter(function(r){return r.d>="2012-01-01";});
+    EBC.chart(document.getElementById("a2-g"),r2,{log:true,series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.6},{k:"realizado",n:"Preço realizado",c:"#fddd10",w:2.4}],extra:[{k:"mvrv",n:"MVRV",c:"#a3a3a3",f:function(v){return br(v,2);}}],fy:function(v){return v>=1000?br(v/1000,0)+" mil":br(v,v<1?2:0);}});
+    EBC.legenda("a2-leg",[{n:"Preço",c:"#ffffff"},{n:"Preço realizado (custo médio da rede)",c:"#fddd10"}]);
+    document.getElementById("a2-hoje").innerHTML="<b>Hoje ("+dm(u.d)+"):</b> preço de "+usd(u.preco)+", preço realizado de "+usd(u.realizado)+", MVRV "+br(u.mvrv,2)+" e NUPL "+br(nupl,2)+". Zona da Escala de Richter: "+zona.nome.toLowerCase()+".";
+  }).catch(function(e){console.error(e);document.getElementById("guia-lista").innerHTML="<li class='vazio'>Os dados não carregaram agora. Tente recarregar a página.</li>";});
+})();
+</script>
+</body>
+</html>
