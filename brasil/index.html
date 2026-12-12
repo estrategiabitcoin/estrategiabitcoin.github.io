@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bitcoin no Brasil: leis e impostos · Estratégia Bitcoin</title>
-<meta name="description" content="As regras que valem hoje para quem compra, guarda e vende bitcoin no Brasil: marco legal, Banco Central, CVM e Imposto de Renda, com link para o texto oficial.">
+<title>Painel Brasil: bitcoin em reais, Prêmio Brasil, imposto e leis · Estratégia Bitcoin</title>
+<meta name="description" content="O bitcoin visto do Brasil: preço em reais, Prêmio Brasil (ágio das corretoras brasileiras), bitcoin contra CDI e poupança, calculadora de Imposto de Renda, fundos da CVM e as leis, atualizados sozinhos.">
 <meta name="theme-color" content="#171717">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,25 +114,182 @@ img{max-width:100%;display:block}
 .foot{padding:28px 0;color:var(--texto-fraco);font-size:.84rem}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:760px){.tabela{font-size:.86rem}}
+/* Painel Brasil: blocos compartilhados com a página de ETFs */
+.fig{position:relative;height:380px;background:var(--fundo);border:1px solid var(--linha);border-radius:12px;overflow:hidden;touch-action:pan-y}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.p-tip{position:absolute;pointer-events:none;background:#0d0d0d;border:1px solid #3a3a3a;border-radius:8px;padding:8px 10px;font-size:.8rem;line-height:1.45;white-space:nowrap;display:none;z-index:2}
+.p-tip b{font-family:var(--mono);font-weight:500;color:var(--texto-suave)}
+.p-tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.p-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.86rem;color:var(--texto-suave)}
+.p-leg span{display:inline-flex;align-items:center;gap:7px}
+.p-leg i{display:inline-block;width:18px;height:3px;border-radius:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:14px;overflow:hidden;margin-top:28px}
+.kpis>div{background:var(--fundo);padding:18px 20px}
+.kpis .v{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,2.8vw,1.9rem);letter-spacing:-.02em;margin-top:4px;white-space:nowrap}
+.kpis .d{color:var(--texto-suave);font-size:.84rem;margin-top:2px}
+.ctrl{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--linha);border-radius:9px;padding:2px;gap:2px}
+.seg button{font:inherit;font-weight:600;font-size:.84rem;min-height:36px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--texto-suave);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:#171717}
+.seg button:hover{color:#fff}.seg button[aria-pressed="true"]:hover{color:#171717}
+.g-card{background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:18px;margin-top:16px}
+.g-card h3{font-family:var(--display);font-weight:800;font-size:1.15rem}
+.g-card>p{color:var(--texto-suave);font-size:.88rem;margin:6px 0 12px;max-width:52em}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tab-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:12px;margin-top:16px}
+.tab-wrap table{border-collapse:collapse;width:100%;font-size:.9rem}
+.tab-wrap th,.tab-wrap td{text-align:right;padding:10px 14px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.tab-wrap th:first-child,.tab-wrap td:first-child{text-align:left}
+.tab-wrap th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-suave)}
+.tab-wrap tbody tr:last-child td{border-bottom:0}
+.tab-wrap td.pos{color:#86d39b}.tab-wrap td.neg{color:#f19a94}
+.tab-wrap tr.ref td{color:var(--texto-suave);font-size:.84rem}
+.tab-wrap tr.btc td:first-child{font-weight:700}
+.leitura{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.leitura div{background:var(--superficie);border:1px solid var(--linha);border-left:4px solid var(--c,#7a7a7a);border-radius:10px;padding:14px 16px;font-size:.9rem;color:#d4d4d4}
+.leitura b{display:block;color:#fff;margin-bottom:4px}
+/* Comparador e calculadora */
+.form{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:16px 18px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:600;color:var(--texto-suave)}
+.form input,.form select{font:inherit;font-size:1rem;color:#fff;background:var(--fundo);border:1.5px solid var(--linha);border-radius:8px;min-height:44px;padding:0 12px;min-width:150px}
+.form input:focus,.form select:focus{border-color:#666}
+.frase{font-family:var(--display);font-weight:800;font-size:clamp(1.2rem,2.4vw,1.6rem);letter-spacing:-.01em;line-height:1.25;margin:22px 0 4px;max-width:34em}
+.frase-sub{color:var(--texto-suave);font-size:.92rem;max-width:46em}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:8px}
+.calc .form{flex-direction:column;align-items:stretch}
+.calc h3{font-family:var(--display);font-weight:800;font-size:1.15rem;color:#fff}
+.calc .sub{color:var(--texto-suave);font-size:.86rem;margin-top:-6px}
+.res{background:var(--fundo);border:1px solid var(--linha);border-radius:10px;padding:14px 16px;font-size:.94rem;color:#e5e5e5}
+.res .grande{font-family:var(--display);font-weight:800;font-size:1.7rem;letter-spacing:-.02em;color:#fff;display:block;margin:2px 0 6px}
+.res ul{margin:8px 0 0;padding-left:18px;color:var(--texto-suave);font-size:.86rem}
+.res .ok{color:#86d39b;font-weight:700}
+/* Método (faixa clara) e chamada final */
+.light{background:#fff;color:#171717;color-scheme:light}
+.light .rotulo{color:#525252}
+.metodo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.metodo2 p{color:#404040;margin-bottom:12px;font-size:.95rem}
+.metodo2 p b{color:#171717}
+.metodo2 h3{font-family:var(--display);font-weight:800;font-size:1.2rem;margin-bottom:10px}
+.fontes{margin:8px 0 0;padding-left:18px;color:#404040;font-size:.9rem}
+.fontes li{margin-bottom:6px}
+.light a{color:#15803d;font-weight:600}
+.cta{background:var(--azul-anil);padding:48px 0}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(1.5rem,3vw,2.1rem);max-width:18em}
+.cta p{color:#dbe4f7;margin-top:8px}
+.vivo{display:inline-flex;align-items:center;gap:6px}
+.vivo::before{content:"";width:8px;height:8px;border-radius:50%;background:#4cbf7a;box-shadow:0 0 0 3px rgba(76,191,122,.2)}
+@media (max-width:960px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.calc,.metodo2,.leitura{grid-template-columns:minmax(0,1fr)}.fig{height:320px}}
+@media (max-width:420px){.kpis{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
 </style>
 </head>
-<body>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="../" aria-label="Estratégia Bitcoin, início do site"><img src="data:image/png;base64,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" alt="" width="38" height="28"><b>Estratégia Bitcoin</b></a>
-    <nav class="nav" aria-label="Site"><a href="../#biblioteca">Biblioteca</a><a href="../indicadores/">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/" aria-current="page">Leis no Brasil</a><a href="../#newsletter">Newsletter</a></nav>
+    <nav class="nav" aria-label="Site"><a href="../#biblioteca">Biblioteca</a><a href="../indicadores/">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/" aria-current="page">Painel Brasil</a><a href="../#newsletter">Newsletter</a></nav>
     <a class="btn btn-green btn-sm" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=brasil-topo" target="_blank" rel="noopener">Assinar grátis</a>
   </div>
 </header>
 
-<nav class="ferr" aria-label="Ferramentas"><div class="wrap"><a href="../indicadores/">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/" aria-current="page">Leis no Brasil</a></div></nav>
+<nav class="ferr" aria-label="Ferramentas"><div class="wrap"><a href="../indicadores/">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/" aria-current="page">Painel Brasil</a></div></nav>
+<nav class="subnav" aria-label="Nesta página"><div class="wrap"><a href="#premio">Prêmio Brasil</a><a href="#comparador">Bitcoin × investimentos</a><a href="#imposto">Imposto</a><a href="#fundos">Fundos de bitcoin</a><a href="#linha">Leis</a><a href="#projetos">Projetos no Congresso</a></div></nav>
 <main id="topo">
 <section class="hero" aria-labelledby="t-hero">
   <div class="wrap">
-    <p class="rotulo">Brasil · leis e impostos</p>
-    <h1 class="disp" id="t-hero">O que a lei brasileira <span class="u">diz sobre o Bitcoin</span></h1>
-    <p class="hero-sub">As regras que valem hoje para quem compra, guarda e vende bitcoin no Brasil, em português simples e com o link para o texto oficial, e os projetos que estão andando no Congresso, atualizados todo dia.</p>
+    <p class="rotulo">Painel Brasil · <span class="vivo">ao vivo</span></p>
+    <h1 class="disp" id="t-hero">O bitcoin visto <span class="u">daqui do Brasil</span></h1>
+    <p class="hero-sub">Quanto o bitcoin custa em reais, se o brasileiro está pagando mais caro que o resto do mundo, como ele se saiu contra o CDI e a poupança, quanto de imposto se paga ao vender e o que a lei diz. Tudo com dado público e atualizado sozinho.</p>
+    <div class="kpis" id="kpis">
+      <div><p class="rotulo">Bitcoin em reais</p><div class="v num" id="k-brl">–</div><p class="d" id="k-brl-d">carregando</p></div>
+      <div><p class="rotulo">Prêmio Brasil agora</p><div class="v num" id="k-pr">–</div><p class="d" id="k-pr-d">carregando</p></div>
+      <div><p class="rotulo">Dólar comercial</p><div class="v num" id="k-usd">–</div><p class="d" id="k-usd-d">carregando</p></div>
+      <div><p class="rotulo">Selic e juro real</p><div class="v num" id="k-selic">–</div><p class="d" id="k-selic-d">carregando</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="premio" aria-labelledby="t-premio">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="rotulo">Prêmio Brasil · indicador do Estratégia Bitcoin</p><h2 class="disp" id="t-premio">O brasileiro está pagando mais caro?</h2>
+      <p>O preço do bitcoin nas corretoras brasileiras comparado com o preço global convertido pelo dólar do dia. Prêmio positivo: aqui está mais caro que lá fora, sinal de procura local forte. Prêmio negativo: aqui está mais barato, sinal de venda local ou de dificuldade para tirar reais do país.</p></div></div>
+    <div class="tab-wrap"><table id="tab-premio">
+      <thead><tr><th>Onde</th><th>Preço do bitcoin</th><th>Prêmio contra o preço global</th></tr></thead>
+      <tbody><tr><td colspan="3" style="text-align:left;color:var(--texto-suave)">Buscando os preços ao vivo…</td></tr></tbody>
+    </table></div>
+    <p class="p-fonte" id="premio-ref"></p>
+    <div class="g-card">
+      <div class="ctrl" style="justify-content:space-between">
+        <div><h3>Prêmio Brasil no Mercado Bitcoin, dia a dia</h3></div>
+        <div class="seg" role="group" aria-label="Período do gráfico do prêmio"><button type="button" data-p="365" aria-pressed="true">1 ano</button><button type="button" data-p="1095" aria-pressed="false">3 anos</button><button type="button" data-p="0" aria-pressed="false">Desde 2020</button></div>
+      </div>
+      <p>Linha cinza: o prêmio de cada dia. Linha amarela: a mediana dos últimos 30 dias, que tira o ruído do horário do dólar. O que importa é a amarela.</p>
+      <div class="fig" id="g-premio"></div><div class="p-leg" id="leg-premio"></div>
+    </div>
+    <div class="leitura" id="leitura">
+      <div style="--c:#4cbf7a"><b id="l-alto">Acima da faixa normal</b>Procura brasileira forte: quem compra aqui aceita pagar mais. Costuma aparecer em altas rápidas e quando o real perde valor de repente.</div>
+      <div style="--c:#a3a3a3"><b id="l-meio">Na faixa normal</b>A diferença cobre o custo de mandar dinheiro para fora e o spread das corretoras.</div>
+      <div style="--c:#e5534b"><b id="l-baixo">Abaixo da faixa normal</b>Venda brasileira forte ou dinheiro saindo das corretoras locais. Aparece em quedas fortes e em sustos com corretoras.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="comparador" aria-labelledby="t-comp">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="rotulo">Bitcoin × investimentos brasileiros</p><h2 class="disp" id="t-comp">E se você tivesse posto no bitcoin?</h2>
+      <p>O mesmo valor no bitcoin, no CDI, na Selic, na poupança e no dólar, em qualquer período desde agosto de 2015. A inflação (IPCA) aparece como a régua: abaixo dela, o dinheiro perdeu poder de compra.</p></div></div>
+    <form class="form" id="f-comp" onsubmit="return false">
+      <label>Valor aplicado (R$)<input type="number" id="c-valor" min="1" step="1" value="1000" inputmode="numeric"></label>
+      <label>Aplicado no fim de<select id="c-ini"></select></label>
+      <label>Resgatado no fim de<select id="c-fim"></select></label>
+    </form>
+    <p class="frase" id="c-frase">Carregando a série…</p>
+    <p class="frase-sub" id="c-frase-sub"></p>
+    <div class="tab-wrap"><table id="tab-comp"></table></div>
+    <div class="g-card"><h3>Como cada um cresceu</h3><p id="c-g-p">Valor acumulado mês a mês, em reais.</p><div class="fig" id="g-comp"></div><div class="p-leg" id="leg-comp"></div></div>
+    <p class="p-fonte">Sem impostos nem taxas. Bitcoin: fechamento do último dia do mês na Coinbase convertido pelo dólar de venda do fim do mês (Banco Central). CDI, Selic e poupança: rendimento de cada mês, composto. Dólar: cotação de venda do fim do mês. IPCA: variação mensal do IBGE, publicada no mês seguinte. Resultado passado não garante resultado futuro.</p>
+  </div>
+</section>
+
+<section class="sec" id="imposto" aria-labelledby="t-imp">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="rotulo">Imposto de Renda · pessoa física</p><h2 class="disp" id="t-imp">Quanto se paga ao vender</h2>
+      <p>O imposto incide sobre o lucro, quando você vende. Guardar não gera imposto, mas a posse precisa ser declarada. A regra muda conforme o lugar onde o bitcoin é vendido.</p></div></div>
+    <div class="calc">
+      <form class="form" id="f-ir-br" onsubmit="return false">
+        <h3>Vendeu em corretora no Brasil</h3>
+        <p class="sub">A conta é feita mês a mês.</p>
+        <label>Total vendido no mês, somando todas as criptos (R$)<input type="number" id="ir-venda" min="0" step="0.01" value="50000" inputmode="decimal"></label>
+        <label>Quanto você pagou pelo que vendeu (R$)<input type="number" id="ir-custo" min="0" step="0.01" value="30000" inputmode="decimal"></label>
+        <div class="res" id="ir-br-res" aria-live="polite"></div>
+      </form>
+      <form class="form" id="f-ir-ex" onsubmit="return false">
+        <h3>Vendeu em corretora no exterior</h3>
+        <p class="sub">A conta é feita uma vez por ano, na declaração.</p>
+        <label>Lucro do ano nas corretoras de fora, já descontados os prejuízos (R$)<input type="number" id="ir-ex-lucro" min="0" step="0.01" value="20000" inputmode="decimal"></label>
+        <div class="res" id="ir-ex-res" aria-live="polite"></div>
+      </form>
+    </div>
+    <div style="overflow-x:auto;margin-top:20px"><table class="tabela">
+      <thead><tr><th>Onde o bitcoin é vendido</th><th>Isenção</th><th>Alíquota sobre o ganho</th><th>Como paga</th></tr></thead>
+      <tbody>
+        <tr><td>Corretora no Brasil</td><td>Vendas de até R$ 35 mil no mês</td><td>15% até R$ 5 milhões de ganho, subindo até 22,5% acima de R$ 30 milhões (<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/Lei/L13259.htm" target="_blank" rel="noopener">Lei 13.259/2016</a>)</td><td>Todo mês, por DARF</td></tr>
+        <tr><td>Corretora no exterior</td><td>Nenhuma</td><td>15% (<a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/Lei/L14754.htm" target="_blank" rel="noopener">Lei 14.754/2023</a>)</td><td>Uma vez por ano, na declaração</td></tr>
+      </tbody></table></div>
+    <div class="caixa"><b>ETFs de bitcoin da B3</b> (QBTC11, BITH11, BITI11 e outros) seguem as regras de fundos de índice, não as de cripto, e são regulados pela CVM.</div>
+    <p class="p-fonte">Alíquotas: Lei 13.259/2016, sobre cada parte do ganho do mês (15% até R$ 5 milhões, 17,5% de R$ 5 a 10 milhões, 20% de R$ 10 a 30 milhões, 22,5% acima). Exterior: Lei 14.754/2023, que inclui os ativos virtuais entre as aplicações financeiras no exterior. A isenção de R$ 35 mil segue valendo depois da DeCripto (<a href="https://www.mattosfilho.com.br/unico/decripto-receita-federal-ocde/" target="_blank" rel="noopener">Mattos Filho</a>). A calculadora é uma estimativa: não é consultoria jurídica nem tributária. Para o seu caso, fale com um contador.</p>
+  </div>
+</section>
+
+<section class="sec" id="fundos" aria-labelledby="t-fundos">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="rotulo">Fundos de bitcoin · CVM</p><h2 class="disp" id="t-fundos">O investidor brasileiro está comprando?</h2>
+      <p>Dinheiro que entra e sai dos fundos de bitcoin abertos ao público no Brasil, pelo Informe Diário que os fundos entregam à CVM.</p></div>
+      <a class="btn btn-line btn-sm" href="../etfs/#brasil">Ver fundo a fundo</a></div>
+    <div class="kpis" id="br-kpis" style="margin-top:0"><div><p class="rotulo">Carregando</p><div class="v">–</div></div></div>
+    <p class="p-fonte" id="br-fonte"></p>
   </div>
 </section>
 
@@ -178,22 +335,102 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<section class="sec" id="imposto" aria-labelledby="t-imp">
+<section class="sec light" id="metodo" aria-labelledby="t-met">
   <div class="wrap">
-    <div class="sec-head"><div><p class="rotulo">Imposto de Renda · pessoa física</p><h2 class="disp" id="t-imp">Quanto se paga ao vender</h2>
-      <p>O imposto incide sobre o ganho, quando você vende. Guardar não gera imposto, mas a posse precisa ser declarada.</p></div></div>
-    <div style="overflow-x:auto"><table class="tabela">
-      <thead><tr><th>Onde o bitcoin é vendido</th><th>Isenção</th><th>Alíquota sobre o ganho</th><th>Como paga</th></tr></thead>
-      <tbody>
-        <tr><td>Corretora no Brasil</td><td>Vendas de até R$ 35 mil no mês</td><td>15% até R$ 5 milhões de ganho, subindo até 22,5% acima de R$ 30 milhões (<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/Lei/L13259.htm" target="_blank" rel="noopener">Lei 13.259/2016</a>)</td><td>Todo mês, por DARF</td></tr>
-        <tr><td>Corretora no exterior</td><td>Nenhuma</td><td>15% (<a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/Lei/L14754.htm" target="_blank" rel="noopener">Lei 14.754/2023</a>)</td><td>Uma vez por ano, na declaração</td></tr>
-      </tbody></table></div>
-    <div class="caixa"><b>ETFs de bitcoin da B3</b> (QBTC11, BITH11, BITI11 e outros) seguem as regras de fundos de índice, não as de cripto, e são regulados pela CVM. Isso entra na aba de ETFs brasileiros, em preparação.</div>
-    <p class="p-fonte">Alíquotas: Lei 13.259/2016. Exterior: Lei 14.754/2023, que inclui os ativos virtuais entre as aplicações financeiras no exterior. A isenção de R$ 35 mil segue valendo depois da DeCripto (<a href="https://www.mattosfilho.com.br/unico/decripto-receita-federal-ocde/" target="_blank" rel="noopener">Mattos Filho</a>). Conteúdo educacional: não é consultoria jurídica nem tributária. Para o seu caso, fale com um contador.</p>
+    <div class="sec-head"><div><p class="rotulo">Como funciona</p><h2 class="disp" id="t-met">De onde vêm os números</h2></div></div>
+    <div class="metodo2">
+      <div>
+        <h3>Prêmio Brasil</h3>
+        <p><b>A conta.</b> Preço do bitcoin em reais numa corretora brasileira, dividido pelo preço global em dólar vezes o dólar do mesmo momento, menos 1. Ao vivo, o dólar é o comercial; no histórico, a PTAX de venda do Banco Central.</p>
+        <p><b>Por que existe.</b> Mandar reais para uma corretora de fora custa tempo, câmbio e IOF. Enquanto esse custo existir, o preço daqui pode descolar do de fora, e o tamanho do descolamento mostra se o brasileiro está mais comprador ou mais vendedor que o resto do mundo.</p>
+        <p><b>Limites.</b> No histórico, o preço das corretoras é o fechamento do dia (21h de Brasília) e a PTAX é das 13h; o dólar anda nesse intervalo, por isso a leitura certa é a mediana de 30 dias. Em corretora com pouco volume, o último negócio pode estar velho.</p>
+        <h3 style="margin-top:20px">Bitcoin × investimentos</h3>
+        <p><b>A conta.</b> O valor aplicado no fechamento de um mês e resgatado no fechamento de outro. Juros compostos mês a mês para CDI, Selic e poupança; variação do preço em reais para o bitcoin e da cotação para o dólar. Sem imposto, sem taxa de corretora e sem spread.</p>
+      </div>
+      <div>
+        <h3>Fontes</h3>
+        <ul class="fontes">
+          <li>Coinbase Exchange: preço global do bitcoin em dólar (BTC-USD), ao vivo e fechamento diário.</li>
+          <li>Mercado Bitcoin, Binance (par em reais) e Foxbit: preço em reais, pelas APIs públicas de cada corretora.</li>
+          <li>AwesomeAPI: dólar comercial ao vivo.</li>
+          <li><a href="https://www3.bcb.gov.br/sgspub/" target="_blank" rel="noopener">Banco Central, SGS</a>: PTAX (1), dólar de fim de mês (3696), CDI (4391), Selic (4390), poupança (7828), IPCA (433) e Selic meta (432).</li>
+          <li><a href="https://dados.cvm.gov.br/" target="_blank" rel="noopener">CVM, Dados Abertos</a> (licença ODbL): fundos e ETFs de bitcoin.</li>
+          <li>Câmara dos Deputados e Senado Federal, dados abertos: projetos de lei.</li>
+        </ul>
+        <p style="color:#737373;font-size:.88rem;margin-top:12px">Ao vivo: a cada 30 segundos, com a página aberta. Histórico e comparador: todo dia às 7h17 (Brasília). Conteúdo educacional; não é recomendação de investimento nem consultoria tributária.</p>
+      </div>
+    </div>
   </div>
 </section>
+<section class="cta" aria-labelledby="t-cta"><div class="wrap"><div><h2 class="disp" id="t-cta">A leitura do mercado, com o olho no Brasil, toda semana no seu e-mail.</h2><p>A newsletter explica o que mudou nos indicadores e o que isso quer dizer para quem investe em reais.</p></div><a class="btn btn-green" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=brasil-cta-final" target="_blank" rel="noopener">Assinar grátis</a></div></section>
 </main>
-<footer class="foot"><div class="wrap"><span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span><span>Revisada a cada quinze dias. Última conferência: 11/12/2026.</span></div></footer>
+
+<footer class="foot"><div class="wrap"><span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span><span>Leis revisadas a cada quinze dias (última conferência: 11/12/2026). Mercado: ao vivo e todo dia.</span></div></footer>
+<script>/* Gráficos do Estratégia Bitcoin (SVG, sem biblioteca). EBC.chart(box, rows, opções) */
+var EBC=(function(){
+  var NS="http://www.w3.org/2000/svg";
+  var ZC={acumulacao:"#3d74e0",intermediaria:"#a3a3a3",euforia:"#e5534b"};
+  function br(n,d){return Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+  function dm(iso){var p=iso.slice(0,10).split("-");return p.length<3?p[1]+"/"+p[0]:p[2]+"/"+p[1]+"/"+p[0];}
+  function usd(v){if(v==null)return "sem dado";if(Math.abs(v)>=1000)return "US$ "+br(v/1000,1)+" mil";return "US$ "+br(v,Math.abs(v)<10?2:0);}
+  function zonaDe(m,zs){for(var i=0;i<zs.length;i++){if(m<zs[i].ate)return zs[i];}return zs[zs.length-1];}
+  function chart(box,rows,o){
+    box.innerHTML="";var svg=document.createElementNS(NS,"svg");box.appendChild(svg);
+    var tip=document.createElement("div");tip.className="p-tip";box.appendChild(tip);
+    function draw(){
+      var W=box.clientWidth,H=box.clientHeight;if(!W||!H||!rows.length)return;
+      while(svg.firstChild)svg.removeChild(svg.firstChild);
+      svg.setAttribute("viewBox","0 0 "+W+" "+H);
+      var narrow=W<520,L=narrow?50:66,R=W-(narrow?10:16),T=14,B=H-26;
+      var vals=[];rows.forEach(function(r){o.series.forEach(function(s){var v=r[s.k];if(v!=null&&isFinite(v)&&(!o.log||v>0))vals.push(v);});});
+      (o.hl||[]).forEach(function(h){vals.push(h.v);}); if(o.bars||o.zero)vals.push(0);
+      if(!vals.length)return;
+      var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
+      if(o.log){lo=Math.log10(lo*0.92);hi=Math.log10(hi*1.08);}else{var pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;if(o.bars&&lo>0)lo=0;}
+      var y=function(v){var t=o.log?Math.log10(v):v;return B-(t-lo)/(hi-lo)*(B-T);};
+      var n=rows.length,x=function(i){return L+(n<2?(R-L)/2:i/(n-1))*(R-L);};
+      function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+      if(o.zonas){for(var i=0;i<n;i++){var r=rows[i];if(r.mvrv==null)continue;var z=zonaDe(r.mvrv,o.zonas);if(!z.cor)continue;
+        var x0=i?(x(i-1)+x(i))/2:L,x1=i<n-1?(x(i)+x(i+1))/2:R;el("rect",{x:x0,y:T,width:Math.max(1,x1-x0),height:B-T,fill:z.cor,opacity:.14});}}
+      var ticks=[];
+      if(o.log){var a=Math.floor(lo),b=Math.ceil(hi);for(var e=a;e<=b;e++){[1,2,5].forEach(function(m){var v=m*Math.pow(10,e);var t=Math.log10(v);if(t>=lo&&t<=hi)ticks.push(v);});}
+        if(ticks.length>7)ticks=ticks.filter(function(v){var m=v/Math.pow(10,Math.floor(Math.log10(v)));return Math.round(m)===1||Math.round(m)===5;});}
+      else{var st=(hi-lo)/4,mag=Math.pow(10,Math.floor(Math.log10(st))),nice=[1,2,2.5,5,10].map(function(k){return k*mag;}).find(function(k){return k>=st;});for(var v=Math.ceil(lo/nice)*nice;v<=hi;v+=nice)ticks.push(+v.toFixed(6));}
+      ticks.forEach(function(v){el("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:"#2b2b2b"});var t=el("text",{x:L-6,y:y(v)+4,fill:"#8a8a8a","font-size":11,"text-anchor":"end","font-family":"Inter"});t.textContent=o.fy?o.fy(v):br(v,Math.abs(v)<10?1:0);});
+      var span=n?(new Date(rows[n-1].d.length<8?rows[n-1].d+"-01":rows[n-1].d)-new Date(rows[0].d.length<8?rows[0].d+"-01":rows[0].d))/864e5:0;
+      var step=span>3000?(narrow?4:2):span>900?1:0,MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+      if(step){var vist={};rows.forEach(function(r,i){var aa=r.d.slice(0,4);if(vist[aa])return;vist[aa]=1;if((+aa)%step)return;if(i===0&&r.d.slice(5,10)!=="01-01"&&n>60)return;var t=el("text",{x:x(i),y:H-8,fill:"#8a8a8a","font-size":11,"text-anchor":"middle","font-family":"Inter"});t.textContent=aa;el("line",{x1:x(i),x2:x(i),y1:B,y2:B+4,stroke:"#444"});});}
+      else{var ult="",cada=span>400?(narrow?6:3):span>120?(narrow?3:1):1;rows.forEach(function(r,i){var m=r.d.slice(0,7);if(m===ult)return;ult=m;var mi=+r.d.slice(5,7);if((mi-1)%cada)return;if(i===0&&n>40)return;var t=el("text",{x:x(i),y:H-8,fill:"#8a8a8a","font-size":11,"text-anchor":"middle","font-family":"Inter"});t.textContent=MES[mi-1]+(mi===1||span<=120?" "+r.d.slice(2,4):"");});}
+      (o.hl||[]).forEach(function(h){el("line",{x1:L,x2:R,y1:y(h.v),y2:y(h.v),stroke:h.c,"stroke-dasharray":"5 5","stroke-width":1.5});var t=el("text",{x:R-4,y:y(h.v)-5,fill:h.c,"font-size":11,"text-anchor":"end","font-family":"Inter"});t.textContent=h.t;});
+      if(o.bars){var s=o.series[0],bw=Math.max(1,(R-L)/n*0.78);rows.forEach(function(r,i){var v=r[s.k];if(v==null)return;var y0=y(0),y1=y(v);
+          el("rect",{x:x(i)-bw/2,y:Math.min(y0,y1),width:bw,height:Math.max(1,Math.abs(y1-y0)),fill:o.barCor?o.barCor(r,v):(v>=0?"#4cbf7a":"#e5534b"),opacity:.9});});
+        el("line",{x1:L,x2:R,y1:y(0),y2:y(0),stroke:"#555"});}
+      else{o.series.forEach(function(s){var d="",pen=false;rows.forEach(function(r,i){var v=r[s.k];if(v==null||!isFinite(v)||(o.log&&v<=0)){pen=false;return;}d+=(pen?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);pen=true;});
+        el("path",{d:d,fill:"none",stroke:s.c,"stroke-width":s.w||2,"stroke-dasharray":s.dash||"","stroke-linejoin":"round"});});}
+      if(o.zero&&!o.bars)el("line",{x1:L,x2:R,y1:y(0),y2:y(0),stroke:"#555"});
+      var cur=el("line",{x1:0,x2:0,y1:T,y2:B,stroke:"#888","stroke-width":1,opacity:0});
+      function mover(ev){var bb=box.getBoundingClientRect(),px=ev.clientX-bb.left;if(px<L-4||px>R+4){sair();return;}
+        var i=Math.round((px-L)/(R-L)*(n-1));i=Math.max(0,Math.min(n-1,i));var r=rows[i];
+        cur.setAttribute("x1",x(i));cur.setAttribute("x2",x(i));cur.setAttribute("opacity",.7);
+        var h="<b>"+(o.rotulo?o.rotulo(r):dm(r.d))+"</b>";o.series.concat(o.extra||[]).forEach(function(s){var v=r[s.k];if(v==null)return;h+="<br><i style='background:"+s.c+"'></i>"+s.n+": "+(s.f?s.f(v):usd(v));});
+        if(o.zonas&&r.mvrv!=null)h+="<br>Faixa: "+zonaDe(r.mvrv,o.zonas).nome;
+        tip.innerHTML=h;tip.style.display="block";var tw=tip.offsetWidth;var tx=x(i)+12;if(tx+tw>W-4)tx=x(i)-tw-12;tip.style.left=Math.max(4,tx)+"px";tip.style.top=(T+6)+"px";}
+      function sair(){tip.style.display="none";cur.setAttribute("opacity",0);}
+      box.onpointermove=mover;box.onpointerdown=mover;box.onpointerleave=sair;
+    }
+    draw();
+    if(box._ro)box._ro.disconnect();box._ro=new ResizeObserver(draw);box._ro.observe(box);
+  }
+  function legenda(id,itens){var e=document.getElementById(id);if(!e)return;e.innerHTML=itens.map(function(s){return "<span><i class='"+(s.area?"area":s.dash?"dash":"")+"' style='"+(s.dash?"border-top:2px dashed "+s.c:"background:"+s.c)+"'></i>"+s.n+"</span>";}).join("");}
+  function carregar(id,url){
+    var t=document.getElementById(id), b=t?t.textContent.trim():"";
+    if (b && b.charAt(0)==="{") return Promise.resolve(JSON.parse(b));
+    return fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
+  }
+  return {chart:chart,legenda:legenda,br:br,dm:dm,usd:usd,carregar:carregar,ZC:ZC};
+})();
+
+</script>
 <script>
 (function(){
   function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -221,5 +458,150 @@ img{max-width:100%;display:block}
   }).catch(function(e){console.error(e);document.getElementById("lista-proj").innerHTML="<li class='vazio'>A lista de projetos não carregou agora. Tente recarregar a página.</li>";});
 })();
 </script>
+<script>
+/* Painel Brasil do Estratégia Bitcoin.
+   Ao vivo (a cada 30 s, pausa com a aba escondida): preço global na Coinbase (BTC-USD), dólar comercial
+   na AwesomeAPI (média entre compra e venda) e o preço em reais no Mercado Bitcoin, na Binance (par em reais)
+   e na Foxbit. Histórico e comparador: ferramentas/painel_brasil.json, gravado todo dia pelo robô. */
+(function(){
+  var br=EBC.br, dm=EBC.dm;
+  var MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  function el(id){return document.getElementById(id);}
+  function reais(v,d){if(v==null||!isFinite(v))return "–";return "R$ "+br(v,d==null?(Math.abs(v)<100?2:0):d);}
+  function reaisCurto(v){var a=Math.abs(v),s=v<0?"−":"";if(a>=1e9)return s+"R$ "+br(a/1e9,2)+" bi";if(a>=1e6)return s+"R$ "+br(a/1e6,2)+" mi";if(a>=1e4)return s+"R$ "+br(a/1e3,1)+" mil";return s+"R$ "+br(a,0);}
+  function pct(v,d){if(v==null||!isFinite(v))return "–";var s=v>0?"+":v<0?"−":"";return s+br(Math.abs(v),d==null?2:d)+"%";}
+  function mesNome(m){return MES[+m.slice(5,7)-1]+"/"+m.slice(0,4);}
+  function j(url){return fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(url+": "+r.status);return r.json();});}
+  function mediana(a){var b=a.slice().sort(function(x,y){return x-y;}),n=b.length;if(!n)return null;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2;}
+  function quantil(a,q){var b=a.slice().sort(function(x,y){return x-y;});if(!b.length)return null;var i=(b.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return b[lo]+(b[hi]-b[lo])*(i-lo);}
+
+  /* ---------------- ao vivo ---------------- */
+  var CORRETORAS=[
+    {n:"Mercado Bitcoin",u:"https://api.mercadobitcoin.net/api/v4/tickers?symbols=BTC-BRL",p:function(x){return +x[0].last;}},
+    {n:"Binance (par em reais)",u:"https://api.binance.com/api/v3/ticker/price?symbol=BTCBRL",p:function(x){return +x.price;}},
+    {n:"Foxbit",u:"https://api.foxbit.com.br/rest/v3/markets/btcbrl/ticker/24hr",p:function(x){return +x.data[0].last_trade.price;}}
+  ];
+  var vivo={usd:null,dolar:null,brl:{},hora:null}, timer=null, DADOS=null;
+  function rodada(){
+    var pedidos=[j("https://api.coinbase.com/v2/prices/BTC-USD/spot").then(function(x){var v=+x.data.amount;if(v>1000)vivo.usd=v;}),
+      j("https://economia.awesomeapi.com.br/json/last/USD-BRL").then(function(x){var b=+x.USDBRL.bid,a=+x.USDBRL.ask;if(b>1)vivo.dolar=a>1?(a+b)/2:b;})];
+    CORRETORAS.forEach(function(c){pedidos.push(j(c.u).then(function(x){var v=c.p(x);if(v>1000)vivo.brl[c.n]=v;}));});
+    Promise.allSettled(pedidos).then(function(){vivo.hora=new Date();pintarVivo();});
+  }
+  function pintarVivo(){
+    var glob=vivo.usd&&vivo.dolar?vivo.usd*vivo.dolar:null, linhas=[], prs=[];
+    CORRETORAS.forEach(function(c){var v=vivo.brl[c.n];if(!v)return;var p=glob?(v/glob-1)*100:null;if(p!=null)prs.push(p);
+      linhas.push("<tr><td>"+c.n+"</td><td class='num'>"+reais(v,0)+"</td><td class='num "+(p>0?"pos":p<0?"neg":"")+"'>"+pct(p)+"</td></tr>");});
+    if(glob)linhas.push("<tr class='ref'><td>Preço global convertido</td><td class='num'>"+reais(glob,0)+"</td><td>US$ "+br(vivo.usd,0)+" × R$ "+br(vivo.dolar,4)+"</td></tr>");
+    if(linhas.length)el("tab-premio").querySelector("tbody").innerHTML=linhas.join("");
+    var h=vivo.hora?vivo.hora.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"";
+    el("premio-ref").textContent="Ao vivo, atualizado às "+h+". Preço global: Coinbase (BTC-USD). Dólar: comercial, média entre compra e venda (AwesomeAPI). Corretoras: preço da última negociação de cada uma.";
+    var mb=vivo.brl["Mercado Bitcoin"]||vivo.brl[Object.keys(vivo.brl)[0]];
+    if(mb){el("k-brl").textContent=reais(mb,0);el("k-brl-d").textContent=(vivo.brl["Mercado Bitcoin"]?"Mercado Bitcoin":"corretora brasileira")+", às "+h;}
+    else if(glob){el("k-brl").textContent=reais(glob,0);el("k-brl-d").textContent="preço global convertido, às "+h;}
+    if(prs.length){var m=prs.reduce(function(s,x){return s+x;},0)/prs.length;el("k-pr").textContent=pct(m);el("k-pr").className="v num "+(m>0?"pos":m<0?"neg":"");el("k-pr-d").textContent="média de "+prs.length+(prs.length>1?" corretoras":" corretora")+" contra o preço global × dólar";}
+    if(vivo.dolar){el("k-usd").textContent=reais(vivo.dolar,2);el("k-usd-d").textContent="comercial, às "+h;}
+  }
+  function iniciar(){if(timer)return;rodada();timer=setInterval(rodada,30000);}
+  function parar(){clearInterval(timer);timer=null;}
+  document.addEventListener("visibilitychange",function(){if(document.hidden)parar();else iniciar();});
+  iniciar();
+
+  /* ---------------- histórico do prêmio ---------------- */
+  var periodo=365, PR=null;
+  function desenharPremio(){
+    if(!PR)return;var rows=PR;
+    if(periodo){var c=new Date(rows[rows.length-1].d+"T12:00:00Z");c.setUTCDate(c.getUTCDate()-periodo);var cs=c.toISOString().slice(0,10);rows=rows.filter(function(r){return r.d>=cs;});}
+    EBC.chart(el("g-premio"),rows,{zero:true,series:[{k:"p",n:"Prêmio do dia",c:"#5a5a5a",w:1.2,f:function(v){return pct(v);}},{k:"m30",n:"Mediana de 30 dias",c:"#fddd10",w:2.4,f:function(v){return pct(v);}}],
+      extra:[{k:"brl",n:"Mercado Bitcoin",c:"#a3a3a3",f:function(v){return reais(v,0);}},{k:"glob",n:"Global × PTAX",c:"#a3a3a3",f:function(v){return reais(v,0);}}],fy:function(v){return br(v,1)+"%";}});
+  }
+  document.querySelectorAll("#premio .seg button").forEach(function(b){b.addEventListener("click",function(){
+    document.querySelectorAll("#premio .seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});periodo=+b.dataset.p;desenharPremio();});});
+
+  /* ---------------- comparador ---------------- */
+  var M=null;
+  var ATIVOS=[{k:"btc",n:"Bitcoin",c:"#fddd10",w:2.6},{k:"cdi",n:"CDI",c:"#3d74e0"},{k:"selic",n:"Selic",c:"#8fb0ee",dash:"4 4"},{k:"poupanca",n:"Poupança",c:"#4cbf7a"},{k:"dolar",n:"Dólar",c:"#e5534b"},{k:"ipca",n:"Inflação (IPCA)",c:"#a3a3a3",dash:"6 4"}];
+  function montarSelects(){
+    var ms=M.map(function(r){return r.m;});
+    el("c-ini").innerHTML=ms.slice(0,-1).map(function(m){return "<option value='"+m+"'>"+mesNome(m)+"</option>";}).join("");
+    el("c-fim").innerHTML=ms.slice(1).map(function(m,i){var ult=i===ms.length-2;return "<option value='"+m+"'>"+(ult?"hoje ("+mesNome(m)+")":mesNome(m))+"</option>";}).join("");
+    el("c-ini").value=ms[0];el("c-fim").value=ms[ms.length-1];
+    ["c-valor","c-ini","c-fim"].forEach(function(id){el(id).addEventListener("input",comparar);});
+  }
+  function comparar(){
+    var v0=+el("c-valor").value||1000, ini=el("c-ini").value, fim=el("c-fim").value;
+    if(fim<=ini){el("c-frase").textContent="Escolha um resgate depois da data da aplicação.";return;}
+    var rows=M.filter(function(r){return r.m>=ini&&r.m<=fim;}), a=rows[0];
+    var acc={btc:v0,cdi:v0,selic:v0,poupanca:v0,dolar:v0,ipca:v0}, serie=[], ipcaAte=ini, pico=v0, queda=0;
+    rows.forEach(function(r,i){
+      if(i>0){["cdi","selic","poupanca"].forEach(function(k){if(r[k]!=null)acc[k]*=1+r[k]/100;});
+        if(r.ipca!=null){acc.ipca*=1+r.ipca/100;ipcaAte=r.m;}
+        acc.btc=v0*r.btc_brl/a.btc_brl; acc.dolar=v0*r.dolar/a.dolar;
+        if(acc.btc>pico)pico=acc.btc; queda=Math.min(queda,acc.btc/pico-1);}
+      var o={d:r.m};for(var k in acc)o[k]=acc[k];serie.push(o);
+    });
+    var anos=(serie.length-1)/12, ipcaTot=acc.ipca/v0-1, ult=M[M.length-1];
+    var ord=ATIVOS.filter(function(x){return x.k!=="ipca";}).map(function(x){return {k:x.k,n:x.n,v:acc[x.k]};}).sort(function(p,q){return q.v-p.v;});
+    el("tab-comp").innerHTML="<thead><tr><th>Onde</th><th>Valor no fim</th><th>Rendimento</th><th>Por ano</th><th>Acima da inflação</th></tr></thead><tbody>"+
+      ord.map(function(x){var r=x.v/v0-1,aa=anos>0?Math.pow(x.v/v0,1/anos)-1:0,real=(1+r)/(1+ipcaTot)-1;
+        return "<tr class='"+(x.k==="btc"?"btc":"")+"'><td>"+x.n+"</td><td class='num'>"+reaisCurto(x.v)+"</td><td class='num "+(r>=0?"pos":"neg")+"'>"+pct(r*100,1)+"</td><td class='num'>"+(anos>=1?pct(aa*100,1):"–")+"</td><td class='num "+(real>=0?"pos":"neg")+"'>"+pct(real*100,1)+"</td></tr>";}).join("")+
+      "<tr class='ref'><td>Inflação (IPCA)</td><td class='num'>"+reaisCurto(acc.ipca)+"</td><td class='num'>"+pct(ipcaTot*100,1)+"</td><td class='num'>"+(anos>=1?pct((Math.pow(1+ipcaTot,1/anos)-1)*100,1):"–")+"</td><td>a régua</td></tr></tbody>";
+    var fimTxt=fim===ult.m?"hoje":"no fim de "+mesNome(fim);
+    el("c-frase").innerHTML=reais(v0,0)+" no bitcoin no fim de "+mesNome(ini)+" valeriam <span class='u'>"+reaisCurto(acc.btc)+"</span> "+fimTxt+". No CDI, "+reaisCurto(acc.cdi)+"; na poupança, "+reaisCurto(acc.poupanca)+".";
+    el("c-frase-sub").textContent=(queda<-0.05?"No caminho, o bitcoin chegou a cair "+br(-queda*100,0)+"% em reais a partir de um topo; quem não aguentou a queda e vendeu ficou com bem menos. ":"")+
+      "A inflação está contada até "+mesNome(ipcaAte)+(fim===ult.m?"; o bitcoin usa o fechamento de "+dm(DADOS.mensal.ultimo_preco)+" e os juros do mês corrente são parciais.":".");
+    var log=acc.btc/v0>8||acc.btc/v0<0.2;
+    EBC.chart(el("g-comp"),serie,{log:log,rotulo:function(r){return mesNome(r.d);},series:ATIVOS.map(function(x){return {k:x.k,n:x.n,c:x.c,w:x.w,dash:x.dash,f:reaisCurto};}),fy:function(v){return reaisCurto(v).replace("R$ ","");}});
+    el("c-g-p").textContent="Valor acumulado mês a mês, em reais"+(log?", em escala logarítmica (cada faixa do eixo multiplica o valor), porque o bitcoin anda muito mais que os outros.":".");
+  }
+  EBC.legenda("leg-comp",ATIVOS.map(function(x){return {n:x.n,c:x.c,dash:x.dash};}));
+  EBC.legenda("leg-premio",[{n:"Prêmio do dia",c:"#5a5a5a"},{n:"Mediana de 30 dias",c:"#fddd10"}]);
+
+  j("../ferramentas/painel_brasil.json?t="+Date.now()).then(function(D){
+    DADOS=D;
+    var h=D.hoje;
+    if(h){el("k-selic").textContent=br(h.selic_meta,2)+"%";el("k-selic-d").textContent="juro real de "+br(h.juro_real,1)+"% ao ano (IPCA de 12 meses: "+br(h.ipca_12m,2)+"%)";}
+    if(D.premio){
+      var c=D.premio.cols, rows=D.premio.linhas.map(function(a){var o={};c.forEach(function(k,i){o[k]=a[i];});return {d:o.d,p:o.premio_pct,brl:o.mb_brl,glob:o.global_usd*o.ptax};});
+      rows.forEach(function(r,i){var jan=rows.slice(Math.max(0,i-29),i+1).map(function(x){return x.p;});r.m30=jan.length>=10?mediana(jan):null;});
+      PR=rows;desenharPremio();
+      var ms=rows.map(function(r){return r.m30;}).filter(function(v){return v!=null;});
+      var p10=quantil(ms,.1),p90=quantil(ms,.9);
+      if(p10!=null){el("l-alto").textContent="Acima de "+pct(p90,1);el("l-meio").textContent="Entre "+pct(p10,1)+" e "+pct(p90,1);el("l-baixo").textContent="Abaixo de "+pct(p10,1);
+        var u=rows[rows.length-1];
+        document.querySelector("#premio .g-card>p").textContent="Linha cinza: o prêmio de cada dia. Linha amarela: a mediana dos últimos 30 dias, que tira o ruído do horário do dólar. Em 80% dos dias desde "+dm(rows[0].d)+", a mediana ficou entre "+pct(p10,1)+" e "+pct(p90,1)+"; essa é a faixa normal. Última leitura ("+dm(u.d)+"): "+pct(u.m30,2)+".";}
+    }
+    if(D.mensal){var mc=D.mensal.cols;M=D.mensal.linhas.map(function(a){var o={};mc.forEach(function(k,i){o[k]=a[i];});return o;}).filter(function(r){return r.btc_brl&&r.dolar;});montarSelects();comparar();}
+  }).catch(function(e){console.error(e);el("c-frase").textContent="A série do comparador não carregou agora. Tente recarregar a página.";el("g-premio").innerHTML="<p style='padding:20px;color:#a3a3a3'>O histórico do prêmio não carregou agora.</p>";});
+
+  /* ---------------- imposto ---------------- */
+  var FAIXAS=[[5e6,.15],[1e7,.175],[3e7,.20],[Infinity,.225]];
+  function irBr(){
+    var venda=+el("ir-venda").value||0, custo=+el("ir-custo").value||0, lucro=venda-custo, out;
+    if(venda<=35000){out="<span class='ok'>Isento</span><span class='grande'>R$ 0 de imposto</span>As vendas do mês somaram "+reais(venda,0)+", até o limite de R$ 35 mil."+(lucro>0?" O lucro de "+reais(lucro,0)+" vai na declaração anual como rendimento isento.":"");}
+    else if(lucro<=0){out="<span class='grande'>R$ 0 de imposto</span>As vendas passaram de R$ 35 mil, mas não houve lucro: vendeu por "+reais(venda,0)+" o que tinha custado "+reais(custo,0)+".";}
+    else{var imp=0,ant=0,partes=[];FAIXAS.forEach(function(f){if(lucro>ant){var base=Math.min(lucro,f[0])-ant;imp+=base*f[1];partes.push(br(f[1]*100,1)+"% sobre "+reais(base,0));}ant=f[0];});
+      out="Imposto estimado<span class='grande'>"+reais(imp,2)+"</span>Lucro de "+reais(lucro,0)+" ("+partes.join("; ")+"). As vendas do mês passaram de R$ 35 mil, então todo o lucro paga imposto, não só o que passou do limite."+
+        "<ul><li>Pague por DARF até o último dia útil do mês seguinte ao da venda. O programa GCAP, da Receita, calcula e gera a guia.</li><li>Prejuízo de outro mês não abate esse lucro.</li></ul>";}
+    el("ir-br-res").innerHTML=out;
+  }
+  function irEx(){var l=+el("ir-ex-lucro").value||0;
+    el("ir-ex-res").innerHTML=l<=0?"<span class='grande'>R$ 0 de imposto</span>Sem lucro no ano, não há imposto a pagar. O saldo continua sendo declarado.":
+      "Imposto estimado<span class='grande'>"+reais(l*0.15,2)+"</span>15% sobre o lucro de "+reais(l,0)+", sem isenção. Entra na declaração anual de Imposto de Renda, na ficha de aplicações no exterior.";}
+  ["ir-venda","ir-custo"].forEach(function(id){el(id).addEventListener("input",irBr);});el("ir-ex-lucro").addEventListener("input",irEx);irBr();irEx();
+
+  /* ---------------- fundos (resumo; o detalhe fica em /etfs/#brasil) ---------------- */
+  j("../ferramentas/brasil.json?t="+Date.now()).then(function(B){
+    var c=B.diario_cols, D=B.diario.map(function(a){var o={};c.forEach(function(k,i){o[k]=a[i];});return o;});if(!D.length)throw new Error("sem dados");
+    var u=D[D.length-1], ini=new Date(u.d+"T12:00:00Z");ini.setUTCDate(ini.getUTCDate()-30);var c30=ini.toISOString().slice(0,10);
+    var liq30=D.filter(function(r){return r.d>c30;}).reduce(function(s,r){return s+r.liquido;},0);
+    var k=[["Patrimônio dos fundos",reaisCurto(u.patrimonio),"em "+dm(u.d)],["Cotistas",br(u.cotistas,0),"somando os fundos"],
+      ["Entrada líquida em 30 dias",(liq30>0?"+":"")+reaisCurto(liq30),liq30>=0?"entrou mais do que saiu":"saiu mais do que entrou"],["ETFs de bitcoin na CVM",br(B.etfs.length,0),"registrados no cadastro"]];
+    el("br-kpis").innerHTML=k.map(function(x){return "<div><p class='rotulo'>"+x[0]+"</p><div class='v num'>"+x[1]+"</div><p class='d'>"+x[2]+"</p></div>";}).join("");
+    el("br-fonte").textContent="Fonte: Portal Dados Abertos da CVM (licença ODbL), Informe Diário e cadastro de fundos. Fundos de cotas e fundos-mestre ficam de fora para o mesmo dinheiro não ser contado duas vezes. Dados até "+dm(u.d)+".";
+  }).catch(function(e){console.error(e);el("br-kpis").innerHTML="<div><p>Os dados dos fundos não carregaram agora.</p></div>";});
+})();
+</script>
+
 </body>
 </html>
