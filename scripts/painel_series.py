@@ -19,7 +19,7 @@ Fontes (gratuitas, sem chave):
                               histórico desde 2022 e cerca de 7 dias de atraso)
 Se uma fonte falhar, o script mantém os valores do series.json anterior e registra um aviso.
 """
-import argparse, json, sys
+import argparse, json, math, sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -79,8 +79,28 @@ def montar(cm, sth, lth, anterior):
     iss = [num(r, "IssTotUSD") for r in cm]
     iss365 = media_movel(iss, 365)
     puell = [iss[i] / iss365[i] if iss[i] is not None and iss365[i] else None for i in range(len(cm))]
-    adr7 = media_movel([num(r, "AdrActCnt") for r in cm], 7)
+    adr = [num(r, "AdrActCnt") for r in cm]
+    adr7 = media_movel(adr, 7)
     tx7 = media_movel([num(r, "TxCnt") for r in cm], 7)
+    # Sinais de ciclo (dez/2026): Pi Cycle, máxima histórica, volatilidade, momentum da adoção e oscilador do MVRV
+    pi111 = media_movel(preco, 111)
+    pi350 = media_movel(preco, 350)
+    ath, m = [], 0.0
+    for v in preco:
+        m = max(m, v); ath.append(m)
+    ret = [None] + [math.log(preco[i] / preco[i - 1]) for i in range(1, len(preco))]
+    def vol(n):  # desvio padrão dos retornos diários na janela, anualizado, em %
+        out = []
+        for i in range(len(ret)):
+            jan = [v for v in ret[max(1, i - n + 1):i + 1] if v is not None] if i >= n else []
+            if len(jan) < n * 0.9:
+                out.append(None); continue
+            mu = sum(jan) / len(jan)
+            out.append(math.sqrt(sum((v - mu) ** 2 for v in jan) / (len(jan) - 1)) * math.sqrt(365) * 100)
+        return out
+    vol30, vol365 = vol(30), vol(365)
+    adr30, adr365 = media_movel(adr, 30), media_movel(adr, 365)
+    mvrv365 = media_movel(mvrv, 365)
 
     # STH e LTH: usa o último valor conhecido até cada data (a fonte tem atraso)
     def preencher(serie):
@@ -96,7 +116,11 @@ def montar(cm, sth, lth, anterior):
         rcv = (rc[i] / rc[i - 7] - 1) * 100 if i >= 7 else None
         return [datas[i], r2(preco[i]), r2(real[i]), r2(mvrv[i], 3),
                 round(mm200s[i]) if mm200s[i] else None, r2(rcv, 2), sth_d[i], lth_d[i],
-                r2(puell[i], 3), round(adr7[i]) if adr7[i] else None, round(tx7[i]) if tx7[i] else None]
+                r2(puell[i], 3), round(adr7[i]) if adr7[i] else None, round(tx7[i]) if tx7[i] else None,
+                r2(pi111[i]), r2(pi350[i] * 2) if pi350[i] else None, r2(ath[i]),
+                r2(vol30[i], 1), r2(vol365[i], 1),
+                round(adr30[i]) if adr30[i] else None, round(adr365[i]) if adr365[i] else None,
+                r2(mvrv[i] / mvrv365[i] - 1, 3) if mvrv365[i] else None]
 
     n = len(datas)
     semanal = [linha(i) for i in range(n) if date.fromisoformat(datas[i]).weekday() == 6 or i == n - 1]
@@ -120,7 +144,8 @@ def montar(cm, sth, lth, anterior):
         "data_ref": datas[i],
         "ultimo": ultimo,
         "zonas": [{"id": z, "nome": nome, "ate": corte, "texto": txt} for corte, z, nome, txt in ZONAS],
-        "cols": ["d", "preco", "realizado", "mvrv", "mm200s", "rc_var_sem", "sth", "lth", "puell", "adr", "tx"],
+        "cols": ["d", "preco", "realizado", "mvrv", "mm200s", "rc_var_sem", "sth", "lth", "puell", "adr", "tx",
+                 "pi111", "pi350x2", "ath", "vol30", "vol365", "adr30", "adr365", "mvrv_osc"],
         "semanal": semanal,
         "diario": diario,
         "fontes": "Coin Metrics Community (CC BY-NC 4.0): preço, MVRV, capitalização realizada, emissão (Puell), endereços ativos e transações. BGeometrics: custo dos holders de curto e de longo prazo (desde 2022, cerca de 7 dias de atraso).",
@@ -158,4 +183,16 @@ if __name__ == "__main__":
     with open(a.saida, "w") as f:
         json.dump(dados, f, ensure_ascii=False, separators=(",", ":"))
     u = dados["ultimo"]
+    # Leitura congelada: a zona de cada dia é gravada uma vez e nunca recalculada (dez/2026).
+    p_z = Path(a.saida).parent / "zonas_dia.json"
+    try:
+        Z = json.load(open(p_z))
+    except Exception:
+        Z = {"desde": u["data"], "cols": ["d", "zona", "mvrv", "preco", "realizado", "gravado_em"], "linhas": []}
+    if not Z["linhas"] or Z["linhas"][-1][0] < u["data"]:
+        Z["linhas"].append([u["data"], u["zona"], u["mvrv"], u["preco"], u["realizado"], dados["gerado_em"]])
+        Z["nota"] = ("Cada linha é gravada no dia e não muda depois, mesmo que a fonte revise o dado: "
+                     "é o que a Escala de Richter dizia naquele dia.")
+        with open(p_z, "w") as f:
+            json.dump(Z, f, ensure_ascii=False, separators=(",", ":"))
     print(f"ok: {u['data']} · preço {u['preco']} · realizado {u['realizado']} · MVRV {u['mvrv']} · zona {u['zona']} · {len(dados['semanal'])} semanas")
