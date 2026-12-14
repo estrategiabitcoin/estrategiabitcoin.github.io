@@ -26,6 +26,12 @@
    Em cada série também: escala:"left" (2º eixo, para comparar), fy (formato do eixo dessa série),
    area:true (área cheia na cor da série; em pilha, mande a de cima primeiro).
    logEsq: true                         2º eixo em escala log
+   Opções do estúdio (página /graficos/, no formato do Glassnode Studio):
+     res: "d" | "s" | "m"                 resolução: dia, semana ou mês (último valor do período; barras somam)
+     mm: N                                média móvel de N dias em todas as séries (janela por data)
+     estilo: "linha" | "area" | "colunas" desenho da 1ª série
+     marca: "texto"                       marca d'água no centro do gráfico
+     semBotoes: true                      sem os botões Log e ⟲ dentro do gráfico (a página tem os seus)
    Datas "AAAA-MM" (mensais) viram o dia 1 do mês.
 */
 (function(){
@@ -34,6 +40,34 @@
   var ZC = {acumulacao:"rgba(61,116,224,.16)", intermediaria:null, euforia:"rgba(229,83,75,.16)"};
   var MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   var grupos = {};
+  /* Média móvel por data (serve para série diária, semanal ou mensal) e resolução semana/mês */
+  function tempo(d){ return Date.parse(dia(d)+"T00:00:00Z"); }
+  function mediaMovel(rows, chaves, dias){
+    var jan=dias*864e5, ini={}, soma={}, n={};
+    chaves.forEach(function(k){ini[k]=0;soma[k]=0;n[k]=0;});
+    return rows.map(function(r,i){
+      var t=tempo(r.d), out=Object.assign({},r);
+      chaves.forEach(function(k){
+        var v=r[k]; if(v!=null&&isFinite(v)){soma[k]+=v;n[k]++;}
+        while(ini[k]<=i&&tempo(rows[ini[k]].d)<=t-jan){var w=rows[ini[k]][k];if(w!=null&&isFinite(w)){soma[k]-=w;n[k]--;}ini[k]++;}
+        out[k]=(v==null||!n[k])?null:soma[k]/n[k];
+      });
+      return out;
+    });
+  }
+  function semanaDe(d){ var t=new Date(dia(d)+"T00:00:00Z"), w=(t.getUTCDay()+6)%7; t.setUTCDate(t.getUTCDate()-w); return t.toISOString().slice(0,10); }
+  function resolucao(rows, res, somar){
+    var out=[], chave=null, cur=null;
+    rows.forEach(function(r){
+      var k=res==="m"?dia(r.d).slice(0,7):semanaDe(r.d);
+      if(k!==chave){ if(cur)out.push(cur); chave=k; cur=Object.assign({},r); somar.forEach(function(s){cur[s]=r[s]!=null?r[s]:null;}); return; }
+      var anterior=cur; cur=Object.assign({},r);
+      somar.forEach(function(s){var a=anterior[s],b=r[s];cur[s]=a==null&&b==null?null:(a||0)+(b||0);});
+      Object.keys(anterior).forEach(function(c){if(cur[c]==null&&anterior[c]!=null&&somar.indexOf(c)<0)cur[c]=anterior[c];});
+    });
+    if(cur)out.push(cur);
+    return out;
+  }
   function br(n,d){return Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
   function usd(v){if(v==null)return "sem dado";if(v>=1000)return "US$ "+br(v/1000,1)+" mil";return "US$ "+br(v,v<10?2:0);}
   function dm(iso){var p=String(iso).slice(0,10).split("-");return p[2]+"/"+p[1]+"/"+p[0];}
@@ -74,6 +108,12 @@
     if(!LW){box.innerHTML="<p class='vazio' style='padding:16px'>Não foi possível carregar o gráfico.</p>";return null;}
     if(box._eb){ try{box._eb.remove();}catch(e){} if(box._ebGrupo){grupos[box._ebGrupo]=(grupos[box._ebGrupo]||[]).filter(function(c){return c!==box._eb;});} }
     box.innerHTML="";
+    /* estúdio: média móvel e resolução (não vale com marcas, que apontam para a linha original) */
+    if(!(o.marcas&&o.marcas.length)){
+      var chaves=o.series.map(function(s){return s.k;});
+      if(o.mm>1)rows=mediaMovel(rows.filter(function(r){return r&&r.d;}),chaves,o.mm);
+      if(o.res==="s"||o.res==="m")rows=resolucao(rows.filter(function(r){return r&&r.d;}),o.res,o.bars?[chaves[0]]:[]);
+    }
     /* datas únicas e em ordem */
     var vist={},R=[],idx=[];rows.forEach(function(r,i){if(!r||!r.d)return;var d=dia(r.d);if(vist[d])return;vist[d]=1;R.push(r);idx.push(i);});
     var porData={};R.forEach(function(r){porData[dia(r.d)]=r;});
@@ -103,7 +143,10 @@
       var comum={priceLineVisible:false,lastValueVisible:i<3||s.escala==="left",autoscaleInfoProvider:s.escala==="left"?undefined:auto};
       if(s.escala==="left")comum.priceScaleId="left";
       if(s.fy)comum.priceFormat={type:"custom",formatter:s.fy,minMove:1e-9};
-      var se=o.bars&&i===0?c.addSeries(LW.HistogramSeries,Object.assign(comum,{base:0}))
+      var est=i===0&&!o.bars&&!s.area&&s.escala!=="left"?o.estilo:null;
+      if(est==="colunas")dados.forEach(function(d){d.color=hexA(s.c,.85);});
+      var se=(o.bars&&i===0)||est==="colunas"?c.addSeries(LW.HistogramSeries,Object.assign(comum,{base:0,color:hexA(s.c,.85)}))
+        :est==="area"?c.addSeries(LW.AreaSeries,Object.assign(comum,{lineColor:s.c,topColor:hexA(s.c,.32),bottomColor:hexA(s.c,.02),lineWidth:2,crosshairMarkerRadius:3}))
         :s.area?c.addSeries(LW.AreaSeries,Object.assign(comum,{lineColor:s.c,topColor:s.c,bottomColor:s.c,lineWidth:1,lastValueVisible:false,crosshairMarkerVisible:false}))
         :c.addSeries(LW.LineSeries,Object.assign(comum,{color:s.c,lineWidth:Math.max(1,Math.round(s.w||2)),lineStyle:s.dash?2:0,crosshairMarkerRadius:3}));
       se.setData(dados);series.push(se);
@@ -126,7 +169,9 @@
         (porSerie[si]=porSerie[si]||[]).push({time:dia(r.d),position:m.f==="v"?"aboveBar":m.f==="^"?"belowBar":"inBar",shape:m.f==="v"?"arrowDown":m.f==="^"?"arrowUp":"circle",color:m.c,size:Math.max(.4,(m.r||4)/5)});});
       Object.keys(porSerie).forEach(function(si){var ms=porSerie[si].sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0;});LW.createSeriesMarkers(series[si],ms);});
     }
+    if(o.marca&&LW.createTextWatermark){try{LW.createTextWatermark(c.panes()[0],{horzAlign:"center",vertAlign:"center",lines:[{text:o.marca,color:"rgba(255,255,255,.07)",fontSize:44,fontFamily:"'Inter Tight', Inter, sans-serif",fontStyle:"bold"}]});}catch(e){}}
     c.timeScale().fitContent();
+    box._ebRows=R;
 
     /* Caixa de valores */
     var tip=document.createElement("div");tip.className="p-tip";box.appendChild(tip);
@@ -148,7 +193,7 @@
       bl.onclick=function(){var on=bl.getAttribute("aria-pressed")!=="true";bl.setAttribute("aria-pressed",on?"true":"false");
         c.priceScale("right").applyOptions({mode:on?LW.PriceScaleMode.Logarithmic:LW.PriceScaleMode.Normal});};bar.appendChild(bl);}
     var br0=botao("⟲","Mostrar todo o período");br0.onclick=function(){c.timeScale().fitContent();c.priceScale("right").applyOptions({autoScale:true});};bar.appendChild(br0);
-    box.appendChild(bar);
+    if(!o.semBotoes)box.appendChild(bar);
 
     /* A roda do mouse só dá zoom depois de clicar no gráfico, para não prender a rolagem da página */
     box.addEventListener("pointerleave",function(){tip.style.display="none";if(!o.roda)roda(false);});

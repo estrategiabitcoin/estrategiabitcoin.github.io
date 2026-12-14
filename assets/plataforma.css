@@ -304,3 +304,32 @@ a.pl-card:hover{border-color:var(--linha-forte);background:var(--superficie-2)}
 .pl .st-bt{white-space:nowrap}
 @media (max-width:1100px){.pr-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-grade > :last-child{grid-column:1/-1}}
 @media (max-width:640px){.pr-convite{position:relative;left:auto;top:auto;transform:none;width:auto;margin-top:-320px}}
+
+/* Gráficos: barra de opções no formato do Glassnode Studio (resolução, média, escala, estilo), calendário, imagem e navegador */
+.pl .st-opcoes{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.pl .st-opcoes[hidden],.pl .st-cal[hidden],.pl .st-nav[hidden],.pl .st-ico[hidden]{display:none}
+.pl .st-op-l{display:inline-flex;align-items:center;gap:6px;font:600 .74rem/1 var(--mono);letter-spacing:.03em;color:var(--texto-fraco);text-transform:uppercase}
+.pl .st-op{font:600 .84rem/1 Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--texto);background:var(--superficie);border:1px solid var(--linha);border-radius:7px;height:32px;padding:0 26px 0 10px;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--texto-suave) 50%),linear-gradient(135deg,var(--texto-suave) 50%,transparent 50%);background-position:calc(100% - 14px) 14px,calc(100% - 9px) 14px;background-size:5px 5px;background-repeat:no-repeat}
+.pl .st-op:hover{border-color:#3a3b41}.pl .st-op:disabled{opacity:.5;cursor:default}
+.pl .st-barra2{position:relative;margin-top:0}
+.pl .st-ferr{display:flex;gap:6px}
+.pl .st-ico{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:8px;border:1px solid var(--linha);background:var(--superficie);color:var(--texto-suave);cursor:pointer}
+.pl .st-ico:hover{color:var(--texto);border-color:#3a3b41}
+.pl .st-ico[aria-pressed=true],.pl .st-ico[aria-expanded=true]{color:var(--fundo);background:var(--texto);border-color:var(--texto)}
+.pl .st-cal{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--superficie);border:1px solid var(--linha);border-radius:10px;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.pl .st-cal label{display:flex;flex-direction:column;gap:4px;font:600 .72rem/1 var(--mono);color:var(--texto-fraco);text-transform:uppercase}
+.pl .st-cal input{font:500 .88rem Inter,sans-serif;color:var(--texto);background:var(--fundo);border:1px solid var(--linha);border-radius:7px;height:34px;padding:0 8px;color-scheme:dark}
+.pl .st-nav{position:relative;height:62px;margin-top:8px;background:var(--superficie);border:1px solid var(--linha);border-radius:8px;touch-action:none;user-select:none;cursor:pointer;overflow:hidden}
+.pl .st-nav-g{position:absolute;inset:4px 0 0 0}
+.pl .st-nav-jan{position:absolute;top:0;bottom:16px;background:rgba(255,255,255,.07);border-left:1px solid #6f7178;border-right:1px solid #6f7178;cursor:grab;margin-top:0}
+.pl .st-nav-jan:active{cursor:grabbing}
+.pl .st-nav-al{position:absolute;top:50%;width:9px;height:24px;margin-top:-12px;border-radius:3px;background:#d4d4d8;border:1px solid #6f7178;cursor:ew-resize}
+.pl .st-nav-al.e{left:-5px}.pl .st-nav-al.d{right:-5px}
+@media (max-width:700px){
+  .pl .st-op-l span{display:none}
+  .pl .st-opcoes{gap:6px}
+  .pl .st-op{height:30px;font-size:.8rem}
+  .pl .st-periodos{overflow-x:auto;max-width:100%}
+  .pl .st-periodos button{padding:0 9px}
+  .pl .st-cal{left:0;right:auto}
+}
