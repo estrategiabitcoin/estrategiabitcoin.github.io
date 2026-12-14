@@ -3,435 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estratégia Bitcoin</title>
-<meta name="description" content="Newsletter e biblioteca gratuita para entender o Bitcoin a partir dos livros que explicam o dinheiro. 12 clássicos em PDF grátis e textos novos às quartas e sextas.">
+<title>Estratégia Bitcoin: o ciclo do bitcoin lido com dados, com o olhar do Brasil</title>
+<meta name="description" content="Em que fase do ciclo o bitcoin está hoje, de graça e atualizado todo dia. Indicadores, Painel Brasil, newsletter e biblioteca gratuita. E o EB Pro, inteligência de mercado para quem investe grande.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Estratégia Bitcoin: newsletter e biblioteca gratuita">
-<meta property="og:description" content="Newsletter e biblioteca gratuita para entender o Bitcoin a partir dos livros que explicam o dinheiro. 12 clássicos em PDF grátis e textos novos às quartas e sextas.">
+<meta property="og:title" content="Estratégia Bitcoin">
+<meta property="og:description" content="Em que fase do ciclo o bitcoin está hoje, de graça e atualizado todo dia. Indicadores, Painel Brasil, newsletter e biblioteca gratuita.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#171717">
-<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAUAUlEQVR42s1be3RV1Zn/fXvvcx95JyRACA8BEROwIOCDag34pNW11NagdOwSrYyD6DgVHx2deoldY7uqjp221op1wGrHalqddtRVcaSEWlF5CArh/UggJOSdm3tv7j3n7P3NH+fekPBQcnOxnrXuyrqPnLO/b+/v9/2+37c3IUMXM2jOnJCsrX3UBRgAkB0AfvX0vIo1W8fPaO7MnRGNqylxR41N2FaRpdyShKMIAPyWy7ajWklwh5LckB+wt+VkJTZNHN6+6WePr6hz3KPPqawMqdraZRogzsS4KXOGV7vJ9+KnP51/8cd7R15b35Y/pzvqr4i7WQFHKxgDGGMANjCGQdR3DwhBIBIgISAEIElDUiIuBddl+fUav+X8ce0r1e8RwXieCClkwBFDckBV1auypma+BoDwrjNLHlx+xXe2NxYv7IjknhOzs2E7BjAOCMYQGSYCpZ5JRAQ+OgpmTr4j9t4QMYQQ0oKQCsQJCLifBnx65aiS7hf/vOJHrd4gXpVIjuELc0AoFBLV1csYIA7vGlmy6KkFi/c3Fy0OJwpGxnoZMDYLyVqABQOEvrke/AJLvgwzS5J+klIBJt4MwjM5+W3PbK75USvAhNAyQnW1Oe0O8GKw2s3yA7fde8cdW/aWPtIcLh6ViLsgclxJLBgkcHouw4AhkkooP4gThyXxo7tWLX2W+ejYTp8DKkMKtdXuGy9fUv7cuxc+s6uprDISBSTZriCWnP5MDxp5GNBESknlh0Ci1pKRxdveemT7YJ1Apwp0REwEMvd8/7Z/WLdr/NPN3UX50DFXii/S8BM5grRQAQV2u9nYS/a/++BvEQoJJEN0yA7wjBfsVwY3Ll7yxKYDE5d29QhYIqEBIfFluJg1hJRC+kEce3LPOw/cl/yCPs8JdCozz0zy+kX3Pbujafyt0WjctYQrGYLwpbqYAdLSl6O007viiok77li+vFQDn70S6BSMF99ecteb6/dWXGknoo6SbDEP3XYiQJCXIJgZxnBm3AB2lJVjEfesGjX7ratrq+eYz3KCOun45oSkT5F7za33P7+zefyVTiLqKImMGe9qRqw3AWMYfp+C3ydBSSgRSadwWnmdLNeOOMqXe2XDe9c8B9x/KyqhUAsNHH9LeWKwD6mDL1S7VXcseWLb4Ul3JnpjjhKwMjFHQhCiMQezzx2DH9x5KYYVZMEwoydmQ2sPTuO2hhAEpSSIvMU9OAeTNMZ2lC93Zt6YytyuNf/2Z1SGFOprzeeGQFVVlaypqdH/tPS2m97bec7L4YhxldCKkZmQV1KgtTOKH95zOe66eXZf9F6/5CV8sPkg8nL8KB2ei8MtPejojsFSEtlBH5g5HRblShVUrtu7oH71/b87EWsUxzK8mppXzcsvXHbWhn3jl3dHSCvhynSMF4IgpUhy/P5MhhHwK8ycUgatDbQ26Az34kBjJ0gAwwqz8NbyW7Dqv27Fs9XX4fLZExFPOB5eDDocWBpta0Fy+fjLHjsLNfMNQiFxUgfU1U0hZqIXV09b2RouylUigXTRPhK10dEVQ080AVcbCEGwlICrDUqL81AxaTikFJBS4JOdzWhpj8IYxjlnjUB2lg/jRxfihnlTcW7FKMTiDkRawyCCcSGklQuWKxEKEeqm0AkdkCpsFt17+3f3tZ4xGybmppvntTaovucyPLx4Li6eOQ552QH0RBPo6O5Fa3sUkycUIz8nAMfxVuPGrY1wtQEzcP5XxoAZsB0NVxv85cN98PsUDHO6iCu12+sKK2f2GWuzv4ua+bqq6lU5IAt4Ka/KNLxfUTT/yVGPRWNsLAHBaaC74xgUF2Xj9htmQUqBe2+9CC0dUWzddQQf1x3G/72/B3MvmJACKzADtev3gwgIBizMmloGIsBnSTS19mBvQwcCfpUWBvTLDIJd2xDRY6OvfPIPNTVVnSmSpABgzpyQBMhd+sKSu9qjI4olxVw+eYo8edwToTfhYtrkkSAi9MYd+CyJ4UXZuPTCCbj0wglYetvFMMxgBpQSiPba8FkSlpIozAti8vhij+ASYdvuI+jojiEv2w89NJ4gDDuutLKLVSJyF0CPenUNXOU9a5mue+etYQt/WXJ3PO5wOrOfmlFtDKaXl0IIQjBgecBnvJzOzJCCBgBaVtCHmv9cgP2HOtHRFUMwYMHVBkoS3n5vNyJRG0X5WWBXD4kseasgziTE3Wdf9tjTO959qANgkmsQUvW1c0244JrF+1rGX290QoMg06tVGT6fxK4DbVjz4X7sO9iB/LwARhTngECQgvrITv9cRUQozA9i1Ii8vuRMRGhqjeBQcxiNR8LQmuEfWigQwFpYWTmuo490HXhnXWUlFAEe3b1k/kNb69tLJyv0GgYNqchxtUHCduE4BsGAwitP3YSLZ50BY/iEaM7McLUB4GWK/lfC1nhzzQ786ncfYeO2RuTnBJLYwenwZE3SEqwTO/cXj5+KmiojgWqoYNVFG/dNfCARN0wCQ67wpCT4fQr5uQF0dPdi9Mh8fG3WGdDHOEBrg3A0gaDfghQCMvmdNgxBBGMYlhIonzgcN109DVlBC2vXH4AQSC8tEgSMYVK+ksJw5zud9Rc1SAAYNuGKfznUWTqb2dF0DDcYSm3GzHBdg0Xzz+sDNyEoKYgStu1pwTX/+BusXrcX+w51wGcplI3I6zNeCE82NNpASoELp4/BxLFF+N/VO6BkesNkgpYqKDQnurv2v/O2YIZsCwcvtW0DAc6olOVqg4L8AGZMGeVNQHLWUjl9w9ZG1B/uwrrNB/GTX/8V1y15CV+/fSX+/NddnqPY46Ayaazjalx3eQXuvnk2unrifZ8PahEwBBsHZHApql6VYuPbUyf1JnzlRrsZkcn7U+G47eLMscMwaniuJ333q/YA4KMtB+H3SeRk+1BckIWsgIXNO5qx4N5X8LPfvN+3ElIcQ0oBw4xFN56HkSW5cBw9eC2KQEY7YEHl47obJom3Nk6eFXNyfYK0yaS0JYiQsDVmThkFIvL6Af16AAnbxSc7m+H3Kbiugau9XkFO0EJhXhA/Xr4WdXtb+kImdU8CMKwgC1MnjUBv3Dk+q5xSiWCMlD6fcM0sUd9WOCvu+CCIOZPLnwFIQbhg2pjj5UwAu+vbcbCpG36fHIDo2jCUEnBcjU93HhnwP0exBcjPDSRDhNIbHgmAMEt09mSXu5pAxBmVuFxXozAviGlnl54w/j/YfDDJAlVf1dj3Ii/+S0tyjyvakyISeiLx5OynR9mYGWAqV+Fe/1itGYoy1GxLiR69Ds6eUIKyEXngfnGfWrG7DrRBG0ZbZxTMXupM/SYcSeAbcybjwuljkplD9M0+QIj22tjT0JEsktKxnwmsAWCssh1VzMwZhD+Pxdm2xswpZRCCoJNpDABk0phH7pyLG79+DtZvbUTdnhY0t/Ug1uvVDhfPHIdF88+Dz/LCg/qyioalJNauP4ADjZ0oyA1CG5NmjBowuFgJgWJjDCBB4Mw64fxpo09cLhtGTrYfM6eWYebUss+9T4o0WUoinnDwk1+v9ZyT9oCJmA0IVCwSjsxoW4NS8Z8fxPTygfm/jyn2e++6BrajobXpAzyd1AYGskuBptYe3PLgH1C3pwVZASsjSrJipuTUZ8YLJAjxXgfTJ5Rg9MiB8c/sYcCfVm+HkhIzKkoxMgV0yZWRyvf9s0bC1viPFe9h+avrYdsauUMvj486wKc0PKk7M05Ixf+MKWUQdDT+OQmAtqNR/fPV2NPQjtEj8zFp3DDMvWACvjFnMiaNG9ZXPvfn+pYlMe+Ss/DhJ4fw0ZaDmYQrCFdTmxCEIQTUCZ1wwVdGH4M5R/N/e3cMw4flIBqz8cGWg6h+ejWuum0F7qz+E+oPdw0gP0ReapxRMQq//9kCXDRjHMJRe0AYpVOpEAkwuE0oZdpoiN3sVO4m8mK6KD+I6eUnzv8btzYiHEkkOT4hJ8ujwQDwypufYN53V2Ld5oaBTkjWFZaSeOrhq1GQ64ejzdBWAgkQqE0EfU6DkAROj1GAiBDrddCbcCCEx+DOGF2I0aX5x+R/7++HWw56nZ8kJhiT0gKA4qJsdIZ78c8/fAPhJNFJgaGSAlobjBmZjysuOhORqA2RZkUIppTk0SDys+PbpQDS6UQREWxHY9rZIzFpXDFsR6OtM4q5F4z32FwK2ZPIbzsaW3Y0I+BXJ0Rwx9HIy/ajoakLH29vAhEGqMEpWa3izBFeST2kECCAeLsalhPbYEkHji2IBsMFydvwlBVQWPnjG1BUEMS23S1obotgzvnjk6Eh+uKfBGFPQzsOt4S9FJY07Nh0l0rJJ6v3iQhS0lDxmsAGYGwQ5085uMEvYzZDiMF04ZQQ6O5JYN4lZ2FEcQ6UFJheXop5X5uEgF8NMCZl7N821qP+cBfCkQR6446H9uRphUJ4f1vaYzhz3DBMO7t0QAndvyRobA4PxX4GCaG1bRslNoiFC1ftzgnEt5OwMJjKwtUGebl+3PntC5NihUdoHFcfp9dJ4cXy5V89E7+qvhbXXVGBSWcUw7IkYnEH3ZEEeiIJxG0Xs88dg+WPXo+cLF9SHh8ItgCweUcTLEum1yxhsJAWyPD2+vyxuxUR9Ddvj6xujohprk3mVCQxQZ7YMWFMIYxhOK6GzxooJfbP5SkAHD+6EIvmn4dFSQc2tfSgqbUHXT1xCCKMLMnB1Ekj+ghQfy6Q2le4p6EDn+5sTpsJMsGQsASLxGrUzNcKAMrLWl7b1TT6e2FDQp5CR8Aww29JHGzqxtdvX4lxZQWYdnYpzj9nNGZMGYXJE0qOy9MpesvJmVRSYExpPsaU5p/w/sc2Q7Xx0uALr29COJJAUUFWH30erCRmjA2hxWsprZyYSVx0w8NbGztHTJaID1oWT9guEra39PNyAygtycV3rp2OxQsuOLkUnpxlTjZNqB/pOU4ydw0sS2LD1kZ8867fQkmBtJSAE8jiorJymSSCLhsWfs7vF2R48LJA0G+hMD+IooIsWFJg8/YmtLZHB6g5L7+xBav+thutHdG+FCbIa6GrpCDCyZWitYE23NcisyyJrbuP4PaHXxugFqeD/SQtAtNzqJmvKyuXSUo+A6+9cFlR9e/n7uiMZA+T5DLSlMdlUgypSdJWZiAcieP8G36JptYezJxShreeuwXBgAVmIG67AHNfG+3Y62BzN157exueeflDRGL2STnEqTSuiAQxm3Y/OWcnW2NQRODKypD65i3V7XMWzPp51Cmsdm03rf5AqtgpKcpGxcThfZ9t29OC3oSLnCw/xpQWIBiw4DgaliXxi5fW4YXXN2HKmSNQXJiFgrwgCEA4mkDjkTDq9rSgpT2C3Gz/UIwHg41QAWUSkZ/vWPNQu9ccJVcBQO2aag1i+v71V/3iX1/Kvrs9kV+kyDY8SCdQMjucdUYx8nL9SNgufJbC+k8OIR53AQK+eu6YAZlh3ccNaDwSRkdXL2znaAol8oAy4FcoKsiCMWYo9b8RZAntxNpcn/oFwORtmqpOGkjgqqoaMW/+qo5xxZ0PBQJSaIZJRwq3HY1LZ0+EFAJ+nwIR8NGnhyAEwW9JzJjiKUBKCbR2RLFrfxsKcgPIzjqKI0UFWSjMDyIn2wcp6YQCyWBnn5RPgPmhQ6uWdlRV1YjUtrm+Ga6pma9R9ap8/fmnni/JalonZFCBeVDb0LVhZAd9WPPhPqx8fRPq9rbgSHsEO/a2gggoG5mHqWeNgJsEuk92NqO1IwopBbTmowCYfBnDGLJYz6ylCiptR9YduCT6PPpt8T9un2CoYhsTMS+5d9HCzu35G6LayhJw+FS3uzN7e/5q1+/HO+/vQV6OH8OLshGOxGGYMba0ACqJ+qnWmOMar3BCRtsSR7sIQsFop4eEXIjqakYo9Hnb5DwPXbrggZsau0a/HI/brkjuJBmsPuBqA8c1fS1vKQgjinPwlckjcdGMcfjvN7ZgU10TsvsVRxluznzuNjk62ZmAtbXV7uxvPfxEa6xsqROPOkSw0tULuF/l57ga8YQLBiMn6INSAqfBdm/LrC/XchM9Tx74ywP3pbb6n+peYUJlSIq/VrvlVz22Im4KFmo74hCRhQzIZSm2Z4w5fcZbOZZ2oyv3v3v/rUnjT7hVlj674g8Rc7W48FvL3myLDr8yU044nZc38zmWtmOr9uueqzEH5rPODojPDqFlTBQyHzy07JqA7F5h+XMsBrk4LfOWiS0ZcJUv19JOfEVRd+41qP1s409xPwATIFgQ49xrf/hEd2/BUu3YAGsNIvllOTBBQkqSPmidePLAu/ed8oEJcUoFJJgMh8TG//nBfdmq62apqJtUUDLwd14NzAy4wgpKkOg2OnbzgXfvu8/bD/z5xqd9aOqSGx8o74wUP9PrZlVq1waz6xIg8QUfmhKkFCk/2Ni1OpFYXL/2+9tPhvYZPzYnBFAx7yd3xF35CFNglHETYNZusogSpwnhDBOMIKlI+WFc+zCxeXTf6qXP9p+gQVWvgx1DfX2tQSgkeM0atOy+eEPFjJkvRmO+CBGVSxXMA0AwmkGkM3BClcFgJmgCE0mfECogYHQztHlc2rHb99Y+uNZb7hCor9Zf7Nnhfsxq+rx/L4lp/3cMsJChzoHwgbUDNg7AbPpao8QpTZuOzzrsNS36fkuCpAUhLBhjA2w+ZaaVMiFe3PPePX+/o7PHZYnKZTK19EIhiNfWP36xa3CtozHHGKogYQUA8tqP7B2eZjbHECQBJF+UPCdjjBMHqI6Y1hhJfzzwzvfeA75Eh6ePdURl5TLZ/9QmEVB+1eMVthYzjMYMJp4C5rEMKiJwSb/nM4NaCdwBUAOBtjGwSUJt2rP6nrrjMShzx+f/H/yyRLg3LnL7AAAAAElFTkSuQmCC">
+<link rel="icon" href="assets/marca/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/eb.css">
 <style>
-:root{
-  /* Brand kit Estratégia Bitcoin. Layout: faixas alternando fundo escuro do Substack e seções claras; coluna de 1180px. */
-  --fundo:#171717;
-  --superficie:#232323;
-  --texto:#ffffff;
-  --texto-suave:#a3a3a3;
-  --linha:#333333;
-  --tinta:#171717;
-  --claro:#ffffff;
-  --claro-sup:#f5f5f4;
-  --claro-suave:#525252;
-  --claro-linha:#e5e5e5;
-  --verde-bandeira:#27934b;
-  --verde-destaque:#16a34a;
-  --verde-claro:#15803d;
-  --verde-botao:#15803d;
-  --amarelo-ouro:#fddd10;
-  --azul-anil:#21428b;
-  --display:"Inter Tight","SF Pro Display",system-ui,-apple-system,sans-serif;
-  --sans:Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --wrap:1180px;
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-h1,h2,h3,h4,p{margin:0}
-img{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--amarelo-ouro);outline-offset:3px;border-radius:4px}
-.light :focus-visible{outline-color:var(--verde-botao)}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-.disp{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
-.rotulo{font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave)}
-.light .rotulo{color:var(--claro-suave)}
-.u{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:.09em;text-underline-offset:.14em;text-decoration-skip-ink:none}
-.ar{display:inline-block;margin-left:.35em;transition:transform .2s ease}
-a:hover .ar{transform:translate(2px,-2px)}
-.light{background:var(--claro);color:var(--tinta);color-scheme:light}
+/* Home: seis blocos, cada um com uma ação. Ordem: leitura de hoje → ferramentas → EB Pro → estudar → dúvidas → relatório. */
 
-/* Disco azul com ₿ (brand kit, elemento 2) */
-.disc{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:9999px;background:var(--azul-anil);color:#fff;font-family:Georgia,serif;font-weight:700;font-size:.95rem;line-height:1;box-shadow:0 0 0 2px #fff}
-
-/* Botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:50px;padding:0 24px;font-family:var(--sans);font-weight:700;font-size:.875rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid transparent;transition:background .2s ease,border-color .2s ease}
-.btn-green{background:var(--verde-botao);color:#fff}
-.btn-green:hover{background:#166534}
-.btn-line{border-color:rgba(255,255,255,.45);color:#fff}
-.btn-line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-.light .btn-line{border-color:var(--tinta);color:var(--tinta)}
-.light .btn-line:hover{background:rgba(23,23,23,.05)}
-.btn-sm{min-height:42px;padding:0 16px;font-size:.8rem}
-
-/* Cabeçalho */
-.top{position:sticky;top:0;z-index:30;background:rgba(23,23,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
-.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo img{width:40px;height:auto;border-radius:2px}
-.logo b{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
-.nav{display:flex;gap:26px;margin-left:auto}
-.nav a{font-weight:600;font-size:.92rem;text-decoration:none;color:var(--texto-suave)}
-.nav a:hover{color:#fff}
-
-/* Hero */
-.hero{padding:80px 0 0}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
-.hero h1{margin-top:20px;font-size:clamp(2.9rem,6.6vw,5.4rem)}
-.hero h1 .u{color:var(--texto)}
-.lede{margin-top:26px;max-width:33em;font-size:1.15rem;color:#d4d4d4}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero-logo img{width:100%;height:auto;max-width:460px;margin-left:auto;border-radius:8px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1px solid var(--linha)}
-.stat{display:flex;align-items:center;gap:18px;padding:28px 24px;border-left:1px solid var(--linha)}
-.stat:first-child{border-left:0;padding-left:0}
-.stat b{font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stat span{color:var(--texto-suave);max-width:13em;line-height:1.4}
-/* Losango amarelo (brand kit, elemento 3) */
-.losango{position:relative;display:inline-grid;place-items:center;width:104px;height:72px;flex:none}
-.losango::before{content:"";position:absolute;inset:0;background:var(--amarelo-ouro);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.losango b{position:relative;color:var(--tinta);font-size:2.2rem}
-
-/* Seções */
-.sec{padding:104px 0}
-.sec-head{max-width:720px}
-.sec-head h2{margin-top:14px;font-size:clamp(2.3rem,5vw,3.6rem)}
-.sec-head p{margin-top:18px;font-size:1.1rem;color:var(--texto-suave)}
-.light .sec-head p{color:var(--claro-suave)}
-.sub-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-top:88px;padding-bottom:16px;border-bottom:2px solid var(--tinta)}
-.sub-head h3{font-size:clamp(1.6rem,3vw,2.1rem)}
-.sub-head p{max-width:34em;color:var(--claro-suave)}
-
-.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.perks div{padding:22px 24px;background:var(--claro-sup);border-radius:8px}
-.perks b{display:block;font-family:var(--display);font-weight:800;font-size:1.3rem}
-.perks b em{font-style:normal;color:var(--verde-claro)}
-.perks span{display:block;margin-top:6px;font-size:.95rem;color:var(--claro-suave)}
-
-/* Capas da casa */
-.cover{position:relative;flex:none;background:var(--bg);color:var(--fg);border-radius:4px;box-shadow:0 10px 24px rgba(23,23,23,.22),inset 5px 0 0 rgba(0,0,0,.14);overflow:hidden}
-.cover.white{box-shadow:0 10px 24px rgba(23,23,23,.16),inset 0 0 0 1px var(--claro-linha)}
-.cover .free{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:.58rem;font-weight:500;letter-spacing:.08em;padding:3px 6px;border-radius:4px;background:var(--amarelo-ouro);color:var(--tinta)}
-.cover.yellow .free{background:var(--tinta);color:var(--amarelo-ouro)}
-.cover-lg{width:172px;height:254px;padding:42px 18px 18px 22px;display:flex;flex-direction:column}
-.cover-lg .ct{font-family:var(--display);font-weight:800;font-size:1.32rem;line-height:1.05;letter-spacing:-.01em;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
-.cover-lg .ca{margin-top:10px;font-size:.78rem;font-weight:600;opacity:.85}
-.cover-lg .cf{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:.62rem}
-.cover-sm{width:68px;height:100px;padding:10px 8px;display:flex;flex-direction:column;justify-content:space-between}
-.cover-sm .cc{font-family:var(--display);font-weight:800;font-size:1rem;line-height:1}
-.cover-sm .disc{width:20px;height:20px;font-size:.7rem;box-shadow:0 0 0 1.5px #fff}
-.cover-sm .free{top:auto;bottom:8px;right:6px;font-size:.5rem;padding:2px 4px}
-
-/* Destaques */
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
-.feat{display:flex;flex-direction:column;background:var(--claro-sup);border-radius:8px;overflow:hidden}
-.feat-art{display:grid;place-items:center;padding:34px 0 30px}
-.feat-body{display:flex;flex-direction:column;flex:1;padding:4px 24px 24px}
-.meta{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--claro-suave)}
-.feat h4{margin-top:8px;font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1.15}
-.feat .au{color:var(--claro-suave)}
-.feat .why{margin-top:12px}
-.cited{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px;background:var(--azul-anil);color:#fff;border-radius:8px;font-size:.92rem;line-height:1.4;text-decoration:none}
-.cited small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amarelo-ouro);margin-bottom:3px}
-.cited strong{font-weight:600}
-.cited:hover strong{text-decoration:underline;text-decoration-color:var(--amarelo-ouro)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}
-.acts .btn{flex:1 1 auto}
-
-/* Kits */
-.ctas-nota{margin-top:12px;font-size:.84rem;color:rgba(255,255,255,.7)}
-.kit-cta{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:20px}
-.kit-cta .btn{align-self:stretch}
-.kit-cta small{font-size:.8rem;color:var(--claro-suave)}
-.colecao{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:56px;padding:28px;border:1.5px solid var(--tinta);border-radius:8px}
-.colecao h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin-top:6px;max-width:22em}
-.colecao p{margin-top:8px;color:var(--claro-suave);max-width:40em}
-.leitura-toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:60;width:min(640px,calc(100% - 24px));background:#171717;color:#fff;border-radius:10px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 12px 32px rgba(0,0,0,.35);transition:transform .3s ease}
-.leitura-toast.on{transform:translate(-50%,0)}
-.leitura-toast p{flex:1 1 260px;font-size:.92rem;margin:0}
-.leitura-toast .x{background:none;border:0;color:#bbb;font-size:1.3rem;cursor:pointer;padding:4px 8px}
-.kits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
-.kit{display:flex;flex-direction:column;border:1.5px solid var(--claro-linha);border-radius:8px;overflow:hidden}
-.kit-art{display:flex;align-items:flex-end;gap:8px;height:116px;padding:0 22px 18px;background:var(--claro-sup)}
-.kit-art i{display:block;width:44px;height:64px;border-radius:3px;background:var(--bg);box-shadow:0 6px 14px rgba(23,23,23,.18),inset 3px 0 0 rgba(0,0,0,.14)}
-.kit-art i.white{box-shadow:0 6px 14px rgba(23,23,23,.12),inset 0 0 0 1px var(--claro-linha)}
-.kit-art i:nth-child(even){height:72px}
-.kit-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
-.kit .lv{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.kit .lv b{font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:9999px;background:var(--tinta);color:#fff}
-.kit .lv span{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--claro-suave)}
-.kit h4{margin-top:14px;font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1.1}
-.kit p{margin-top:8px;color:var(--claro-suave);font-size:.96rem}
-.kit ol{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--claro-linha)}
-.kit li{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--claro-linha)}
-.kit li i{width:10px;height:30px;border-radius:2px;background:var(--bg);box-shadow:inset 0 0 0 1px rgba(23,23,23,.12)}
-.kit li .t{font-weight:600;line-height:1.25;font-size:.96rem}
-.kit li .t small{display:block;font-weight:400;font-size:.82rem;color:var(--claro-suave)}
-.kit li a{font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:6px 9px;border-radius:4px;border:1px solid var(--claro-linha);color:var(--tinta)}
-.kit li a.f{background:var(--amarelo-ouro);border-color:var(--amarelo-ouro)}
-.kit li a:hover{border-color:var(--tinta)}
-
-/* Acervo */
-.search{display:flex;align-items:center;gap:10px;min-height:52px;margin-top:28px;padding:0 16px;background:var(--claro-sup);border:1.5px solid var(--claro-linha);border-radius:8px}
-.search:focus-within{border-color:var(--verde-botao)}
-.search svg{flex:none;width:18px;height:18px;color:var(--claro-suave)}
-.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--tinta);outline:none}
-.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
-.chip{font-family:var(--sans);font-weight:600;font-size:.86rem;padding:8px 14px;border-radius:9999px;border:1.5px solid var(--claro-linha);background:transparent;color:var(--tinta);cursor:pointer}
-.chip span{font-weight:400;color:var(--claro-suave);margin-left:4px}
-.chip:hover{border-color:var(--tinta)}
-.chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
-.chip[aria-pressed="true"] span{color:#bdbdbd}
-.chip.pdf[aria-pressed="true"]{background:var(--amarelo-ouro);border-color:var(--amarelo-ouro);color:var(--tinta)}
-.chip.pdf[aria-pressed="true"] span{color:var(--tinta)}
-.count{margin-left:auto;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--claro-suave)}
-.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:22px}
-.bk{display:grid;grid-template-columns:68px 1fr;gap:18px;padding:18px;border:1.5px solid var(--claro-linha);border-radius:8px;scroll-margin-top:96px}
-.bk[hidden]{display:none}
-.bk:target{border-color:var(--verde-botao);box-shadow:0 0 0 3px rgba(21,128,61,.2)}
-.bk h4{margin-top:6px;font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.2}
-.bk .au{font-size:.9rem;color:var(--claro-suave)}
-.bk .why{margin-top:8px;font-size:.92rem;line-height:1.5}
-.bk .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tag{font-family:var(--mono);font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;background:var(--claro-sup);color:var(--tinta);text-decoration:none}
-.tag.free{background:var(--amarelo-ouro)}
-.tag.cit{background:var(--azul-anil);color:#fff}
-.bk .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.bk .links a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:38px;padding:0 12px;font-weight:700;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid var(--tinta);color:var(--tinta)}
-.bk .links a.f{background:var(--verde-botao);border-color:var(--verde-botao);color:#fff}
-.bk .links a:hover{background:rgba(23,23,23,.05)}
-.bk .links a.f:hover{background:#166534}
-.more{display:flex;justify-content:center;margin-top:26px}
-.more[hidden]{display:none}
-.notes{margin-top:30px;display:grid;gap:6px;font-size:.88rem;color:var(--claro-suave)}
-
-/* Newsletter */
-.toc{list-style:none;margin:48px 0 0;padding:0;border-top:2px solid #fff}
-.toc a{display:grid;grid-template-columns:56px minmax(0,auto) 1fr auto;align-items:end;gap:14px;padding:22px 0;border-bottom:1px solid var(--linha);text-decoration:none}
-.toc .no{font-family:var(--mono);font-size:.8rem;color:var(--verde-destaque);align-self:start;padding-top:6px}
-.toc .ti{max-width:640px}
-.toc .tg{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave)}
-.toc .tt{display:block;margin-top:4px;font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.25}
-.toc .sm{display:block;margin-top:6px;font-size:.96rem;color:#c7c7c7}
-.toc .ld{border-bottom:2px dotted #4a4a4a;margin-bottom:8px;min-width:24px}
-.toc time{font-family:var(--mono);font-size:.78rem;color:var(--texto-suave);padding-bottom:3px;white-space:nowrap}
-.toc a:hover .tt{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:3px;text-underline-offset:4px}
-.toc-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-
-/* Sobre */
-.about{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
-.about-quote img{width:84px;height:84px}
-.about-quote blockquote{margin:26px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
-.about-quote cite{display:block;margin-top:20px;font-style:normal}
-.about-text p{color:#3f3f3f}
-.about-text p+p{margin-top:14px}
-.about-text .close{margin-top:22px;font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--verde-claro)}
-.about-text dl{margin:28px 0 0;border-top:2px solid var(--tinta)}
-.about-text dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--claro-linha)}
-.about-text dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--claro-suave);padding-top:3px}
-.about-text dd{margin:0;overflow-wrap:anywhere}
-.about-text dd a{font-weight:600;text-decoration:underline;text-decoration-color:var(--verde-botao);text-underline-offset:3px}
-
-/* Dúvidas */
-.faq{background:var(--superficie)}
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
-.qa{border-top:2px solid #fff}
-.qa details{border-bottom:1px solid #3a3a3a}
-.qa summary{display:grid;grid-template-columns:44px 1fr 22px;gap:10px;align-items:baseline;padding:22px 0;cursor:pointer;list-style:none}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary .no{font-family:var(--mono);font-size:.78rem;color:var(--verde-destaque)}
-.qa summary h3{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.35}
-.qa summary .pl{font-family:var(--mono);color:var(--texto-suave);transition:transform .2s ease}
-.qa details[open] .pl{transform:rotate(45deg)}
-.qa .a{padding:0 32px 24px 54px;color:#cfcfcf;max-width:42em}
-
-/* Chamada final: faixa azul */
-.cta{background:var(--azul-anil);padding:104px 0}
-.cta .rotulo{color:var(--amarelo-ouro)}
-.cta h2{margin-top:16px;max-width:18em;font-size:clamp(2.2rem,5vw,3.8rem)}
-.cta p{margin-top:20px;max-width:32em;font-size:1.12rem;color:#e6eaf4}
-.cta .ctas{margin-top:34px}
-
-/* Rodapé */
-.foot{background:var(--fundo);padding:64px 0 32px;border-top:1px solid var(--linha)}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:36px}
-.foot-grid p{margin-top:16px;max-width:22em;color:var(--texto-suave);font-size:.95rem}
-.foot h4{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave)}
-.foot ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
-.foot ul a{text-decoration:none;font-size:.95rem}
-.foot ul a:hover{color:var(--amarelo-ouro)}
-.foot ul span{font-size:.82rem;color:var(--texto-suave);overflow-wrap:anywhere}
-.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:52px;padding-top:22px;border-top:1px solid var(--linha);font-size:.84rem;color:var(--texto-suave)}
-
-@media (max-width:1000px){
-  .hero-grid,.about,.faq-grid{grid-template-columns:1fr;gap:44px}
-  .hero-logo img{margin-left:0;max-width:380px}
-  .feats,.kits{grid-template-columns:1fr}
-  .feat{display:grid;grid-template-columns:220px 1fr}
-  .feat-body{padding:24px}
-  .foot-grid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:760px){
-  .nav{display:none}
-  .top .btn{margin-left:auto}
-  .sec,.cta{padding:80px 0}
-  .stats{grid-template-columns:1fr}
-  .stat{border-left:0;padding-left:0;border-top:1px solid var(--linha)}
-  .stat:first-child{border-top:0}
-  .perks{grid-template-columns:1fr}
-  .feat{display:flex}
-  .toc a{grid-template-columns:40px 1fr auto}
-  .toc .ld{display:none}
-  .count{margin-left:0;width:100%}
-}
-@media (max-width:480px){
-  body{font-size:16px}
-  .wrap{padding:0 18px}
-  .logo b{font-size:1rem}
-  .top .btn{padding:0 12px;font-size:.72rem}
-  .ctas .btn,.toc-ctas .btn{width:100%}
-  .bk{grid-template-columns:56px 1fr;gap:14px;padding:16px}
-  .cover-sm{width:56px;height:84px}
-  .toc a{grid-template-columns:1fr auto}
-  .toc .no{display:none}
-  .qa summary{grid-template-columns:34px 1fr 18px}
-  .qa .a{padding:0 0 22px 44px}
-  .foot-grid{grid-template-columns:1fr}
-  .about-text dl div{grid-template-columns:1fr;gap:2px}
-}
-/* Capas reais */
-.cover.foto{display:block;padding:0;background:#e9e7e4;text-decoration:none}
-.cover.foto img{display:block;width:100%;height:100%;object-fit:cover}
-a.cover.foto{transition:transform .15s ease,box-shadow .15s ease}
-a.cover.foto:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(23,23,23,.28)}
-.cover-lg.foto{width:180px;height:270px}
-.cover-sm.foto{width:96px;height:142px}
-.bk{grid-template-columns:96px 1fr}
-.kit-art:has(img){height:148px}
-.kit-art img{display:block;width:60px;height:88px;object-fit:cover;border-radius:3px;box-shadow:0 6px 14px rgba(23,23,23,.2)}
-.kit-art img:nth-child(even){height:98px}
-.kit li{grid-template-columns:24px 1fr auto}
-.kit li img.mini{display:block;width:24px;height:36px;object-fit:cover;border-radius:2px;box-shadow:0 2px 6px rgba(23,23,23,.18)}
-.chip:disabled{opacity:.38;cursor:default}
-.chip:disabled:hover{border-color:var(--claro-linha)}
-.vazio{margin-top:22px;padding:28px;border:1.5px dashed var(--claro-linha);border-radius:8px;text-align:center;color:var(--claro-suave)}
-.vazio button{margin-left:8px;font:inherit;font-weight:700;color:var(--tinta);background:none;border:0;text-decoration:underline;cursor:pointer}
-@media (max-width:480px){
-  .bk{grid-template-columns:76px 1fr}
-  .cover-sm.foto{width:76px;height:112px}
-  .cover-lg.foto{width:150px;height:225px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .ar,.btn{transition:none}
-}
-
-/* ===== Home comercial (26/11/2026): menu curto, cartão ao vivo, faixa de confiança, ferramentas, caminhos, passos ===== */
-.nav{gap:24px}
-.menu-btn{display:none;margin-left:4px;width:42px;height:42px;border-radius:8px;border:1.5px solid var(--linha);background:transparent;color:#fff;cursor:pointer;place-items:center}
-.menu-mob{border-top:1px solid var(--linha);background:var(--fundo)}
-.menu-mob a{display:block;padding:14px 24px;border-bottom:1px solid var(--linha);font-weight:600;text-decoration:none}
-.zona{display:block;text-decoration:none;background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--zc,#7a7a7a);border-radius:14px;padding:26px;transition:border-color .15s,transform .15s}
-.zona:hover{border-color:#4a4a4a;border-top-color:var(--zc,#7a7a7a);transform:translateY(-2px)}
+/* 1. Hero */
+.hero{padding:88px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.hero h1{margin-top:18px;font-size:clamp(2.6rem,5.8vw,4.6rem)}
+.lede{margin-top:24px;max-width:31em;font-size:1.15rem;color:#d4d4d4}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px}
+.acoes-nota{margin-top:14px;font-size:.84rem;color:var(--texto-suave)}
+.zona{display:block;text-decoration:none;background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--zc,var(--z-intermediaria));border-radius:var(--raio);padding:28px}
+.zona:hover{border-color:#4a4a4a;border-top-color:var(--zc,var(--z-intermediaria))}
 .zona-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.zona-top .rotulo{display:flex;align-items:center;gap:8px}
-.vivo-dot{width:9px;height:9px;border-radius:50%;background:#7a7a7a;flex:none}
-.vivo-dot.on{background:#4cbf7a;animation:pulso 2s infinite}
-@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(76,191,122,.55)}70%{box-shadow:0 0 0 8px rgba(76,191,122,0)}100%{box-shadow:0 0 0 0 rgba(76,191,122,0)}}
-.zchip{font-family:var(--mono);font-size:.74rem;padding:4px 10px;border-radius:999px;background:#2e2e2e;color:#ddd;white-space:nowrap}
-.zona-nome{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5.4vw,3.6rem);line-height:.95;letter-spacing:-.03em;margin-top:14px;color:var(--zt,#fff)}
-.zona-sub{color:var(--texto-suave);font-size:.95rem;margin-top:12px}
-.zbar{position:relative;display:grid;grid-template-columns:1fr 2fr 1fr;gap:2px;height:12px;margin-top:22px}
-.zbar span{display:block}.zbar .za{background:#3d74e0;border-radius:6px 0 0 6px}.zbar .zi{background:#7a7a7a}.zbar .ze{background:#e5534b;border-radius:0 6px 6px 0}
-.zbar i{position:absolute;top:-8px;width:4px;height:28px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px var(--superficie);left:25%;transition:left .4s}
-.zlab{display:grid;grid-template-columns:1fr 2fr 1fr;margin-top:8px;font-family:var(--mono);font-size:.66rem;color:var(--texto-suave)}
-.zlab span:nth-child(2){text-align:center}.zlab span:nth-child(3){text-align:right}
-.zmini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:22px 0 0;background:var(--linha);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
-.zmini div{background:var(--fundo);padding:12px 14px}
-.zmini dt{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-suave)}
-.zmini dd{margin:4px 0 0;font-family:var(--display);font-weight:800;font-size:1.12rem;white-space:nowrap}
-.zona .ver{display:block;margin-top:18px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amarelo-ouro)}
-.num{font-variant-numeric:tabular-nums}
-.pos{color:#86d39b}.neg{color:#f19a94}
-.faixa-selos{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:20px 0;background:#0f0f0f}
-.selos{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;font-size:.92rem;color:var(--texto-suave)}
-.selos b{color:#fff;font-weight:600}
-.produtos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
-.produto{background:var(--claro-sup);border-radius:12px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start;border:1px solid var(--claro-linha)}
-.produto .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--verde-claro);font-weight:500}
-.produto h3{font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.02em;margin-top:6px;line-height:1.15}
-.produto p{color:var(--claro-suave);font-size:.95rem;margin-top:8px;max-width:30em}
-.produto .link-seta{display:inline-block;margin-top:14px;font-weight:700;color:var(--tinta);text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:3px;text-underline-offset:4px}
-.produto .big{font-family:var(--display);font-weight:800;font-size:2.5rem;line-height:1;letter-spacing:-.04em;color:var(--tinta);white-space:nowrap;text-align:right}
-.produto .big small{display:block;margin-top:8px;font-family:var(--mono);font-size:.62rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--claro-suave);white-space:normal;max-width:12em;margin-left:auto;line-height:1.35}
-.zmini .zu{display:block;font-family:var(--mono);font-size:.6rem;color:var(--texto-suave);margin-top:2px}
-.caminhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
-.caminho{display:flex;flex-direction:column;gap:10px;text-decoration:none;background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:26px;transition:border-color .15s,transform .15s}
-.caminho:hover{border-color:var(--amarelo-ouro);transform:translateY(-2px)}
-.caminho .quem{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
-.caminho b{font-family:var(--display);font-weight:800;font-size:1.4rem;letter-spacing:-.02em;line-height:1.15}
-.caminho>span:not(.quem){color:var(--texto-suave);font-size:.95rem}
-.caminho em{font-style:normal;font-weight:700;color:var(--amarelo-ouro);margin-top:auto;padding-top:8px;font-size:.92rem}
-.cta .passos{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:p;max-width:920px}
-.cta .passos li{counter-increment:p;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:20px}
-.cta .passos li::before{content:"0" counter(p);display:block;font-family:var(--mono);color:var(--amarelo-ouro);margin-bottom:8px}
-.cta .passos b{display:block;font-size:1.05rem}
-.cta .passos span{color:#dbe4f7;font-size:.92rem}
-@media (max-width:1000px){
-  .nav{display:none}
-  .top .btn{margin-left:auto}
-  .menu-btn{display:grid}
-  .produtos,.caminhos{grid-template-columns:1fr}
-  .zona{max-width:560px}
-}
-@media (max-width:760px){
-  .cta .passos{grid-template-columns:1fr}
-  .selos{flex-direction:column}
-}
-@media (max-width:480px){
-  .btn{white-space:normal;text-align:center;line-height:1.25;padding-top:10px;padding-bottom:10px}
-  .produto .big small{margin-left:0}
-  .produto{grid-template-columns:1fr}
-  .produto .big{text-align:left}
-  .zmini{grid-template-columns:1fr}
-  .menu-btn{width:40px;height:40px}
-}
-@media (prefers-reduced-motion:reduce){.vivo-dot.on{animation:none}.zona,.caminho{transition:none}}
+.vivo-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#555;vertical-align:1px}
+.vivo-dot.on{background:var(--verde-destaque);box-shadow:0 0 0 4px rgba(22,163,74,.18)}
+.zona-nome{margin-top:14px;font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,4.4vw,3.2rem);line-height:1;letter-spacing:-.02em;color:var(--zt,#fff)}
+.zona-sub{margin-top:12px;color:var(--texto-suave);font-size:.98rem;min-height:3.1em}
+.zbar{position:relative;display:grid;grid-template-columns:1fr 2fr 1fr;gap:3px;height:8px;margin-top:24px}
+.zbar span{border-radius:2px}
+.zbar .za{background:var(--z-acumulacao)} .zbar .zi{background:var(--z-intermediaria)} .zbar .ze{background:var(--z-euforia)}
+.zbar i{position:absolute;top:-6px;width:4px;height:20px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px var(--superficie);left:0;transition:left .6s}
+.zlab{display:grid;grid-template-columns:1fr 2fr 1fr;margin-top:8px;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--texto-suave)}
+.zlab span:nth-child(2){text-align:center} .zlab span:last-child{text-align:right}
+.zdados{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;border-top:1px solid var(--linha)}
+.zdados div{padding:16px 0 0}
+.zdados div+div{padding-left:20px;border-left:1px solid var(--linha)}
+.zdados dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
+.zdados dd{margin-top:4px;font-family:var(--display);font-weight:800;font-size:clamp(1.15rem,4.6vw,1.45rem);white-space:nowrap}
+.zona-ver{display:block;margin-top:22px;font-weight:700;font-size:.92rem}
+.zona-ver::after{content:" →"}
+.prova{margin-top:72px;border-top:1px solid var(--linha);padding:20px 0;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:.88rem;color:var(--texto-suave)}
+.prova b{color:var(--texto);font-weight:600}
 
-/* P0: bloco do EB Pro e faixa da biblioteca */
-.pro-bloco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;background:var(--superficie);border:1px solid var(--linha);border-left:4px solid var(--amarelo-ouro);border-radius:16px;padding:36px}
-.pro-bloco h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-top:10px}
-.pro-bloco p.lead{color:var(--texto-suave);margin-top:12px;max-width:34em}
-.pro-lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.pro-lista li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
-.pro-lista li i{font-style:normal;font-family:var(--mono);font-size:.78rem;color:#171717;background:var(--amarelo-ouro);border-radius:6px;text-align:center;line-height:24px;height:24px}
-.pro-lista b{display:block}
-.pro-lista span{color:var(--texto-suave);font-size:.94rem}
-.pro-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
-.pro-ctas small{color:var(--texto-fraco)}
-.bib-faixa .perks{margin-top:28px}
-.bib-faixa .ctas{margin-top:24px}
-@media (max-width:900px){.pro-bloco{grid-template-columns:minmax(0,1fr);padding:24px}}
+/* 2. Ferramentas */
+.ferr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.ferr a{display:flex;flex-direction:column;min-height:236px;padding:24px;background:var(--claro-sup);border:1px solid var(--claro-linha);border-radius:var(--raio);text-decoration:none;transition:border-color .15s,transform .15s}
+.ferr a:hover{border-color:var(--tinta);transform:translateY(-2px)}
+.ferr .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--verde-claro)}
+.ferr h3{margin-top:10px;font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.15}
+.ferr p{margin-top:8px;font-size:.95rem;color:var(--claro-suave)}
+.ferr .dado{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--claro-linha);font-size:.82rem;color:var(--claro-suave)}
+.ferr .dado b{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--tinta)}
+.ferr .dado b.pos{color:var(--verde-claro)} .ferr .dado b.neg{color:#b42318}
+.ferr .abrir{margin-top:auto;padding-top:18px;border-top:1px solid var(--claro-linha);font-weight:700;font-size:.9rem}
+.ferr .abrir::after{content:" →"}
+
+/* 3. EB Pro */
+.pro{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;padding:48px;background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--amarelo-ouro);border-radius:var(--raio)}
+.pro h2{margin-top:14px;font-size:clamp(2rem,4vw,3rem)}
+.pro .para{margin-top:18px;color:var(--texto-suave);font-size:1.05rem;max-width:30em}
+.preco{margin-top:28px;font-family:var(--display);font-weight:800;font-size:2rem;line-height:1}
+.preco small{font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--texto-suave)}
+.pro .acoes{margin-top:24px}
+.inclui{list-style:none;margin:0;padding:0;align-self:center}
+.inclui li{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--linha)}
+.inclui li:first-child{border-top:0;padding-top:0}
+.inclui .disc{display:grid;place-items:center;width:28px;height:28px;border-radius:9999px;background:var(--azul-anil);color:#fff;font-family:var(--mono);font-size:.75rem}
+.inclui b{display:block;font-family:var(--display);font-weight:800;font-size:1.12rem}
+.inclui span{display:block;margin-top:2px;color:var(--texto-suave);font-size:.95rem}
+
+/* 4. Estudar: textos + biblioteca */
+.estudar{display:grid;grid-template-columns:1.45fr .85fr;gap:48px;margin-top:44px;align-items:start}
+.toc{list-style:none;margin:0;padding:0;border-top:2px solid var(--tinta)}
+.toc li{border-bottom:1px solid var(--claro-linha)}
+.toc a{display:grid;grid-template-columns:40px 1fr auto;gap:16px;padding:22px 0;text-decoration:none}
+.toc .no{font-family:var(--mono);font-size:.75rem;color:var(--verde-claro);padding-top:4px}
+.toc .tg{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--claro-suave)}
+.toc .tt{display:block;margin-top:4px;font-family:var(--display);font-weight:800;font-size:1.22rem;line-height:1.2}
+.toc a:hover .tt{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:2px;text-underline-offset:3px}
+.toc .sm{display:block;margin-top:6px;font-size:.95rem;color:var(--claro-suave);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.toc .ld{display:none}
+.toc time{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--claro-suave);white-space:nowrap;padding-top:4px}
+.estudar .acoes{margin-top:28px}
+.bib{padding:28px;background:var(--claro-sup);border:1px solid var(--claro-linha);border-radius:var(--raio)}
+.bib-num{display:flex;align-items:center;gap:16px}
+.losango{position:relative;display:inline-grid;place-items:center;width:92px;height:64px;flex:none}
+.losango::before{content:"";position:absolute;inset:0;background:var(--amarelo-ouro);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.losango b{position:relative;font-family:var(--display);font-weight:800;font-size:1.9rem;color:var(--tinta)}
+.bib-num span{font-weight:600;line-height:1.3}
+.bib h3{margin-top:22px;font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.15}
+.bib p{margin-top:8px;color:var(--claro-suave);font-size:.96rem}
+.bib .link-seta{margin-top:20px}
+
+/* 5. Dúvidas */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.qa details{border-bottom:1px solid var(--linha)}
+.qa details:first-child{border-top:1px solid var(--linha)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font-family:var(--display);font-weight:700;font-size:1.12rem}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-family:var(--mono);font-weight:500;color:var(--texto-suave);font-size:1.2rem}
+.qa details[open] summary::after{content:"−"}
+.qa p{padding:0 0 22px;color:var(--texto-suave);max-width:38em}
+.qa a{color:var(--verde-destaque)}
+
+/* 6. Relatório (faixa azul do brand kit) */
+.cta{background:var(--azul-anil);padding:80px 0}
+.cta .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.cta .rotulo{color:var(--amarelo-ouro)}
+.cta h2{margin-top:12px;font-size:clamp(2rem,4.4vw,3.2rem)}
+.cta p.sub{margin-top:14px;color:#dfe6f5;max-width:32em}
+.cta .lado{justify-self:end;text-align:right}
+.cta .lado small{display:block;margin-top:12px;font-size:.84rem;color:#dfe6f5}
+.cta .btn-green{background:#fff;color:var(--tinta)}
+.cta .btn-green:hover{background:var(--amarelo-ouro)}
+
+@media (max-width:1020px){
+  .hero-grid,.pro,.estudar,.faq-grid,.cta .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-grid{gap:40px} .pro{gap:36px;padding:32px} .faq-grid{gap:24px}
+  .ferr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta .lado{justify-self:start;text-align:left}
+}
+@media (max-width:560px){
+  .hero{padding-top:48px} .ferr{grid-template-columns:minmax(0,1fr)} .ferr a{min-height:0}
+  .pro{padding:24px} .preco small{display:block;margin-top:8px} .toc a{grid-template-columns:28px 1fr} .toc time{grid-column:2;padding:0}
+  .prova{margin-top:48px}
+  .acoes .btn{width:100%}
+}
 </style>
 </head>
 <body id="topo">
-
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#topo" aria-label="Estratégia Bitcoin, início"><img src="data:image/png;base64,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" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
+    <a class="logo" href="#topo" aria-label="Estratégia Bitcoin, início"><img src="assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
     <nav class="nav" aria-label="Principal">
-      <a href="indicadores/">Indicadores</a><a href="brasil/">Brasil</a><a href="relatorio/">Relatório 2027</a><a href="#textos">Textos</a><a href="aprenda/">Aprenda</a><a href="biblioteca/">Biblioteca</a><a href="pro/">EB Pro</a>
+      <a href="indicadores/">Indicadores</a><a href="brasil/">Brasil</a><a href="#textos">Textos</a><a href="biblioteca/">Biblioteca</a>
     </nav>
-    <a class="btn btn-green btn-sm" href="relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=cta-topo">Relatório grátis</a>
+    <a class="btn btn-line btn-sm" href="pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=topo">EB Pro</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
-  <nav class="menu-mob" id="menu-mob" aria-label="Menu" hidden><a href="indicadores/">Indicadores ao vivo</a><a href="relatorio/">Relatório Bitcoin 2027 (grátis)</a><a href="#textos">Textos da newsletter</a><a href="biblioteca/">Biblioteca gratuita</a><a href="pro/">EB Pro</a><a href="etfs/">ETFs de Bitcoin</a><a href="dca/">Calculadora DCA</a><a href="brasil/">Painel Brasil</a><a href="metricas/">Catálogo de métricas</a><a href="aprenda/">Aprenda on-chain</a></nav>
+  <nav class="menu-mob" id="menu-mob" aria-label="Menu" hidden><a href="indicadores/">Indicadores ao vivo</a><a href="brasil/">Painel Brasil</a><a href="etfs/">ETFs de bitcoin</a><a href="dca/">Calculadora DCA</a><a href="#textos">Textos da newsletter</a><a href="biblioteca/">Biblioteca gratuita</a><a href="relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">Relatório 2027 grátis</a><a href="pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">EB Pro</a></nav>
 </header>
 <main>
 
@@ -439,62 +153,32 @@ a.cover.foto:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(23,23,
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="rotulo">Indicadores ao vivo · Relatório 2027 · EB Pro</p>
-        <h1 class="disp" id="hero-title">Entenda o dinheiro. <span class="u">Depois, o Bitcoin.</span></h1>
-        <p class="lede">Em que fase do ciclo o Bitcoin está e o que vem em 2027. Leia o nosso relatório anual grátis: o que os bancos esperam, o que os dados da rede mostram e os oito sinais que vão dizer qual cenário está valendo.</p>
-        <div class="ctas">
-          <a class="btn btn-green" href="relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=hero">Baixar o Relatório Bitcoin 2027 grátis</a>
-          <a class="btn btn-line" href="indicadores/">Ver os indicadores ao vivo</a>
+        <p class="rotulo">Leitura de hoje · grátis, todo dia</p>
+        <h1 class="disp" id="hero-title">Em que fase do ciclo o bitcoin está <span class="u">hoje.</span></h1>
+        <p class="lede">A Zona Richter compara o preço com o custo médio de todas as moedas da rede e responde isso todo dia, sem cadastro. Para saber o que esperar de 2027, comece pelo nosso relatório.</p>
+        <div class="acoes">
+          <a class="btn btn-green" href="relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=hero">Baixar o relatório 2027 grátis</a>
+          <a class="link-seta" href="indicadores/">Ver todos os indicadores</a>
         </div>
-        <p class="ctas-nota">PDF de 11 páginas · grátis, em troca do seu e-mail · download na hora</p>
+        <p class="acoes-nota">PDF de 11 páginas, em troca do seu e-mail. O download começa na hora.</p>
       </div>
-      <a class="zona" href="indicadores/" aria-labelledby="z-rot">
-        <div class="zona-top"><p class="rotulo" id="z-rot"><i class="vivo-dot" id="h-dot"></i>Zona Richter agora</p><span class="zchip num" id="h-mvrv">MVRV –</span></div>
+      <a class="zona" href="indicadores/" aria-labelledby="z-rot h-zona">
+        <div class="zona-top"><p class="rotulo" id="z-rot"><i class="vivo-dot" id="h-dot"></i>Zona Richter agora</p><span class="rotulo num" id="h-mvrv">MVRV –</span></div>
         <div class="zona-nome" id="h-zona">carregando</div>
-        <p class="zona-sub" id="h-sub">Preço do Bitcoin comparado com o custo médio de todas as moedas da rede.</p>
+        <p class="zona-sub" id="h-sub">Preço do bitcoin comparado com o custo médio de todas as moedas da rede.</p>
         <div class="zbar" aria-hidden="true"><span class="za"></span><span class="zi"></span><span class="ze"></span><i id="h-pin"></i></div>
         <div class="zlab" aria-hidden="true"><span>Acumulação</span><span>Intermediária</span><span>Euforia</span></div>
-        <dl class="zmini">
+        <dl class="zdados">
           <div><dt>Preço agora</dt><dd class="num" id="h-preco">–</dd></div>
-          <div><dt>Termômetro</dt><dd class="num" id="h-termo">–</dd></div>
-          <div><dt>ETFs, 5 pregões</dt><dd class="num" id="h-etf">–</dd><small class="zu">BTC</small></div>
+          <div><dt>Custo médio da rede</dt><dd class="num" id="h-real">–</dd></div>
         </dl>
-        <span class="ver">Ver todos os indicadores <span class="ar" aria-hidden="true">→</span></span>
+        <span class="zona-ver">Ver a leitura completa</span>
       </a>
     </div>
-    <div class="stats" aria-label="O Estratégia Bitcoin em números">
-      <div class="stat"><b data-n="livros">32</b><span>livros na biblioteca, com link da edição física</span></div>
-      <div class="stat"><span class="losango"><b data-n="pdfs">12</b></span><span>clássicos em PDF para baixar de graça</span></div>
-      <div class="stat"><b data-n="textos">64</b><span>textos publicados desde 2021, às quartas e sextas</span></div>
-    </div>
-  </div>
-</section>
-
-<div class="faixa-selos">
-  <div class="wrap selos">
-    <span>Dados da rede: <b>Coin Metrics · mempool · Banco Central</b></span>
-    <span>Preço e Zona Richter <b>ao vivo</b></span>
-    <span>Newsletter desde <b>2021</b>, com <b data-n="textos">64</b> textos</span>
-  </div>
-</div>
-
-<section class="sec" id="eb-pro" aria-labelledby="pro-title">
-  <div class="wrap">
-    <div class="pro-bloco">
-      <div>
-        <p class="rotulo">EB Pro</p>
-        <h2 class="disp" id="pro-title">Inteligência de mercado do bitcoin, <span class="u">com o olhar do Brasil.</span></h2>
-        <p class="lead">O grátis mostra em que zona o bitcoin está hoje. O EB Pro junta a plataforma de dados, a pesquisa mensal e o acesso ao analista, para gestoras, family offices, assessorias, empresas e investidores.</p>
-        <div class="pro-ctas">
-          <a class="btn btn-green" href="pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=home-pro#conversa">Pedir uma conversa</a>
-          <small>R$ 10 mil por ano · contrato anual</small>
-        </div>
-      </div>
-      <ol class="pro-lista">
-        <li><i>1</i><div><b>Alertas na hora</b><span>Quando a Zona Richter muda e quando o preço cruza o custo de quem chegou agora ou de quem guarda há anos.</span></div></li>
-        <li><i>2</i><div><b>Painel Richter completo</b><span>Os níveis do dia, a distância até cada um, gráficos e o histórico inteiro, atualizado todo dia.</span></div></li>
-        <li><i>3</i><div><b>Pesquisa e analista</b><span>Relatório mensal em PDF, carta semanal e uma conversa por mês com quem assina a pesquisa.</span></div></li>
-      </ol>
+    <div class="prova">
+      <span>Dados da rede: <b>Coin Metrics, mempool e Banco Central</b></span>
+      <span>Leitura registrada todo dia desde <b>11/12/2026</b>, sem revisão</span>
+      <span><b data-n="textos">64</b> textos publicados desde 2021</span>
     </div>
   </div>
 </section>
@@ -503,108 +187,94 @@ a.cover.foto:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(23,23,
   <div class="wrap">
     <div class="sec-head">
       <p class="rotulo">Ferramentas grátis</p>
-      <h2 class="disp" id="ferr-title">Dados para decidir, <span class="u">abertos todo dia.</span></h2>
-      <p>Tudo aberto, sem cadastro. Abra quando quiser saber como o Bitcoin está.</p>
+      <h2 class="disp" id="ferr-title">Tudo aberto, <span class="u">sem cadastro.</span></h2>
+      <p>Quatro painéis para acompanhar o bitcoin com dados, em português e em reais.</p>
     </div>
-    <div class="produtos">
-      <article class="produto">
-        <div><p class="tag">Ao vivo · grátis</p><h3>Indicadores do Bitcoin</h3><p>Termômetro de ciclo, Escala de Richter e sinais de ciclo numa página, com preço, blocos e taxas em tempo real.</p><a class="link-seta" href="indicadores/">Abrir os indicadores</a></div>
-        <div class="big num"><span id="f-zona">–</span><small>em relação ao custo médio da rede</small></div>
-      </article>
-      <article class="produto">
-        <div><p class="tag">Diário · grátis</p><h3>ETFs de Bitcoin</h3><p>Quanto os ETFs dos EUA compraram ou venderam por dia e o preço médio de quem entrou por eles.</p><a class="link-seta" href="etfs/">Ver o fluxo dos ETFs</a></div>
-        <div class="big num"><span id="f-etf">–</span><small>BTC nos últimos 5 pregões</small></div>
-      </article>
-      <article class="produto">
-        <div><p class="tag">Simulador · grátis</p><h3>Calculadora DCA</h3><p>Simule aportes mensais ou semanais desde 2014, em reais, e compare o aporte fixo com o aporte pela Zona Richter.</p><a class="link-seta" href="dca/">Simular meus aportes</a></div>
-        <div class="big num">2014<small>dados desde</small></div>
-      </article>
-      <article class="produto">
-        <div><p class="tag">Brasil · ao vivo</p><h3>Painel Brasil</h3><p>O bitcoin em reais, se o brasileiro está pagando mais caro que lá fora (Prêmio Brasil), bitcoin contra CDI e poupança, calculadora de imposto e as leis.</p><a class="link-seta" href="brasil/">Abrir o Painel Brasil</a></div>
-        <div class="big num">2020<small>Prêmio Brasil, dia a dia, desde</small></div>
-      </article>
+    <div class="ferr">
+      <a href="indicadores/"><span class="tag">Ao vivo</span><h3>Indicadores do ciclo</h3><p>Escala de Richter, Termômetro e os sinais de ciclo, com preço e blocos em tempo real.</p><span class="dado"><span>Preço contra o custo médio</span><b class="num" id="f-zona">–</b></span></a>
+      <a href="etfs/"><span class="tag">Diário</span><h3>ETFs de bitcoin</h3><p>Quanto os ETFs dos EUA compraram ou venderam, e o custo médio de quem entrou por eles.</p><span class="dado"><span>BTC em 5 pregões</span><b class="num" id="f-etf">–</b></span></a>
+      <a href="brasil/"><span class="tag">Brasil</span><h3>Painel Brasil</h3><p>Bitcoin em reais, o Prêmio Brasil, bitcoin contra CDI e poupança, imposto e leis.</p><span class="abrir">Abrir o painel</span></a>
+      <a href="dca/"><span class="tag">Simulador</span><h3>Calculadora DCA</h3><p>Simule aportes desde 2014, em reais, e compare o aporte fixo com o aporte pela Zona Richter.</p><span class="abrir">Simular meus aportes</span></a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="textos" aria-labelledby="news-title">
+<section class="sec" id="eb-pro" aria-labelledby="pro-title">
+  <div class="wrap">
+    <div class="pro">
+      <div>
+        <p class="rotulo">EB Pro · para quem investe grande</p>
+        <h2 class="disp" id="pro-title">Inteligência de mercado do bitcoin, <span class="u">com o olhar do Brasil.</span></h2>
+        <p class="para">Para gestoras, family offices, assessorias, empresas e investidores com patrimônio relevante em bitcoin. O grátis mostra a leitura de hoje; o EB Pro mostra tudo, avisa na hora e põe um analista do outro lado.</p>
+        <p class="preco">R$ 10 mil <small>por ano · mesmo preço para todos</small></p>
+        <div class="acoes">
+          <a class="btn btn-green" href="pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=home-pro">Conhecer o EB Pro</a>
+        </div>
+      </div>
+      <ol class="inclui">
+        <li><span class="disc">1</span><div><b>Plataforma</b><span>Painel Richter diário, todo o histórico desde 2010 e alertas quando a zona muda.</span></div></li>
+        <li><span class="disc">2</span><div><b>Pesquisa</b><span>Relatório mensal em PDF, carta semanal e especiais quando algo grande acontece.</span></div></li>
+        <li><span class="disc">3</span><div><b>Analista</b><span>Uma conversa por mês com quem assina a pesquisa e canal direto para dúvidas.</span></div></li>
+        <li><span class="disc">4</span><div><b>O olhar do Brasil</b><span>Prêmio Brasil, fundos e ETFs da B3, dólar, juro e imposto lidos junto com o ciclo.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="textos" aria-labelledby="est-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="rotulo">Newsletter · quartas e sextas</p>
-      <h2 class="disp" id="news-title">Os três textos mais recentes.</h2>
-      <p>Ensaios sobre a história do dinheiro, leituras comentadas e análises da rede. Todos abertos para ler agora.</p>
+      <h2 class="disp" id="est-title">Para entender, <span class="u">com calma.</span></h2>
+      <p>Ensaios sobre a história do dinheiro, análises da rede e leituras comentadas. Tudo aberto.</p>
     </div>
+    <div class="estudar">
+      <div>
     <!-- POSTS:INICIO (gerado automaticamente a partir do feed do Substack) -->
     <ol class="toc"><li><a href="https://estrategiabitcoin.substack.com/p/o-bitcoin-subiu-quase-10-e-o-medo" target="_blank" rel="noopener"><span class="no">01</span><span class="ti"><span class="tg">Texto</span><span class="tt">O Bitcoin subiu quase 10% e o medo seguiu em 7. O que as baleias fizeram?</span><span class="sm">Painel on-chain nº 4. O preço voltou para cima do custo de quem guarda há meses, os ETFs encerraram seis semanas de saída e as baleias mudam de tamanho conforme a régua.</span></span><span class="ld"></span><time datetime="2026-12-13">13 DEZ 2026</time></a></li><li><a href="https://estrategiabitcoin.substack.com/p/bear-market-a-conviccao-nao-nasce" target="_blank" rel="noopener"><span class="no">02</span><span class="ti"><span class="tg">Texto</span><span class="tt">Bear market: a convicção não nasce na queda. Ela é testada nela.</span><span class="sm">O Bitcoin já perdeu mais da metade do valor seis vezes. O que separa quem atravessa a queda de quem vende no fundo foi decidido antes dela.</span></span><span class="ld"></span><time datetime="2026-12-12">12 DEZ 2026</time></a></li><li><a href="https://estrategiabitcoin.substack.com/p/us-10-milhoes-por-bitcoin-delirio" target="_blank" rel="noopener"><span class="no">03</span><span class="ti"><span class="tg">Texto</span><span class="tt">US$ 10 milhões por bitcoin: delírio ou plano para a década?</span><span class="sm">Pedimos a uma IA que testasse a tese. A conta não é impossível, mas mostra o tamanho do mundo que ela exige.</span></span><span class="ld"></span><time datetime="2026-12-10">10 DEZ 2026</time></a></li></ol>
     <!-- POSTS:FIM -->
-    <div class="toc-ctas">
-      <a class="btn btn-line" href="https://estrategiabitcoin.substack.com/archive" target="_blank" rel="noopener">Ver todos os textos<span class="ar" aria-hidden="true">↗</span></a>
-      <a class="btn btn-line" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=textos" target="_blank" rel="noopener">Receber os textos no e-mail<span class="ar" aria-hidden="true">↗</span></a>
+        <div class="acoes">
+          <a class="btn btn-green" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=home-textos" target="_blank" rel="noopener">Receber os textos no e-mail</a>
+          <a class="link-seta ext" href="https://estrategiabitcoin.substack.com/archive" target="_blank" rel="noopener">Ver todos os textos</a>
+        </div>
+      </div>
+      <aside class="bib" id="biblioteca" aria-labelledby="bib-title">
+        <div class="bib-num"><span class="losango"><b data-n="pdfs">12</b></span><span>clássicos em PDF para baixar de graça</span></div>
+        <h3 id="bib-title">Biblioteca gratuita</h3>
+        <p><span data-n="livros">32</span> livros que explicam o dinheiro, de Mises ao Bitcoin, com kits de leitura por nível e um motivo para ler cada um.</p>
+        <a class="link-seta" href="biblioteca/">Abrir a biblioteca</a>
+      </aside>
     </div>
   </div>
 </section>
 
-<section class="sec light bib-faixa" id="biblioteca" aria-labelledby="bib-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="rotulo">Biblioteca gratuita</p>
-      <h2 class="disp" id="bib-title">Os livros que <span class="u">explicam o dinheiro.</span></h2>
-      <p>Uma curadoria de <span data-n="livros">32</span> livros sobre dinheiro, economia e Bitcoin, com kits por nível e <span data-n="pdfs">12</span> clássicos em PDF para baixar agora.</p>
-    </div>
-    <div class="perks">
-      <div><b><em data-n="pdfs">12</em> PDFs grátis</b><span>Clássicos liberados para download, sem cadastro.</span></div>
-      <div><b>Um motivo por livro</b><span>Cada título diz em uma frase por que vale a leitura.</span></div>
-      <div><b>Ligados aos textos</b><span>Os livros aparecem e são comentados na newsletter.</span></div>
-    </div>
-    <div class="ctas"><a class="btn btn-green" href="biblioteca/">Abrir a biblioteca</a><a class="btn btn-line" href="biblioteca/#kits">Ver os kits de leitura</a></div>
-  </div>
-</section>
-
-<section class="sec faq" id="duvidas" aria-labelledby="faq-title">
+<section class="sec" id="duvidas" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
     <div class="sec-head">
       <p class="rotulo">Dúvidas</p>
       <h2 class="disp" id="faq-title">Antes de começar.</h2>
-      <p>Ficou alguma dúvida? Escreva para contato.estrategiabitcoin@gmail.com.</p>
+      <p>Outra pergunta? Escreva para contato.estrategiabitcoin@gmail.com.</p>
     </div>
-    <div class="qa"><details open><summary><span class="no">01</span><h3>Preciso entender de Bitcoin para começar?</h3><span class="pl" aria-hidden="true">+</span></summary><p class="a">Não. Os textos partem do básico: o que é dinheiro, por que ele perde valor e onde o Bitcoin entra nessa história. O relatório de 2027 e os kits da biblioteca são boas portas de entrada.</p></details><details><summary><span class="no">02</span><h3>O que é o EB Pro?</h3><span class="pl" aria-hidden="true">+</span></summary><p class="a">A versão paga do Estratégia Bitcoin. O grátis mostra a leitura de hoje e ensina o método; o EB Pro junta a plataforma com todo o histórico e os alertas, a pesquisa mensal e o acesso ao analista, num contrato anual de R$ 10 mil para gestoras, empresas e investidores.</p></details><details><summary><span class="no">03</span><h3>O relatório e as ferramentas são gratuitos mesmo?</h3><span class="pl" aria-hidden="true">+</span></summary><p class="a">Sim. Os indicadores, o fluxo dos ETFs, a calculadora, as leis e a biblioteca são abertos, sem cadastro. O relatório de 2027 pede só o seu e-mail.</p></details><details><summary><span class="no">04</span><h3>Isso é recomendação de investimento?</h3><span class="pl" aria-hidden="true">+</span></summary><p class="a">Não. O conteúdo é educacional: explica conceitos, história e dados para você tomar as suas próprias decisões.</p></details></div>
-  </div>
-</section>
-
-<section class="sec light" id="sobre" aria-labelledby="sobre-title">
-  <div class="wrap about">
-    <div class="about-quote">
-      <img src="data:image/png;base64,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" alt="" width="84" height="84">
-      <blockquote>Nossa proposta é simples: <span class="u">facilitar o acesso ao conhecimento.</span></blockquote>
-      <cite class="rotulo">Ricardo Richter · curadoria do Estratégia Bitcoin</cite>
-    </div>
-    <div class="about-text">
-      <p class="rotulo" id="sobre-title">Sobre</p>
-      <p style="margin-top:16px">O Estratégia Bitcoin começou em 2021 como newsletter no Substack e virou um acervo: <span data-n="textos">64</span> textos publicados, análises on-chain e uma biblioteca aberta a qualquer pessoa.</p>
-      <p>O método é o mesmo desde o primeiro texto: ler os clássicos, olhar os dados da rede e pensar no longo prazo.</p>
-      <p class="close">Explore, leia, compartilhe.</p>
-      <dl>
-        <div><dt>Newsletter</dt><dd><a href="https://estrategiabitcoin.substack.com" target="_blank" rel="noopener">estrategiabitcoin.substack.com</a></dd></div>
-        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/estrategiabitcoin.insta/" target="_blank" rel="noopener">@estrategiabitcoin.insta</a></dd></div>
-        <div><dt>Anuncie</dt><dd><a href="mailto:contato.estrategiabitcoin@gmail.com">contato.estrategiabitcoin@gmail.com</a></dd></div>
-      </dl>
+    <div class="qa">
+      <details open><summary>Preciso entender de bitcoin para começar?</summary><p>Não. Os textos partem do básico: o que é dinheiro, por que ele perde valor e onde o bitcoin entra nessa história. O relatório de 2027 e os kits da biblioteca são boas portas de entrada.</p></details>
+      <details><summary>O que é grátis?</summary><p>Os indicadores, o fluxo dos ETFs, o Painel Brasil, a calculadora, a newsletter e a biblioteca, sem cadastro. O relatório de 2027 pede só o seu e-mail.</p></details>
+      <details><summary>O que é o EB Pro?</summary><p>A versão completa, para quem decide com patrimônio relevante: a plataforma com todo o histórico e os alertas, a pesquisa mensal e o acesso ao analista, num contrato anual de R$ 10 mil. <a href="pro/">Ver o que está incluído</a>.</p></details>
+      <details><summary>Quem faz o Estratégia Bitcoin?</summary><p>Ricardo Richter, que escreve a newsletter desde 2021 e assina a Escala de Richter, a leitura do Estratégia Bitcoin para o MVRV. O método é o mesmo desde o primeiro texto: ler os clássicos, olhar os dados da rede e pensar no longo prazo.</p></details>
+      <details><summary>Isso é recomendação de investimento?</summary><p>Não. O conteúdo é educacional: explica conceitos, história e dados para você tomar as suas próprias decisões.</p></details>
     </div>
   </div>
 </section>
 
 <section class="cta" aria-labelledby="cta-title">
   <div class="wrap">
-    <p class="rotulo">Relatório grátis · edição 2027</p>
-    <h2 class="disp" id="cta-title">Comece pelo <span class="u">relatório de 2027.</span></h2>
-    <p>O que os bancos esperam para o ano, onde o Bitcoin está pelos dados da rede e os oito sinais que vamos acompanhar. Grátis, em PDF.</p>
-    <ol class="passos">
-      <li><b>Deixe seu e-mail</b><span>Só isso. Leva menos de um minuto.</span></li>
-      <li><b>Baixe o PDF</b><span>O download começa na hora, sem cartão.</span></li>
-      <li><b>Acompanhe os sinais</b><span>Os indicadores mostram a leitura de hoje; o EB Pro avisa quando muda.</span></li>
-    </ol>
-    <div class="ctas">
+    <div>
+      <p class="rotulo">Relatório grátis · edição 2027</p>
+      <h2 class="disp" id="cta-title">Comece pelo relatório de 2027.</h2>
+      <p class="sub">O que os bancos esperam para o ano, onde o bitcoin está pelos dados da rede e os oito sinais que vamos acompanhar.</p>
+    </div>
+    <div class="lado">
       <a class="btn btn-green" href="relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=cta-final">Baixar o relatório grátis</a>
-      <a class="btn btn-line" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=cta-final" target="_blank" rel="noopener">Receber os textos no e-mail<span class="ar" aria-hidden="true">↗</span></a>
+      <small>PDF de 11 páginas · download na hora</small>
     </div>
   </div>
 </section>
@@ -614,34 +284,32 @@ a.cover.foto:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(23,23,
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="logo" href="#topo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABGCAIAAAC8DwZEAAAV1klEQVR42u18eXRdV3nv9+3hnDvr3qur0ZosD7EkO5YdOTFxDCFNeNghNCEkJaWvWYWQZC3yKJCBBvqAAhmYHiRAFhBaoC1NSh6hkGmFvKRNQuME20psWbYsW4NtyZp1pXulO5w9fO+PK+u5tuTZTvrqs/SH1rn33LPPb3/7t3/fdPCC710N54/5D3YegvMAnQfobB7inTMUBGBIAGAJ6TxARxwcybMsqzkA+Ll1mDWE55cYAABD4EgTnnSZvW/lngdXdvq5TXqSIzH8L29BAiljWN6KDywYvrepuy4yDQDvLks+2F7/2/4Sh1GAG/22mhJPbFz6dq0pAEwqWRfMPdDceWdTT1RqpYU1PO56V1cPN4QzbRPhvqzPzy1HIsD/KgAhgEBKa0GAH1/U93BLx8riSa2kJVZYVsaitfyCeOr6qmFLbOt4JGu5n9u3BaNzDRBH0oQTSq6Jpx66aNdHF/X7AJQWHAkPPT4iIII2PMDteypH1ycmuqYCnamgZCTYuTalcwcQQ2BIE54MS3NPY8+DzZ3VoaxSsvDRnN+3gMbwqnD2huqhuKtaxyPjnhMQBvHc6YBzBJBAyhk2pcXVC0YeWbPzygUjYLg2nAFYYtbiYXaBBFg4CYAMwVjGAC4qS24sHxvNO9snwgToMmvPiSnh2XZWOZIlnFBiUShzT2PPB6uHwKKnBRBwRtxRIDUggWVgGFgGAMAscAvMAiF40ihhLAKCIzQwerav9Os763enAjFHM6SzLZfEWSVjjpTWgiPduqjvMw29UV9e5aUldB0FPg88uW+wuK2ncuf+8v0jsbFUIKskAgRcLxbK1pePNtQMNdUM1pSPcUdBzs17giFtrB5aV5J8aHfdz7sXKMKI0OZsKu+zZUEcSVlMK3FxYvILTV0XlyZB85wSPleBLz88FH/6D8uf3dzQ1lM5PhUwljEkzmyBpy2htWgJBbOxcGZ57cCGll1/vLatpGwccm4uL31SgzBbR2L3tddvGo2GhZFnTXmfeYAYAgJNeDLuqjuW7vv4oj7BredJBJLhzPBw/EfPrnvileb+sajgJuAqwQ0iEBXYZ8b0AKhwUhme86TSvCoxccP6N2/d+Fpp6bhKBwjQcZQx7KfdCx7eXTuWd6KOIkBL72ySPpyMf9Cy86qqETDcU8J1NPepX/xu7e0Pf+T51mUEGA7kHWmwYC+EdNRf4SRDcB0d9HnTOffl7Yt/+/qKIp+38oL9nMDzJMcZ8h45a+R9xgBih5RxTTD/QHPnXU3dMamVEmSZ489PZvyf+v6N3/7VFZYwEsgjkrWMTmxRFMDizIb8Xjrr/sumC3sPJi5v3uP3e1oJa1nc9T5QPXzB2VHeZwCggjKe0twCfqy+/+GWXc2JSa0kARIxGcjtHyq+6YG/eGn7kkTRdAEamGf0nDM2s9zmuI8l5NyGfN7mzppXdyy+cnVnUWSatCAAa/iyeOpDVcOGWOt40RlU3qcLUEEZJz3ZEk891NLxZ4v7/DijjMky6cv3DpZ8+Gsf3zuQKA5ntOFwzEFPpLOespwzhsgZMsQ5YQr78z1DxS++ecHGll1F4YzVgjGaVd7rEpN708E96cAZUd6nDtCMMlYyJMw9jb1fX7W75jBlbAmZo8dSwRvv+1jPcLwomNOGH+PXLJHriE/cuKYo7Eumsp6y6WkvrwxnyI4S2pZYyOf1j0Vfa6+/dt12x1VgGUMqKO/qcOaG6qGoq1vHI8nTVt6nCNAsGW+sHHlkzc6rqobBcGM4R0KAmc1I2Nu+86ebdtfGQ5n50GGInDPGMZfXS+oSP7nvQ9e/r2lr+8Htuwc+fkNLWSI0kc7lPH20KVliQZ+3dzDRPxL743XbjBYMCzFJMIYzgJay5IbysZGc0zZ5WuTNToGMEWDMk+V+75E17Y++q60+nFGePMTTAADWMBHKPvrU+qe3NCbC02p+28nk1GhyejrjTWW81Y2V1tJ0xmvbPVSWCH/t01f9/TduuPaPGtNTec7nGKcyvCQy/cTvV/7j8++SoYwx7LDtAlRe1gWzP1y744drdi7w58Y8iTMxlrOmpA8pY84AblnU99llvTF/XnsS/uONLaHweT29ld/89Xtjway2fE4yTk5m/urWy9c2V7+6pXd7x8Dr2/rWrKhiDNv2DG3rGLhxwwrG0Fpq6xyUgtt5eNtYjATyDzzxR1eu6igtTlklZieJI2nDwcAHagbXl45/t6Pu73tORXmLk1LGSU9eXJz6/PKutaXjoLny5BxzQohSP/ybdyfT/uJIRps5Jt8aG/A7H7l6RVV50WUX1QLAaDLjcwUAZLKqbkH00lU1jOG+/on2vcOhoDMPPkCErtQDycgPnl7/1Vt/bTwJh41nxpQ8WSTMl5o7Ny4YuX9H/etjJ6e8j89Bh8hYhIS9u7H366s6a0OZ+cIUllD41N7eir/+h40+R9u5BoEAhsjvyoqSsM+ViViAAIJ+x5GciOqr47f+yZoVF5Q7knd0jzz2zPb0tOc4nDOcEyYidKTp7C+5rmVXNDJtDT+Cr2bDJgXyLpJ6a7Io6ckTJO/jADRLxhsqR3+wZuf7qofRsFkynsPmiXF/7pHfvOdf25aE/J6dZ5YQURt69pXOnz3ZGgm6a1ZUaWORISICgODMkVwbW1VedO2Vja4jtncM5j0jJZ8TIynsSCpUFk1fsnKPzjmM0VwJpUPkXZrcWDE6nHO2T0QAyGV0bPKeF6BZZVwdyN/XvOee5d1xqZUSDAHn+UECEMzms74v/9OGdNYV7FhSDRHCQTc9la8qL3r/+qXGEmd4YGDy0V9uNpZK40HXEYgYK/Jffkn9+pa6/7OpKz2dF5zPoxIwnfXddNk2Pv/DFoatDS92vWuqh5eGM20T4f7McZQ3m08ZT2ueM+yWRX1PXb712toBrYQ2/Ni7AFlER+3aX9Y9GPc5yh5vkWtjGcP3XLwQAKy1APDqlt7Pfev5mz7zz5f/95/87RNbAMBY8pRZ3VT5/S9eY+fxRC2h31EdfaV7+srY8e5bIG+txDU1g09d3nrbkgN5y6a0EPOsCTZHfAtgNC8vjE49tm7bV1ftjkutPMmQ2PEWrAUEYd7qXpDJO5wdf6PQ2kbDvuaGCgBgjAHA5ra+RCwQCjoDw+lPfe3pR3+5mTPkDI2ldatrVy6ryGQ9NleAlnObzritXQtAmuNOTOFZlCejQn+5ufOf1721KpYazUtDeLQFsCMTeEpKpC+u6Hpyfeva0qTy5r5sPh0AhDv2lyMSHe8KxjDv6fqaeE1FlAikYJ4yre0HXUcQQTjohkPui5u6ZhgLgAiKY4F5n54AANv3VwCcqBzkSIZQeXJNycT/Xv/mVy7c63I7cVTCUsyScdawnBEbKkfubepeFJ2yntBKnJSyYkigxP7h2LHZZ5an855e1VDBGCptpOAHBib7h1LTWW8q4zHEXF6/b90SACCiAkQDw2nB2XyuLOd233AUND9xv6Kg7LQSDOnWZfuuqhh9sH3R0/0lLjcBbgsJS1H43kjeqQ9lP9e4+9qaQSBU+QKQJ6c7GSPjieRUgHMLJ3ApIq5trin8QwQLyiLP/uTmts6hAwMT01l1UVPl+9cvJQKGyBi+/taBnXuHAz45p2gkAs5scioAip/0sA8p74XB7I/Wtj11oOzB9vq9U4G4owhAIIAm/NTSfZ9a1ht2tFYCTkmSEwADUkbkPDmPZJmDgFY1FggIEcHniqV1iaV1iSN+2Fi7q2v07m88h3ic58zkHKWF4MYS4imEJQwDg9dUD11RPvb93bU/6aoSSDNLLGdY3vAwaITTjQ/QCdkaZrJq+dKyAgExRE+Zr/zgpfJE+F2rqpuXVXDOtLEMERG3dQze9NnHU1NeJOQaY48ZEjiBmTnOmiMAyBuWO+Q/CgIQSD/uqn52oOTOhp4/rRsAAKU5w5MLgiMAAUpufVIVJpDmR4cz5imzurGSMVTKSMl7+pI/evwPxthgwG1aXHrbRy6+7qpGIiKiluULfvrAh//i3l8pbfj8xkmEPkdJYejkzYcALKEUBgB+2Vv5zZ0L92d8hSXGCh+XuN6kEne2Lvvov69snwhJVzGAk80TWIvcUbFQ1hg2nxUi4nTGy+aVNvbilVWFSBAAbG3vB4CyRNiRfPvuwZs/98S3/+73BWFtjL3sotpP3LgmPZUvqIE558dYLA5nUGp7ksM2hAxAuqpjMvjnr1346a3LkkqUuB4dvs1rQokUd9Qrw7EPvbrq222LcoRSanMyRmsJQeqa0qS2DOcyIERUyqxtrl5YFVtYFVu7shoAOGMAsKWtv+C+A0Ao6CRiwZ/+amtqKs8YEoC1tL6lVko+n3xAIG1Ybek4CEMnDBABGEIptQfw3fb6615Z/dJQPOYoiTRbcyOO+HZEakP4zV11zw8kPr+86/KKUTBcGXYitE0EgNRUMzizLx+NjjZFYfdnD37YdcR01iuOBohACJbL65de78pkleCMM2YsTqZyFSVhR/ICIzKGSh1rZ0QAAGyqGYITnlBDKJnlUr86WHz/jkVvJsNFji6S+oh1I46+DAESrupMB27edOENNYN3N/SUBbPGEwR47B2UMQItWhb3BV3P2CMR4gyTGe/TN68rCvsAwOcKa4kd4pS7b3n362/t39M7Npqc1oaW1Zd86ZNXFL5TuOWOzkFPGYY4J07GspA/v6q+D7Q4vuInBADpqJGM71vblj6+rwKBEq4yhEezyryJw8Jtkp6s8ufvbOj5yAmSN4K2+P7/efvuvlL/f3SLENFT5tJVNe+9pH51U2Xj4tJQwDn6B1JTeWNtLOKfMUkgY0lwtuGWn7/VcTDod472yBhSJi+bagef+8qP2AmT8RP7yr+1a+H+jC/mqFnUTiJgVrig2FFJJT7buuzp/pIvLO9uiKfIE3p+50Nr5kSmN1y0663uBUGfZw0etgDJkfzlP/S88NreoE8WxwLXXdX0pTuuOCSUoeDQR0JugZgtAefIEAXHR3+5ecuOvmjYZ+byVxmjnJIbLtolglkvFRTczremOJJ01e5k+P4di14YLA5wU+yoY5f4HScmXSDvmKP+bTh+3SurvrOjPk8wQ97zrTJP3nDZtngoo46KJRJRKOgkooGA3+naPz4+mQGA9LR33Sf/8a+/80LBZJS2hZisFIwhjk9kHvr5a3/z/ZfCQXdOdBBAaZ6ITN+wbht4ks3lJM+SsQJ4uH3hdS+vfrFAxoyOWwApTpDqi6TWhF/fufD5gcS9Td3vmYe8GZLKO3W1A9dd2vZ3v7ukODJ9RMjVWrJAnDOfKy6/uN4Yu2ff6HOvdCIiZ2gt3fKFJ4fGpmoro5xhMpXr6B45MDAZCbk4T0KRc5tMBW97/6bqmiE1FeDMzkfGvx8svr99Uev43GR8ujHpglhIuKojFfzzTRf+Sc3AXQ09pcHc0eSNSKTkX37w5afeaMopwZk9Yt9FAKVNPBpY31LHOdu2a9BT5n3rFhtj+4ZSv9/am572Wnf0WwLO0HVFrMhvzNxhe0TyFC+Lpv/HB18hTx7hps6S8WjG9+1tSx7bVwEA85HxmcmLWUCHW4fZN8aizxwsjQi7Ip5mjLRliDPaEBGMErHSZIDRb95YHvbnLR29kJEh9h5MTmW8Z/5td99g6it/eWVZIvT6m/sff2Z7PBpwJff7pOtwxpidv2JDcDs+Ffzqnz23fs1OnfHNBqFmyZgx+6t9lXdsbnx5JB6W5hTq0086cUiABBgSJq3F0/2l25KRhshUWTiLhhnCQiSFMTKes7qhd/e+ire6q47GCBGMtW/uHHj25c7B0alQwBkcSWdy6sXXu9r3DruSG1twM441EsnNaCp0/aXbv3jzMzrjn0WnMAzh6M7J0F2ty77XWesRRoSxhKfgZp56fVChtWJSibAwty05cPuS/T5hlBIFHUCEKMxkxnftlz/R0VdaFMwenVwtpAOtJSJKT+eJwO8TzjyR+aPRSU4HVtQOPPnFR8N+jzRHpBnDkdrT/Md7qx/ZU5NSvEjq02n+OK3iBQL0c2sAXxwsfnmouDaYW1g0xQg1MYZkDQ8Gs1es3PNCa8PgRDjoekfY0eFGEvBJv08yxk4QnfGpwNLK0cfu/VlJ0bTxJGNkCAUjLvVrw/E7Njc+vr/cYTbAT7fy7HSrOwiQAYSEOZh1nzxQNpjxN8dTYZ9nDAdGVsl4LL2hZdemnfVdA4mQv+AB4pxuCp0ANgyJcxqdDF20uO8Xf/XzBSUTOucis0QoHTWWd+9rW/w3bYuH8k5MagA8/WKqM1NAdYi86Y2x6DP9pVFhVsRTjIEhtJ6IFU1de2lb/2h0S2eN4NaR5lS4AElwyimZmvZ/9L1bH/3MY4nItMq6wEgIy5h9cl/FHVsa/3U4HjolMj7rFWaHk/dT/aXbk5HGoqnSUJYBep4MOuqay7ZVJya37q0ZHI9IYR1hAAGO9xgIwBhxRkqLiSl/VWLywY/99q6bficJlCcFt8LVe1PBu1obvtdZm7csIk+RjM9RjaIF5AgBYXalgr8+UG4NWxVPuY72lLSKNzf2XL92hyPM3oMlwxNhbRjnVnDLGSFSoQMBcSbZXThpLMvknamsWxKduv3qf3/o9idbmrrVdMBY5rhKW/bD3TV3ti5rT4WijmYM7JmudT2LZcCacNITq+Ppzzd1XVY+dngZ8NBg8dN/aHpuS8OO3sqx9OFlwASARGAsmykDDmWW1w1cc0n71WvajygD3jQUv7990eaxSJGjxVmrKD+LlfaFpMqU5gBwU+3AnQ29iUBOedJa5jpeoZD8wFDxtu7K9v3l+4ZjY6lgTklE8jsqEZmuLU021gwurx2oKR+DmUJyydBKV41n3f/VUfeLnkoLEBbmP2Uh+ZE5fk/UBnN3N/RcXzMAgJ461IogNThqphVBc7CFMrHDWxGEUXKmFUFqQPqX/eXf2LmwZ9oflRqR7FluRcBz82KBQmIya/h/qxi9t6l7aSxtPVHw7wqpCERAJAQqlJPToZMMyQJwJOboronQA+31zx0s8XHjP5TYg/8/un0soEAICLMzFfp1X7m1bHU85UhjLCtsUuwwki7gwhghkgWUUmtiP+6s+WzrsrbJUNTRnME5a/k9pw11M8qb8IXB4leG4wuDubr/p7zniB8UlPEbI/E7Njf+U2+FYBQU1pzbpvFz3XE4q7z7sr4nD5QNZ33N8VTI5xnDCXC2mYUApaOSeeeBHYu/1LZkIOfGnDOjjP9zNPVaQJdbyWDTaPTZgyVxqZtiqULYhAClMIzb3x4o/+SWpheHikPCOPxta6N/27qeCZAAQsJMKvFUf1n7RLgpOlUSzHFuu1PBe1qXfbejLmdYRBoL+Ha1PL/9ffOa0OHk4+p3g4lNo9E7G3o4wrd21U14stDepN/u9y/gO+T9QRxJWZYxDN5hr6Z4p7y7o5CTKZK6QNLvEHTeWW9/IYB3Di7n3x90whZEQOdROBZAkonzKBzj+L+5T+HfbxrsAwAAAABJRU5ErkJggg==" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
-        <p>Ideias que impulsionam liberdade, prosperidade e inovação.</p>
+        <a class="logo" href="#topo"><img src="assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
+        <p>Ideias que impulsionam liberdade, prosperidade e inovação. Explore, leia, compartilhe.</p>
       </div>
       <div><h4>Ferramentas grátis</h4><ul>
         <li><a href="indicadores/">Indicadores ao vivo</a></li>
-        <li><a href="etfs/">ETFs de Bitcoin</a></li>
+        <li><a href="brasil/">Painel Brasil</a></li>
+        <li><a href="etfs/">ETFs de bitcoin</a></li>
         <li><a href="dca/">Calculadora DCA</a></li>
-        <li><a href="brasil/">Painel Brasil</a></li><li><a href="metricas/">Catálogo de métricas</a></li><li><a href="aprenda/">Aprenda on-chain</a></li>
-        <li><a href="relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape">Relatório Bitcoin 2027</a></li>
+        <li><a href="metricas/">Catálogo de métricas</a></li>
       </ul></div>
-      <div><h4>Biblioteca</h4><ul>
-        <li><a href="biblioteca/#acervo">Acervo completo</a></li>
-        <li><a href="biblioteca/#kits">Kits de leitura</a></li>
-        <li><a href="biblioteca/">PDFs grátis</a></li>
+      <div><h4>Estudar</h4><ul>
+        <li><a href="relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape">Relatório 2027</a></li>
+        <li><a href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape" target="_blank" rel="noopener">Newsletter</a></li>
+        <li><a href="biblioteca/">Biblioteca</a></li>
+        <li><a href="aprenda/">Aprenda on-chain</a></li>
       </ul></div>
-      <div><h4>Newsletter</h4><ul>
-        <li><a href="#textos">Últimos textos</a></li><li><a href="pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape">EB Pro</a></li>
-        <li><a href="https://estrategiabitcoin.substack.com/archive" target="_blank" rel="noopener">Arquivo completo</a></li>
-        <li><a href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape" target="_blank" rel="noopener">Assinar grátis</a></li>
-      </ul></div>
-      <div><h4>Contato</h4><ul>
+      <div><h4>EB Pro e contato</h4><ul>
+        <li><a href="pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape">EB Pro</a></li>
+        <li><a href="entrar/">Entrar</a></li>
         <li><a href="https://www.instagram.com/estrategiabitcoin.insta/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="mailto:contato.estrategiabitcoin@gmail.com">Anuncie no Estratégia Bitcoin</a></li>
       </ul></div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span>
-      <span>Curadoria de Ricardo Richter</span>
+      <span><a href="termos/">Termos</a> · <a href="privacidade/">Privacidade</a></span>
     </div>
   </div>
 </footer>
@@ -703,6 +371,7 @@ var EBLive=(function(){
     mob.addEventListener('click',function(e){if(e.target.tagName==='A'){mob.hidden=true;btn.setAttribute('aria-expanded','false');}});}
   function br(n,d){return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
   function j(u){return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+  /* Cores das zonas: as mesmas de /indicadores/ (azul, cinza, vermelho) */
   var COR={acumulacao:['#3d74e0','#8fb0ee'],intermediaria:['#7a7a7a','#ffffff'],euforia:['#e5534b','#f19a94']};
   var R=null;
   function zona(preco,vivo){
@@ -713,20 +382,18 @@ var EBLive=(function(){
     document.getElementById('h-zona').textContent=z.nome;
     document.getElementById('h-mvrv').textContent='MVRV '+br(mv,2);
     var d=(mv-1)*100;
-    document.getElementById('h-sub').textContent='O preço está '+br(Math.abs(d),1)+'% '+(d>=0?'acima':'abaixo')+' do custo médio de todas as moedas da rede (US$ '+br(R.realizado/1000,1)+' mil).';
+    document.getElementById('h-sub').textContent='O preço está '+br(Math.abs(d),1)+'% '+(d>=0?'acima':'abaixo')+' do custo médio de todas as moedas da rede.';
     document.getElementById('h-pin').style.left=(Math.min(mv,4)/4*100).toFixed(1)+'%';
     document.getElementById('h-preco').textContent='US$ '+br(preco,0);
-    var f=document.getElementById('f-zona');f.textContent=(d>0?'+':'')+br(d,1)+'%';
+    document.getElementById('h-real').textContent='US$ '+br(R.realizado,0);
+    var f=document.getElementById('f-zona');f.textContent=(d>0?'+':'−')+br(Math.abs(d),1)+'%';
     document.getElementById('h-dot').classList.toggle('on',!!vivo);
   }
-  j('painel/series.json').then(function(S){var u=S.ultimo;R={realizado:u.realizado,zonas:S.zonas};var st=window.EBLive&&EBLive.estado();zona(st&&st.preco||u.preco,!!(st&&st.preco));}).catch(function(){document.getElementById('h-zona').textContent='Ver indicadores';});
-  j('termometro/dados.json').then(function(D){var I=D.indicadores.filter(function(i){return i.valor!=null;});if(!I.length)return;var m=I.reduce(function(a,i){return a+i.nota;},0)/I.length;
-    var nome=m>=1.5?'Valor extremo':m>=.5?'Valor':m>=-.5?'Neutro':m>=-1.5?'Aquecido':'Euforia';
-    document.getElementById('h-termo').textContent=(m>0?'+':'')+br(m,2)+' '+nome;}).catch(function(){});
+  j('painel/series.json').then(function(S){var u=S.ultimo;R={realizado:u.realizado,zonas:S.zonas};var st=window.EBLive&&EBLive.estado();zona(st&&st.preco||u.preco,!!(st&&st.preco));})
+    .catch(function(){document.getElementById('h-zona').textContent='Ver indicadores';});
   j('ferramentas/etf.json').then(function(E){var F=E.fluxos.slice(-5),soma=F.reduce(function(a,r){return a+r[1];},0);
     var t=(soma>=0?'+':'−')+(Math.abs(soma)>=1000?br(Math.abs(soma)/1000,1)+' mil':br(Math.abs(soma),0));
-    var h=document.getElementById('h-etf');h.textContent=t;h.className='num '+(soma>=0?'pos':'neg');
-    var f=document.getElementById('f-etf');f.textContent=t;f.style.color=soma>=0?'#15803d':'#b42318';}).catch(function(){});
+    var f=document.getElementById('f-etf');f.textContent=t;f.className='num '+(soma>=0?'pos':'neg');}).catch(function(){});
   if(window.EBLive)EBLive.ouvir(function(st){if(st.preco)zona(st.preco,true);});
 })();
 </script>
