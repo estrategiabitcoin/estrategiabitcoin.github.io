@@ -4,34 +4,128 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EB Pro · lista de espera</title>
-<meta name="description" content="EB Pro: a Zona Richter avisa quando muda. Entre na lista de espera do lote de fundador.">
-
+<title>EB Pro · Estratégia Bitcoin</title>
+<meta name="description" content="EB Pro: o Painel Richter todo dia, alertas quando a zona muda, gráficos com todo o histórico e o Laboratório de estratégias. Lote de fundador com 100 vagas.">
 <meta name="theme-color" content="#171717">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../assets/pro/pro.css">
+<style>
+.hero-pro{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start;padding:56px 0 24px}
+.hero-pro h1.disp{font-size:clamp(2.2rem,5.5vw,3.4rem)}
+.hero-pro .lead{font-size:1.12rem;color:var(--texto-suave);max-width:56ch}
+.oferta{background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--amarelo-ouro);border-radius:14px;padding:26px}
+.oferta .preco{font-family:var(--display);font-weight:800;font-size:2.8rem;line-height:1}
+.oferta .preco small{font-size:1rem;font-weight:700;color:var(--texto-suave)}
+.oferta ul{list-style:none;padding:0;margin:16px 0 20px}
+.oferta li{padding:6px 0 6px 22px;position:relative;font-size:.95rem}
+.oferta li::before{content:"";position:absolute;left:0;top:.75em;width:9px;height:9px;background:var(--amarelo-ouro);transform:rotate(45deg)}
+.vagas{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amarelo-ouro)}
+.sec-pro{padding:40px 0;border-top:1px solid var(--linha)}
+.sec-pro .grade{margin-top:20px}
+.sec-pro .cartao h3{font-family:var(--display);font-size:1.15rem;margin:0 0 8px}
+.sec-pro .cartao p{color:var(--texto-suave);font-size:.95rem;margin:0}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.faq details{border-top:1px solid var(--linha);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--texto-suave);margin:10px 0 0;max-width:70ch}
+.pix-qr{display:block;width:220px;height:220px;background:#fff;border-radius:8px;margin:12px 0}
+.copia{width:100%;font-family:var(--mono);font-size:.8rem;padding:10px;background:var(--fundo);color:var(--texto);border:1px solid var(--linha);border-radius:8px}
+.formas{display:flex;gap:10px;margin:6px 0 14px}
+.formas label{flex:1;display:flex;gap:8px;align-items:center;border:1.5px solid var(--linha);border-radius:8px;padding:12px;cursor:pointer;font-weight:600}
+@media (max-width:820px){.hero-pro,.duas{grid-template-columns:minmax(0,1fr)}.hero-pro{padding-top:32px}}
+</style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="../"><b>Estratégia Bitcoin</b><span class="selo">PRO</span></a>
-    <nav aria-label="Principal"><a href="../indicadores/">Indicadores</a><a href="../pro/">EB Pro</a><a href="../membros/" data-entrar>Entrar</a></nav>
+    <nav aria-label="Principal"><a href="../indicadores/">Indicadores</a><a href="#o-que-tem">O que tem</a><a href="../membros/" data-entrar>Entrar</a></nav>
   </div>
 </header>
 <main>
-  <div class="wrap estreito">
-    <p class="rotulo">EB Pro · em breve</p>
-    <h1 class="disp">Não precisar ficar olhando o gráfico.</h1>
-    <p>O grátis mostra a zona. O Pro avisa quando ela muda, mostra os níveis e explica o que mudou: boletim diário, alertas no WhatsApp e por e-mail, Painel Richter completo e os textos de análise inteiros.</p>
-    <p class="suave pequeno">Página provisória. A página de vendas completa, com preço e garantia, entra antes da abertura do lote de fundador.</p>
-    <div id="lista-box" style="margin-top:24px"></div>
+  <div class="wrap">
+    <section class="hero-pro">
+      <div>
+        <p class="rotulo">EB Pro · lote de fundador</p>
+        <h1 class="disp">Não precisar ficar olhando o gráfico.</h1>
+        <p class="lead">A Escala de Richter mostra em que fase do ciclo o bitcoin está. O EB Pro avisa quando essa fase muda, mostra a distância do preço até cada nível e guarda todo o histórico, para você decidir os seus aportes com método e sem ansiedade.</p>
+        <p class="suave pequeno" style="margin-top:18px">Conteúdo educativo. Não é recomendação de investimento.</p>
+      </div>
+      <aside class="oferta" id="comprar">
+        <p class="vagas" id="vagas">100 vagas de fundador</p>
+        <div class="preco">R$ 199 <small>por 1 ano</small></div>
+        <p class="suave pequeno">Depois do lote, R$ 249 por ano. Pix ou cartão.</p>
+        <ul>
+          <li>Painel Richter todo dia</li>
+          <li>Alertas quando a zona muda</li>
+          <li>Gráficos com todo o histórico</li>
+          <li>Laboratório de estratégias</li>
+          <li>Textos de análise inteiros</li>
+          <li>Garantia de 7 dias</li>
+        </ul>
+        <div id="compra-box"></div>
+        <div id="lista-box"></div>
+      </aside>
+    </section>
+
+    <section class="sec-pro" id="o-que-tem">
+      <p class="rotulo">O que tem no EB Pro</p>
+      <h2 class="disp">O grátis mostra a zona de hoje. O Pro trabalha por você.</h2>
+      <div class="grade">
+        <div class="cartao"><h3>Painel Richter, todo dia</h3><p>A zona do dia, o preço realizado, o custo de quem chegou nos últimos 155 dias e o de quem guarda há mais tempo, com a distância do preço até cada nível.</p></div>
+        <div class="cartao"><h3>Alertas na hora</h3><p>Um aviso quando a zona muda ou o preço cruza um nível importante, e um boletim curto toda manhã, por e-mail.</p></div>
+        <div class="cartao"><h3>Gráficos com todo o histórico</h3><p>Pi Cycle, lei de potência, oscilador do MVRV, volatilidade, Puell, capitalização realizada, custo de curto e longo prazo, Z-Score e mais, desde 2010.</p></div>
+        <div class="cartao"><h3>Laboratório de estratégias</h3><p>A calculadora DCA completa: vender parte na euforia, recomprar na acumulação e ver cada swing trade da regra, com o resultado comparado ao mesmo dinheiro parado.</p></div>
+        <div class="cartao"><h3>Textos de análise inteiros</h3><p>As edições de quarta e sexta completas e a série paga, com o método da Escala de Richter explicado passo a passo.</p></div>
+        <div class="cartao"><h3>O olhar do Brasil</h3><p>O histórico do Prêmio Brasil, o indicador do EB que mostra quando o brasileiro paga mais caro que o resto do mundo, e a série semanal dos fundos de bitcoin daqui.</p></div>
+      </div>
+    </section>
+
+    <section class="sec-pro">
+      <div class="duas">
+        <div>
+          <p class="rotulo">É para você se</p>
+          <ul class="texto">
+            <li>Você guarda bitcoin pensando em anos, não em dias.</li>
+            <li>Quer saber se este é um bom momento para aportar mais, ou menos, sem passar o dia no gráfico.</li>
+            <li>Prefere um método com regras claras a palpites de redes sociais.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="rotulo">Não é para você se</p>
+          <ul class="texto">
+            <li>Você procura sinal de compra e venda para operar no curto prazo.</li>
+            <li>Quer alguém que diga onde colocar o seu dinheiro. O EB mostra os dados e o método; a decisão é sua.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-pro">
+      <p class="rotulo">Continua grátis</p>
+      <h2 class="disp">Nada do que você usa hoje some.</h2>
+      <p class="suave" style="max-width:70ch">A Escala de Richter, o Termômetro, o fluxo dos ETFs, o Painel Brasil, a Calculadora DCA, as aulas de Aprenda, a Biblioteca e a newsletter de segunda continuam abertos. O Pro junta o que dá trabalho acompanhar sozinho: os níveis exatos, o aviso na hora e o histórico.</p>
+    </section>
+
+    <section class="sec-pro faq" id="perguntas">
+      <p class="rotulo">Perguntas</p>
+      <h2 class="disp">Antes de assinar</h2>
+      <details><summary>Isso é recomendação de investimento?</summary><p>Não. O EB Pro mostra dados e explica um método. Os alertas avisam que um indicador cruzou um nível; não dizem para comprar ou vender. A decisão é sempre sua.</p></details>
+      <details><summary>Como pago e quando o acesso abre?</summary><p>Por Pix ou cartão, numa página segura do Asaas. No Pix, o acesso abre em poucos minutos depois do pagamento; no cartão, assim que a operadora aprova. Você entra em estrategiabitcoin.com.br/membros/ com o mesmo e-mail.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para desistir e receber o dinheiro de volta inteiro, sem explicar o motivo. Basta mandar um e-mail para contato.estrategiabitcoin@gmail.com.</p></details>
+      <details><summary>Por quanto tempo vale?</summary><p>Um ano a partir da liberação. Antes de acabar, avisamos por e-mail para você decidir se renova.</p></details>
+      <details><summary>Por que só 100 vagas de fundador?</summary><p>Para acompanhar de perto os primeiros membros, ouvir o que falta e ajustar o produto com eles. Quando as vagas acabarem ou o prazo do lote terminar, o preço passa a R$ 249 por ano.</p></details>
+      <details><summary>Já pago a newsletter no Substack. E agora?</summary><p>Quem já paga o Substack ganha o EB Pro pelo mesmo período. Escreva para o e-mail de atendimento com o e-mail da sua assinatura.</p></details>
+      <details><summary>De onde vêm os dados?</summary><p>De fontes públicas e de dados calculados a partir da própria blockchain do bitcoin. Cada gráfico mostra a fonte e a data do dado.</p></details>
+    </section>
   </div>
 </main>
-<footer><div class="wrap">Estratégia Bitcoin · conteúdo educativo, não é recomendação de investimento.</div></footer>
+<footer><div class="wrap">Estratégia Bitcoin · conteúdo educativo, não é recomendação de investimento. · <a class="link" href="../termos/">Termos</a> · <a class="link" href="../privacidade/">Privacidade</a></div></footer>
 <script src="../assets/pro/config.js"></script>
 <script src="../assets/pro/cliente.js" defer data-raiz="../"></script>
+<script src="../assets/pro/venda.js" defer></script>
 <script src="../assets/pro/lista.js" defer></script>
 </body>
 </html>

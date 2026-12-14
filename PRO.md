@@ -23,7 +23,8 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 ## Regras de acesso (testadas)
 - Visitante vê só a zona do dia, os planos publicados e os alertas com 7 dias de atraso.
 - Painel Richter completo, textos Pro e arquivos: só com acesso ativo e no prazo a um plano com `da_pro`.
-- O acesso só é liberado pelo webhook do pagamento; estorno revoga; evento repetido não duplica.
+- Teste fechado (desde 14/12/2026, migration `acesso_manual`): o beta grátis está fechado e o Pro só abre para e-mails liberados pelo fundador em /membros/admin/ (`admin_liberar_pro`, `admin_revogar_pro`, `admin_membros`, só admin). E-mail sem conta fica em `liberacoes` e vira acesso `cortesia` (produto `pro-cortesia`, não publicado) no primeiro login.
+- Depois do pagamento automático: o acesso comprado é liberado pelo webhook do pagamento; estorno revoga; evento repetido não duplica.
 - Lote de fundador: para de vender no fim do prazo (`venda_ate`) ou quando as vagas acabam.
 - Planos `pro-fundador` (R$ 199, 100 vagas) e `pro-anual` (R$ 249) criados como NÃO publicados.
 - Beta grátis: produto `pro-beta` (dá Pro, 100 vagas, acesso até 30/06/2027 em `oferta.acesso_ate`), NÃO publicado. Publicar = abrir o beta; `venda_ate` fecha a entrada de novos sem tirar quem já entrou.

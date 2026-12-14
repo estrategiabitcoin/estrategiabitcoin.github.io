@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indicadores do Bitcoin · Estratégia Bitcoin</title>
-<meta name="description" content="Termômetro do Bitcoin, Escala de Richter e Painel on-chain numa página só: em que fase do ciclo o Bitcoin está, com data e fonte de cada número.">
+<meta name="description" content="Termômetro do Bitcoin, Escala de Richter e sinais de ciclo numa página só: em que fase do ciclo o Bitcoin está, com data e fonte de cada número.">
 <meta name="theme-color" content="#171717">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,6 +160,20 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 
 /* Escala de Richter */
 .r-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.dia-pro{border:1px dashed #4a4a4a;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.dia-pro .v{font-family:var(--display);font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.dia-pro .s{color:var(--texto-suave);font-size:.88rem;margin-bottom:6px}
+.ir-pro{font-size:.86rem;font-weight:600;color:var(--amarelo-ouro);text-decoration:none}
+.ir-pro:hover{text-decoration:underline}
+.pro-tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;color:var(--fundo);background:var(--amarelo-ouro);padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.pro-box{background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--amarelo-ouro);border-radius:14px;padding:26px;display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+.pro-box h2{font-size:clamp(1.5rem,3vw,2rem)}
+.pro-box p{color:var(--texto-suave);margin-top:10px}
+.pro-lista{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.pro-lista li{padding-left:22px;position:relative;font-size:.95rem}
+.pro-lista li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:2px;background:var(--amarelo-ouro);transform:rotate(45deg)}
+.pro-box .btn{margin-top:18px}
+@media (max-width:760px){.pro-box{grid-template-columns:minmax(0,1fr)}}
 .kpi{background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:14px 16px}
 .kpi .v{font-family:var(--display);font-weight:800;font-size:1.35rem;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpi .s{color:var(--texto-suave);font-size:.82rem;margin-top:2px}
@@ -285,7 +299,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 <nav class="ferr" aria-label="Ferramentas"><div class="wrap"><a href="../indicadores/" aria-current="page">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/">Painel Brasil</a><a href="../metricas/">Métricas</a><a href="../aprenda/">Aprenda</a></div></nav>
 <nav class="subnav" aria-label="Seções desta página">
   <div class="wrap">
-    <a href="#termometro">Termômetro</a><a href="#richter">Escala de Richter</a><a href="#painel">Painel da semana</a><a href="#graficos">Gráficos</a><a href="#ciclo">Ciclo de preço</a><a href="#macro">Macro</a><a href="#metodo">Como funciona</a><a href="../metricas/">Catálogo de métricas</a><a href="../aprenda/">Aprenda on-chain</a>
+    <a href="#termometro">Termômetro</a><a href="#richter">Escala de Richter</a><a href="#pro">No EB Pro</a><a href="#graficos">Gráficos</a><a href="#ciclo">Ciclo de preço</a><a href="#macro">Macro</a><a href="#metodo">Como funciona</a><a href="../metricas/">Catálogo de métricas</a><a href="../aprenda/">Aprenda on-chain</a>
   </div>
 </nav>
 
@@ -295,7 +309,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
   <div class="wrap">
     <p class="rotulo">Indicadores do Bitcoin · on-chain e macro</p>
     <h1 class="disp" id="t-hero">Em que fase do ciclo <span class="u">o Bitcoin está?</span></h1>
-    <p class="hero-sub">Três leituras numa página: a nota do Termômetro, a distância entre o preço e o custo médio da rede na Escala de Richter e a leitura de domingo do Painel on-chain.</p>
+    <p class="hero-sub">Duas leituras grátis, todo dia: a nota do Termômetro e a Escala de Richter, a distância entre o preço e o custo médio da rede. Os níveis exatos, os alertas e o histórico completo ficam no EB Pro.</p>
     <div class="vivo" id="vivo" aria-live="off">
       <div class="vivo-top"><span class="dot" id="v-dot"></span><span class="rotulo" id="v-status">Conectando aos dados ao vivo…</span></div>
       <div class="vivo-g">
@@ -331,19 +345,12 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
         <p class="ds" id="c-rich-d">Quanto o preço está acima do custo médio de todas as moedas.</p>
         <span class="ir">Ver o gráfico desde 2012 ↓</span>
       </a>
-      <a class="lcard" href="#painel" id="c-pain">
-        <p class="rotulo" id="c-pain-r">Painel on-chain · domingo</p>
-        <div class="big num" id="c-pain-v">–</div>
-        <div class="zn"><i></i><span id="c-pain-z">carregando</span></div>
-        <div class="mwrap"><div class="mbar" id="c-pain-bar" aria-hidden="true"></div><div class="plab" id="c-pain-lab"></div></div>
-        <p class="ds" id="c-pain-d">12 sensores em três famílias, lidos todo domingo.</p>
-        <span class="ir">Ver os sensores ↓</span>
+      <a class="lcard" href="#pro" id="c-pain" style="--zc:var(--amarelo-ouro)">
+        <p class="rotulo"><span class="pro-tag">PRO</span>Painel Richter</p>
+        <div class="big" style="font-size:clamp(1.9rem,4vw,2.5rem)">Níveis e alertas</div>
+        <p class="ds">O custo de quem chegou agora e de quem guarda, a distância do preço até cada nível e o aviso na hora em que a zona muda.</p>
+        <span class="ir">O que tem no EB Pro ↓</span>
       </a>
-    </div>
-    <div class="semana" id="semana" hidden>
-      <p class="rotulo" id="s-rot">Na semana</p>
-      <div><h2 class="disp" id="s-tit"></h2><p id="s-res"></p></div>
-      <a class="btn btn-green" id="s-post" href="https://estrategiabitcoin.substack.com/" target="_blank" rel="noopener">Ler a análise</a>
     </div>
     <p class="atualizado"><span id="at-t"></span> <span id="at-p"></span></p>
   </div>
@@ -384,7 +391,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
     </div>
     <div class="r-kpis" id="r-kpis"></div>
     <div class="sub-head" style="margin-top:0">
-      <div><h3>Spot, realizado e o custo de quem chegou agora e de quem guarda</h3></div>
+      <div><h3>Preço spot e preço realizado</h3></div>
       <div class="per" role="group" aria-label="Período dos gráficos"><button type="button" data-per="1a">1 ano</button><button type="button" data-per="4a">4 anos</button><button type="button" data-per="tudo">Tudo</button></div>
     </div>
     <div class="fig" id="g-richter"></div>
@@ -394,24 +401,25 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
   </div>
 </section>
 
-<!-- PAINEL DA SEMANA -->
-<section class="sec" id="painel" aria-labelledby="t-pain">
+<!-- EB PRO -->
+<section class="sec" id="pro" aria-labelledby="t-pro">
+  <span id="painel"></span>
   <div class="wrap">
-    <div class="sec-head">
-      <div><p class="rotulo" id="p-rot">Painel on-chain · semanal</p><h2 class="disp" id="t-pain">Três famílias de sensores</h2></div>
-      <p>Cada família responde a uma pergunta diferente e tem um ponto cego diferente. Nenhum indicador é piso ou teto: eles mostram onde está a pressão. Toque em um indicador para ver o que ele mede, a data do dado e a fonte.</p>
+    <div class="pro-box">
+      <div>
+        <p class="rotulo"><span class="pro-tag">PRO</span>EB Pro · em breve</p>
+        <h2 class="disp" id="t-pro">Painel Richter: os níveis e o aviso na hora</h2>
+        <p>Esta página mostra a zona de hoje. O EB Pro mostra onde estão os níveis que importam e avisa quando o preço cruza um deles, para você não precisar ficar olhando o gráfico. A leitura de domingo continua grátis na newsletter.</p>
+        <a class="btn btn-green" href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=indicadores-pro">Entrar na lista do EB Pro</a>
+      </div>
+      <ul class="pro-lista">
+        <li>Custo de quem moveu as moedas nos últimos 155 dias e de quem guarda há mais tempo, todo dia</li>
+        <li>Distância do preço até cada nível da Escala de Richter</li>
+        <li>Alerta na hora em que a zona muda ou um nível é cruzado, e um boletim toda manhã</li>
+        <li>Gráficos com todo o histórico: Pi Cycle, lei de potência, oscilador do MVRV, volatilidade, Puell, capitalização realizada, Prêmio Brasil e fundos brasileiros</li>
+        <li>Laboratório da calculadora DCA: venda na euforia e recompra na acumulação</li>
+      </ul>
     </div>
-    <div class="familias" id="familias"></div>
-
-    <div class="sub-head"><div><h3 id="e-titulo">A escada de referências</h3><p id="e-sub">Os níveis que o mercado costuma chamar de piso ou teto, e onde o preço está entre eles.</p></div></div>
-    <div class="escada-box"><svg id="escada-svg" role="img" aria-label="Escada de referências de preço"></svg></div>
-    <p class="p-fonte" id="e-fontes"></p>
-
-    <div class="sub-head"><div><h3>Alertas: quando um sensor cruza a linha</h3><p>Checagem diária. Um alerta dispara quando um indicador cruza um limite importante, como a média de 200 semanas, o MVRV em 1 ou o custo dos holders de curto prazo.</p></div></div>
-    <ol class="alertas" id="lista-alertas"></ol>
-
-    <div class="sub-head"><div><h3>Histórico do painel</h3><p>As leituras de domingo, para comparar o que mudou.</p></div></div>
-    <div class="p-tabela"><table id="tabela-hist"></table></div>
   </div>
 </section>
 
@@ -425,9 +433,9 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
     <div class="g-grid">
       <div class="g-card"><h3>MVRV e as zonas da Escala de Richter</h3><p>Valor de mercado dividido pelo valor realizado. Abaixo de 1, acumulação; de 3 a 4 ou mais, euforia.</p><div class="fig fig-s" id="g-mvrv"></div></div>
       <div class="g-card"><h3>NUPL: lucro ou prejuízo não realizado</h3><p>A parte do valor de mercado que é lucro de papel (1 − 1/MVRV). Abaixo de 0, a rede inteira está no prejuízo; acima de 0,67, é a mesma euforia do MVRV 3.</p><div class="fig fig-s" id="g-nupl"></div></div>
-      <div class="g-card"><h3>Múltiplo de Puell: a receita dos mineradores</h3><p>Emissão do dia em dólares dividida pela média de um ano. Abaixo de 0,5, mineradores apertados, comum perto de fundos; muito acima de 2, receita esticada, comum perto de topos.</p><div class="fig fig-s" id="g-puell"></div></div>
+      <div class="g-card"><h3>Múltiplo de Puell: a receita dos mineradores</h3><p>Emissão do dia em dólares dividida pela média de um ano. Abaixo de 0,5, mineradores apertados, comum perto de fundos; muito acima de 2, receita esticada, comum perto de topos.</p><div id="g-puell" class="dia-pro"></div></div>
       <div class="g-card"><h3>Atividade da rede</h3><p>Endereços ativos e transações por dia, em média de 7 dias. Mostra se mais gente está usando a rede, independente do preço.</p><div class="fig fig-s" id="g-ativ"></div><div class="p-leg" id="leg-ativ"></div></div>
-      <div class="g-card g-wide"><h3>Capitalização realizada: variação semanal</h3><p>Subidas fortes indicam realização de lucros; quedas indicam moedas trocando de mãos com prejuízo, sinal de capitulação.</p><div class="fig fig-s" id="g-rcv"></div></div>
+      <div class="g-card"><h3>Capitalização realizada: variação semanal</h3><p>Subidas fortes indicam realização de lucros; quedas indicam moedas trocando de mãos com prejuízo, sinal de capitulação.</p><div id="g-rcv" class="dia-pro"></div></div>
       <div class="g-card g-wide"><h3>Preço e média de 200 semanas</h3><p>A média dos últimos quatro anos de preço. Não é piso: é memória de onde o preço esteve.</p><div class="fig fig-s" id="g-mm"></div><div class="p-leg" id="leg-mm"></div></div>
     </div>
   </div>
@@ -444,13 +452,13 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
     <div class="g-grid">
       <div class="g-card"><h3>Zona Richter em reais</h3><p>O custo médio de todas as moedas da rede (preço realizado) e os limites das zonas da Escala de Richter, convertidos pelo dólar de hoje.</p><div class="zbr" id="zbr"><p class="vazio">Carregando…</p></div></div>
       <div class="g-card"><h3>A rede agora</h3><p>O próximo ajuste de dificuldade da mineração e o tamanho da rede Lightning, ao vivo.</p><div class="zbr" id="rede"><p class="vazio">Carregando…</p></div></div>
-      <div class="g-card"><h3>Pi Cycle Top</h3><p>Média de 111 dias contra o dobro da média de 350 dias. Quando a curta cruzou a longa para cima, o preço estava perto do topo do ciclo, em 2013, 2017 e 2021.</p><div class="fig fig-s" id="g-pi"></div><div class="p-leg" id="leg-pi"></div></div>
-      <div class="g-card"><h3>Lei de potência</h3><p>A tendência de longo prazo do preço, ajustada pelo EB sobre todo o histórico desde 2011. Em 90% das semanas, o preço ficou entre as duas faixas: perto da de baixo, barato para a história; perto da de cima, caro.</p><div class="fig fig-s" id="g-pl"></div><div class="p-leg" id="leg-pl"></div></div>
+      <div class="g-card"><h3>Pi Cycle Top</h3><p>Média de 111 dias contra o dobro da média de 350 dias. Quando a curta cruzou a longa para cima, o preço estava perto do topo do ciclo, em 2013, 2017 e 2021.</p><div id="g-pi" class="dia-pro"></div></div>
+      <div class="g-card"><h3>Lei de potência</h3><p>A tendência de longo prazo do preço, ajustada pelo EB sobre todo o histórico desde 2011. Em 90% das semanas, o preço ficou entre as duas faixas: perto da de baixo, barato para a história; perto da de cima, caro.</p><div id="g-pl" class="dia-pro"></div></div>
       <div class="g-card"><h3>Queda desde a máxima histórica</h3><p>Quanto o preço está abaixo do maior fechamento até a data. Nos três últimos ciclos, o fundo ficou entre −75% e −83%.</p><div class="fig fig-s" id="g-dd"></div></div>
-      <div class="g-card"><h3>Volatilidade</h3><p>Quanto o preço oscila, em % ao ano: em 30 dias (o momento) e em 1 ano (a tendência). A volatilidade do Bitcoin cai a cada ciclo.</p><div class="fig fig-s" id="g-vol"></div><div class="p-leg" id="leg-vol"></div></div>
+      <div class="g-card"><h3>Volatilidade</h3><p>Quanto o preço oscila, em % ao ano: em 30 dias (o momento) e em 1 ano (a tendência). A volatilidade do Bitcoin cai a cada ciclo.</p><div id="g-vol" class="dia-pro"></div></div>
       <div class="g-card g-wide"><h3>Os ciclos lado a lado, desde cada halving</h3><p>Quanto o preço multiplicou desde o dia de cada halving, em escala logarítmica. A linha amarela é o ciclo atual.</p><div class="fig" id="g-ciclos"></div><div class="p-leg" id="leg-ciclos"></div></div>
-      <div class="g-card"><h3>Oscilador de tendência do MVRV</h3><p>O MVRV dividido pela própria média de um ano, menos 1. Verde: o lucro do mercado está acima do normal do último ano, tendência de alta. Vermelho: abaixo, tendência de baixa.</p><div class="fig fig-s" id="g-osc"></div></div>
-      <div class="g-card"><h3>Momentum da adoção</h3><p>Endereços ativos em média de 30 dias contra a média de 1 ano. Curta acima da longa: a rede está ganhando uso. Abaixo: perdendo.</p><div class="fig fig-s" id="g-adoc"></div><div class="p-leg" id="leg-adoc"></div></div>
+      <div class="g-card"><h3>Oscilador de tendência do MVRV</h3><p>O MVRV dividido pela própria média de um ano, menos 1. Verde: o lucro do mercado está acima do normal do último ano, tendência de alta. Vermelho: abaixo, tendência de baixa.</p><div id="g-osc" class="dia-pro"></div></div>
+      <div class="g-card"><h3>Momentum da adoção</h3><p>Endereços ativos em média de 30 dias contra a média de 1 ano. Curta acima da longa: a rede está ganhando uso. Abaixo: perdendo.</p><div id="g-adoc" class="dia-pro"></div></div>
       <div class="g-card g-wide"><h3>Leitura congelada da Escala de Richter</h3><p id="cong-p">A zona de cada dia é gravada no próprio dia e nunca mais muda, mesmo que a fonte revise o dado depois. É o registro público do que a Escala dizia em cada data.</p><div class="p-tabela"><table id="tab-cong"></table></div></div>
     </div>
     <p class="p-fonte" id="ciclo-fonte" style="color:var(--texto-fraco);font-size:.82rem;margin-top:12px"></p>
@@ -493,15 +501,14 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
         <p><b>Pergunta:</b> o detentor médio está no lucro ou no prejuízo?</p>
         <p>Compara o preço spot com o preço realizado (custo médio de todas as moedas, pelo preço da última vez que cada uma se moveu). A razão entre os dois é o MVRV.</p>
         <p><b>Zonas.</b> MVRV abaixo de 1: acumulação. De 1 a 3: intermediária. De 3 a 4 ou mais: euforia e distribuição.</p>
-        <p><b>Custo por grupo.</b> O custo dos holders de curto prazo (moedas que se moveram nos últimos 155 dias) e o de longo prazo mostram quem está sob pressão. Chegam com cerca de 7 dias de atraso.</p>
+        <p><b>Custo por grupo.</b> O custo dos holders de curto prazo (moedas que se moveram nos últimos 155 dias) e o de longo prazo mostram quem está sob pressão. Ficam no EB Pro.</p>
       </div>
       <div>
-        <p class="rotulo">Domingo</p>
-        <h3>Painel on-chain</h3>
-        <p><b>Pergunta:</b> onde está a pressão de venda nesta semana?</p>
-        <p><b>Três famílias.</b> Preço contra o próprio preço (médias e ciclo), preço contra o custo de quem guarda (MVRV, preço realizado, custo dos holders) e preço contra o mundo de fora (mineração, ETFs, derivativos e sentimento).</p>
-        <p><b>Sinais.</b> "Pressão" indica força vendedora ou estresse; "alívio" indica que a pressão perdeu força ou que o indicador está em zona historicamente baixa; "neutro" fica no meio. É uma leitura qualitativa da casa, explicada em cada edição.</p>
-        <p><b>Datas.</b> Cada número traz a data do dado e a fonte. Parte dos dados gratuitos chega com dias de atraso. Os alertas são checados de segunda a sábado.</p>
+        <p class="rotulo"><span class="pro-tag">PRO</span>Todo dia</p>
+        <h3>Painel Richter</h3>
+        <p><b>Pergunta:</b> onde estão os níveis que importam, e quando o preço cruza um deles?</p>
+        <p>Junta o custo dos holders de curto e de longo prazo, a distância do preço até cada nível da Escala de Richter e o histórico de cada indicador. É a parte do método que avisa, em vez de só mostrar.</p>
+        <p><a class="ir-pro" href="../pro/">Conhecer o EB Pro →</a></p>
       </div>
     </div>
     <div class="metodo-rod">
@@ -510,12 +517,10 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
         <ul class="fontes">
           <li><a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener">Coin Metrics Community</a> (CC BY-NC 4.0): preço, MVRV, preço e capitalização realizados, oferta e hashrate. Emissão diária (base do múltiplo de Puell), endereços ativos e transações. O NUPL é calculado a partir do MVRV.</li>
           <li><a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a>: Fear &amp; Greed.</li>
-          <li>BGeometrics: custo dos holders de curto e de longo prazo (desde 2022).</li>
           <li><a href="https://dadosabertos.bcb.gov.br/" target="_blank" rel="noopener">Banco Central (SGS)</a> e <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>: juros, inflação e dólar.</li>
-          <li>Painel da semana: fontes indicadas em cada sensor.</li>
         </ul>
       </div>
-      <div><h3>Atualização</h3><p id="m-atual">Termômetro e Escala de Richter: todo dia às 7h17 (Brasília). Painel: aos domingos.</p><p style="color:#737373;font-size:.88rem">Conteúdo educacional. Não é recomendação de investimento.</p></div>
+      <div><h3>Atualização</h3><p id="m-atual">Termômetro e Escala de Richter: todo dia às 7h17 (Brasília).</p><p style="color:#737373;font-size:.88rem">Conteúdo educacional. Não é recomendação de investimento.</p></div>
     </div>
   </div>
 </section>
@@ -532,12 +537,11 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 <footer class="foot">
   <div class="wrap">
     <span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span>
-    <span>Dados públicos. Termômetro e Richter todo dia; painel aos domingos.</span>
+    <span>Dados públicos. Termômetro e Richter todo dia.</span>
   </div>
 </footer>
 
 <script type="application/json" id="d-termometro"></script>
-<script type="application/json" id="d-painel"></script>
 <script type="application/json" id="d-series"></script>
 <script>
 /* Carregamento e período compartilhado */
@@ -729,102 +733,6 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
 </script>
 
 <script>
-/* ===== Painel da semana ===== */
-(function(){
-  var COR={amarelo:"#fddd10",verde:"#4cbf7a",azul:"#5b8def",vermelho:"#e5534b",cinza:"#a3a3a3"};
-  var SIN={pressao:"pressão",neutro:"neutro",alivio:"alívio",sem:"sem leitura"};
-  var SCOR={pressao:"#e5534b",neutro:"#f2c94c",alivio:"#4cbf7a",sem:"#7a7a7a"};
-  var dm=EB.dm;
-  function el(t,a,k){var e=document.createElement(t);if(a)for(var x in a){if(x==="text")e.textContent=a[x];else if(x==="cls")e.className=a[x];else e.setAttribute(x,a[x]);}(k||[]).forEach(function(c){if(c)e.appendChild(c);});return e;}
-  function br(n,d){return Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
-  function pill(s){return el("span",{cls:"pill s-"+(s||"sem"),text:SIN[s]||SIN.sem});}
-
-  function resumo(d){
-    var ind=d.indicadores||[], c={pressao:0,neutro:0,alivio:0,sem:0};
-    ind.forEach(function(i){c[i.sinal||"sem"]++;});
-    var tot=ind.length||1, ordem=["pressao","neutro","alivio","sem"];
-    var lidos=["pressao","neutro","alivio"].sort(function(a,b){return c[b]-c[a];});
-    var dom=lidos[0], empate=c[lidos[0]]===c[lidos[1]];
-    var card=document.getElementById("c-pain"); card.style.setProperty("--zc", empate?"#7a7a7a":SCOR[dom]);
-    document.getElementById("c-pain-r").textContent="Painel on-chain · domingo, "+dm(d.semana).slice(0,5);
-    document.getElementById("c-pain-v").textContent=empate? c.pressao+" · "+c.neutro+" · "+c.alivio : c[dom]+" de "+ind.length;
-    document.getElementById("c-pain-z").textContent=empate?"Sinais divididos":(dom==="pressao"?"Sensores em pressão":dom==="alivio"?"Sensores em alívio":"Sensores neutros");
-    document.getElementById("c-pain-bar").innerHTML=ordem.filter(function(k){return c[k];}).map(function(k){return '<span style="flex:'+c[k]+';background:'+SCOR[k]+'"></span>';}).join("");
-    document.getElementById("c-pain-lab").innerHTML=ordem.filter(function(k){return c[k];}).map(function(k){return '<span><i style="background:'+SCOR[k]+'"></i>'+c[k]+' '+SIN[k]+'</span>';}).join("");
-    document.getElementById("c-pain-d").textContent=ind.length+" sensores em três famílias, lidos todo domingo. Leitura qualitativa da casa.";
-    document.getElementById("p-rot").textContent="Painel on-chain · semana de "+dm(d.semana);
-    var s=document.getElementById("semana"); s.hidden=false;
-    document.getElementById("s-rot").textContent="Na semana · "+dm(d.semana).slice(0,5);
-    document.getElementById("s-tit").textContent=d.titulo||"Painel on-chain da semana";
-    document.getElementById("s-res").textContent=d.resumo||"";
-    var a=document.getElementById("s-post"); if(d.post_url){a.href=d.post_url;}else{a.textContent="Ler a newsletter";}
-    document.getElementById("at-p").textContent="Painel de "+dm(d.semana)+"; última checagem de alertas em "+dm(d.atualizado_em)+".";
-  }
-  function familias(d){
-    var box=document.getElementById("familias");
-    (d.familias||[]).forEach(function(f){
-      var card=el("div",{cls:"fam"});card.style.setProperty("--c",COR[f.cor]||COR.cinza);
-      card.appendChild(el("h3",{text:f.nome}));card.appendChild(el("p",{cls:"pergunta",text:f.pergunta||""}));
-      (d.indicadores||[]).filter(function(i){return i.familia===f.id;}).forEach(function(i){
-        var det=el("details",{cls:"ind"});
-        det.appendChild(el("summary",{},[el("span",{cls:"nome",text:i.nome}),el("span",{cls:"sinal"},[pill(i.sinal)]),el("span",{cls:"lt",text:i.leitura}),i.nota?el("span",{cls:"nota",text:i.nota}):null]));
-        var dd=el("div",{cls:"det"}); if(i.explica){dd.appendChild(el("p",{text:i.explica}));}
-        var meta=el("p");meta.style.marginTop="6px";meta.appendChild(el("b",{text:"Dado de "+dm(i.data)}));meta.appendChild(document.createTextNode(" · Fonte: "+(i.fonte||"")));
-        dd.appendChild(meta);det.appendChild(dd);card.appendChild(det);});
-      box.appendChild(card);});
-  }
-  function escada(d){
-    var s=d.escada;if(!s)return;
-    if(s.titulo)document.getElementById("e-titulo").textContent=s.titulo;
-    if(s.subtitulo)document.getElementById("e-sub").textContent=s.subtitulo;
-    document.getElementById("e-fontes").textContent=s.fontes||"";
-    var svg=document.getElementById("escada-svg");var W=Math.max(320,svg.parentNode.clientWidth-24),M=W<700,H=M?440:560,L=M?64:120,R=W-(M?8:20),T=30,B=H-30,FS=M?13:17,FT=M?11:15;
-    svg.setAttribute("viewBox","0 0 "+W+" "+H);while(svg.firstChild)svg.removeChild(svg.firstChild);
-    var NS="http://www.w3.org/2000/svg";
-    function n(t,a,txt){var e=document.createElementNS(NS,t);for(var x in a)e.setAttribute(x,a[x]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;}
-    var y=function(v){return B-(v-s.min)/(s.max-s.min)*(B-T);};
-    for(var v=s.min;v<=s.max;v+=(s.passo||4)){n("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:"#2b2b2b","stroke-width":1});
-      n("text",{x:L-8,y:y(v)+5,fill:"#737373","font-size":FT,"text-anchor":"end","font-family":"Inter"},(M?"":"US$ ")+v+" mil");}
-    if(s.faixa){n("rect",{x:L,y:y(s.faixa.ate),width:R-L,height:y(s.faixa.de)-y(s.faixa.ate),fill:"#4cbf7a",opacity:.16});
-      n("text",{x:R-8,y:y(s.faixa.ate)-8,fill:"#8fdcae","font-size":FT,"text-anchor":"end","font-family":"Inter"},s.faixa.rotulo);}
-    var niv=(s.niveis||[]).slice().sort(function(a,b){return b.valor-a.valor;}), prevY=-999, prevBelow=false;
-    niv.forEach(function(k,i){var yy=y(k.valor),c=COR[k.cor]||COR.cinza;
-      var perto=(yy-prevY)<(M?44:46),below=perto&&!prevBelow,dir=!M&&i%2===1;
-      var x=dir?R-8:L+(M?26:40),anc=dir?"end":"start";
-      n("line",{x1:L,x2:R,y1:yy,y2:yy,stroke:c,"stroke-width":3});n("circle",{cx:L+(M?10:16),cy:yy,r:M?5:7,fill:c});
-      if(M){var y1=below?yy+18:yy-24,y2=below?yy+33:yy-8;
-        n("text",{x:x,y:y1,fill:"#fff","font-size":14,"font-weight":700,"font-family":"Inter"},"~US$ "+br(k.valor,1)+" mil");
-        n("text",{x:x,y:y2,fill:"#cfcfcf","font-size":12,"font-family":"Inter"},k.rotulo);}
-      else{n("text",{x:x,y:below?yy+22:yy-9,fill:"#fff","font-size":FS,"font-weight":700,"text-anchor":anc,"font-family":"Inter"},k.rotulo+": ~US$ "+br(k.valor,1)+" mil"+(k.nota?" · "+k.nota:""));}
-      prevY=yy;prevBelow=below;});
-  }
-  function alertas(d){
-    var ol=document.getElementById("lista-alertas");var a=d.alertas||[];
-    if(!a.length){ol.appendChild(el("li",{cls:"vazio",text:"Nenhum alerta nas últimas semanas."}));return;}
-    a.forEach(function(x){var li=el("li");li.appendChild(el("span",{cls:"d",text:dm(x.data)}));li.appendChild(el("span",{cls:"t",text:x.alerta}));
-      var p=el("span",{cls:"x",text:x.texto||""});
-      if(x.post_url){p.appendChild(document.createTextNode(" "));p.appendChild(el("a",{href:x.post_url,target:"_blank",rel:"noopener",text:"Ler a edição"}));}
-      li.appendChild(p);ol.appendChild(li);});
-  }
-  function historico(d){
-    var t=document.getElementById("tabela-hist");var h=d.historico||[];
-    var cols=[["data","Domingo"],["preco","Preço (US$)"],["dist_mm200s","Média 200 semanas"],["mvrv","MVRV"],["sth","Custo curto prazo (US$)"],["medo","Medo e ganância"],["etf_7d","ETFs 7 dias"],["placar","Pressão / neutro / alívio"]];
-    var tr=el("tr");cols.forEach(function(c){tr.appendChild(el("th",{text:c[1]}));});t.appendChild(el("thead",{},[tr]));
-    var tb=el("tbody");
-    h.forEach(function(r){var row=el("tr");cols.forEach(function(c){var v=r[c[0]],txt;
-      if(v==null||v==="")txt="sem leitura";else if(c[0]==="data")txt=dm(v);else if(c[0]==="preco"||c[0]==="sth")txt=br(v);else if(c[0]==="mvrv")txt=br(v,2);else if(c[0]==="dist_mm200s")txt=(v>0?"+":"")+br(v)+"%";else txt=String(v);
-      row.appendChild(el("td",{text:txt}));});tb.appendChild(row);});
-    t.appendChild(tb);
-  }
-  EB.carregar("d-painel","../painel/dados.json").then(function(d){
-    resumo(d);familias(d);escada(d);alertas(d);historico(d);
-    var tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(function(){escada(d);},200);});
-  }).catch(function(e){console.error(e);document.getElementById("c-pain-z").textContent="Dados indisponíveis";
-    document.getElementById("familias").innerHTML='<p class="vazio">Não foi possível carregar o painel agora. Tente de novo em alguns minutos.</p>';});
-})();
-</script>
-
-<script>
 /* ===== Escala de Richter e gráficos ===== */
 (function(){
   var ZC={acumulacao:"#3d74e0",intermediaria:"#a3a3a3",euforia:"#e5534b"};
@@ -877,6 +785,8 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
     draw();
     if(box._ro)box._ro.disconnect();box._ro=new ResizeObserver(draw);box._ro.observe(box);
   }
+  var PRO="../pro/?utm_source=site&utm_medium=eb&utm_campaign=grafico-pro";
+  function diaPro(id,rot,val,txt){var b=document.getElementById(id);if(!b)return;b.innerHTML="<p class='rotulo'>"+rot+"</p><div class='v num'>"+val+"</div><p class='s'>"+txt+"</p><a class='ir-pro' href='"+PRO+"'><span class='pro-tag'>PRO</span>Gráfico com todo o histórico no EB Pro →</a>";}
   function legenda(id,itens){var e=document.getElementById(id);if(!e)return;e.innerHTML=itens.map(function(s){return "<span><i class='"+(s.area?"area":"")+"' style='background:"+s.c+"'></i>"+s.n+"</span>";}).join("");}
 
   EB.carregar("d-series","../painel/series.json").then(function(S){
@@ -892,16 +802,15 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
     document.getElementById("c-rich-pin").style.left=(Math.min(u.mvrv,4)/4*100).toFixed(1)+"%";
     document.getElementById("c-rich-d").textContent="Preço "+(u.desvio_pct>=0?"acima":"abaixo")+" do custo médio da rede ("+usd(u.realizado)+"). MVRV "+br(u.mvrv,2)+".";
 
-    var acimaSTH=u.sth?(u.preco>=u.sth?"preço acima":"preço abaixo"):"";
-    var acimaLTH=u.lth?(u.preco>=u.lth?"preço acima":"preço abaixo"):"";
     var k=[["Spot contra realizado",(u.desvio_pct>0?"+":"")+br(u.desvio_pct,1)+"%","MVRV "+br(u.mvrv,2)+" · NUPL "+br(1-1/u.mvrv,2)+" · zona "+zona.nome.toLowerCase()],
-      ["Custo curto prazo (STH)",usd(u.sth),acimaSTH+(u.sth_data?" · dado de "+dm(u.sth_data):"")],["Custo longo prazo (LTH)",usd(u.lth),acimaLTH+(u.lth_data?" · dado de "+dm(u.lth_data):"")],
+      ["Preço realizado",usd(u.realizado),"custo médio de todas as moedas da rede"],
+      ["<span class='pro-tag'>PRO</span>Distância até cada nível","No EB Pro","<a class='ir-pro' href='"+PRO+"'>custo de curto e longo prazo e os níveis da Escala →</a>"],
       ["Cap. realizada na semana",u.rc_var_sem==null?"sem dado":(u.rc_var_sem>0?"+":"")+br(u.rc_var_sem,2)+"%",u.rc_var_sem==null?"":(u.rc_var_sem>=0?"moedas mudando de mãos com lucro":"moedas mudando de mãos com prejuízo")]];
     document.getElementById("r-kpis").innerHTML=k.map(function(x){return "<div class='kpi'><div class='rotulo'>"+x[0]+"</div><div class='v'>"+x[1]+"</div><div class='s'>"+x[2]+"</div></div>";}).join("");
     document.getElementById("r-zonas").innerHTML=zs.map(function(z,i){var faixa=i===0?"MVRV abaixo de "+br(z.ate,0):i===zs.length-1?"MVRV de "+br(zs[i-1].ate,0)+" ou mais":"MVRV de "+br(zs[i-1].ate,0)+" a "+br(z.ate,0);
       return "<div style='--zc:"+ZC[z.id]+"'><b>"+z.nome+" · "+faixa+(z.id===u.zona?" · agora":"")+"</b>"+z.texto+"</div>";}).join("");
-    document.getElementById("r-fonte").textContent="Fontes: "+S.fontes+" Dados até "+dm(S.data_ref)+". Conteúdo educacional; não é recomendação de investimento.";
-    var LR=[{k:"preco",n:"Preço spot",c:"#ffffff",w:1.8},{k:"realizado",n:"Preço realizado",c:"#fddd10",w:2.6},{k:"sth",n:"Custo curto prazo (STH)",c:"#4cbf7a",w:1.8,dash:"6 4"},{k:"lth",n:"Custo longo prazo (LTH)",c:"#5b8def",w:1.8,dash:"6 4"}];
+    document.getElementById("r-fonte").textContent="Fontes: "+String(S.fontes).split(" BGeometrics")[0]+" Dados até "+dm(S.data_ref)+". Conteúdo educacional; não é recomendação de investimento.";
+    var LR=[{k:"preco",n:"Preço spot",c:"#ffffff",w:1.8},{k:"realizado",n:"Preço realizado",c:"#fddd10",w:2.6}];
     legenda("leg-richter",LR.concat([{n:"Zona de acumulação",c:ZC.acumulacao,area:1},{n:"Zona de euforia",c:ZC.euforia,area:1}]));
     legenda("leg-ativ",[{n:"Endereços ativos",c:"#fddd10"},{n:"Transações",c:"#4cbf7a"}]);
     legenda("leg-mm",[{n:"Preço",c:"#ffffff"},{n:"Média de 200 semanas",c:"#fddd10"}]);
@@ -911,9 +820,7 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
       chart(document.getElementById("g-richter"),rows,{log:true,series:LR,zonas:zs,extra:[{k:"mvrv",n:"MVRV",c:"#a3a3a3",f:function(v){return br(v,2);}}],fy:function(v){return v>=1000?br(v/1000,0)+" mil":br(v,v<1?2:0);}});
       chart(document.getElementById("g-mvrv"),rows,{log:false,series:[{k:"mvrv",n:"MVRV",c:"#ffffff",w:1.8,f:function(v){return br(v,2);}}],zonas:zs,hl:[{v:1,t:"1: acumulação",c:"#6f9cf0"},{v:3,t:"3: euforia",c:"#e5534b"}],fy:function(v){return br(v,1);}});
       chart(document.getElementById("g-nupl"),rows,{log:false,series:[{k:"nupl",n:"NUPL",c:"#ffffff",w:1.8,f:function(v){return br(v,2);}}],zonas:zs,hl:[{v:0,t:"0: rede no prejuízo",c:"#6f9cf0"},{v:2/3,t:"0,67: euforia",c:"#e5534b"}],fy:function(v){return br(v,2);}});
-      chart(document.getElementById("g-puell"),rows,{log:false,series:[{k:"puell",n:"Puell",c:"#ffffff",w:1.8,f:function(v){return br(v,2);}}],hl:[{v:0.5,t:"0,5: mineradores apertados",c:"#6f9cf0"},{v:2,t:"2: receita esticada",c:"#e5534b"}],fy:function(v){return br(v,1);}});
       chart(document.getElementById("g-ativ"),rows.filter(function(r){return r.d>="2010-01-01";}),{log:false,series:[{k:"adr",n:"Endereços ativos",c:"#fddd10",w:1.8,f:function(v){return br(v/1000,0)+" mil";}},{k:"tx",n:"Transações",c:"#4cbf7a",w:1.8,f:function(v){return br(v/1000,0)+" mil";}}],fy:function(v){return v>=1e6?br(v/1e6,1)+" mi":br(v/1000,0)+" mil";}});
-      chart(document.getElementById("g-rcv"),rows,{bars:true,series:[{k:"rc_var_sem",n:"Variação semanal",c:"#4cbf7a",f:function(v){return (v>0?"+":"")+br(v,2)+"%";}}],fy:function(v){return br(v,1)+"%";}});
       chart(document.getElementById("g-mm"),rows,{log:p!=="1a",series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.8},{k:"mm200s",n:"Média de 200 semanas",c:"#fddd10",w:2.4}],fy:function(v){return v>=1000?br(v/1000,0)+" mil":br(v,0);}});
     });
     /* ===== Ciclo de preço e sinais (dez/2026) ===== */
@@ -931,18 +838,19 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
       var q=function(p){return res[Math.floor((res.length-1)*p)];},R05=q(.05),R95=q(.95);
       function plaw(r){var t=PA+PB*Math.log10(dias(r.d));r.pl=Math.pow(10,t);r.pl05=Math.pow(10,t+R05);r.pl95=Math.pow(10,t+R95);r.dd=r.ath?(r.preco/r.ath-1)*100:null;r.adoc=r.adr30&&r.adr365?(r.adr30/r.adr365-1)*100:null;}
       sem.forEach(plaw);dia.forEach(plaw);
-      legenda("leg-pi",[{n:"Preço",c:"#ffffff"},{n:"Média de 111 dias",c:AM},{n:"2 × média de 350 dias",c:VERM}]);
-      legenda("leg-pl",[{n:"Preço",c:"#ffffff"},{n:"Tendência",c:AM},{n:"Faixas de 5% e 95%",c:"#6f9cf0"}]);
-      legenda("leg-vol",[{n:"30 dias",c:"#ffffff"},{n:"1 ano",c:AM}]);
-      legenda("leg-adoc",[{n:"Média de 30 dias",c:AM},{n:"Média de 1 ano",c:"#a3a3a3"}]);
+      /* Leitura do dia dos sinais que têm gráfico no EB Pro */
+      var h=dia[dia.length-1];
+      function ultimo(k){for(var i=dia.length-1;i>=0;i--){if(dia[i][k]!=null)return dia[i];}return null;}
+      if(u.puell!=null)diaPro("g-puell","Hoje, "+dm(u.data),br(u.puell,2),u.puell<0.5?"Abaixo de 0,5: mineradores apertados, comum perto de fundos.":u.puell>2?"Acima de 2: receita esticada, comum perto de topos.":"Entre 0,5 e 2: receita dos mineradores na faixa normal.");
+      if(u.rc_var_sem!=null)diaPro("g-rcv","Semana até "+dm(u.data),(u.rc_var_sem>0?"+":"")+br(u.rc_var_sem,2)+"%",u.rc_var_sem>=0?"Moedas mudando de mãos com lucro.":"Moedas mudando de mãos com prejuízo.");
+      var rp=ultimo("pi350x2");if(rp){var gap=(rp.pi111/rp.pi350x2-1)*100;diaPro("g-pi","Hoje, "+dm(rp.d),gap>=0?"Cruzou":pct(gap,0),gap>=0?"A média de 111 dias está acima do dobro da de 350: o sinal que marcou os topos.":"Distância da média de 111 dias até o dobro da de 350. Longe do cruzamento que marcou os topos.");}
+      if(h&&h.pl){var pos=(Math.log(h.preco)-Math.log(h.pl05))/(Math.log(h.pl95)-Math.log(h.pl05))*100;diaPro("g-pl","Hoje, "+dm(h.d),pct((h.preco/h.pl-1)*100,0),"Preço contra a tendência de longo prazo ("+mil(h.pl)+"). "+(pos<0?"Abaixo da faixa de baixo.":pos>100?"Acima da faixa de cima.":"Dentro das faixas, a "+br(pos,0)+"% do caminho entre a de baixo e a de cima."));}
+      var rv=ultimo("vol30");if(rv)diaPro("g-vol","Hoje, "+dm(rv.d),br(rv.vol30,0)+"% ao ano","Volatilidade de 30 dias. A de 1 ano está em "+br(rv.vol365,0)+"% ao ano.");
+      var ro=ultimo("mvrv_osc");if(ro)diaPro("g-osc","Hoje, "+dm(ro.d),pct(ro.mvrv_osc*100,0),ro.mvrv_osc>=0?"Acima de zero: tendência de alta.":"Abaixo de zero: tendência de baixa.");
+      var ra=ultimo("adr365");if(ra&&ra.adr30){var ad=(ra.adr30/ra.adr365-1)*100;diaPro("g-adoc","Hoje, "+dm(ra.d),pct(ad,1),ad>=0?"Média de 30 dias acima da de 1 ano: a rede está ganhando uso.":"Média de 30 dias abaixo da de 1 ano: a rede está perdendo uso.");}
       EB.onPer(function(p){
         var rows=periodo(p);
-        chart(document.getElementById("g-pi"),rows,{log:true,series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.4},{k:"pi111",n:"Média de 111 dias",c:AM,w:2},{k:"pi350x2",n:"2 × média de 350 dias",c:VERM,w:2}],fy:mil});
-        chart(document.getElementById("g-pl"),rows,{log:true,series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.4},{k:"pl",n:"Tendência",c:AM,w:2},{k:"pl05",n:"Faixa de baixo",c:"#6f9cf0",w:1.4,dash:"5 4"},{k:"pl95",n:"Faixa de cima",c:"#6f9cf0",w:1.4,dash:"5 4"}],fy:mil});
         chart(document.getElementById("g-dd"),rows,{log:false,series:[{k:"dd",n:"Abaixo da máxima",c:VERM,w:1.8,f:function(v){return pct(v,0);}}],extra:[{k:"ath",n:"Máxima até a data",c:"#a3a3a3"}],hl:[{v:-80,t:"−80%",c:"#6f9cf0"}],fy:function(v){return br(v,0)+"%";}});
-        chart(document.getElementById("g-vol"),rows.filter(function(r){return r.vol30!=null;}),{log:false,series:[{k:"vol30",n:"30 dias",c:"#ffffff",w:1.4,f:function(v){return br(v,0)+"% ao ano";}},{k:"vol365",n:"1 ano",c:AM,w:2.2,f:function(v){return br(v,0)+"% ao ano";}}],fy:function(v){return br(v,0)+"%";}});
-        chart(document.getElementById("g-osc"),rows.filter(function(r){return r.mvrv_osc!=null;}),{bars:true,series:[{k:"mvrv_osc",n:"Oscilador",c:VERDE,f:function(v){return pct(v*100,0);}}],fy:function(v){return br(v*100,0)+"%";}});
-        chart(document.getElementById("g-adoc"),rows.filter(function(r){return r.adr30!=null&&r.d>="2011-01-01";}),{log:false,series:[{k:"adr30",n:"Média de 30 dias",c:AM,w:2,f:function(v){return br(v/1000,0)+" mil";}},{k:"adr365",n:"Média de 1 ano",c:"#a3a3a3",w:2,f:function(v){return br(v/1000,0)+" mil";}}],extra:[{k:"adoc",n:"Diferença",c:"#ffffff",f:function(v){return pct(v,1);}}],fy:function(v){return v>=1e6?br(v/1e6,1)+" mi":br(v/1000,0)+" mil";}});
       });
 
       /* Ciclos desde o halving (gráfico próprio: eixo em dias desde o halving) */

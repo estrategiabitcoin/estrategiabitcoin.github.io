@@ -154,6 +154,12 @@ tbody tr:last-child td{border-bottom:0}
 .g-card h3{font-family:var(--display);font-weight:800;font-size:1.15rem}
 .g-card>p{color:var(--texto-suave);font-size:.88rem;margin:6px 0 12px;max-width:52em}
 .g-card .fig{background:var(--fundo)}
+.dia-pro{border:1px dashed #4a4a4a;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.dia-pro .v{font-family:var(--display);font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.dia-pro .s{color:var(--texto-suave);font-size:.88rem;margin-bottom:6px}
+.ir-pro{font-size:.86rem;font-weight:600;color:var(--amarelo-ouro);text-decoration:none}
+.ir-pro:hover{text-decoration:underline}
+.pro-tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;color:var(--fundo);background:var(--amarelo-ouro);padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .g2 .g-card{margin-top:16px}
 .tabela{overflow-x:auto;border:1px solid var(--linha);border-radius:12px;margin-top:16px}
@@ -234,8 +240,8 @@ tbody tr:last-child td{border-bottom:0}
     </div>
     <div class="kpis kpis4" id="br-kpis"><div><p class="rotulo">Carregando</p><div class="v">–</div></div></div>
     <div class="g2">
-      <div class="g-card"><h3>Entrada líquida por semana (R$)</h3><p>Aplicações menos resgates, somando todos os fundos. Verde: entrou mais do que saiu.</p><div class="fig fig-s" id="g-br-fluxo"></div></div>
-      <div class="g-card"><h3>Patrimônio dos fundos (R$)</h3><p>Quanto os fundos guardam somados. Passe o mouse para ver também o número de cotistas.</p><div class="fig fig-s" id="g-br-pl"></div><div class="p-leg" id="leg-br-pl"></div></div>
+      <div class="g-card"><h3>Entrada líquida por semana (R$)</h3><p>Aplicações menos resgates, somando todos os fundos. Verde: entrou mais do que saiu.</p><div class="dia-pro" id="g-br-fluxo"></div></div>
+      <div class="g-card"><h3>Patrimônio dos fundos (R$)</h3><p>Quanto os fundos guardam somados, e quantos cotistas eles têm.</p><div class="dia-pro" id="g-br-pl"></div></div>
     </div>
     <div class="sub-head"><div><h3>Fundo a fundo</h3><p>Fundos de cotas e fundos-mestre ficam de fora para o mesmo dinheiro não ser contado duas vezes.</p></div></div>
     <div class="tabela"><table id="tab-br-fundos"></table></div>
@@ -494,10 +500,11 @@ var EBLive=(function(){
     var sem={},ord=[];D.forEach(function(r){var d=new Date(r.d+"T12:00:00Z"),wd=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-wd);var kk=d.toISOString().slice(0,10);
       if(!sem[kk]){sem[kk]={d:kk,liquido:0,patrimonio:0,cotistas:0};ord.push(kk);}sem[kk].liquido+=r.liquido;sem[kk].patrimonio=r.patrimonio;sem[kk].cotistas=r.cotistas;});
     var S=ord.map(function(kk){return sem[kk];}).slice(-53);
-    EBC.chart(document.getElementById("g-br-fluxo"),S,{bars:true,rotulo:function(r){return "Semana de "+dm(r.d);},series:[{k:"liquido",n:"Entrada líquida",c:"#4cbf7a",f:sreais}],fy:curto});
-    var P=D.slice(-370).map(function(r){return {d:r.d,patrimonio:r.patrimonio,cot:r.cotistas,cot_m:r.cotistas};});
-    EBC.chart(document.getElementById("g-br-pl"),P,{series:[{k:"patrimonio",n:"Patrimônio",c:"#fddd10",w:2.2,f:reais}],extra:[{k:"cot",n:"Cotistas",c:"#a3a3a3",f:function(v){return br(v,0);}}],fy:curto});
-    EBC.legenda("leg-br-pl",[{n:"Patrimônio (R$)",c:"#fddd10"}]);
+    /* as séries semana a semana ficam no EB Pro; aqui, a leitura mais recente */
+    var PRO="<a class='ir-pro' href='../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=fundos-pro'><span class='pro-tag'>PRO</span>Série completa no EB Pro →</a>";
+    var ws=S[S.length-1];
+    document.getElementById("g-br-fluxo").innerHTML="<p class='rotulo'>Semana de "+dm(ws.d)+"</p><div class='v num "+(ws.liquido>=0?"pos":"neg")+"'>"+sreais(ws.liquido)+"</div><p class='s'>"+(ws.liquido>=0?"Entrou mais do que saiu.":"Saiu mais do que entrou.")+"</p>"+PRO;
+    document.getElementById("g-br-pl").innerHTML="<p class='rotulo'>Em "+dm(u.d)+"</p><div class='v num'>"+reais(u.patrimonio)+"</div><p class='s'>"+br(u.cotistas,0)+" cotistas somando os fundos.</p>"+PRO;
     document.getElementById("tab-br-fundos").innerHTML="<thead><tr><th class='txt'>Fundo</th><th>Patrimônio</th><th>Cotistas</th><th>Entrada líquida em 30 dias</th></tr></thead><tbody>"+
       B.fundos.map(function(f){return "<tr><td class='txt'>"+titulo(f.nome)+"</td><td>"+reais(f.pl)+"</td><td>"+br(f.cotistas,0)+"</td><td class='"+(f.liquido_30d>0?"pos":f.liquido_30d<0?"neg":"")+"'>"+sreais(f.liquido_30d)+"</td></tr>";}).join("")+"</tbody>";
     document.getElementById("tab-br-etfs").innerHTML="<thead><tr><th class='txt'>Código</th><th class='txt'>Fundo</th><th class='txt'>Situação na CVM</th></tr></thead><tbody>"+

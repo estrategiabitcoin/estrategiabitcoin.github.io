@@ -47,3 +47,9 @@ O PDF de `relatorio/pdf/` sai do modelo em `relatorio/modelo/`: `capa.html` (cap
     python relatorio/modelo/gerar_pdf.py
 
 O nome do arquivo não muda, para não quebrar links já enviados. Para uma edição nova, copie os dois HTML, troque o texto e ajuste `SAIDA` e `TITULO` em `gerar_pdf.py`.
+
+## Grátis × EB Pro (desde 14/12/2026)
+- O mapa do que é grátis e do que é Pro está na aba "Site no ar" da planilha "EB: pacote de implementações" e na seção 2 do "EB: plano único". Mudança no mapa passa pelo CEO antes de ir ao ar.
+- Páginas grátis mostram a leitura do dia; o gráfico com histórico desses sinais fica em /membros/indicadores/ (assets/pro/indicadores.js).
+- A calculadora é uma só: dca/index.html. O que é só do Pro fica em `<!--SO-PRO ... SO-PRO-->` e o que é só do grátis entre `<!--SO-GRATIS-->` e `<!--/SO-GRATIS-->`. Depois de mexer nela, rode `python scripts/gerar_laboratorio.py`, que gera /membros/laboratorio/ (Laboratório do EB Pro).
+- Trava atual: as páginas Pro só desenham para quem tem acesso ativo, mas as séries tiradas de dados públicos (preço, MVRV, Prêmio Brasil, fundos da CVM) seguem nos JSON do repositório. Antes de abrir o lote pago, tirar do repositório o que for dado do nó ou licenciado (custo de curto e longo prazo hoje).
