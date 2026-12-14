@@ -30,7 +30,7 @@
      res: "d" | "s" | "m"                 resolução: dia, semana ou mês (último valor do período; barras somam)
      mm: N                                média móvel de N dias em todas as séries (janela por data)
      estilo: "linha" | "area" | "colunas" desenho da 1ª série
-     marca: "texto"                       marca d'água no centro do gráfico
+     marca: "texto" | false               marca d'água no centro (padrão "Estratégia Bitcoin" em todo gráfico; false tira)
      semBotoes: true                      sem a barra de opções (a página /graficos/ tem a sua, completa)
    Barra de opções reduzida (todo gráfico do site, como nos painéis do Glassnode): resolução, Lin/Log, média móvel,
    período e o menu ⋮ (abrir o gráfico completo, baixar a imagem, ver tudo). Fica logo acima do gráfico.
@@ -176,7 +176,10 @@
         (porSerie[si]=porSerie[si]||[]).push({time:dia(r.d),position:m.f==="v"?"aboveBar":m.f==="^"?"belowBar":"inBar",shape:m.f==="v"?"arrowDown":m.f==="^"?"arrowUp":"circle",color:m.c,size:Math.max(.4,(m.r||4)/5)});});
       Object.keys(porSerie).forEach(function(si){var ms=porSerie[si].sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0;});LW.createSeriesMarkers(series[si],ms);});
     }
-    if(o.marca&&LW.createTextWatermark){try{LW.createTextWatermark(c.panes()[0],{horzAlign:"center",vertAlign:"center",lines:[{text:o.marca,color:"rgba(255,255,255,.07)",fontSize:44,fontFamily:"'Inter Tight', Inter, sans-serif",fontStyle:"bold"}]});}catch(e){}}
+    /* marca d'água em todo gráfico do site (marca:false tira); o tamanho acompanha a largura do gráfico */
+    var marca=o.marca===false?null:(o.marca||"Estratégia Bitcoin");
+    if(marca&&LW.createTextWatermark){try{var fs=Math.round(Math.max(20,Math.min(44,(box.clientWidth||600)/16)));
+      LW.createTextWatermark(c.panes()[0],{horzAlign:"center",vertAlign:"center",lines:[{text:marca,color:"rgba(255,255,255,.07)",fontSize:fs,fontFamily:"'Inter Tight', Inter, sans-serif",fontStyle:"bold"}]});}catch(e){}}
     c.timeScale().fitContent();
     box._ebRows=R;
     var ultD=R.length?dia(R[R.length-1].d):null, priD=R.length?dia(R[0].d):null;
