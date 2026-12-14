@@ -17,6 +17,7 @@
        min, max                           trava o eixo de valores
        fmtData, fmtEixo                   troca o rótulo de data (ex.: dias desde o halving)
        grupo: "nome"                      gráficos do mesmo grupo andam juntos (zoom e arraste)
+       roda: true                         a roda do mouse dá zoom direto, sem clicar antes (página de gráfico grande)
        dica: function(r)                  HTML extra na caixa de valores
        rotulo: function(r)                título da caixa de valores a partir da linha
        barCor: function(r,v)              cor de cada barra (com bars:true)
@@ -76,19 +77,19 @@
     var vist={},R=[],idx=[];rows.forEach(function(r,i){if(!r||!r.d)return;var d=dia(r.d);if(vist[d])return;vist[d]=1;R.push(r);idx.push(i);});
     var porData={};R.forEach(function(r){porData[dia(r.d)]=r;});
 
-    var positivo=!o.bars&&o.min==null&&R.every(function(r){return o.series.every(function(s){var v=r[s.k];return v==null||v>0;});});
+    var positivo=!o.bars&&o.min==null&&R.every(function(r){return o.series.every(function(s){if(s.escala==="left")return true;var v=r[s.k];return v==null||v>0;});});
     var fy=o.fy||function(v){return br(v,Math.abs(v)<10?2:0);};
     var c=LW.createChart(box,{
       autoSize:true,
       layout:{background:{type:"solid",color:"transparent"},textColor:"#8a8a8a",fontFamily:"Inter, system-ui, sans-serif",fontSize:11,attributionLogo:true},
       grid:{vertLines:{visible:false},horzLines:{color:"#2b2b2b"}},
       rightPriceScale:{borderVisible:false,mode:(o.log&&positivo)?LW.PriceScaleMode.Logarithmic:LW.PriceScaleMode.Normal,scaleMargins:{top:.08,bottom:.06}},
-      timeScale:{borderVisible:false,rightOffset:2,fixLeftEdge:true,fixRightEdge:true,lockVisibleTimeRangeOnResize:true,
+      timeScale:{borderVisible:false,rightOffset:2,minBarSpacing:0.001,fixLeftEdge:true,fixRightEdge:true,lockVisibleTimeRangeOnResize:true,
         tickMarkFormatter:o.fmtEixo?function(t,tipo){return o.fmtEixo(iso(t),tipo);}:function(t,tipo){var d=iso(t);var a=d.slice(0,4),m=+d.slice(5,7);return tipo===0?a:tipo===1?MESES[m-1]+(m===1?" "+a.slice(2):""):d.slice(8)+"/"+MESES[m-1];}},
       crosshair:{mode:0,vertLine:{color:"#888",labelBackgroundColor:"#2b2b2b"},horzLine:{color:"#555",labelBackgroundColor:"#2b2b2b"}},
       localization:{locale:"pt-BR",priceFormatter:fy,timeFormatter:function(t){var d=iso(t);return o.fmtData?o.fmtData(d):dm(d);}},
-      handleScroll:{mouseWheel:false,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},
-      handleScale:{mouseWheel:false,pinch:true,axisPressedMouseMove:true,axisDoubleClickReset:true}
+      handleScroll:{mouseWheel:!!o.roda,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},
+      handleScale:{mouseWheel:!!o.roda,pinch:true,axisPressedMouseMove:true,axisDoubleClickReset:true}
     });
     box._eb=c;
 
@@ -149,11 +150,13 @@
     box.appendChild(bar);
 
     /* A roda do mouse só dá zoom depois de clicar no gráfico, para não prender a rolagem da página */
-    var dica=document.createElement("div");dica.className="g-dica";dica.textContent="Clique no gráfico para usar a roda do mouse. Arraste para mover.";box.appendChild(dica);
-    function roda(on){c.applyOptions({handleScroll:{mouseWheel:on},handleScale:{mouseWheel:on}});box.classList.toggle("g-ativo",on);}
-    box.addEventListener("pointerdown",function(){roda(true);});
-    box.addEventListener("pointerleave",function(){roda(false);tip.style.display="none";});
-    box.addEventListener("wheel",function(){if(!box.classList.contains("g-ativo")){dica.classList.add("on");clearTimeout(dica._t);dica._t=setTimeout(function(){dica.classList.remove("on");},1400);}},{passive:true});
+    box.addEventListener("pointerleave",function(){tip.style.display="none";if(!o.roda)roda(false);});
+    if(!o.roda){
+      var dica=document.createElement("div");dica.className="g-dica";dica.textContent="Clique no gráfico para usar a roda do mouse. Arraste para mover.";box.appendChild(dica);
+      var roda=function(on){c.applyOptions({handleScroll:{mouseWheel:on},handleScale:{mouseWheel:on}});box.classList.toggle("g-ativo",on);};
+      box.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")roda(true);});
+      box.addEventListener("wheel",function(){if(!box.classList.contains("g-ativo")){dica.classList.add("on");clearTimeout(dica._t);dica._t=setTimeout(function(){dica.classList.remove("on");},1400);}},{passive:true});
+    }
 
     /* Grupo: zoom e arraste sincronizados */
     if(o.grupo){var g=grupos[o.grupo]=grupos[o.grupo]||[];g.push(c);box._ebGrupo=o.grupo;var trava=false;

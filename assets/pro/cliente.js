@@ -193,7 +193,19 @@
       if(s && s.access_token){ a.textContent = "Área Pro"; a.setAttribute("href", raiz + "membros/"); }
     });
   }
-  document.addEventListener("DOMContentLoaded", marcarCabecalho);
+  /* Menu do celular: um botão "Menu" abre a lista de links do cabeçalho. Marca a página atual da área Pro. */
+  function menuCelular(){
+    var nav = document.querySelector(".top nav"), wrap = document.querySelector(".top .wrap");
+    if(!nav || !wrap || wrap.querySelector(".menu-bt")) return;
+    if(!nav.id) nav.id = "nav-top";
+    var pg = (location.pathname.match(/membros\/([a-z]+)\//) || [])[1] || (/\/membros\/?(index\.html)?$/.test(location.pathname) ? "painel" : "");
+    nav.querySelectorAll("[data-pg]").forEach(function(a){ if(a.getAttribute("data-pg") === pg) a.setAttribute("aria-current", "page"); });
+    var b = el("button", {type:"button", class:"menu-bt", "aria-controls":nav.id, "aria-expanded":"false", text:"Menu"});
+    b.addEventListener("click", function(){ var on = !nav.classList.contains("aberto"); nav.classList.toggle("aberto", on); b.setAttribute("aria-expanded", String(on)); b.textContent = on ? "Fechar" : "Menu"; });
+    nav.addEventListener("click", function(e){ if(e.target.tagName === "A"){ nav.classList.remove("aberto"); b.setAttribute("aria-expanded", "false"); b.textContent = "Menu"; } });
+    wrap.appendChild(b);
+  }
+  document.addEventListener("DOMContentLoaded", function(){ marcarCabecalho(); menuCelular(); });
 
   window.EB = {
     configurado: configurado, sessao: sessao, enviarLink: enviarLink, processarRetorno: processarRetorno, sair: sair,

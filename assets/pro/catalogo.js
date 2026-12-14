@@ -259,7 +259,7 @@
     if(op.dias){ var corte = new Date(new Date(datas[datas.length - 1] + "T00:00:00Z").getTime() - op.dias * 864e5).toISOString().slice(0, 10); rows = rows.filter(function(r){ return r.d >= corte; }); }
     var faixas = cmp || m.ondas ? null : (m.faixas || []).map(function(f){ return {de:f[0] == null ? -1e9 : f[0], ate:f[1] == null ? 1e15 : f[1], cor:f[2]}; });
     (m.faixas || []).forEach(function(f){ if(!cmp) leg.push({nome:f[3], cor:f[2], bloco:true}); });
-    var o = {series:series, log:!!m.log, logEsq:!!(cmp && cmp.log), faixas:faixas, fy:eixo(m)};
+    var o = {roda:!!op.roda, series:series, log:!!m.log, logEsq:!!(cmp && cmp.log), faixas:faixas, fy:eixo(m)};
     if(m.ondas){ o.min = 0; o.max = 100; o.fy = function(v){ return num(v, 0) + "%"; }; }
     else if(!cmp){ if(m.min != null) o.min = m.min; if(m.max != null) o.max = m.max; }
     return {m:m, cmp:cmp, rows:rows, opcoes:o, legenda:leg};
@@ -279,6 +279,11 @@
     var g = montar(id, op);
     if(!g){ caixa.innerHTML = "<p class='suave' style='padding:16px'>Sem dados para este gráfico.</p>"; return null; }
     window.EBG.chart(caixa, g.rows, g.opcoes);
+    /* janela: o histórico inteiro fica no gráfico e só os últimos N dias aparecem; arrastar mostra o resto */
+    if(op && op.janela && g.rows.length && caixa._eb){
+      var ult = g.rows[g.rows.length - 1].d.slice(0, 10), de = new Date(new Date(ult + "T00:00:00Z").getTime() - op.janela * 864e5).toISOString().slice(0, 10);
+      if(de > g.rows[0].d.slice(0, 10)){ try{ caixa._eb.timeScale().setVisibleRange({from:de, to:ult}); }catch(e){} }
+    }
     return g;
   }
   function carregar(){
