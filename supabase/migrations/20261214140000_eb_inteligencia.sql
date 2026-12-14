@@ -6,7 +6,7 @@
 -- 2. Pedidos de conversa vindos da página /pro/ (sem login), lidos só pelo admin.
 
 insert into public.produtos (slug, tipo, titulo, subtitulo, da_pro, gratuito, preco_centavos, parcelas_max, prazo_acesso_dias, publicado, ordem)
-values ('eb-inteligencia', 'plano', 'EB Inteligência', 'Plataforma, pesquisa e acesso ao analista · 1 ano', true, false, 1000000, 1, 365, false, 1)
+values ('eb-inteligencia', 'plano', 'EB Pro', 'Plataforma, pesquisa e acesso ao analista · 1 ano', true, false, 1000000, 1, 365, false, 1)
 on conflict (slug) do nothing;
 
 create table if not exists public.pedidos_conversa (

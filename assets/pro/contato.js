@@ -1,4 +1,4 @@
-/* EB Inteligência · /pro/: pedido de conversa (sem login).
+/* EB Pro · /pro/: pedido de conversa (sem login).
    Grava em pedidos_conversa pela função pedir_conversa; o fundador vê em /membros/admin/. */
 (function(){
   "use strict";

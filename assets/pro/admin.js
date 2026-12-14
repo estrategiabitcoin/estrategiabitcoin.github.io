@@ -1,4 +1,4 @@
-/* EB Inteligência · /membros/admin/: o fundador libera e revoga o acesso pelo e-mail.
+/* EB Pro · /membros/admin/: o fundador libera e revoga o acesso pelo e-mail.
    Enquanto o pagamento não é automático, é só por aqui que alguém vira membro Pro.
    As funções do banco (admin_*) recusam quem não é admin; esta página só desenha. */
 (function(){
@@ -106,7 +106,7 @@
     return EB.rpc("meu_perfil").then(function(p){
       box.innerHTML = "";
       if(!p || p.papel !== "admin"){ EB.aviso(box, "Esta página é só do fundador.", "erro"); return; }
-      box.appendChild(el("p", {class:"rotulo", text:"EB Inteligência · teste fechado"}));
+      box.appendChild(el("p", {class:"rotulo", text:"EB Pro · teste fechado"}));
       box.appendChild(el("h1", {class:"disp", text:"Clientes e pedidos"}));
       box.appendChild(el("p", {class:"suave", text:"Enquanto o pagamento não é automático, o Pro só abre para os e-mails que você liberar aqui. A pessoa entra em estrategiabitcoin.com.br/entrar/ com esse e-mail e recebe o link de acesso."}));
       box.appendChild(conversas);

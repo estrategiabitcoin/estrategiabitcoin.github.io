@@ -1,4 +1,4 @@
-/* EB Inteligência · /pro/: caixa de compra.
+/* EB Pro · /pro/: caixa de compra.
    Enquanto nenhum plano pago estiver publicado, mostra só a lista de espera (lista.js).
    Quando "pro-fundador" (ou "pro-anual") é publicado no banco, a mesma página passa a vender:
    pede o CPF, cria a cobrança pela função checkout (Asaas) e mostra o Pix ou leva ao cartão. */

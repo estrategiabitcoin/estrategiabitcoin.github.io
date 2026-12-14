@@ -1,4 +1,4 @@
-/* EB Inteligência · entrar com link mágico (cópia adaptada da escola do CE).
+/* EB Pro · entrar com link mágico (cópia adaptada da escola do CE).
    Depois do 1º acesso pede o nome e o consentimento de e-mail; ?completar=1 edita os dados.
    ?volta=/caminho leva de volta para onde a pessoa estava (só caminhos do próprio site). */
 (function(){
@@ -33,7 +33,7 @@
           erro.textContent = e.status === 429 ? "Muitas tentativas. Espere um minuto e tente de novo." : "Não foi possível enviar agora. Tente de novo.";
         });
     });
-    box.appendChild(el("p", {class:"rotulo", text:"EB Inteligência"}));
+    box.appendChild(el("p", {class:"rotulo", text:"EB Pro"}));
     box.appendChild(titulo("Entrar na área Pro"));
     box.appendChild(el("p", {text:"Sem senha: digite o e-mail que você usou na compra e enviamos um link de acesso."}));
     box.appendChild(el("div", {style:"margin-top:20px"}, [f]));

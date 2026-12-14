@@ -24,7 +24,7 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="../"><b>Estratégia Bitcoin</b></a>
-    <nav aria-label="Principal"><a href="../indicadores/">Indicadores</a><a href="../relatorio/">Relatório 2027</a><a href="../#textos">Textos</a><a href="../biblioteca/">Biblioteca</a><a href="../pro/">EB Inteligência</a></nav>
+    <nav aria-label="Principal"><a href="../indicadores/">Indicadores</a><a href="../relatorio/">Relatório 2027</a><a href="../#textos">Textos</a><a href="../biblioteca/">Biblioteca</a><a href="../pro/">EB Pro</a></nav>
   </div>
 </header>
 <main>
@@ -36,15 +36,15 @@
 
     <section class="passo pro" id="passo-pro" aria-labelledby="t-pro">
       <p class="num-passo">Para quem decide com mais dinheiro</p>
-      <h2 id="t-pro">Conheça o EB Inteligência.</h2>
-      <p class="suave">Os sinais do relatório mudam toda semana. O EB Inteligência avisa quando mudam, para você não precisar ficar olhando o gráfico:</p>
+      <h2 id="t-pro">Conheça o EB Pro.</h2>
+      <p class="suave">Os sinais do relatório mudam toda semana. O EB Pro avisa quando mudam, para você não precisar ficar olhando o gráfico:</p>
       <ul>
         <li>alerta na hora quando a Zona Richter muda e quando o preço cruza o custo de quem chegou agora ou de quem guarda há anos;</li>
         <li>o Painel Richter completo, com a distância até cada nível e o histórico;</li>
         <li>os textos de análise de quarta e sexta inteiros.</li>
       </ul>
       <p class="suave pequeno">Plataforma, pesquisa mensal e acesso ao analista, num contrato anual de R$ 10 mil.</p>
-      <div class="acoes"><a class="btn btn-contorno" href="../pro/?utm_source=site&amp;utm_medium=obrigado&amp;utm_campaign=outlook-2027">Conhecer o EB Inteligência</a></div>
+      <div class="acoes"><a class="btn btn-contorno" href="../pro/?utm_source=site&amp;utm_medium=obrigado&amp;utm_campaign=outlook-2027">Conhecer o EB Pro</a></div>
     </section>
 
     <section class="passo" id="passo-zap" hidden aria-labelledby="t-zap">
@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", function(){
       var x = (ps || []).filter(function(p){ return p.slug === "pro-beta" && p.gratuito && p.vagas_restantes !== 0; })[0];
       if(!x) return;
       var box = document.getElementById("passo-pro");
-      box.querySelector("h2").textContent = "O beta grátis do EB Inteligência está aberto.";
+      box.querySelector("h2").textContent = "O beta grátis do EB Pro está aberto.";
       var acoes = box.querySelector(".acoes");
       acoes.innerHTML = "";
       var a = document.createElement("a"); a.className = "btn"; a.href = EB.raiz + "membros/?beta=1"; a.textContent = "Entrar no beta grátis";
