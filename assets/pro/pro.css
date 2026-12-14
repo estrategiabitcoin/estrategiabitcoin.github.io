@@ -109,3 +109,33 @@ footer a{color:var(--texto)}
 .painel-add{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 .grafico.grafico-tab{height:auto;overflow:auto;border:0;background:transparent}
 .tab-wrap td.pos{color:#4cbf7a}.tab-wrap td.neg{color:#f87171}
+/* Ferramentas do Pro: simulador de alocação, imposto e carta (14/12/2026) */
+.fp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 18px;background:var(--superficie);border:1px solid var(--linha);border-radius:10px;padding:18px;margin:20px 0}
+.fp-form label{display:block;font-weight:600;font-size:.86rem;margin-bottom:6px;color:var(--texto-suave)}
+.fp-form input,.fp-form select{width:100%;min-height:44px;padding:0 12px;font:inherit;font-size:.95rem;color:var(--texto);background:var(--fundo);border:1px solid var(--linha);border-radius:8px}
+.fp-form input[type=range]{padding:0;min-height:30px;accent-color:#fddd10}
+.fp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.fp-kpis>div{background:var(--superficie);border:1px solid var(--linha);border-radius:10px;padding:14px 16px}
+.fp-kpis .v{font-family:var(--display);font-weight:800;font-size:1.45rem;font-variant-numeric:tabular-nums;margin-top:2px}
+.fp-kpis .d{color:var(--texto-suave);font-size:.82rem;margin-top:2px}
+.fp-kpis .pos{color:#4cbf7a}.fp-kpis .neg{color:#f87171}
+.fp-h2{font-family:var(--display);font-weight:800;font-size:1.2rem;margin:28px 0 8px}
+.fp-nota{color:var(--texto-suave);font-size:.84rem;max-width:80ch;margin-top:10px}
+.tab-wrap tr.atual td{background:rgba(253,221,16,.08)}
+@media print{.top,footer,.fp-form,.nao-imprimir{display:none!important}body{background:#fff;color:#111}}
+/* Carta do mês: folha clara, no formato de impressão */
+.carta-folha{--cor:#21428b;background:#fff;color:#1a1a1a;max-width:800px;margin:0 auto 24px;padding:48px 56px;border-radius:6px;box-shadow:0 4px 24px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+.cf-topo{display:flex;align-items:center;gap:16px;border-bottom:3px solid var(--cor);padding-bottom:16px;margin-bottom:22px}
+.cf-logo{max-height:56px;max-width:200px;object-fit:contain}
+.cf-marca{font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--cor)}
+.cf-rasc{background:#fff4c2;color:#5a4600;border-radius:6px;padding:8px 12px;font-size:.85rem}
+.cf-mes{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#666;margin:0 0 6px}
+.cf-tit{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.2;margin:0 0 10px;color:#111}
+.cf-resumo{font-size:1.05rem;color:#333;border-left:3px solid var(--cor);padding-left:12px;margin:0 0 18px}
+.cf-corpo h3{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--cor);margin:22px 0 6px}
+.cf-corpo p,.cf-corpo li{font-size:.98rem;color:#222}.cf-corpo ul{padding-left:20px}.cf-corpo a{color:var(--cor)}
+.cf-rodape{border-top:1px solid #ddd;margin-top:26px;padding-top:12px;font-size:.88rem;color:#333}
+.cf-cred{color:#777;font-size:.78rem}
+@media (max-width:640px){.carta-folha{padding:28px 22px}}
+@media print{body{background:#fff!important}main .wrap>*:not(.carta-folha){display:none!important}.carta-folha{box-shadow:none;margin:0;max-width:none;padding:0}.cf-rasc{display:none}}
+.fp-form input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;accent-color:#fddd10}
