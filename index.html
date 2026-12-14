@@ -5,397 +5,424 @@
 <link rel="icon" type="image/png" href="assets/marca/favicon.png">
 <link rel="apple-touch-icon" href="assets/marca/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estratégia Bitcoin: o ciclo do bitcoin lido com dados, com o olhar do Brasil</title>
-<meta name="description" content="Em que fase do ciclo o bitcoin está hoje, de graça e atualizado todo dia. Indicadores, Painel Brasil, newsletter e biblioteca gratuita. E o EB Pro, inteligência de mercado para quem investe grande.">
+<title>Estratégia Bitcoin: inteligência de mercado do bitcoin, com o olhar do Brasil</title>
+<meta name="description" content="Plataforma de dados do bitcoin com o olhar do Brasil: ciclo on-chain, ETFs, Prêmio Brasil, fundos da CVM, macro, pesquisa própria e o analista. Grátis para começar; EB Pro para quem decide com patrimônio relevante.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Estratégia Bitcoin">
-<meta property="og:description" content="Em que fase do ciclo o bitcoin está hoje, de graça e atualizado todo dia. Indicadores, Painel Brasil, newsletter e biblioteca gratuita.">
+<meta property="og:description" content="Inteligência de mercado do bitcoin, com o olhar do Brasil. Plataforma, pesquisa e analista.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#171717">
+<meta name="theme-color" content="#0d0e10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/eb.css?v=9d54c778">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=811b4495">
 <style>
-/* Home: seis blocos, cada um com uma ação. Ordem: leitura de hoje → ferramentas → EB Pro → estudar → dúvidas → relatório. */
-
-/* 1. Hero */
-.hero{padding:88px 0 0}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-.hero h1{margin-top:18px;font-size:clamp(2.6rem,5.8vw,4.6rem)}
-.lede{margin-top:24px;max-width:31em;font-size:1.15rem;color:#d4d4d4}
-.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px}
-.acoes-nota{margin-top:14px;font-size:.84rem;color:var(--texto-suave)}
-.zona{display:block;text-decoration:none;background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--zc,var(--z-intermediaria));border-radius:var(--raio);padding:28px}
-.zona:hover{border-color:#4a4a4a;border-top-color:var(--zc,var(--z-intermediaria))}
-.zona-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.vivo-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#555;vertical-align:1px}
-.vivo-dot.on{background:var(--verde-destaque);box-shadow:0 0 0 4px rgba(22,163,74,.18)}
-.zona-nome{margin-top:14px;font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,4.4vw,3.2rem);line-height:1;letter-spacing:-.02em;color:var(--zt,#fff)}
-.zona-sub{margin-top:12px;color:var(--texto-suave);font-size:.98rem;min-height:3.1em}
-.zbar{position:relative;display:grid;grid-template-columns:1fr 2fr 1fr;gap:3px;height:8px;margin-top:24px}
-.zbar span{border-radius:2px}
-.zbar .za{background:var(--z-acumulacao)} .zbar .zi{background:var(--z-intermediaria)} .zbar .ze{background:var(--z-euforia)}
-.zbar i{position:absolute;top:-6px;width:4px;height:20px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px var(--superficie);left:0;transition:left .6s}
-.zlab{display:grid;grid-template-columns:1fr 2fr 1fr;margin-top:8px;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--texto-suave)}
-.zlab span:nth-child(2){text-align:center} .zlab span:last-child{text-align:right}
-.zdados{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;border-top:1px solid var(--linha)}
-.zdados div{padding:16px 0 0}
-.zdados div+div{padding-left:20px;border-left:1px solid var(--linha)}
-.zdados dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
-.zdados dd{margin-top:4px;font-family:var(--display);font-weight:800;font-size:clamp(1.15rem,4.6vw,1.45rem);white-space:nowrap}
-.zona-ver{display:block;margin-top:22px;font-weight:700;font-size:.92rem}
-.zona-ver::after{content:" →"}
-.prova{margin-top:72px;border-top:1px solid var(--linha);padding:20px 0;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:.88rem;color:var(--texto-suave)}
-.prova b{color:var(--texto);font-weight:600}
-
-/* 2. Ferramentas */
-.ferr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
-.ferr a{display:flex;flex-direction:column;min-height:236px;padding:24px;background:var(--claro-sup);border:1px solid var(--claro-linha);border-radius:var(--raio);text-decoration:none;transition:border-color .15s,transform .15s}
-.ferr a:hover{border-color:var(--tinta);transform:translateY(-2px)}
-.ferr .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--verde-claro)}
-.ferr h3{margin-top:10px;font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.15}
-.ferr p{margin-top:8px;font-size:.95rem;color:var(--claro-suave)}
-.ferr .dado{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--claro-linha);font-size:.82rem;color:var(--claro-suave)}
-.ferr .dado b{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--tinta)}
-.ferr .dado b.pos{color:var(--verde-claro)} .ferr .dado b.neg{color:#b42318}
-.ferr .abrir{margin-top:auto;padding-top:18px;border-top:1px solid var(--claro-linha);font-weight:700;font-size:.9rem}
-.ferr .abrir::after{content:" →"}
-
-/* 3. EB Pro */
-.pro{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;padding:48px;background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--amarelo-ouro);border-radius:var(--raio)}
-.pro h2{margin-top:14px;font-size:clamp(2rem,4vw,3rem)}
-.pro .para{margin-top:18px;color:var(--texto-suave);font-size:1.05rem;max-width:30em}
-.preco{margin-top:28px;font-family:var(--display);font-weight:800;font-size:2rem;line-height:1}
-.preco small{font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--texto-suave)}
-.pro .acoes{margin-top:24px}
-.inclui{list-style:none;margin:0;padding:0;align-self:center}
-.inclui li{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--linha)}
-.inclui li:first-child{border-top:0;padding-top:0}
-.inclui .disc{display:grid;place-items:center;width:28px;height:28px;border-radius:9999px;background:var(--azul-anil);color:#fff;font-family:var(--mono);font-size:.75rem}
-.inclui b{display:block;font-family:var(--display);font-weight:800;font-size:1.12rem}
-.inclui span{display:block;margin-top:2px;color:var(--texto-suave);font-size:.95rem}
-
-/* 4. Estudar: textos + biblioteca */
-.estudar{display:grid;grid-template-columns:1.45fr .85fr;gap:48px;margin-top:44px;align-items:start}
-.toc{list-style:none;margin:0;padding:0;border-top:2px solid var(--tinta)}
-.toc li{border-bottom:1px solid var(--claro-linha)}
-.toc a{display:grid;grid-template-columns:40px 1fr auto;gap:16px;padding:22px 0;text-decoration:none}
-.toc .no{font-family:var(--mono);font-size:.75rem;color:var(--verde-claro);padding-top:4px}
-.toc .tg{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--claro-suave)}
-.toc .tt{display:block;margin-top:4px;font-family:var(--display);font-weight:800;font-size:1.22rem;line-height:1.2}
-.toc a:hover .tt{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:2px;text-underline-offset:3px}
-.toc .sm{display:block;margin-top:6px;font-size:.95rem;color:var(--claro-suave);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Home no formato do glassnode.com: promessa, plataforma, sinal, Brasil, pesquisa, EB Pro, dúvidas. */
+.hero{padding:84px 0 72px;background:radial-gradient(1100px 520px at 78% -10%,rgba(33,66,139,.30),transparent 60%),radial-gradient(800px 400px at 0% 0%,rgba(22,163,74,.10),transparent 60%)}
+.hero-g{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);margin-top:18px}
+.hero .l{margin-top:22px;font-size:1.16rem;color:#c9cbd1;max-width:33em}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .para{margin-top:22px;font-size:.88rem;color:var(--texto-fraco)}
+/* cartão do sinal de hoje */
+.hoje{background:linear-gradient(180deg,#17181c,#131417);border:1px solid var(--linha);border-radius:16px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.hoje-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(22,163,74,.18);margin-right:8px;vertical-align:1px}
+.hoje-z{font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1;margin-top:14px;letter-spacing:-.02em}
+.hoje-s{color:var(--texto-suave);font-size:.92rem;margin-top:8px;min-height:2.8em}
+.hoje svg{display:block;width:100%;height:150px;margin-top:14px}
+.hoje-k{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:10px;overflow:hidden;margin-top:14px}
+.hoje-k div{background:#15161a;padding:10px 12px}
+.hoje-k b{display:block;font-family:var(--display);font-size:1.08rem;margin-top:4px}
+.hoje-k span{font:500 .62rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--texto-fraco)}
+.hoje-p{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:.8rem;color:var(--texto-fraco)}
+/* faixa de números */
+.numeros{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);background:var(--fundo-2)}
+.numeros .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.numeros div.n{padding:26px 20px;border-left:1px solid var(--linha)}
+.numeros div.n:first-child{border-left:0;padding-left:0}
+.numeros b{display:block;font-family:var(--display);font-weight:800;font-size:2rem;letter-spacing:-.02em}
+.numeros span{color:var(--texto-suave);font-size:.9rem}
+/* plataforma: cartões de métrica */
+.metr{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mc{position:relative;overflow:hidden;min-height:182px;display:flex;flex-direction:column}
+.mc .t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:.9rem;font-weight:600}
+.mc .v{font-family:var(--display);font-weight:800;font-size:1.55rem;margin-top:10px;letter-spacing:-.01em}
+.mc .s{font-size:.8rem;color:var(--texto-fraco);margin-top:2px}
+.mc svg{display:block;width:100%;height:56px;margin-top:auto;padding-top:12px}
+.mc.bloq svg{filter:blur(4px);opacity:.6}
+.mc.bloq .v{filter:blur(6px);user-select:none}
+.plat-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.plat-cta small{color:var(--texto-fraco)}
+.plat-lista{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.plat-lista h3{font-family:var(--display);font-size:1.1rem;margin:12px 0 6px}
+.plat-lista p{color:var(--texto-suave);font-size:.94rem}
+.ico{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:var(--superficie-2);border:1px solid var(--linha);color:var(--amarelo)}
+/* sinal */
+.sinal-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.sinal-g .l{color:var(--texto-suave);font-size:1.02rem;margin-top:16px}
+.zl{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:.86rem;color:var(--texto-suave)}
+.zl i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.est{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.est div{border:1px solid var(--linha);border-radius:10px;padding:14px;background:var(--superficie)}
+.est b{display:block;font-family:var(--display);font-size:1.5rem}
+.est b.dt{font-size:1.1rem;padding-top:6px}
+.est span{font-size:.8rem;color:var(--texto-suave)}
+.hist svg{display:block;width:100%;height:auto}
+.hist-n{font-size:.8rem;color:var(--texto-fraco);margin-top:10px}
+.cong{width:100%;border-collapse:collapse;margin-top:22px;font-size:.86rem}
+.cong th{font:500 .66rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--texto-fraco);text-align:left;padding:8px 8px;border-bottom:1px solid var(--linha)}
+.cong td{padding:9px 8px;border-bottom:1px solid var(--linha)}
+.cong td.n{text-align:right;font-variant-numeric:tabular-nums}.cong th.n{text-align:right}
+/* Brasil */
+.br-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.br-g .card b{display:block;font-family:var(--display);font-size:1.6rem;margin-top:8px}
+.br-g .card span.s{font-size:.82rem;color:var(--texto-suave)}
+.br-lista{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.br-lista a.card h3{font-family:var(--display);font-size:1.02rem;margin-bottom:6px}
+.br-lista a.card p{font-size:.9rem;color:var(--texto-suave)}
+/* pesquisa */
+.pq-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
+.rel{background:linear-gradient(160deg,#1c2a4d,#14171f 60%);border:1px solid #2b3550}
+.rel h3{font-family:var(--display);font-size:1.6rem;margin:12px 0 10px;line-height:1.15}
+.rel p{color:#c2c7d3;font-size:.95rem}
+.rel .bt{margin-top:22px}
+.toc{list-style:none;padding:0;margin:0;border-top:1px solid var(--linha)}
+.toc li a{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--linha);text-decoration:none}
+.toc .no{font:500 .78rem/1 var(--mono);color:var(--texto-fraco)}
+.toc .tg{display:none}
+.toc .tt{display:block;font-family:var(--display);font-weight:700;font-size:1.12rem;line-height:1.3}
+.toc .sm{display:block;color:var(--texto-suave);font-size:.9rem;margin-top:4px}
+.toc time{font:500 .72rem/1 var(--mono);letter-spacing:.08em;color:var(--texto-fraco);white-space:nowrap}
+.toc li a:hover .tt{color:var(--amarelo)}
 .toc .ld{display:none}
-.toc time{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--claro-suave);white-space:nowrap;padding-top:4px}
-.estudar .acoes{margin-top:28px}
-.bib{padding:28px;background:var(--claro-sup);border:1px solid var(--claro-linha);border-radius:var(--raio)}
-.bib-num{display:flex;align-items:center;gap:16px}
-.losango{position:relative;display:inline-grid;place-items:center;width:92px;height:64px;flex:none}
-.losango::before{content:"";position:absolute;inset:0;background:var(--amarelo-ouro);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.losango b{position:relative;font-family:var(--display);font-weight:800;font-size:1.9rem;color:var(--tinta)}
-.bib-num span{font-weight:600;line-height:1.3}
-.bib h3{margin-top:22px;font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.15}
-.bib p{margin-top:8px;color:var(--claro-suave);font-size:.96rem}
-.bib .link-seta{margin-top:20px}
-
-/* 5. Dúvidas */
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
-.qa details{border-bottom:1px solid var(--linha)}
-.qa details:first-child{border-top:1px solid var(--linha)}
-.qa summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font-family:var(--display);font-weight:700;font-size:1.12rem}
+.pq-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+/* EB Pro */
+.ebpro{border:1px solid #3a3410;border-radius:20px;padding:44px;background:radial-gradient(700px 300px at 100% 0%,rgba(253,221,16,.10),transparent 60%),var(--superficie)}
+.pro-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end}
+.pro-top .tit{font-size:clamp(1.9rem,3.4vw,2.6rem);margin-top:12px;max-width:16em}
+.preco{text-align:right}
+.preco b{display:block;font-family:var(--display);font-size:2.6rem;font-weight:800;letter-spacing:-.02em}
+.preco span{color:var(--texto-suave);font-size:.9rem}
+.pro-g{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px;padding-top:30px;border-top:1px solid var(--linha)}
+.pro-g h3{font-family:var(--display);font-size:1.02rem;margin-bottom:10px}
+.pro-g ul{list-style:none;padding:0;margin:0;color:var(--texto-suave);font-size:.9rem}
+.pro-g li{padding:5px 0 5px 18px;position:relative}
+.pro-g li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:2px;background:var(--amarelo)}
+.pro-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
+.pro-acoes small{color:var(--texto-fraco)}
+/* dúvidas */
+.faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.qa details{border-bottom:1px solid var(--linha);padding:18px 0}
+.qa summary{cursor:pointer;font-weight:600;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";font-family:var(--mono);font-weight:500;color:var(--texto-suave);font-size:1.2rem}
+.qa summary::after{content:"+";font-family:var(--mono);color:var(--texto-fraco)}
 .qa details[open] summary::after{content:"−"}
-.qa p{padding:0 0 22px;color:var(--texto-suave);max-width:38em}
-.qa a{color:var(--verde-destaque)}
-
-/* 6. Relatório (faixa azul do brand kit) */
-.cta{background:var(--azul-anil);padding:80px 0}
-.cta .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.cta .rotulo{color:var(--amarelo-ouro)}
-.cta h2{margin-top:12px;font-size:clamp(2rem,4.4vw,3.2rem)}
-.cta p.sub{margin-top:14px;color:#dfe6f5;max-width:32em}
-.cta .lado{justify-self:end;text-align:right}
-.cta .lado small{display:block;margin-top:12px;font-size:.84rem;color:#dfe6f5}
-.cta .btn-green{background:#fff;color:var(--tinta)}
-.cta .btn-green:hover{background:var(--amarelo-ouro)}
-
-@media (max-width:1020px){
-  .hero-grid,.pro,.estudar,.faq-grid,.cta .wrap{grid-template-columns:minmax(0,1fr)}
-  .hero-grid{gap:40px} .pro{gap:36px;padding:32px} .faq-grid{gap:24px}
-  .ferr{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cta .lado{justify-self:start;text-align:left}
+.qa p{color:var(--texto-suave);margin-top:10px;max-width:46em}
+.qa a{color:var(--amarelo)}
+/* final */
+.final{padding:80px 0;border-top:1px solid var(--linha);background:linear-gradient(180deg,var(--fundo),#0f1a33)}
+.final .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center}
+.final .tit{font-size:clamp(1.7rem,3vw,2.3rem);max-width:18em}
+.final p{color:var(--texto-suave);margin-top:10px}
+@media (max-width:1060px){.metr{grid-template-columns:repeat(2,1fr)}.br-g{grid-template-columns:repeat(2,1fr)}.pro-g{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .hero{padding:48px 0 56px}.hero-g,.sinal-g,.pq-g,.faq-g{grid-template-columns:minmax(0,1fr);gap:36px}
+  .numeros .wrap{grid-template-columns:repeat(2,1fr)}.numeros div.n{border-left:0;padding-left:0;border-top:1px solid var(--linha)}.numeros div.n:nth-child(-n+2){border-top:0}
+  .plat-lista,.br-lista{grid-template-columns:minmax(0,1fr)}
+  .ebpro{padding:26px}.preco{text-align:left}
 }
-@media (max-width:560px){
-  .hero{padding-top:48px} .ferr{grid-template-columns:minmax(0,1fr)} .ferr a{min-height:0}
-  .pro{padding:24px} .preco small{display:block;margin-top:8px} .toc a{grid-template-columns:28px 1fr} .toc time{grid-column:2;padding:0}
-  .prova{margin-top:48px}
-  .acoes .btn{width:100%}
-}
+@media (max-width:560px){.metr,.br-g,.pro-g{grid-template-columns:minmax(0,1fr)}.est{grid-template-columns:1fr 1fr 1fr;gap:8px}.est b{font-size:1.15rem}.toc li a{grid-template-columns:1fr}.toc .no,.toc time{display:none}.hoje-k{grid-template-columns:1fr 1fr 1fr}}
 </style>
 </head>
-<body id="topo">
-<header class="top">
+<body>
+<header class="cab">
   <div class="wrap">
-    <a class="logo" href="#topo" aria-label="Estratégia Bitcoin, início"><img src="assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
-    <nav class="nav" aria-label="Principal">
-      <a href="indicadores/">Indicadores</a><a href="brasil/">Brasil</a><a href="#textos">Textos</a><a href="biblioteca/">Biblioteca</a>
-    </nav>
-    <a class="btn btn-line btn-sm" href="pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=topo">EB Pro</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mob" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="marca" href="./" aria-label="Estratégia Bitcoin, início"><img src="assets/marca/logo.png" alt="" width="36" height="26"><b>Estratégia Bitcoin</b></a>
+    <nav aria-label="Principal"><a href="indicadores/">Plataforma</a><a href="paineis/#brasil">Brasil</a><a href="#pesquisa">Pesquisa</a><a href="biblioteca/">Biblioteca</a><a href="planos/">Planos</a></nav>
+    <div class="dir">
+      <a class="bt bt-2 bt-p" href="entrar/" data-entrar>Entrar</a>
+      <a class="bt bt-1 bt-p" href="cadastro/">Criar conta grátis</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="cab-mob" aria-label="Abrir o menu"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
   </div>
-  <nav class="menu-mob" id="menu-mob" aria-label="Menu" hidden><a href="indicadores/">Indicadores ao vivo</a><a href="brasil/">Painel Brasil</a><a href="etfs/">ETFs de bitcoin</a><a href="dca/">Calculadora DCA</a><a href="#textos">Textos da newsletter</a><a href="biblioteca/">Biblioteca gratuita</a><a href="relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">Relatório 2027 grátis</a><a href="pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">EB Pro</a></nav>
+  <nav class="cab-mob" id="cab-mob" aria-label="Menu" hidden><a href="indicadores/">Plataforma</a><a href="paineis/#brasil">Brasil</a><a href="#pesquisa">Pesquisa</a><a href="biblioteca/">Biblioteca</a><a href="planos/">Planos</a><a href="cadastro/">Criar conta grátis</a><a href="entrar/" data-entrar>Entrar</a></nav>
 </header>
+
 <main>
-
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="rotulo">Leitura de hoje · grátis, todo dia</p>
-        <h1 class="disp" id="hero-title">Em que fase do ciclo o bitcoin está <span class="u">hoje.</span></h1>
-        <p class="lede">A Zona Richter compara o preço com o custo médio de todas as moedas da rede e responde isso todo dia, sem cadastro. Para saber o que esperar de 2027, comece pelo nosso relatório.</p>
-        <div class="acoes">
-          <a class="btn btn-green" href="relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=hero">Baixar o relatório 2027 grátis</a>
-          <a class="link-seta" href="indicadores/">Ver todos os indicadores</a>
-        </div>
-        <p class="acoes-nota">PDF de 11 páginas, em troca do seu e-mail. O download começa na hora.</p>
+<section class="hero" aria-labelledby="t-hero">
+  <div class="wrap hero-g">
+    <div>
+      <p class="rot amarelo">Inteligência de mercado do bitcoin</p>
+      <h1 class="tit" id="t-hero">O bitcoin lido com dados, <span class="u">com o olhar do Brasil.</span></h1>
+      <p class="l">Uma plataforma com as métricas on-chain, os ETFs, o mercado brasileiro e a macro num lugar só, a pesquisa assinada pelo Estratégia Bitcoin e um analista do outro lado.</p>
+      <div class="acoes">
+        <a class="bt bt-1 seta" href="indicadores/">Abrir a plataforma</a>
+        <a class="bt bt-2" href="cadastro/">Criar conta grátis</a>
       </div>
-      <a class="zona" href="indicadores/" aria-labelledby="z-rot h-zona">
-        <div class="zona-top"><p class="rotulo" id="z-rot"><i class="vivo-dot" id="h-dot"></i>Zona Richter agora</p><span class="rotulo num" id="h-mvrv">MVRV –</span></div>
-        <div class="zona-nome" id="h-zona">carregando</div>
-        <p class="zona-sub" id="h-sub">Preço do bitcoin comparado com o custo médio de todas as moedas da rede.</p>
-        <div class="zbar" aria-hidden="true"><span class="za"></span><span class="zi"></span><span class="ze"></span><i id="h-pin"></i></div>
-        <div class="zlab" aria-hidden="true"><span>Acumulação</span><span>Intermediária</span><span>Euforia</span></div>
-        <dl class="zdados">
-          <div><dt>Preço agora</dt><dd class="num" id="h-preco">–</dd></div>
-          <div><dt>Custo médio da rede</dt><dd class="num" id="h-real">–</dd></div>
-        </dl>
-        <span class="zona-ver">Ver a leitura completa</span>
-      </a>
+      <p class="para">Grátis para começar, sem cartão. O EB Pro é para gestoras, family offices, assessorias, empresas e investidores com patrimônio relevante em bitcoin.</p>
     </div>
-    <div class="prova">
-      <span>Dados da rede: <b>Coin Metrics, mempool e Banco Central</b></span>
-      <span>Leitura registrada todo dia desde <b>11/12/2026</b>, sem revisão</span>
-      <span><b data-n="textos">65</b> textos publicados desde 2021</span>
-    </div>
-  </div>
-</section>
-
-<section class="sec light" id="ferramentas" aria-labelledby="ferr-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="rotulo">Ferramentas grátis</p>
-      <h2 class="disp" id="ferr-title">Tudo aberto, <span class="u">sem cadastro.</span></h2>
-      <p>Quatro painéis para acompanhar o bitcoin com dados, em português e em reais.</p>
-    </div>
-    <div class="ferr">
-      <a href="indicadores/"><span class="tag">Ao vivo</span><h3>Indicadores do ciclo</h3><p>Escala de Richter, Termômetro e os sinais de ciclo, com preço e blocos em tempo real.</p><span class="dado"><span>Preço contra o custo médio</span><b class="num" id="f-zona">–</b></span></a>
-      <a href="etfs/"><span class="tag">Diário</span><h3>ETFs de bitcoin</h3><p>Quanto os ETFs dos EUA compraram ou venderam, e o custo médio de quem entrou por eles.</p><span class="dado"><span>BTC em 5 pregões</span><b class="num" id="f-etf">–</b></span></a>
-      <a href="brasil/"><span class="tag">Brasil</span><h3>Painel Brasil</h3><p>Bitcoin em reais, o Prêmio Brasil, bitcoin contra CDI e poupança, imposto e leis.</p><span class="abrir">Abrir o painel</span></a>
-      <a href="dca/"><span class="tag">Simulador</span><h3>Calculadora DCA</h3><p>Simule aportes desde 2014, em reais, e compare o aporte fixo com o aporte pela Zona Richter.</p><span class="abrir">Simular meus aportes</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="eb-pro" aria-labelledby="pro-title">
-  <div class="wrap">
-    <div class="pro">
-      <div>
-        <p class="rotulo">EB Pro · para quem investe grande</p>
-        <h2 class="disp" id="pro-title">Inteligência de mercado do bitcoin, <span class="u">com o olhar do Brasil.</span></h2>
-        <p class="para">Para gestoras, family offices, assessorias, empresas e investidores com patrimônio relevante em bitcoin. O grátis mostra os dados e os gráficos, com todo o histórico; o EB Pro acrescenta os níveis do método, os alertas, a pesquisa e um analista do outro lado.</p>
-        <p class="preco">R$ 10 mil <small>por ano · mesmo preço para todos</small></p>
-        <div class="acoes">
-          <a class="btn btn-green" href="pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=home-pro">Conhecer o EB Pro</a>
-        </div>
+    <a class="hoje" href="indicadores/" style="text-decoration:none;color:inherit;display:block" aria-label="O ciclo hoje na plataforma">
+      <div class="hoje-top"><span class="rot"><span class="dot"></span>Zona Richter hoje</span><span class="tier gratis">Grátis</span></div>
+      <div class="hoje-z" id="h-zona">Carregando</div>
+      <p class="hoje-s" id="h-sub">O ponto do ciclo pela distância entre o preço e o custo médio de todas as moedas.</p>
+      <svg id="h-graf" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="hoje-k">
+        <div><span>Preço</span><b class="num" id="h-preco">...</b></div>
+        <div><span>Preço realizado</span><b class="num" id="h-real">...</b></div>
+        <div><span>MVRV</span><b class="num" id="h-mvrv">...</b></div>
       </div>
-      <ol class="inclui">
-        <li><span class="disc">1</span><div><b>Plataforma</b><span>Painel Richter diário com os níveis, alertas quando a zona muda e comparação entre indicadores.</span></div></li>
-        <li><span class="disc">2</span><div><b>Pesquisa</b><span>Relatório mensal em PDF, carta semanal e especiais quando algo grande acontece.</span></div></li>
-        <li><span class="disc">3</span><div><b>Analista</b><span>Uma conversa por mês com quem assina a pesquisa e canal direto para dúvidas.</span></div></li>
-        <li><span class="disc">4</span><div><b>O olhar do Brasil</b><span>Histórico do Prêmio Brasil com alerta, os fundos de bitcoin brasileiros fundo a fundo e o custo médio dos ETFs.</span></div></li>
-      </ol>
+      <div class="hoje-p"><span id="h-data">Dado diário</span><span class="link">Ver o ciclo hoje</span></div>
+    </a>
+  </div>
+</section>
+
+<div class="numeros" aria-label="A plataforma em números">
+  <div class="wrap">
+    <div class="n"><b class="num">34</b><span>métricas em gráficos interativos</span></div>
+    <div class="n"><b class="num">2010</b><span>histórico desde o primeiro preço</span></div>
+    <div class="n"><b class="num">Todo dia</b><span>atualização automática, com preço e rede ao vivo</span></div>
+    <div class="n"><b class="num">Brasil</b><span>Prêmio Brasil, fundos da CVM, juros, imposto e leis</span></div>
+  </div>
+</div>
+
+<section class="sec" id="plataforma" aria-labelledby="t-plat">
+  <div class="wrap">
+    <div class="sec-cab">
+      <p class="rot">A plataforma</p>
+      <h2 class="tit" id="t-plat">Todas as métricas num lugar só.</h2>
+      <p class="l">Ciclo on-chain, preço, rede, ETFs dos EUA, mercado brasileiro e macro, em gráficos que você arrasta, aproxima e compara. A leitura de cada uma está do lado do gráfico.</p>
+    </div>
+    <div class="metr" id="metr"></div>
+    <div class="plat-cta"><a class="bt bt-1 seta" href="paineis/#ciclo">Abrir os painéis</a><a class="bt bt-2" href="planos/">Comparar os planos</a><small>Sem cadastro: os últimos 12 meses. Com a conta grátis: desde 2010. Os gráficos <span class="tier pro">Pro</span> são do EB Pro.</small></div>
+    <div class="plat-lista">
+      <div><div class="ico"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15l4-5 3 3 6-8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Gráficos</h3><p>Cada métrica com todo o histórico, zoom, escala log e a explicação de como ler. Busca por nome em qualquer página.</p></div>
+      <div><div class="ico"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/></svg></div><h3>Painéis</h3><p>O ciclo hoje, os ETFs e o Brasil em painéis prontos. No EB Pro, o seu painel pessoal com os gráficos que você escolhe.</p></div>
+      <div><div class="ico"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V9M10 16V4M16 16v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Ferramentas</h3><p>Calculadora DCA guiada pela Escala de Richter. No EB Pro: simulador de alocação contra o CDI, imposto e a carta do mês com a sua marca.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec light" id="textos" aria-labelledby="est-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="rotulo">Newsletter · quartas e sextas</p>
-      <h2 class="disp" id="est-title">Para entender, <span class="u">com calma.</span></h2>
-      <p>Ensaios sobre a história do dinheiro, análises da rede e leituras comentadas. Tudo aberto.</p>
+<section class="sec" id="sinal" aria-labelledby="t-sinal">
+  <div class="wrap sinal-g">
+    <div>
+      <p class="rot">O sinal</p>
+      <h2 class="tit" id="t-sinal" style="font-size:clamp(1.9rem,3.6vw,2.8rem);margin-top:14px">A Escala de Richter.</h2>
+      <p class="l">O método do Estratégia Bitcoin para ler o ciclo: o preço comparado com o preço realizado, o custo médio de todas as moedas em circulação. Abaixo dele, a rede inteira está no prejuízo e o mercado historicamente acumulou. Muito acima, a euforia dos topos.</p>
+      <div class="zl"><span><i style="background:var(--z-acumulacao)"></i>Acumulação: MVRV abaixo de 1</span><span><i style="background:var(--z-intermediaria)"></i>Intermediária</span><span><i style="background:var(--z-euforia)"></i>Euforia: MVRV acima de 3</span></div>
+      <div class="est" id="est"></div>
+      <table class="cong" aria-label="Leitura congelada: a zona gravada em cada dia">
+        <thead><tr><th>Dia</th><th>Zona gravada</th><th class="n">MVRV</th><th class="n">Preço</th></tr></thead>
+        <tbody id="cong"><tr><td colspan="4" style="color:var(--texto-fraco)">Carregando a leitura congelada.</td></tr></tbody>
+      </table>
+      <p class="hist-n" id="cong-n">A zona de cada dia é gravada no próprio dia e nunca mais muda: é o registro público do que a Escala dizia em cada data.</p>
     </div>
-    <div class="estudar">
+    <div class="card hist">
+      <p class="rot" style="margin-bottom:12px">Preço do bitcoin e a zona de cada semana, desde 2011 (escala log)</p>
+      <svg id="hist" viewBox="0 0 640 380" aria-label="Preço do bitcoin desde 2011 com o fundo colorido pela zona da Escala de Richter"></svg>
+      <p class="hist-n">Fonte: Coin Metrics Community (CC BY-NC 4.0), uma leitura por semana. <a class="link" href="graficos/?m=mvrv&amp;d=0">Abrir o MVRV na plataforma</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="brasil" aria-labelledby="t-br">
+  <div class="wrap">
+    <div class="sec-cab">
+      <p class="rot">O olhar do Brasil</p>
+      <h2 class="tit" id="t-br">O que nenhuma plataforma de fora mostra.</h2>
+      <p class="l">Quem investe em reais tem outras perguntas: o brasileiro está pagando mais caro? O bitcoin ganhou do CDI? Quanto se paga de imposto? Os fundos daqui estão captando? A plataforma responde com dado público, atualizado sozinho.</p>
+    </div>
+    <div class="br-g">
+      <div class="card"><span class="rot">Bitcoin em reais</span><b class="num" id="b-brl">...</b><span class="s" id="b-brl-s">fim do mês, Coinbase × PTAX</span></div>
+      <div class="card"><span class="rot">Prêmio Brasil</span><b class="num" id="b-pr">...</b><span class="s" id="b-pr-s">mediana de 30 dias</span></div>
+      <div class="card"><span class="rot">Fundos de bitcoin no Brasil</span><b class="num" id="b-fu">...</b><span class="s" id="b-fu-s">patrimônio somado, CVM</span></div>
+      <div class="card"><span class="rot">Selic e juro real</span><b class="num" id="b-se">...</b><span class="s" id="b-se-s">Banco Central e IBGE</span></div>
+    </div>
+    <div class="br-lista">
+      <a class="card" href="brasil/#premio"><h3>Prêmio Brasil</h3><p>O bitcoin nas corretoras daqui contra o preço global, ao vivo, com a faixa normal. Indicador próprio do EB.</p></a>
+      <a class="card" href="brasil/#comparador"><h3>Bitcoin × CDI, poupança e dólar</h3><p>Quanto o dinheiro teria rendido em cada opção, mês a mês, desde 2015.</p></a>
+      <a class="card" href="brasil/#imposto"><h3>Imposto e leis</h3><p>A conta do imposto na venda, a linha do tempo da lei e os projetos em tramitação no Congresso.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pesquisa" aria-labelledby="t-pq">
+  <div class="wrap">
+    <div class="sec-cab">
+      <p class="rot">Pesquisa</p>
+      <h2 class="tit" id="t-pq">A leitura por trás dos números.</h2>
+      <p class="l">A newsletter explica o que mudou nos dados, toda quarta e sexta, desde 2021. O relatório anual põe o ano inteiro em perspectiva.</p>
+    </div>
+    <div class="pq-g">
+      <div class="card rel">
+        <span class="rot amarelo">Relatório grátis</span>
+        <h3>Bitcoin em 2027</h3>
+        <p>Onde o ciclo está, os três cenários para o ano e os sinais que mostram qual deles está acontecendo. 11 páginas em PDF.</p>
+        <a class="bt bt-1" href="relatorio/?utm_source=site&amp;utm_medium=home&amp;utm_campaign=pesquisa">Receber o relatório</a>
+      </div>
       <div>
-    <!-- POSTS:INICIO (gerado automaticamente a partir do feed do Substack) -->
-    <ol class="toc"><li><a href="https://estrategiabitcoin.substack.com/p/short-term-holders-e-long-term-holders" target="_blank" rel="noopener"><span class="no">01</span><span class="ti"><span class="tg">Texto</span><span class="tt">Short-Term Holders e Long-Term Holders: quem está vendendo Bitcoin?</span><span class="sm">Separar quem chegou agora de quem guarda há anos revela a parte da oferta que treme com o preço e a parte que só vende quando quer.</span></span><span class="ld"></span><time datetime="2026-12-14">14 DEZ 2026</time></a></li><li><a href="https://estrategiabitcoin.substack.com/p/o-bitcoin-subiu-quase-10-e-o-medo" target="_blank" rel="noopener"><span class="no">02</span><span class="ti"><span class="tg">Texto</span><span class="tt">O Bitcoin subiu quase 10% e o medo seguiu em 7. O que as baleias fizeram?</span><span class="sm">Painel on-chain nº 4. O preço voltou para cima do custo de quem guarda há meses, os ETFs encerraram seis semanas de saída e as baleias mudam de tamanho conforme a régua.</span></span><span class="ld"></span><time datetime="2026-12-13">13 DEZ 2026</time></a></li><li><a href="https://estrategiabitcoin.substack.com/p/bear-market-a-conviccao-nao-nasce" target="_blank" rel="noopener"><span class="no">03</span><span class="ti"><span class="tg">Texto</span><span class="tt">Bear market: a convicção não nasce na queda. Ela é testada nela.</span><span class="sm">O Bitcoin já perdeu mais da metade do valor seis vezes. O que separa quem atravessa a queda de quem vende no fundo foi decidido antes dela.</span></span><span class="ld"></span><time datetime="2026-12-12">12 DEZ 2026</time></a></li></ol>
+<!-- POSTS:INICIO (gerado automaticamente a partir do feed do Substack) -->
+    <ol class="toc"><li><a href="https://estrategiabitcoin.substack.com/p/o-bitcoin-subiu-quase-10-e-o-medo" target="_blank" rel="noopener"><span class="no">01</span><span class="ti"><span class="tg">Texto</span><span class="tt">O Bitcoin subiu quase 10% e o medo seguiu em 7. O que as baleias fizeram?</span><span class="sm">Painel on-chain nº 4. O preço voltou para cima do custo de quem guarda há meses, os ETFs encerraram seis semanas de saída e as baleias mudam de tamanho conforme a régua.</span></span><span class="ld"></span><time datetime="2026-12-13">13 DEZ 2026</time></a></li><li><a href="https://estrategiabitcoin.substack.com/p/bear-market-a-conviccao-nao-nasce" target="_blank" rel="noopener"><span class="no">02</span><span class="ti"><span class="tg">Texto</span><span class="tt">Bear market: a convicção não nasce na queda. Ela é testada nela.</span><span class="sm">O Bitcoin já perdeu mais da metade do valor seis vezes. O que separa quem atravessa a queda de quem vende no fundo foi decidido antes dela.</span></span><span class="ld"></span><time datetime="2026-12-12">12 DEZ 2026</time></a></li><li><a href="https://estrategiabitcoin.substack.com/p/us-10-milhoes-por-bitcoin-delirio" target="_blank" rel="noopener"><span class="no">03</span><span class="ti"><span class="tg">Texto</span><span class="tt">US$ 10 milhões por bitcoin: delírio ou plano para a década?</span><span class="sm">Pedimos a uma IA que testasse a tese. A conta não é impossível, mas mostra o tamanho do mundo que ela exige.</span></span><span class="ld"></span><time datetime="2026-12-10">10 DEZ 2026</time></a></li></ol>
     <!-- POSTS:FIM -->
-        <div class="acoes">
-          <a class="btn btn-green" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=home-textos" target="_blank" rel="noopener">Receber os textos no e-mail</a>
-          <a class="link-seta ext" href="https://estrategiabitcoin.substack.com/archive" target="_blank" rel="noopener">Ver todos os textos</a>
+        <div class="pq-acoes">
+          <a class="bt bt-2" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=home-textos" target="_blank" rel="noopener">Receber os textos no e-mail</a>
+          <a class="link" style="align-self:center" href="https://estrategiabitcoin.substack.com/archive" target="_blank" rel="noopener">Ver todos os textos</a>
         </div>
       </div>
-      <aside class="bib" id="biblioteca" aria-labelledby="bib-title">
-        <div class="bib-num"><span class="losango"><b data-n="pdfs">12</b></span><span>clássicos em PDF para baixar de graça</span></div>
-        <h3 id="bib-title">Biblioteca gratuita</h3>
-        <p><span data-n="livros">32</span> livros que explicam o dinheiro, de Mises ao Bitcoin, com kits de leitura por nível e um motivo para ler cada um.</p>
-        <a class="link-seta" href="biblioteca/">Abrir a biblioteca</a>
-      </aside>
     </div>
   </div>
 </section>
 
-<section class="sec" id="duvidas" aria-labelledby="faq-title">
-  <div class="wrap faq-grid">
-    <div class="sec-head">
-      <p class="rotulo">Dúvidas</p>
-      <h2 class="disp" id="faq-title">Antes de começar.</h2>
-      <p>Outra pergunta? Escreva para contato.estrategiabitcoin@gmail.com.</p>
+<section class="sec" id="eb-pro" aria-labelledby="t-pro">
+  <div class="wrap">
+    <div class="ebpro">
+      <div class="pro-top">
+        <div>
+          <span class="tier pro">EB Pro</span>
+          <h2 class="tit" id="t-pro">Para quem decide com patrimônio relevante em bitcoin.</h2>
+        </div>
+        <div class="preco"><b class="num">R$ 10 mil</b><span>por ano, por contrato. O mesmo preço para todos.</span></div>
+      </div>
+      <div class="pro-g">
+        <div><h3>A plataforma completa</h3><ul><li>Níveis da Escala de Richter</li><li>Todas as métricas dia a dia</li><li>Comparar duas métricas no mesmo gráfico</li><li>Painel pessoal e tabela dia a dia</li></ul></div>
+        <div><h3>Pesquisa</h3><ul><li>Relatório mensal de mercado</li><li>Carta semanal do que mudou</li><li>Carta do mês com a marca da sua empresa</li></ul></div>
+        <div><h3>Ferramentas</h3><ul><li>Simulador de alocação contra o CDI</li><li>Imposto: DARF, exterior e declaração</li><li>Alertas quando a zona muda</li></ul></div>
+        <div><h3>O analista</h3><ul><li>Conversa direta com quem assina a pesquisa</li><li>Leitura do ciclo para a sua carteira</li></ul></div>
+      </div>
+      <div class="pro-acoes"><a class="bt bt-1" href="pro/#conversa">Pedir uma conversa</a><a class="bt bt-2" href="pro/">Ver o que está incluído</a><small>Conteúdo educativo e informativo. Não é recomendação de investimento.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="duvidas" aria-labelledby="t-faq">
+  <div class="wrap faq-g">
+    <div class="sec-cab">
+      <p class="rot">Dúvidas</p>
+      <h2 class="tit" id="t-faq">Antes de começar.</h2>
+      <p class="l">Outra pergunta? Escreva para contato.estrategiabitcoin@gmail.com.</p>
     </div>
     <div class="qa">
-      <details open><summary>Preciso entender de bitcoin para começar?</summary><p>Não. Os textos partem do básico: o que é dinheiro, por que ele perde valor e onde o bitcoin entra nessa história. O relatório de 2027 e os kits da biblioteca são boas portas de entrada.</p></details>
-      <details><summary>O que é grátis?</summary><p>Os indicadores, o fluxo dos ETFs, o Painel Brasil, a calculadora, a newsletter e a biblioteca, sem cadastro. O relatório de 2027 pede só o seu e-mail.</p></details>
-      <details><summary>O que é o EB Pro?</summary><p>A versão completa, para quem decide com patrimônio relevante: a plataforma com os níveis, as comparações e os alertas, a pesquisa mensal e o acesso ao analista, num contrato anual de R$ 10 mil. <a href="pro/">Ver o que está incluído</a>.</p></details>
-      <details><summary>Quem faz o Estratégia Bitcoin?</summary><p>Ricardo Richter, que escreve a newsletter desde 2021 e assina a Escala de Richter, a leitura do Estratégia Bitcoin para o MVRV. O método é o mesmo desde o primeiro texto: ler os clássicos, olhar os dados da rede e pensar no longo prazo.</p></details>
-      <details><summary>Isso é recomendação de investimento?</summary><p>Não. O conteúdo é educacional: explica conceitos, história e dados para você tomar as suas próprias decisões.</p></details>
+      <details open><summary>O que é grátis?</summary><p>A plataforma inteira, sem cadastro, com os últimos 12 meses de cada gráfico grátis. Com a conta grátis (só o e-mail, sem cartão), o histórico completo desde 2010, o resumo semanal da Zona Richter e o relatório de 2027. A calculadora DCA, a Academia, a newsletter e a biblioteca também são grátis. <a href="planos/">Comparar os planos</a>.</p></details>
+      <details><summary>O que o EB Pro acrescenta?</summary><p>A camada do Estratégia Bitcoin por cima do dado público: os níveis da Escala de Richter, as métricas dia a dia, as comparações, o painel pessoal, as ferramentas, os alertas, a pesquisa mensal e o acesso ao analista, num contrato anual de R$ 10 mil. <a href="pro/">Ver o que está incluído</a>.</p></details>
+      <details><summary>Preciso entender de bitcoin para começar?</summary><p>Não. Cada gráfico traz a explicação de como ler, e a Academia parte do básico. O relatório de 2027 e os textos da newsletter são boas portas de entrada.</p></details>
+      <details><summary>De onde vêm os dados?</summary><p>De fontes públicas e citadas em cada gráfico: Coin Metrics Community para a rede, CVM para os fundos brasileiros, Banco Central e IBGE para juros, câmbio e inflação, FRED para a macro dos EUA e as corretoras para o Prêmio Brasil.</p></details>
+      <details><summary>Quem faz o Estratégia Bitcoin?</summary><p>Ricardo Richter, que escreve a newsletter desde 2021 e assina a Escala de Richter. O método é o mesmo desde o primeiro texto: ler os clássicos, olhar os dados da rede e pensar no longo prazo.</p></details>
+      <details><summary>Isso é recomendação de investimento?</summary><p>Não. O conteúdo é educativo e informativo: explica conceitos, história e dados para você tomar as suas próprias decisões.</p></details>
     </div>
   </div>
 </section>
 
-<section class="cta" aria-labelledby="cta-title">
+<section class="final" aria-labelledby="t-final">
   <div class="wrap">
-    <div>
-      <p class="rotulo">Relatório grátis · edição 2027</p>
-      <h2 class="disp" id="cta-title">Comece pelo relatório de 2027.</h2>
-      <p class="sub">O que os bancos esperam para o ano, onde o bitcoin está pelos dados da rede e os oito sinais que vamos acompanhar.</p>
-    </div>
-    <div class="lado">
-      <a class="btn btn-green" href="relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=cta-final">Baixar o relatório grátis</a>
-      <small>PDF de 11 páginas · download na hora</small>
-    </div>
+    <div><h2 class="tit" id="t-final">Crie sua conta grátis.</h2><p>O histórico inteiro desde 2010, o resumo semanal da Zona Richter e o relatório de 2027. Sem cartão.</p></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="bt bt-1 seta" href="cadastro/">Criar conta grátis</a><a class="bt bt-2" href="planos/">Comparar os planos</a></div>
   </div>
 </section>
 </main>
 
-<footer class="foot">
+<footer class="rod">
   <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="logo" href="#topo"><img src="assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
-        <p>Ideias que impulsionam liberdade, prosperidade e inovação. Explore, leia, compartilhe.</p>
-      </div>
-      <div><h4>Ferramentas grátis</h4><ul>
-        <li><a href="indicadores/">Indicadores ao vivo</a></li>
-        <li><a href="brasil/">Painel Brasil</a></li>
-        <li><a href="etfs/">ETFs de bitcoin</a></li>
-        <li><a href="dca/">Calculadora DCA</a></li>
-        <li><a href="metricas/">Catálogo de métricas</a></li>
-      </ul></div>
-      <div><h4>Estudar</h4><ul>
-        <li><a href="relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape">Relatório 2027</a></li>
-        <li><a href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape" target="_blank" rel="noopener">Newsletter</a></li>
-        <li><a href="biblioteca/">Biblioteca</a></li>
-        <li><a href="aprenda/">Aprenda on-chain</a></li>
-      </ul></div>
-      <div><h4>EB Pro e contato</h4><ul>
-        <li><a href="pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=rodape">EB Pro</a></li>
-        <li><a href="entrar/">Entrar</a></li>
-        <li><a href="https://www.instagram.com/estrategiabitcoin.insta/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="mailto:contato.estrategiabitcoin@gmail.com">Anuncie no Estratégia Bitcoin</a></li>
-      </ul></div>
+    <div class="rod-g">
+      <div><a class="marca" href="./" style="margin-bottom:14px"><img src="assets/marca/logo.png" alt="" width="36" height="26"><b>Estratégia Bitcoin</b></a><p>Inteligência de mercado do bitcoin, com o olhar do Brasil. Conteúdo educativo e informativo; não é recomendação de investimento.</p></div>
+      <div><h4>Plataforma</h4><ul><li><a href="indicadores/">Ciclo hoje</a></li><li><a href="graficos/">Gráficos</a></li><li><a href="paineis/#ciclo">Painéis</a></li><li><a href="paineis/#brasil">Painel Brasil</a></li><li><a href="dca/">Calculadora DCA</a></li></ul></div>
+      <div><h4>Pesquisa</h4><ul><li><a href="https://estrategiabitcoin.substack.com/archive" target="_blank" rel="noopener">Textos</a></li><li><a href="relatorio/">Relatório 2027</a></li><li><a href="biblioteca/">Biblioteca</a></li><li><a href="aprenda/">Aprenda on-chain</a></li><li><a href="metricas/">Catálogo de métricas</a></li></ul></div>
+      <div><h4>EB Pro</h4><ul><li><a href="planos/">Planos</a></li><li><a href="cadastro/">Criar conta grátis</a></li><li><a href="pro/">O que inclui</a></li><li><a href="pro/#conversa">Pedir uma conversa</a></li><li><a href="entrar/" data-entrar>Entrar</a></li></ul></div>
+      <div><h4>Institucional</h4><ul><li><a href="termos/">Termos de uso</a></li><li><a href="privacidade/">Privacidade</a></li><li><a href="mailto:contato.estrategiabitcoin@gmail.com">Contato</a></li></ul></div>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span>
-      <span><a href="termos/">Termos</a> · <a href="privacidade/">Privacidade</a></span>
-    </div>
+    <div class="rod-base"><span>© 2026 Estratégia Bitcoin.</span><span>Links da Amazon na biblioteca são de indicação.</span></div>
   </div>
 </footer>
-<script>/* Dados ao vivo do Estratégia Bitcoin.
-   Preço: WebSocket público da Coinbase (BTC-USD); se cair, preço do mempool a cada 30 s.
-   Rede: API do mempool (blocos, taxas, fila). Hoje mempool.space; quando o nó do EB estiver no ar,
-   basta trocar FONTES.mempool pelo endereço do nó (o mempool roda sobre o Bitcoin Core com a mesma API).
-   Dólar: AwesomeAPI (USD-BRL) a cada 5 min. Nada aqui entra nas notas diárias: é só leitura ao vivo. */
-var EBLive=(function(){
-  var FONTES={mempool:"https://mempool.space",precoWS:"wss://ws-feed.exchange.coinbase.com",dolar:"https://economia.awesomeapi.com.br/json/last/USD-BRL"};
-  var st={preco:null,precoHora:null,precoFonte:null,dolar:null,bloco:null,taxas:null,fila:null,ok:false};
-  var ouv=[],ws=null,tPoll=null,tRede=null,tDolar=null,tentativas=0,pausado=false;
-  function avisar(){ouv.forEach(function(f){try{f(st);}catch(e){console.error(e);}});}
-  function j(url){return fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
-  function preco(v,fonte){v=+v;if(!(v>1000))return;st.preco=v;st.precoHora=Date.now();st.precoFonte=fonte;st.ok=true;avisar();}
-  function conectarWS(){
-    if(pausado||typeof WebSocket==="undefined")return pollPreco();
-    try{ws=new WebSocket(FONTES.precoWS);}catch(e){return pollPreco();}
-    var aberto=false,ultimo=0;
-    ws.onopen=function(){aberto=true;tentativas=0;ws.send(JSON.stringify({type:"subscribe",product_ids:["BTC-USD"],channels:["ticker"]}));};
-    ws.onmessage=function(ev){var m;try{m=JSON.parse(ev.data);}catch(e){return;}
-      if(m.type==="ticker"&&m.price){var agora=Date.now();if(agora-ultimo<1000)return;ultimo=agora;preco(m.price,"Coinbase");}};
-    ws.onclose=function(){ws=null;if(pausado)return;tentativas++;
-      if(!aberto||tentativas>3)pollPreco(); else setTimeout(conectarWS,2000*tentativas);};
-    ws.onerror=function(){try{ws.close();}catch(e){}};
-    setTimeout(function(){if(!st.preco)pollPreco();},8000);
-  }
-  function pollPreco(){
-    if(tPoll)return;
-    function um(){if(pausado)return;j(FONTES.mempool+"/api/v1/prices").then(function(p){preco(p.USD,"mempool");}).catch(function(){});}
-    um();tPoll=setInterval(um,30000);
-  }
-  function rede(){
-    if(pausado)return;
-    var b=FONTES.mempool+"/api";
-    Promise.allSettled([j(b+"/v1/blocks"),j(b+"/v1/fees/recommended"),j(b+"/mempool")]).then(function(r){
-      if(r[0].status==="fulfilled"&&r[0].value.length){var k=r[0].value[0];st.bloco={altura:k.height,hora:k.timestamp*1000,txs:k.tx_count,pool:k.extras&&k.extras.pool?k.extras.pool.name:null};}
-      if(r[1].status==="fulfilled")st.taxas=r[1].value;
-      if(r[2].status==="fulfilled")st.fila={txs:r[2].value.count,vbytes:r[2].value.vsize};
-      if(r.some(function(x){return x.status==="fulfilled";}))avisar();
-    });
-  }
-  function dolar(){if(pausado)return;j(FONTES.dolar).then(function(d){var v=+(d.USDBRL&&d.USDBRL.bid);if(v>1){st.dolar=v;avisar();}}).catch(function(){});}
-  function iniciar(){pausado=false;conectarWS();rede();dolar();tRede=setInterval(rede,30000);tDolar=setInterval(dolar,300000);}
-  function parar(){pausado=true;if(ws){try{ws.close();}catch(e){}ws=null;}clearInterval(tPoll);tPoll=null;clearInterval(tRede);clearInterval(tDolar);}
-  document.addEventListener("visibilitychange",function(){if(document.hidden)parar();else if(ouv.length)iniciar();});
-  return {
-    ouvir:function(f){ouv.push(f);if(ouv.length===1)iniciar();},
-    estado:function(){return st;},
-    fontes:FONTES
-  };
-})();
-</script>
+
 <script>
-/* Home: menu do celular, Zona Richter ao vivo e números das ferramentas */
+/* Menu do celular e "Entrar" que vira "Área Pro" quando há sessão */
 (function(){
-  var btn=document.querySelector('.menu-btn'), mob=document.getElementById('menu-mob');
-  if(btn&&mob){btn.addEventListener('click',function(){var a=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',a?'false':'true');mob.hidden=a;});
-    mob.addEventListener('click',function(e){if(e.target.tagName==='A'){mob.hidden=true;btn.setAttribute('aria-expanded','false');}});}
-  function br(n,d){return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
-  function j(u){return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
-  /* Cores das zonas: as mesmas de /indicadores/ (azul, cinza, vermelho) */
-  var COR={acumulacao:['#3d74e0','#8fb0ee'],intermediaria:['#7a7a7a','#ffffff'],euforia:['#e5534b','#f19a94']};
-  var R=null;
-  function zona(preco,vivo){
-    if(!R)return;
-    var mv=preco/R.realizado, z=R.zonas.filter(function(q){return mv<q.ate;})[0]||R.zonas[R.zonas.length-1];
-    var c=COR[z.id]||COR.intermediaria, card=document.querySelector('.zona');
-    card.style.setProperty('--zc',c[0]);card.style.setProperty('--zt',c[1]);
-    document.getElementById('h-zona').textContent=z.nome;
-    document.getElementById('h-mvrv').textContent='MVRV '+br(mv,2);
-    var d=(mv-1)*100;
-    document.getElementById('h-sub').textContent='O preço está '+br(Math.abs(d),1)+'% '+(d>=0?'acima':'abaixo')+' do custo médio de todas as moedas da rede.';
-    document.getElementById('h-pin').style.left=(Math.min(mv,4)/4*100).toFixed(1)+'%';
-    document.getElementById('h-preco').textContent='US$ '+br(preco,0);
-    document.getElementById('h-real').textContent='US$ '+br(R.realizado,0);
-    var f=document.getElementById('f-zona');f.textContent=(d>0?'+':'−')+br(Math.abs(d),1)+'%';
-    document.getElementById('h-dot').classList.toggle('on',!!vivo);
+  var b=document.querySelector(".cab .menu"),m=document.getElementById("cab-mob");
+  if(b&&m){b.addEventListener("click",function(){var a=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",a?"false":"true");m.hidden=a;});m.addEventListener("click",function(e){if(e.target.tagName==="A"){m.hidden=true;b.setAttribute("aria-expanded","false");}});}
+  try{if(localStorage.getItem("eb-sessao"))document.querySelectorAll("[data-entrar]").forEach(function(a){a.textContent="Área Pro";a.href="membros/";});}catch(e){}
+})();
+/* Números ao vivo da home: tudo de arquivos públicos do site */
+(function(){
+  "use strict";
+  function j(u){return fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).catch(function(){return null;});}
+  function br(n,d){return Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+  function usd(v){return "US$ "+br(v,0);}
+  function dm(d){d=String(d).slice(0,10).split("-");return d[2]+"/"+d[1]+"/"+d[0];}
+  function sinal(v,d){return (v>0?"+":v<0?"−":"")+br(Math.abs(v),d==null?1:d)+"%";}
+  function $(i){return document.getElementById(i);}
+  var ZN={acumulacao:{n:"Acumulação",c:"#6f9cf0",t:"Preço abaixo do custo médio de todas as moedas: a rede inteira no prejuízo. Historicamente, a zona de acumulação."},
+          intermediaria:{n:"Intermediária",c:"#d4d4d8",t:"Preço entre 1 e 3 vezes o custo médio das moedas: o miolo do ciclo."},
+          euforia:{n:"Euforia",c:"#f19a94",t:"Preço mais de 3 vezes o custo médio das moedas: a faixa dos topos de ciclo."}};
+  function zonaDe(m){return m<1?"acumulacao":m<3?"intermediaria":"euforia";}
+  function spark(svg,series,o){
+    o=o||{};var W=o.w||600,H=o.h||56,pts=[];series.forEach(function(s){s.v.forEach(function(v){if(v!=null&&isFinite(v))pts.push(o.log?Math.log(v):v);});});
+    if(!pts.length)return;var lo=Math.min.apply(null,pts),hi=Math.max.apply(null,pts);if(o.min!=null)lo=Math.min(lo,o.min);if(o.max!=null)hi=Math.max(hi,o.max);if(hi===lo)hi=lo+1;
+    var pad=4,h="";
+    function y(v){return (H-pad-((o.log?Math.log(v):v)-lo)/(hi-lo)*(H-2*pad)).toFixed(1);}
+    (o.linhas||[]).forEach(function(l){if(l.v<lo||l.v>hi)return;var yy=y(l.v);h+="<line x1='0' x2='"+W+"' y1='"+yy+"' y2='"+yy+"' stroke='"+l.c+"' stroke-dasharray='4 4' stroke-width='1' opacity='.7' vector-effect='non-scaling-stroke'/>";});
+    if(o.barras){var v=series[0].v,n=v.length,bw=W/n,z=y(0);v.forEach(function(x,i){if(x==null)return;var yy=y(x);h+="<rect x='"+(i*bw).toFixed(1)+"' y='"+Math.min(yy,z)+"' width='"+Math.max(1,bw-1).toFixed(1)+"' height='"+Math.max(1,Math.abs(z-yy)).toFixed(1)+"' fill='"+(x>=0?"#16a34a":"#e5534b")+"'/>";});}
+    else series.forEach(function(s){var n=s.v.length,d="";s.v.forEach(function(x,i){if(x==null||!isFinite(x))return;d+=(d?"L":"M")+(i/(n-1)*W).toFixed(1)+" "+y(x);});
+      if(s.area)h+="<path d='"+d+"L"+W+" "+H+"L0 "+H+"Z' fill='"+s.c+"' opacity='.12'/>";
+      h+="<path d='"+d+"' fill='none' stroke='"+s.c+"' stroke-width='"+(s.w||1.8)+"' vector-effect='non-scaling-stroke' stroke-linejoin='round'/>";});
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("preserveAspectRatio","none");svg.innerHTML=h;
   }
-  j('painel/series.json').then(function(S){var u=S.ultimo;R={realizado:u.realizado,zonas:S.zonas};var st=window.EBLive&&EBLive.estado();zona(st&&st.preco||u.preco,!!(st&&st.preco));})
-    .catch(function(){document.getElementById('h-zona').textContent='Ver indicadores';});
-  j('ferramentas/etf.json').then(function(E){var F=E.fluxos.slice(-5),soma=F.reduce(function(a,r){return a+r[1];},0);
-    var t=(soma>=0?'+':'−')+(Math.abs(soma)>=1000?br(Math.abs(soma)/1000,1)+' mil':br(Math.abs(soma),0));
-    var f=document.getElementById('f-etf');f.textContent=t;f.className='num '+(soma>=0?'pos':'neg');}).catch(function(){});
-  if(window.EBLive)EBLive.ouvir(function(st){if(st.preco)zona(st.preco,true);});
+  function cartao(o){
+    var a=document.createElement("a");a.className="card mc"+(o.pro?" bloq":"");a.href="graficos/?m="+o.id+(o.d!=null?"&d="+o.d:"");
+    a.innerHTML="<div class='t'><span>"+o.nome+"</span><span class='tier "+(o.pro?"pro'>Pro":"gratis'>Grátis")+"</span></div><div class='v num'>"+o.v+"</div><div class='s'>"+o.s+"</div><svg aria-hidden='true'></svg>";
+    $("metr").appendChild(a);spark(a.querySelector("svg"),o.series,o.op);
+  }
+  Promise.all([j("painel/series.json"),j("termometro/dados.json"),j("ferramentas/etf.json"),j("ferramentas/painel_brasil.json"),j("ferramentas/brasil.json"),j("painel/zonas_dia.json")]).then(function(r){
+    var S=r[0],T=r[1],E=r[2],P=r[3],B=r[4],Z=r[5];
+    /* 1. Sinal de hoje */
+    if(S&&S.ultimo){var u=S.ultimo,z=ZN[u.zona||zonaDe(u.mvrv)]||ZN.intermediaria;
+      $("h-zona").textContent=z.n;$("h-zona").style.color=z.c;$("h-sub").textContent=z.t;
+      $("h-preco").textContent=usd(u.preco);$("h-real").textContent=usd(u.realizado);$("h-mvrv").textContent=br(u.mvrv,2);
+      $("h-data").textContent="Dado de "+dm(u.data)+" · Coin Metrics";
+      var c=S.cols,im=c.indexOf("mvrv"),sem=S.semanal.slice(-156);
+      spark($("h-graf"),[{v:sem.map(function(x){return x[im];}),c:"#fddd10",w:2,area:true}],{w:600,h:150,min:.6,max:3.2,linhas:[{v:1,c:"#6f9cf0"},{v:3,c:"#e5534b"}]});
+    }
+    /* 2. Cartões de métrica */
+    if(S&&S.semanal){var c2=S.cols,ix=function(k){return c2.indexOf(k);},W=S.semanal.slice(-156),col=function(k){var i=ix(k);return W.map(function(x){return x[i];});},u2=S.ultimo;
+      cartao({id:"mvrv",nome:"MVRV e Zona Richter",v:br(u2.mvrv,2),s:"abaixo de 1: acumulação",series:[{v:col("mvrv"),c:"#fddd10"}],op:{linhas:[{v:1,c:"#6f9cf0"}]}});
+      cartao({id:"realizado",nome:"Preço realizado",v:usd(u2.realizado),s:"preço "+sinal(u2.desvio_pct)+" em relação a ele",series:[{v:col("preco"),c:"#ffffff",w:1.2},{v:col("realizado"),c:"#fddd10"}],op:{log:true}});
+    }
+    if(E&&E.fluxos){var fl=E.fluxos.slice(-60),f30=E.fluxos.slice(-30).reduce(function(a,x){return a+Number(x[1]||0);},0);
+      cartao({id:"etf-fluxo",d:365,nome:"Fluxo dos ETFs dos EUA",v:(f30>0?"+":"−")+br(Math.abs(f30),0)+" BTC",s:"entrada líquida em 30 dias",series:[{v:fl.map(function(x){return x[1];})}],op:{barras:true}});}
+    if(P&&P.premio){var pc=P.premio.cols,ip=pc.indexOf("premio_pct"),pr=P.premio.linhas.map(function(x){return x[ip];}),rs=P.premio.resumo||{};
+      cartao({id:"premio",nome:"Prêmio Brasil",v:rs.m30!=null?sinal(rs.m30,2):"sem dado",s:"mediana de 30 dias · faixa normal "+(rs.p10!=null?sinal(rs.p10,1)+" a "+sinal(rs.p90,1):""),series:[{v:pr,c:"#fddd10"}],op:{linhas:[{v:0,c:"#6e717a"}]}});}
+    if(S&&S.semanal){var u3=S.ultimo,ip2=S.cols.indexOf("puell");
+      cartao({id:"puell",nome:"Puell Multiple",v:br(u3.puell,2),s:"receita dos mineradores contra a média do ano",series:[{v:S.semanal.slice(-156).map(function(x){return x[ip2];}),c:"#c084fc"}],op:{linhas:[{v:.5,c:"#6f9cf0"}]}});}
+    if(P&&P.mensal){var mc=P.mensal.cols,ib=mc.indexOf("btc_brl"),icd=mc.indexOf("cdi"),L=P.mensal.linhas,b0=L[0][ib],cdi=100,bt=[],cd=[];
+      L.forEach(function(x,k){if(k>0)cdi*=1+(Number(x[icd])||0)/100;bt.push(x[ib]/b0*100);cd.push(cdi);});
+      cartao({id:"btc-cdi",d:0,nome:"Bitcoin × CDI desde 2015",v:"R$ "+br(bt[bt.length-1],0),s:"o que R$ 100 viraram; no CDI, R$ "+br(cdi,0),series:[{v:bt,c:"#fddd10"},{v:cd,c:"#16a34a"}],op:{log:true}});}
+    /* duas métricas do EB Pro, com a prévia desfocada */
+    if(S&&S.semanal){var c3=S.cols,i3=c3.indexOf("realizado"),i4=c3.indexOf("preco"),W3=S.semanal.slice(-156);
+      cartao({id:"custos",pro:1,nome:"Níveis da Escala de Richter",v:"US$ 00.000",s:"custo de curto e de longo prazo",series:[{v:W3.map(function(x){return x[i4];}),c:"#ffffff",w:1.2},{v:W3.map(function(x){return x[i3]*1.25;}),c:"#f87171"},{v:W3.map(function(x){return x[i3]*.92;}),c:"#16a34a"}],op:{log:true}});}
+    if(E&&E.fluxos){var cpr=E.fluxos.slice(-200).map(function(x){return x[2];});
+      cartao({id:"etf-custo",pro:1,nome:"Custo médio dos ETFs",v:"US$ 00.000",s:"a que preço os ETFs compraram",series:[{v:cpr,c:"#ffffff",w:1.2},{v:cpr.map(function(v,i,a){return a.slice(0,i+1).reduce(function(s,x){return s+x;},0)/(i+1);}),c:"#fddd10"}],op:{log:true}});}
+    /* 3. O sinal: história das zonas, semana a semana desde 2011 */
+    if(S&&S.semanal){var c4=S.cols,iP=c4.indexOf("preco"),iM=c4.indexOf("mvrv");
+      var H=S.semanal.filter(function(x){return x[0]>="2011-01-01"&&x[iP]>0&&x[iM]!=null;}),n=H.length,Wd=640,Hd=380,ml=0,top=10,bot=24;
+      var lp=H.map(function(x){return Math.log10(x[iP]);}),lo=Math.min.apply(null,lp),hi=Math.max.apply(null,lp);
+      var g="",bw=Wd/n,cont={acumulacao:0,intermediaria:0,euforia:0};
+      H.forEach(function(x,i){var zz=zonaDe(x[iM]);cont[zz]++;if(zz==="intermediaria")return;g+="<rect x='"+(i*bw).toFixed(2)+"' y='"+top+"' width='"+(bw+.6).toFixed(2)+"' height='"+(Hd-top-bot)+"' fill='"+(zz==="acumulacao"?"rgba(61,116,224,.38)":"rgba(229,83,75,.38)")+"'/>";});
+      for(var e=0;e<=6;e++){var v=Math.pow(10,Math.ceil(lo)+e);if(Math.log10(v)>hi)break;var yy=(top+(hi-Math.log10(v))/(hi-lo)*(Hd-top-bot)).toFixed(1);g+="<line x1='0' x2='"+Wd+"' y1='"+yy+"' y2='"+yy+"' stroke='#26272c'/><text x='"+(Wd-4)+"' y='"+(yy-4)+"' text-anchor='end' fill='#6e717a' font-size='10' font-family='IBM Plex Mono'>US$ "+(v>=1000?br(v/1000,0)+" mil":br(v,0))+"</text>";}
+      var d="";H.forEach(function(x,i){d+=(i?"L":"M")+(i*bw+bw/2).toFixed(1)+" "+(top+(hi-lp[i])/(hi-lo)*(Hd-top-bot)).toFixed(1);});
+      g+="<path d='"+d+"' fill='none' stroke='#fff' stroke-width='1.6' stroke-linejoin='round'/>";
+      var ano="";H.forEach(function(x,i){var a=x[0].slice(0,4);if(a!==ano){ano=a;if(+a%2===1)g+="<text x='"+(i*bw).toFixed(1)+"' y='"+(Hd-6)+"' fill='#6e717a' font-size='10' font-family='IBM Plex Mono'>"+a+"</text>";}});
+      $("hist").innerHTML=g;
+      var at=zonaDe(H[n-1][iM]),k=n-1;while(k>0&&zonaDe(H[k-1][iM])===at)k--;
+      $("est").innerHTML="<div><b>"+br(cont.acumulacao/n*100,0)+"%</b><span>das semanas em acumulação</span></div><div><b>"+br(cont.euforia/n*100,0)+"%</b><span>das semanas em euforia</span></div><div><b class='dt'>"+dm(H[k][0])+"</b><span>início da fase atual ("+ZN[at].n.toLowerCase()+")</span></div>";
+    }
+    if(Z&&Z.linhas){var zc=Z.cols,L2=Z.linhas.map(function(a){var o={};zc.forEach(function(kk,i){o[kk]=a[i];});return o;}).reverse().slice(0,5);
+      $("cong").innerHTML=L2.map(function(o){var z=ZN[o.zona]||ZN.intermediaria;return "<tr><td>"+dm(o.d)+"</td><td style='color:"+z.c+";font-weight:600'>"+z.n+"</td><td class='n'>"+br(o.mvrv,3)+"</td><td class='n'>"+usd(o.preco)+"</td></tr>";}).join("");
+      $("cong-n").textContent="A zona de cada dia é gravada no próprio dia e nunca mais muda, mesmo que a fonte revise o dado depois. Gravando desde "+dm(Z.desde)+".";}
+    /* 4. Brasil */
+    if(P&&P.mensal){var mc2=P.mensal.cols,ib2=mc2.indexOf("btc_brl"),ul=P.mensal.linhas[P.mensal.linhas.length-1];$("b-brl").textContent="R$ "+br(ul[ib2],0);}
+    if(P&&P.premio&&P.premio.resumo){var rs2=P.premio.resumo;$("b-pr").textContent=sinal(rs2.m30,2);$("b-pr-s").textContent="mediana de 30 dias; normal de "+sinal(rs2.p10,1)+" a "+sinal(rs2.p90,1);}
+    if(B&&B.fundos){var pl=B.fundos.reduce(function(a,f){return a+(f.pl||0);},0);$("b-fu").textContent="R$ "+br(pl/1e6,0)+" mi";$("b-fu-s").textContent=B.fundos.length+" fundos abertos ao público, CVM";}
+    if(P&&P.hoje){$("b-se").textContent=br(P.hoje.selic_meta,2)+"%";$("b-se-s").textContent="juro real de "+br(P.hoje.juro_real,1)+"% ao ano";}
+  });
 })();
 </script>
 </body>

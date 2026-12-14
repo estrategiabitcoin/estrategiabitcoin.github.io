@@ -2,7 +2,7 @@
    Tokens, cabeçalho, botões, seções e rodapé. As páginas da área paga usam assets/pro/pro.css,
    com os mesmos valores. Mudou algo aqui? Mude lá também. */
 :root{
-  --fundo:#171717; --superficie:#232323; --texto:#ffffff; --texto-suave:#a3a3a3; --linha:#333333;
+  --fundo:#0d0e10; --superficie:#17181b; --texto:#f4f4f5; --texto-suave:#a1a3ab; --linha:#26272c;
   --tinta:#171717; --claro:#ffffff; --claro-sup:#f5f5f4; --claro-suave:#525252; --claro-linha:#e5e5e5;
   --verde-bandeira:#27934b; --verde-destaque:#16a34a; --verde-claro:#15803d; --verde-botao:#15803d; --verde-hover:#166534;
   --amarelo-ouro:#fddd10; --azul-anil:#21428b;

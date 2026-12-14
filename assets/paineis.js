@@ -1,0 +1,104 @@
+/* Plataforma · /paineis/#<id>: os painéis em grade, como os dashboards do Glassnode Studio.
+   Cada painel junta várias métricas do catálogo (assets/pro/catalogo.js) em cartões de gráfico interativo.
+   Visitante: últimos 12 meses e o convite da conta grátis. Conta grátis: histórico inteiro. EB Pro: tudo, dia a dia.
+   Métrica do Pro para quem não assina: o cartão aparece borrado, com o convite, no mesmo lugar (paywall). */
+(function(){
+  "use strict";
+  var EB = window.EB, el = EB.el, CAT = window.EBCAT;
+  var box = document.getElementById("paineis-box");
+  if(!box) return;
+  var RAIZ = (window.EBPL && window.EBPL.raiz) || EB.raiz;
+
+  var PAINEIS = {
+    ciclo: {grupo:"On-chain", titulo:"Ciclo e Escala de Richter", desc:"Onde o preço está em relação ao custo médio de todas as moedas, a régua da Escala de Richter, e os níveis de custo de quem chegou agora e de quem segura há tempo.", m:["mvrv", "realizado", "custos", "zscore", "osc"]},
+    lucro: {grupo:"On-chain", titulo:"Lucro, prejuízo e holders", desc:"Quanto do mercado está no lucro, se as moedas trocam de mãos com lucro ou prejuízo e há quanto tempo cada parte da oferta está parada.", m:["ondas", "nupl", "lucro", "rcv", "realizado"]},
+    rede: {grupo:"On-chain", titulo:"Rede e mineração", desc:"Uso da rede e a saúde dos mineradores: endereços, transações, a receita de quem minera e o poder de processamento.", m:["adocao", "atividade", "puell", "hashrate", "dificuldade"]},
+    preco: {grupo:"Mercado", titulo:"Preço e tendência", desc:"A tendência de longo prazo do preço e os sinais clássicos de topo e de fundo de ciclo.", m:["lei", "mm200s", "pi", "queda", "vol"]},
+    etfs: {grupo:"Mercado", titulo:"ETFs dos EUA", desc:"Quanto bitcoin os ETFs à vista dos EUA compram ou vendem, quanto guardam e a que preço médio entraram.", m:["etf-fluxo", "etf-saldo", "etf-custo"], extra:{url:"etfs/", texto:"Tabela pregão a pregão e os fundos brasileiros"}},
+    brasil: {grupo:"Brasil", titulo:"Painel Brasil", desc:"O bitcoin visto daqui: o Prêmio Brasil, quanto rendeu contra o CDI, o preço em reais e o que fazem os fundos de bitcoin brasileiros.", m:["premio", "btc-cdi", "btc-brl", "fundos-fluxo", "fundos-pl", "fundos-ranking", "fundos-pl-fundo"], extra:{url:"brasil/", texto:"Prêmio ao vivo, calculadora de imposto, leis e projetos"}},
+    macro: {grupo:"Macro", titulo:"Juros, câmbio e liquidez", desc:"O pano de fundo do dinheiro: Selic e inflação, dólar, juros dos EUA, a quantidade de dinheiro (M2) e o balanço do Fed.", m:["juros-br", "dolar", "m2", "juros-eua", "balanco"]}
+  };
+  var PER = [["1A", 365], ["4A", 1461], ["Tudo", 0]];
+
+  function dataCurta(d){ d = String(d || ""); if(!d) return ""; if(d.length === 7) return new Date(d + "-15T12:00:00Z").toLocaleDateString("pt-BR", {month:"short", year:"numeric"}); return new Date(d.slice(0, 10) + "T12:00:00Z").toLocaleDateString("pt-BR", {day:"2-digit", month:"short", year:"numeric"}); }
+  function menosDias(d, n){ return new Date(new Date(d + "T00:00:00Z").getTime() - n * 864e5).toISOString().slice(0, 10); }
+  function volta(){ return encodeURIComponent(location.pathname + location.hash); }
+
+  function janela(fig, g, dias){
+    var c = fig._eb; if(!c || !g || !g.rows.length) return;
+    var ult = String(g.rows[g.rows.length - 1].d), pri = String(g.rows[0].d); if(ult.length === 7) ult += "-01"; if(pri.length === 7) pri += "-01";
+    try{ if(!dias) c.timeScale().fitContent(); else { var de = menosDias(ult.slice(0, 10), dias); c.timeScale().setVisibleRange({from:de < pri ? pri : de, to:ult.slice(0, 10)}); } }catch(e){ c.timeScale().fitContent(); }
+  }
+
+  function cartao(id, largo){
+    var m = CAT.porId(id); if(!m || !CAT.disponivel(m)) return null;
+    var bloq = CAT.bloqueada(m), v = CAT.valor(id);
+    var art = el("article", {class:"pn-card" + (largo ? " largo" : "") + (bloq ? " pn-bloq" : "")});
+    var info = el("button", {type:"button", class:"pn-info", "aria-label":"Sobre esta métrica", "aria-expanded":"false", text:"i"});
+    var sobre = el("p", {class:"pn-sobre", hidden:"", text:m.texto});
+    info.addEventListener("click", function(){ var on = sobre.hidden; sobre.hidden = !on; info.setAttribute("aria-expanded", String(on)); });
+    var per = el("div", {class:"pn-per", role:"group", "aria-label":"Período"});
+    var fig = el("div", {class:"grafico pn-graf"});
+    art.appendChild(el("header", {class:"pn-cab"}, [
+      el("a", {class:"pn-t", href:RAIZ + "graficos/?m=" + id, title:"Abrir em tela cheia"}, [m.nome]),
+      CAT.ehPro(m) ? el("span", {class:"pl-tier pro", text:"Pro"}) : null, info
+    ]));
+    if(!bloq) art.appendChild(el("div", {class:"pn-v"}, [el("b", {class:"num", text:v.texto}), el("span", {text:v.data ? dataCurta(v.data) : ""})]));
+    art.appendChild(sobre);
+    if(!bloq && !m.tabela) art.appendChild(per);
+    art.appendChild(fig);
+    var g = null, dias = m.fonte === "mensal" || m.fonte.slice(0, 3) === "mx:" ? 0 : 1461;
+    function desenha(){
+      if(bloq){
+        var base = CAT.porId(m.id === "etf-custo" ? "etf-saldo" : m.fonte === "rede" ? "atividade" : /fundos/.test(m.id) ? "fundos-pl" : "realizado");
+        CAT.grafico(fig, base.id, {dias:0}); fig.classList.add("st-bloq");
+        fig.appendChild(el("div", {class:"st-cadeado"}, [el("div", {class:"st-cad-in pn-cad"}, [
+          el("span", {class:"pl-tier pro", text:"EB Pro"}),
+          el("h3", {text:"Disponível no EB Pro"}),
+          el("p", {text:m.texto.split(". ")[0] + "."}),
+          el("div", {class:"st-cad-bts"}, [el("a", {class:"st-bt", href:RAIZ + "planos/?utm_source=plataforma&utm_medium=paywall&utm_campaign=" + m.id, text:"Ver os planos"}), el("a", {class:"st-bt2", href:RAIZ + "entrar/?volta=" + volta(), text:"Já assino"})])
+        ])]));
+        return;
+      }
+      g = CAT.grafico(fig, id, {dias:0});
+      if(g && !g.tabela){ janela(fig, g, dias); }
+      if(g && g.cortado) per.hidden = true;
+      if(g && g.cortado) art.appendChild(el("a", {class:"pn-corte", href:RAIZ + "cadastro/?volta=" + volta()}, [el("span", {text:"Você vê os últimos 12 meses."}), el("b", {text:"Ver desde 2010 com a conta grátis"})]));
+    }
+    PER.forEach(function(p){ var b = el("button", {type:"button", text:p[0], "aria-pressed":String(p[1] === dias)}); b.addEventListener("click", function(){ dias = p[1]; per.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); }); janela(fig, g, dias); }); per.appendChild(b); });
+    art._desenha = function(){ if(art._feito) return; art._feito = true; desenha(); };
+    return art;
+  }
+
+  function painel(){
+    var id = (location.hash.slice(1) || "ciclo").split("?")[0];
+    var P = PAINEIS[id] || PAINEIS.ciclo; if(!PAINEIS[id]) id = "ciclo";
+    box.innerHTML = "";
+    var plano = (window.EBPL && window.EBPL.plano) || "visitante";
+    var cab = el("div", {class:"pl-cab pn-topo"}, [
+      el("p", {class:"pl-trilha", text:P.grupo + " · Painel"}),
+      el("h1", {class:"pl-h1", text:P.titulo}),
+      el("p", {class:"pl-desc", text:P.desc}),
+      el("p", {class:"pl-meta"}, [P.m.length + " gráficos · ", el("span", {text:"clique no nome para abrir em tela cheia"}), P.extra ? el("a", {class:"pn-extra", href:RAIZ + P.extra.url, text:P.extra.texto}) : null])
+    ]);
+    box.appendChild(cab);
+    if(plano === "visitante") box.appendChild(el("div", {class:"pn-faixa"}, [el("span", {}, [el("b", {text:"Modo visitante."}), " Os gráficos mostram os últimos 12 meses. Com a conta grátis, o histórico inteiro desde 2010."]), el("a", {class:"st-bt", href:RAIZ + "cadastro/?volta=" + volta(), text:"Criar conta grátis"})]));
+    var grade = el("div", {class:"pn-grade"}); box.appendChild(grade);
+    var cards = P.m.map(function(mid, i){ return cartao(mid, i === 0); }).filter(Boolean);
+    cards.forEach(function(c){ grade.appendChild(c); });
+    /* desenha quando o cartão chega perto da tela (muitos gráficos por página) */
+    /* os dois primeiros na hora; os outros quando chegam perto da tela, e todos em até 1,5 s (navegadores embutidos às vezes não avisam a rolagem) */
+    cards.slice(0, 2).forEach(function(c){ c._desenha(); });
+    if("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); e.target._desenha(); } }); }, {rootMargin:"300px 0px"});
+      cards.forEach(function(c){ io.observe(c); });
+    }
+    setTimeout(function(){ cards.forEach(function(c){ c._desenha(); }); }, 1500);
+    document.title = P.titulo + " · Plataforma · Estratégia Bitcoin";
+    window.scrollTo(0, 0);
+  }
+
+  CAT.carregar().then(function(){ painel(); window.addEventListener("hashchange", painel); }).catch(function(e){
+    console.error(e); box.innerHTML = ""; EB.aviso(box, "Não foi possível carregar os painéis agora. Tente de novo em instantes.", "erro");
+  });
+})();

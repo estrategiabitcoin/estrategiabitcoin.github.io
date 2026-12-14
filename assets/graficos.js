@@ -70,6 +70,7 @@
 
   function chart(box, rows, o){
     o=o||{};
+    if(!box)return null;
     if(!LW){box.innerHTML="<p class='vazio' style='padding:16px'>Não foi possível carregar o gráfico.</p>";return null;}
     if(box._eb){ try{box._eb.remove();}catch(e){} if(box._ebGrupo){grupos[box._ebGrupo]=(grupos[box._ebGrupo]||[]).filter(function(c){return c!==box._eb;});} }
     box.innerHTML="";
