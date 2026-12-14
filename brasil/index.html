@@ -132,6 +132,12 @@ img{max-width:100%;display:block}
 .seg button{font:inherit;font-weight:600;font-size:.84rem;min-height:36px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--texto-suave);cursor:pointer}
 .seg button[aria-pressed="true"]{background:#fff;color:#171717}
 .seg button:hover{color:#fff}.seg button[aria-pressed="true"]:hover{color:#171717}
+.dia-pro{border:1px dashed #4a4a4a;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.dia-pro .v{font-family:var(--display);font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.dia-pro .s{color:var(--texto-suave);font-size:.88rem;margin-bottom:6px}
+.ir-pro{font-size:.86rem;font-weight:600;color:var(--amarelo-ouro);text-decoration:none}
+.ir-pro:hover{text-decoration:underline}
+.pro-tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;color:var(--fundo);background:var(--amarelo-ouro);padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
 .g-card{background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:18px;margin-top:16px}
 .g-card h3{font-family:var(--display);font-weight:800;font-size:1.15rem}
 .g-card>p{color:var(--texto-suave);font-size:.88rem;margin:6px 0 12px;max-width:52em}
@@ -221,12 +227,9 @@ img{max-width:100%;display:block}
     </table></div>
     <p class="p-fonte" id="premio-ref"></p>
     <div class="g-card">
-      <div class="ctrl" style="justify-content:space-between">
-        <div><h3>Prêmio Brasil no Mercado Bitcoin, dia a dia</h3></div>
-        <div class="seg" role="group" aria-label="Período do gráfico do prêmio"><button type="button" data-p="365" aria-pressed="true">1 ano</button><button type="button" data-p="1095" aria-pressed="false">3 anos</button><button type="button" data-p="0" aria-pressed="false">Desde 2020</button></div>
-      </div>
-      <p>Linha cinza: o prêmio de cada dia. Linha amarela: a mediana dos últimos 30 dias, que tira o ruído do horário do dólar. O que importa é a amarela.</p>
-      <div class="fig" id="g-premio"></div><div class="p-leg" id="leg-premio"></div>
+      <h3>Prêmio Brasil no Mercado Bitcoin: a mediana de 30 dias</h3>
+      <p id="pr-frase">A mediana dos últimos 30 dias tira o ruído do horário do dólar. É ela que diz se a procura brasileira está acima ou abaixo do normal.</p>
+      <div class="dia-pro"><p class="rotulo" id="pr-r">Hoje</p><div class="v num" id="pr-v">–</div><p class="s" id="pr-s">carregando</p><a class="ir-pro" href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=premio-pro"><span class="pro-tag">PRO</span>Gráfico dia a dia desde 2020 no EB Pro →</a></div>
     </div>
     <div class="leitura" id="leitura">
       <div style="--c:#4cbf7a"><b id="l-alto">Acima da faixa normal</b>Procura brasileira mais forte que o normal: quem compra aqui aceita pagar mais. Costuma aparecer em altas rápidas e quando o real perde valor de repente.</div>
@@ -509,14 +512,8 @@ var EBC=(function(){
 
   /* ---------------- histórico do prêmio ---------------- */
   var periodo=365, PR=null;
-  function desenharPremio(){
-    if(!PR)return;var rows=PR;
-    if(periodo){var c=new Date(rows[rows.length-1].d+"T12:00:00Z");c.setUTCDate(c.getUTCDate()-periodo);var cs=c.toISOString().slice(0,10);rows=rows.filter(function(r){return r.d>=cs;});}
-    EBC.chart(el("g-premio"),rows,{zero:true,series:[{k:"p",n:"Prêmio do dia",c:"#5a5a5a",w:1.2,f:function(v){return pct(v);}},{k:"m30",n:"Mediana de 30 dias",c:"#fddd10",w:2.4,f:function(v){return pct(v);}}],
-      extra:[{k:"fora",n:"Prêmio do dia (fora da escala)",c:"#5a5a5a",f:function(v){return pct(v);}},{k:"brl",n:"Mercado Bitcoin",c:"#a3a3a3",f:function(v){return reais(v,0);}},{k:"glob",n:"Global × PTAX",c:"#a3a3a3",f:function(v){return reais(v,0);}}],fy:function(v){return br(v,1)+"%";}});
-  }
-  document.querySelectorAll("#premio .seg button").forEach(function(b){b.addEventListener("click",function(){
-    document.querySelectorAll("#premio .seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});periodo=+b.dataset.p;desenharPremio();});});
+  /* o gráfico do histórico fica no EB Pro; aqui, só a leitura do dia */
+  function desenharPremio(){}
 
   /* ---------------- comparador ---------------- */
   var M=null;
@@ -555,7 +552,6 @@ var EBC=(function(){
     el("c-g-p").textContent="Valor acumulado mês a mês, em reais"+(log?", em escala logarítmica (cada faixa do eixo multiplica o valor), porque o bitcoin anda muito mais que os outros.":".");
   }
   EBC.legenda("leg-comp",ATIVOS.map(function(x){return {n:x.n,c:x.c,dash:x.dash};}));
-  EBC.legenda("leg-premio",[{n:"Prêmio do dia",c:"#5a5a5a"},{n:"Mediana de 30 dias",c:"#fddd10"}]);
 
   j("../ferramentas/painel_brasil.json?t="+Date.now()).then(function(D){
     DADOS=D;
@@ -572,10 +568,12 @@ var EBC=(function(){
       var p10=quantil(ms,.1),p90=quantil(ms,.9);
       if(p10!=null){el("l-alto").textContent="Acima de "+pct(p90,1);el("l-meio").textContent="Entre "+pct(p10,1)+" e "+pct(p90,1);el("l-baixo").textContent="Abaixo de "+pct(p10,1);
         var u=rows[rows.length-1];
-        document.querySelector("#premio .g-card>p").textContent="Linha cinza: o prêmio de cada dia. Linha amarela: a mediana dos últimos 30 dias, que tira o ruído do horário do dólar. Em 80% dos dias desde "+dm(rows[0].d)+", a mediana ficou entre "+pct(p10,1)+" e "+pct(p90,1)+"; essa é a faixa normal. Última leitura ("+dm(u.d)+"): "+pct(u.m30,2)+".";}
+        el("pr-frase").textContent="A mediana dos últimos 30 dias tira o ruído do horário do dólar. Em 80% dos dias desde "+dm(rows[0].d)+", ela ficou entre "+pct(p10,1)+" e "+pct(p90,1)+": essa é a faixa normal.";
+        el("pr-r").textContent="Mediana de 30 dias até "+dm(u.d);el("pr-v").textContent=pct(u.m30,2);
+        el("pr-s").textContent=u.m30>p90?"Acima da faixa normal: procura brasileira mais forte que o normal.":u.m30<p10?"Abaixo da faixa normal: procura brasileira mais fraca que o normal.":"Dentro da faixa normal.";}
     }
     if(D.mensal){var mc=D.mensal.cols;M=D.mensal.linhas.map(function(a){var o={};mc.forEach(function(k,i){o[k]=a[i];});return o;}).filter(function(r){return r.btc_brl&&r.dolar;});montarSelects();comparar();}
-  }).catch(function(e){console.error(e);el("c-frase").textContent="A série do comparador não carregou agora. Tente recarregar a página.";el("g-premio").innerHTML="<p style='padding:20px;color:#a3a3a3'>O histórico do prêmio não carregou agora.</p>";});
+  }).catch(function(e){console.error(e);el("c-frase").textContent="A série do comparador não carregou agora. Tente recarregar a página.";el("pr-s").textContent="A leitura do prêmio não carregou agora.";});
 
   /* ---------------- imposto ---------------- */
   var FAIXAS=[[5e6,.15],[1e7,.175],[3e7,.20],[Infinity,.225]];

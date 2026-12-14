@@ -134,6 +134,14 @@ tbody tr:last-child td{border-bottom:0}
 .op-tag{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid var(--c);color:var(--c)}
 .unid{font-size:.8rem;color:var(--texto-suave);line-height:1.3}
 #venda{max-width:90px}
+.dia-pro{border:1px dashed #4a4a4a;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.dia-pro .v{font-family:var(--display);font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.dia-pro .s{color:var(--texto-suave);font-size:.88rem;margin-bottom:6px}
+.ir-pro{font-size:.86rem;font-weight:600;color:var(--amarelo-ouro);text-decoration:none}
+.ir-pro:hover{text-decoration:underline}
+.pro-tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;color:var(--fundo);background:var(--amarelo-ouro);padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.pro-p{color:var(--texto-suave);font-size:.88rem;margin-top:6px}
+
 th.l,td.l{text-align:left}
 /* Calculadora */
 .hero{padding:40px 0 8px}
@@ -227,14 +235,21 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
     <div class="campo"><span class="lab">Regra do aporte</span>
       <div class="presets" role="group" aria-label="Regras prontas">
         <button type="button" data-preset="simples">DCA simples</button><button type="button" data-preset="moderado">Richter moderado</button>
-        <button type="button" data-preset="padrao" aria-pressed="true">Richter padrão</button><button type="button" data-preset="agressivo">Richter agressivo</button><button type="button" data-preset="swing">Swing Richter</button>
+        <button type="button" data-preset="padrao" aria-pressed="true">Richter padrão</button><button type="button" data-preset="agressivo">Richter agressivo</button><!--SO-PRO <button type="button" data-preset="swing">Swing Richter</button> SO-PRO-->
       </div></div>
     <div class="campo"><span class="lab">Multiplicador por faixa do MVRV</span>
       <div class="mults" id="mults"></div>
       <small>Aporte do período = aporte base × multiplicador da faixa em que o MVRV estava naquele dia. 0 = não compra.</small></div>
+<!--SO-PRO
     <div class="campo"><label for="venda">Realizar lucro na euforia (swing)</label>
       <div class="linha2"><input type="number" id="venda" min="0" max="100" step="5" value="0" inputmode="decimal"><span class="unid">% do BTC vendido a cada período com MVRV de 3 ou mais</span></div>
       <small>0 = nunca vende. Com venda, o dinheiro fica em caixa e volta para o bitcoin quando o MVRV cai abaixo de 1, um quarto do caixa por período. <span id="venda-aviso"></span></small></div>
+SO-PRO-->
+<!--SO-GRATIS-->
+    <div class="campo"><span class="lab"><span class="pro-tag">PRO</span>Realizar lucro na euforia (swing)</span>
+      <p class="pro-p">Vender parte do bitcoin quando o MVRV passa de 3 e recomprar com o caixa quando ele volta abaixo de 1, com cada swing trade da regra em tabela. <a class="ir-pro" href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=dca-laboratorio">No Laboratório do EB Pro →</a></p>
+      <input type="hidden" id="venda" value="0"><span id="venda-aviso" hidden></span></div>
+<!--/SO-GRATIS-->
   </form>
 
   <div class="res" aria-live="polite">
@@ -264,7 +279,7 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
         <h3>A regra</h3>
         <p><b>Escala de Richter.</b> Compara o preço de mercado com o preço realizado, o custo médio de todas as moedas gravado na blockchain. A razão entre os dois é o MVRV. Abaixo de 1, o detentor médio está no prejuízo (acumulação); acima de 3, muito no lucro (euforia).</p>
         <p><b>Faixas.</b> A calculadora divide a zona intermediária em duas (MVRV de 1 a 2 e de 2 a 3) para a regra ter mais graduação. Os multiplicadores são seus: as regras prontas são só pontos de partida.</p>
-        <p><b>Swing.</b> Com "Realizar lucro na euforia" acima de 0, a regra vende essa parte do bitcoin em cada período com MVRV de 3 ou mais e guarda o dinheiro em caixa. Quando o MVRV volta abaixo de 1, um quarto do caixa volta para o bitcoin a cada período. O valor da carteira soma bitcoin e caixa. O pico do MVRV cai a cada ciclo (6,6 em 2011; 4,3 em 2017; 4,0 em 2021) e, no ciclo de 2024–25, ele não chegou a 3: a regra de venda não vendeu nada perto do topo de outubro de 2025.</p>
+        <p><b>Swing (Laboratório do EB Pro).</b> Com "Realizar lucro na euforia" acima de 0, a regra vende essa parte do bitcoin em cada período com MVRV de 3 ou mais e guarda o dinheiro em caixa. Quando o MVRV volta abaixo de 1, um quarto do caixa volta para o bitcoin a cada período. O valor da carteira soma bitcoin e caixa. O pico do MVRV cai a cada ciclo (6,6 em 2011; 4,3 em 2017; 4,0 em 2021) e, no ciclo de 2024–25, ele não chegou a 3: a regra de venda não vendeu nada perto do topo de outubro de 2025.</p>
         <p><b>Comparação justa.</b> A regra do Richter aporta mais na acumulação e menos na euforia, então o total aportado muda e o dinheiro extra do fundo precisaria estar guardado antes. Por isso a calculadora mostra a regra com o mesmo dinheiro do DCA simples: o aporte base é separado todo período, a regra compra só com o que já está separado e o que sobra fica em reserva, sem juros (no Brasil, esse dinheiro renderia CDI). É essa comparação que diz se a regra ganhou do DCA. O preço médio e o BTC por real aportado mostram outra coisa: se as compras da regra saíram mais baratas.</p>
       </div>
       <div>
@@ -487,7 +502,7 @@ var EBC=(function(){
       document.getElementById("g-ap-p").textContent="Cor da barra = faixa do MVRV no dia da compra. "+ap.length+" compras no período"+(zeros?", "+zeros+" delas puladas (multiplicador 0).":".");
       /* Swing trades */
       var sc=document.getElementById("swing-card");
-      if(!venda){sc.hidden=false;document.getElementById("swing-p").innerHTML="A regra escolhida só compra. Para ver os swing trades, coloque um percentual em <b>Realizar lucro na euforia</b> ou escolha a regra pronta <b>Swing Richter</b>.";document.getElementById("swing").innerHTML="";}
+      if(!venda){sc.hidden=false;document.getElementById("swing-p").innerHTML=window.EB_PRO_LAB?"A regra escolhida só compra. Para ver os swing trades, coloque um percentual em <b>Realizar lucro na euforia</b> ou escolha a regra pronta <b>Swing Richter</b>.":"<span class='pro-tag'>PRO</span>A venda na euforia, a recompra na acumulação e cada swing trade da regra ficam no <a class='ir-pro' href='../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=dca-swing'>Laboratório do EB Pro →</a>";document.getElementById("swing").innerHTML="";}
       else if(!SW.length){sc.hidden=false;document.getElementById("swing-p").textContent="No período escolhido o MVRV não chegou a 3, então a regra não vendeu nada. "+AVISO_SW+" Comece a simulação antes de 2021 para ver uma euforia.";document.getElementById("swing").innerHTML="";}
       else{sc.hidden=false;
         document.getElementById("swing-p").textContent="Cada linha é um ciclo: a regra vende na euforia e recompra quando o MVRV volta abaixo de 1. Se a recompra sai mais barata que a venda, o ciclo termina com mais bitcoin do que antes. "+AVISO_SW;
