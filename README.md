@@ -72,3 +72,7 @@ O site tem dois lados, como o Glassnode:
   - `scripts/plataforma.py` põe as páginas de dados antigas dentro da casca (tira cabeçalho, faixa de ferramentas, convite da newsletter e rodapé). Não rodar `scripts/cabecalho.py` nelas.
   - Métrica nova: acrescente no catálogo (`GRUPOS`, com `pro:true` se for só do EB Pro) e na lista `METRICAS` de `assets/plataforma.js` (a busca).
   - Grátis: dado público, uma leitura por semana nas métricas on-chain (`painel/series.json`). EB Pro: as mesmas métricas dia a dia (Supabase), as métricas só do Pro, comparar, tabela dia a dia e painel pessoal.
+
+## Versão dos arquivos (cache)
+
+A Cloudflare manda o navegador guardar JS e CSS por 4 horas. Depois de mudar qualquer arquivo de `assets/`, rode `python3 scripts/versao.py`: ele põe `?v=` com o hash do arquivo nos links das páginas, e o navegador baixa a versão nova na hora.

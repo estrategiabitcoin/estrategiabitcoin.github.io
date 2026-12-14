@@ -201,7 +201,7 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
 @media (max-width:960px){.calc,.metodo2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}}
 </style>
-<link rel="stylesheet" href="../assets/plataforma.css">
+<link rel="stylesheet" href="../assets/plataforma.css?v=90d0fd62">
 </head>
 <body class="pl">
 <div class="aviso"><div class="wrap"><b>Aviso</b><span>Simulação com dados passados. Não inclui taxas, spread ou impostos. Não é recomendação de investimento.</span></div></div>
@@ -280,8 +280,8 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
 </section>
 <script type="application/json" id="d-series"></script>
 <script type="application/json" id="d-dolar"></script>
-<script src="../assets/lightweight-charts.standalone.production.js"></script>
-<script src="../assets/graficos.js"></script>
+<script src="../assets/lightweight-charts.standalone.production.js?v=0d188aa8"></script>
+<script src="../assets/graficos.js?v=bf6a2ce6"></script>
 <script>/* Gráficos do Estratégia Bitcoin (SVG, sem biblioteca). EBC.chart(box, rows, opções) */
 var EBC=(function(){
   var NS="http://www.w3.org/2000/svg";
@@ -508,6 +508,6 @@ var EBC=(function(){
   }).catch(function(e){console.error(e);document.getElementById("veredito").textContent="Não foi possível carregar os dados agora. Tente recarregar a página.";});
 })();
 </script>
-<script src="../assets/plataforma.js" defer data-pagina="dca"></script>
+<script src="../assets/plataforma.js?v=707b142d" defer data-pagina="dca"></script>
 </body>
 </html>
