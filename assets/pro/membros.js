@@ -127,8 +127,7 @@
     box.appendChild(el("h2", {class:"disp", text:"Painel Richter"}));
     var alvo = el("div"); box.appendChild(alvo); painel(alvo);
     box.appendChild(el("div", {style:"display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"}, [
-      el("a", {class:"btn btn-grande", href:EB.raiz + "membros/indicadores/", text:"Ver os gráficos dos indicadores"}),
-      el("a", {class:"btn btn-grande", href:EB.raiz + "membros/laboratorio/", text:"Laboratório de estratégias"})
+      el("a", {class:"btn btn-grande", href:EB.raiz + "membros/indicadores/", text:"Ver os gráficos dos indicadores"})
     ]));
     box.appendChild(el("h2", {class:"disp", text:"Textos do Pro"}));
     box.appendChild(conteudos(area.conteudos || []));

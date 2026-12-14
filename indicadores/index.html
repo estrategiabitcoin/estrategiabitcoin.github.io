@@ -330,7 +330,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
   <div class="wrap">
     <p class="rotulo">Indicadores do Bitcoin · on-chain e macro</p>
     <h1 class="disp" id="t-hero">Em que fase do ciclo <span class="u">o Bitcoin está?</span></h1>
-    <p class="hero-sub">Duas leituras grátis, todo dia: a nota do Termômetro e a Escala de Richter, a distância entre o preço e o custo médio da rede. Os níveis exatos, os alertas e o histórico completo ficam no EB Pro.</p>
+    <p class="hero-sub">A nota do Termômetro, a Escala de Richter e todos os gráficos com o histórico inteiro, grátis e interativos: arraste, dê zoom e troque a escala. Os níveis exatos da Escala, os alertas, a comparação entre indicadores e o painel pessoal ficam no EB Pro.</p>
     <div class="vivo" id="vivo" aria-live="off">
       <div class="vivo-top"><span class="dot" id="v-dot"></span><span class="rotulo" id="v-status">Conectando aos dados ao vivo…</span></div>
       <div class="vivo-g">
@@ -395,9 +395,9 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
     </div>
     <div class="grafico-box">
       <div class="grafico-head"><h3>Preço do Bitcoin (US$, escala log) e zona da semana</h3><div class="t-leg" id="leg-zonas"></div></div>
-      <div class="grafico" id="g-preco"></div>
+      <div class="fig" id="g-preco" style="height:340px"></div>
       <div class="grafico-head" style="padding-top:18px"><h3>Nota consolidada (-2 a +2)</h3></div>
-      <div class="grafico" id="g-score"></div>
+      <div class="fig" id="g-score" style="height:190px"></div>
       <details><summary>Ver as últimas 12 semanas em tabela</summary><div class="t-tabela"><table id="tabela"></table></div></details>
     </div>
   </div>
@@ -429,16 +429,17 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
     <div class="pro-box">
       <div>
         <p class="rotulo"><span class="pro-tag">PRO</span>EB Pro</p>
-        <h2 class="disp" id="t-pro">Painel Richter: os níveis e o aviso na hora</h2>
-        <p>Esta página mostra a zona de hoje. O EB Pro mostra onde estão os níveis que importam e avisa quando o preço cruza um deles, para você não precisar ficar olhando o gráfico. A leitura de domingo continua grátis na newsletter.</p>
+        <h2 class="disp" id="t-pro">O que o EB Pro acrescenta aos dados</h2>
+        <p>Os gráficos desta página são grátis, porque o dado é público. O EB Pro é a camada do EB por cima deles: onde estão os níveis que importam, o aviso na hora em que o preço cruza um deles e as ferramentas para comparar indicadores e montar o seu painel.</p>
         <a class="btn btn-green" href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=indicadores-pro">Conhecer o EB Pro</a>
       </div>
       <ul class="pro-lista">
         <li>Custo de quem moveu as moedas nos últimos 155 dias e de quem guarda há mais tempo, todo dia</li>
         <li>Distância do preço até cada nível da Escala de Richter</li>
         <li>Alerta na hora em que a zona muda ou um nível é cruzado, e um boletim toda manhã</li>
-        <li>Gráficos com todo o histórico: Pi Cycle, lei de potência, oscilador do MVRV, volatilidade, Puell, capitalização realizada, Prêmio Brasil e fundos brasileiros</li>
-        <li>Laboratório da calculadora DCA: venda na euforia e recompra na acumulação</li>
+        <li>Comparar e sobrepor indicadores no mesmo gráfico, com o histórico dia a dia em tabela</li>
+        <li>Um painel pessoal com os seus gráficos e ferramentas favoritos</li>
+        <li>Indicadores próprios do EB: o Prêmio Brasil dia a dia desde 2020, com alerta, e os próximos que o EB criar</li>
       </ul>
     </div>
   </div>
@@ -448,15 +449,15 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 <section class="sec" id="graficos" aria-labelledby="t-graf">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="rotulo">Gráficos</p><h2 class="disp" id="t-graf">Os sensores ao longo do tempo</h2></div>
+      <div><p class="rotulo">Gráficos</p><h2 class="disp" id="t-graf">Os sensores ao longo do tempo</h2><p style="color:var(--texto-suave);margin-top:8px;max-width:40em">Todos grátis, com o histórico inteiro. Arraste para mover; dê zoom com a pinça, ou com a roda do mouse depois de clicar no gráfico; o botão Log troca a escala e o ⟲ volta ao período todo.</p></div>
       <div class="per" role="group" aria-label="Período dos gráficos"><button type="button" data-per="1a">1 ano</button><button type="button" data-per="4a">4 anos</button><button type="button" data-per="tudo">Tudo</button></div>
     </div>
     <div class="g-grid">
       <div class="g-card"><h3>MVRV e as zonas da Escala de Richter</h3><p>Valor de mercado dividido pelo valor realizado. Abaixo de 1, acumulação; de 3 a 4 ou mais, euforia.</p><div class="fig fig-s" id="g-mvrv"></div></div>
       <div class="g-card"><h3>NUPL: lucro ou prejuízo não realizado</h3><p>A parte do valor de mercado que é lucro de papel (1 − 1/MVRV). Abaixo de 0, a rede inteira está no prejuízo; acima de 0,67, é a mesma euforia do MVRV 3.</p><div class="fig fig-s" id="g-nupl"></div></div>
-      <div class="g-card"><h3>Múltiplo de Puell: a receita dos mineradores</h3><p>Emissão do dia em dólares dividida pela média de um ano. Abaixo de 0,5, mineradores apertados, comum perto de fundos; muito acima de 2, receita esticada, comum perto de topos.</p><div id="g-puell" class="dia-pro"></div></div>
+      <div class="g-card"><h3>Múltiplo de Puell: a receita dos mineradores</h3><p>Emissão do dia em dólares dividida pela média de um ano. Abaixo de 0,5, mineradores apertados, comum perto de fundos; muito acima de 2, receita esticada, comum perto de topos.</p><div class="fig fig-s" id="g-puell"></div></div>
       <div class="g-card"><h3>Atividade da rede</h3><p>Endereços ativos e transações por dia, em média de 7 dias. Mostra se mais gente está usando a rede, independente do preço.</p><div class="fig fig-s" id="g-ativ"></div><div class="p-leg" id="leg-ativ"></div></div>
-      <div class="g-card"><h3>Capitalização realizada: variação semanal</h3><p>Subidas fortes indicam realização de lucros; quedas indicam moedas trocando de mãos com prejuízo, sinal de capitulação.</p><div id="g-rcv" class="dia-pro"></div></div>
+      <div class="g-card g-wide"><h3>Capitalização realizada: variação semanal</h3><p>Subidas fortes indicam realização de lucros; quedas indicam moedas trocando de mãos com prejuízo, sinal de capitulação.</p><div class="fig fig-s" id="g-rcv"></div></div>
       <div class="g-card g-wide"><h3>Preço e média de 200 semanas</h3><p>A média dos últimos quatro anos de preço. Não é piso: é memória de onde o preço esteve.</p><div class="fig fig-s" id="g-mm"></div><div class="p-leg" id="leg-mm"></div></div>
     </div>
   </div>
@@ -473,13 +474,13 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
     <div class="g-grid">
       <div class="g-card"><h3>Zona Richter em reais</h3><p>O custo médio de todas as moedas da rede (preço realizado) e os limites das zonas da Escala de Richter, convertidos pelo dólar de hoje.</p><div class="zbr" id="zbr"><p class="vazio">Carregando…</p></div></div>
       <div class="g-card"><h3>A rede agora</h3><p>O próximo ajuste de dificuldade da mineração e o tamanho da rede Lightning, ao vivo.</p><div class="zbr" id="rede"><p class="vazio">Carregando…</p></div></div>
-      <div class="g-card"><h3>Pi Cycle Top</h3><p>Média de 111 dias contra o dobro da média de 350 dias. Quando a curta cruzou a longa para cima, o preço estava perto do topo do ciclo, em 2013, 2017 e 2021.</p><div id="g-pi" class="dia-pro"></div></div>
-      <div class="g-card"><h3>Lei de potência</h3><p>A tendência de longo prazo do preço, ajustada pelo EB sobre todo o histórico desde 2011. Em 90% das semanas, o preço ficou entre as duas faixas: perto da de baixo, barato para a história; perto da de cima, caro.</p><div id="g-pl" class="dia-pro"></div></div>
+      <div class="g-card"><h3>Pi Cycle Top</h3><p>Média de 111 dias contra o dobro da média de 350 dias. Quando a curta cruzou a longa para cima, o preço estava perto do topo do ciclo, em 2013, 2017 e 2021.</p><div class="fig fig-s" id="g-pi"></div><div class="p-leg" id="leg-pi"></div></div>
+      <div class="g-card"><h3>Lei de potência</h3><p>A tendência de longo prazo do preço, ajustada pelo EB sobre todo o histórico desde 2011. Em 90% das semanas, o preço ficou entre as duas faixas: perto da de baixo, barato para a história; perto da de cima, caro.</p><div class="fig fig-s" id="g-pl"></div><div class="p-leg" id="leg-pl"></div></div>
       <div class="g-card"><h3>Queda desde a máxima histórica</h3><p>Quanto o preço está abaixo do maior fechamento até a data. Nos três últimos ciclos, o fundo ficou entre −75% e −83%.</p><div class="fig fig-s" id="g-dd"></div></div>
-      <div class="g-card"><h3>Volatilidade</h3><p>Quanto o preço oscila, em % ao ano: em 30 dias (o momento) e em 1 ano (a tendência). A volatilidade do Bitcoin cai a cada ciclo.</p><div id="g-vol" class="dia-pro"></div></div>
+      <div class="g-card"><h3>Volatilidade</h3><p>Quanto o preço oscila, em % ao ano: em 30 dias (o momento) e em 1 ano (a tendência). A volatilidade do Bitcoin cai a cada ciclo.</p><div class="fig fig-s" id="g-vol"></div><div class="p-leg" id="leg-vol"></div></div>
       <div class="g-card g-wide"><h3>Os ciclos lado a lado, desde cada halving</h3><p>Quanto o preço multiplicou desde o dia de cada halving, em escala logarítmica. A linha amarela é o ciclo atual.</p><div class="fig" id="g-ciclos"></div><div class="p-leg" id="leg-ciclos"></div></div>
-      <div class="g-card"><h3>Oscilador de tendência do MVRV</h3><p>O MVRV dividido pela própria média de um ano, menos 1. Verde: o lucro do mercado está acima do normal do último ano, tendência de alta. Vermelho: abaixo, tendência de baixa.</p><div id="g-osc" class="dia-pro"></div></div>
-      <div class="g-card"><h3>Momentum da adoção</h3><p>Endereços ativos em média de 30 dias contra a média de 1 ano. Curta acima da longa: a rede está ganhando uso. Abaixo: perdendo.</p><div id="g-adoc" class="dia-pro"></div></div>
+      <div class="g-card"><h3>Oscilador de tendência do MVRV</h3><p>O MVRV dividido pela própria média de um ano, menos 1. Verde: o lucro do mercado está acima do normal do último ano, tendência de alta. Vermelho: abaixo, tendência de baixa.</p><div class="fig fig-s" id="g-osc"></div></div>
+      <div class="g-card"><h3>Momentum da adoção</h3><p>Endereços ativos em média de 30 dias contra a média de 1 ano. Curta acima da longa: a rede está ganhando uso. Abaixo: perdendo.</p><div class="fig fig-s" id="g-adoc"></div><div class="p-leg" id="leg-adoc"></div></div>
       <div class="g-card g-wide"><h3>Leitura congelada da Escala de Richter</h3><p id="cong-p">A zona de cada dia é gravada no próprio dia e nunca mais muda, mesmo que a fonte revise o dado depois. É o registro público do que a Escala dizia em cada data.</p><div class="p-tabela"><table id="tab-cong"></table></div></div>
     </div>
     <p class="p-fonte" id="ciclo-fonte" style="color:var(--texto-fraco);font-size:.82rem;margin-top:12px"></p>
@@ -528,7 +529,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
         <p class="rotulo"><span class="pro-tag">PRO</span>Todo dia</p>
         <h3>Painel Richter</h3>
         <p><b>Pergunta:</b> onde estão os níveis que importam, e quando o preço cruza um deles?</p>
-        <p>Junta o custo dos holders de curto e de longo prazo, a distância do preço até cada nível da Escala de Richter e o histórico de cada indicador. É a parte do método que avisa, em vez de só mostrar.</p>
+        <p>Junta o custo dos holders de curto e de longo prazo, a distância do preço até cada nível da Escala de Richter e os alertas. É a parte do método que avisa, em vez de só mostrar.</p>
         <p><a class="ir-pro" href="../pro/">Conhecer o EB Pro →</a></p>
       </div>
     </div>
@@ -537,6 +538,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
         <h3>Fontes</h3>
         <ul class="fontes">
           <li><a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener">Coin Metrics Community</a> (CC BY-NC 4.0): preço, MVRV, preço e capitalização realizados, oferta e hashrate. Emissão diária (base do múltiplo de Puell), endereços ativos e transações. O NUPL é calculado a partir do MVRV.</li>
+          <li>Gráficos: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ (Apache 2.0).</li>
           <li><a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a>: Fear &amp; Greed.</li>
           <li><a href="https://dadosabertos.bcb.gov.br/" target="_blank" rel="noopener">Banco Central (SGS)</a> e <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>: juros, inflação e dólar.</li>
         </ul>
@@ -562,6 +564,8 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
   </div>
 </footer>
 
+<script src="../assets/lightweight-charts.standalone.production.js"></script>
+<script src="../assets/graficos.js"></script>
 <script type="application/json" id="d-termometro"></script>
 <script type="application/json" id="d-series"></script>
 <script>
@@ -667,75 +671,18 @@ function iniciar(D){
     var H = D.historico;
     if (periodo){ var corte = new Date(D.data_ref); corte.setFullYear(corte.getFullYear()-periodo); var ci=corte.toISOString().slice(0,10); H = H.filter(function(r){return r[0]>=ci;}); }
     serie = H.map(function(r){ return {d:r[0], p:r[1], s:notaLinha(r)}; });
-    var box = document.getElementById("g-preco");
-    var W = Math.max(320, box.clientWidth), ml=58, mr=14, iw = W-ml-mr, n = serie.length;
-    var x = function(k){ return ml + (n<2?0:k*iw/(n-1)); }, bw = n>1 ? iw/(n-1) : iw;
-    var H1=300, mt=10, mb=26, ih=H1-mt-mb;
-    var pmin=Infinity,pmax=0; serie.forEach(function(o){ pmin=Math.min(pmin,o.p); pmax=Math.max(pmax,o.p); });
-    var lmin=Math.floor(Math.log10(pmin)), lmax=Math.ceil(Math.log10(pmax)), lo=Math.log10(pmin)-0.05, hi=Math.log10(pmax)+0.05;
-    var y = function(p){ return mt + ih*(1-(Math.log10(p)-lo)/(hi-lo)); };
-    var svg = el("svg",{viewBox:"0 0 "+W+" "+H1, role:"img", "aria-label":"Preço semanal do Bitcoin com a zona da nota consolidada ao fundo"});
-    var bg = el("g",{},svg);
-    serie.forEach(function(o,k){ if (o.s==null) return; var zz=zonaDe(o.s);
-      el("rect",{x:(x(k)-bw/2).toFixed(1), y:mt, width:(bw+0.6).toFixed(1), height:ih, fill:zz.hex, "fill-opacity":(zz.n===0?"0.10":"0.32")}, bg); });
-    var grid = el("g",{},svg);
-    for (var e=lmin;e<=lmax;e++){ [1,2,5].forEach(function(m){ var v=m*Math.pow(10,e); if (v<pmin*0.85||v>pmax*1.15) return;
-      var yy=y(v); el("line",{x1:ml,x2:W-mr,y1:yy,y2:yy,stroke:"#ffffff","stroke-opacity":m===1?"0.12":"0.05"},grid);
-      var t=el("text",{x:ml-8,y:yy+4,"text-anchor":"end"},grid); t.textContent = v>=1000? (v/1000).toLocaleString("pt-BR")+" mil" : v.toLocaleString("pt-BR"); }); }
-    eixoX(svg, serie, x, H1-6);
-    el("path",{d:serie.map(function(o,k){ return (k?"L":"M")+x(k).toFixed(1)+","+y(o.p).toFixed(1); }).join(""),fill:"none",stroke:"#ffffff","stroke-width":"2","stroke-linejoin":"round"},svg);
-    var ult = serie[n-1];
-    el("circle",{cx:x(n-1),cy:y(ult.p),r:5,fill:"#fff",stroke:"var(--superficie)","stroke-width":2},svg);
-    montar(box, svg, x, function(k){ return y(serie[k].p); }, H1, mt, ih, ml, W, mr);
-
-    var box2 = document.getElementById("g-score"), H2=170, mt2=10, mb2=26, ih2=H2-mt2-mb2;
-    var y2 = function(s){ return mt2 + ih2*(1-(s+2)/4); };
-    var svg2 = el("svg",{viewBox:"0 0 "+W+" "+H2, role:"img", "aria-label":"Nota consolidada semanal de -2 a +2"});
-    [[2,1.5,ZONAS[0]],[1.5,0.5,ZONAS[1]],[0.5,-0.5,ZONAS[2]],[-0.5,-1.5,ZONAS[3]],[-1.5,-2,ZONAS[4]]].forEach(function(f){ el("rect",{x:ml,y:y2(f[0]),width:iw,height:y2(f[1])-y2(f[0]),fill:f[2].hex,"fill-opacity":"0.12"},svg2); });
-    [-2,-1,0,1,2].forEach(function(v){ var yy=y2(v); el("line",{x1:ml,x2:W-mr,y1:yy,y2:yy,stroke:"#fff","stroke-opacity":v===0?"0.25":"0.07"},svg2);
-      var t=el("text",{x:ml-8,y:yy+4,"text-anchor":"end"},svg2); t.textContent=(v>0?"+":"")+v; });
-    eixoX(svg2, serie, x, H2-6);
-    var d2="", pen=false;
-    serie.forEach(function(o,k){ if (o.s==null){pen=false;return;} d2+=(pen?"L":"M")+x(k).toFixed(1)+","+y2(o.s).toFixed(1); pen=true; });
-    el("path",{d:d2+"L"+x(n-1).toFixed(1)+","+y2(-2)+"L"+x(0).toFixed(1)+","+y2(-2)+"Z",fill:"#ffffff","fill-opacity":"0.04"},svg2);
-    el("path",{d:d2,fill:"none",stroke:"#ffffff","stroke-width":"2","stroke-linejoin":"round"},svg2);
-    if (ult.s!=null) el("circle",{cx:x(n-1),cy:y2(ult.s),r:5,fill:zonaDe(ult.s).hex,stroke:"var(--superficie)","stroke-width":2},svg2);
-    montar(box2, svg2, x, function(k){ return serie[k].s==null?null:y2(serie[k].s); }, H2, mt2, ih2, ml, W, mr);
+    var zfun=function(r){ if(r.s==null) return null; var zz=zonaDe(r.s); return zz.n===0?null:hexA(zz.hex,.28); };
+    var dicaZ=function(r){ if(r.s==null) return ""; var zz=zonaDe(r.s); return "<br>Nota: "+sinal(r.s)+" · <span style='color:"+zz.hex+";font-weight:600'>"+zz.nome+"</span>"; };
+    var rows=serie.map(function(o){ return {d:o.d, p:o.p, s:o.s}; });
+    EBG.chart(document.getElementById("g-preco"), rows, {log:true, grupo:"termometro", series:[{k:"p",n:"Preço",c:"#ffffff",w:2,f:fmtUSD}], fundo:zfun, dica:dicaZ, fmtData:function(d){return "Semana de "+fmtData(d);}, fy:function(v){return v>=1000?(v/1000).toLocaleString("pt-BR",{maximumFractionDigits:0})+" mil":v.toLocaleString("pt-BR",{maximumFractionDigits:v<10?2:0});}});
+    EBG.chart(document.getElementById("g-score"), rows, {grupo:"termometro", min:-2, max:2, series:[{k:"s",n:"Nota",c:"#ffffff",w:2,f:sinal}],
+      faixas:[{de:1.5,ate:2,cor:hexA(ZONAS[0].hex,.14)},{de:0.5,ate:1.5,cor:hexA(ZONAS[1].hex,.12)},{de:-1.5,ate:-0.5,cor:hexA(ZONAS[3].hex,.12)},{de:-2,ate:-1.5,cor:hexA(ZONAS[4].hex,.14)}],
+      dica:function(r){ return r.s==null?"":"<br>Zona: "+zonaDe(r.s).nome; }, fmtData:function(d){return "Semana de "+fmtData(d);}, fy:function(v){return (v>0?"+":"")+v.toLocaleString("pt-BR",{maximumFractionDigits:1});}});
 
     document.getElementById("tabela").innerHTML = '<thead><tr><th>Semana</th><th>Preço</th><th>Nota</th><th>Zona</th></tr></thead><tbody>'+
       D.historico.slice(-12).reverse().map(function(r){ var s=notaLinha(r); return '<tr><td>'+fmtData(r[0])+'</td><td class="num">'+fmtUSD(r[1])+'</td><td class="num">'+(s==null?"–":sinal(s))+'</td><td>'+(s==null?"–":zonaDe(s).nome)+'</td></tr>'; }).join("")+'</tbody>';
   }
-  function eixoX(svg, serie, x, yb){
-    var n=serie.length, anos=n>200, vistos={};
-    serie.forEach(function(o,k){ var chave = anos ? o.d.slice(0,4) : o.d.slice(0,7); if (vistos[chave]) return; vistos[chave]=1;
-      if (anos && +chave%2) return; if (!anos && (+o.d.slice(5,7)-1)%(n>60?6:3)) return;
-      var t=el("text",{x:x(k),y:yb,"text-anchor":"middle"},svg); t.textContent = anos? chave : fmtMes(o.d); });
-  }
-  var alvos=[];
-  function montar(box, svg, x, yf, Ht, mt, ih, ml, W, mr){
-    box.innerHTML=""; box.appendChild(svg);
-    var linha=el("line",{y1:mt,y2:mt+ih,stroke:"#fff","stroke-opacity":"0.5","stroke-dasharray":"3 3",visibility:"hidden"},svg);
-    var pto=el("circle",{r:5,fill:"#fff",stroke:"#171717","stroke-width":2,visibility:"hidden"},svg);
-    var tip=document.createElement("div"); tip.className="t-tip"; box.appendChild(tip);
-    var hit=el("rect",{x:ml,y:0,width:W-ml-mr,height:Ht,fill:"transparent"},svg);
-    var alvo={box:box,svg:svg,linha:linha,pto:pto,tip:tip,x:x,yf:yf,W:W};
-    alvos = alvos.filter(function(a){ return a.box!==box; }); alvos.push(alvo);
-    function mover(ev){ var r=svg.getBoundingClientRect(), px=(ev.clientX-r.left)*W/r.width, n=serie.length;
-      var k=Math.round((px-ml)/((W-ml-mr)/(n-1||1))); k=Math.max(0,Math.min(n-1,k)); alvos.forEach(function(a){ mostrar(a,k); }); }
-    function sair(){ alvos.forEach(function(a){ a.linha.setAttribute("visibility","hidden"); a.pto.setAttribute("visibility","hidden"); a.tip.style.opacity=0; }); }
-    hit.addEventListener("pointermove",mover); hit.addEventListener("pointerdown",mover); hit.addEventListener("pointerleave",sair);
-  }
-  function mostrar(a,k){
-    var o=serie[k], xx=a.x(k), yy=a.yf(k);
-    a.linha.setAttribute("x1",xx); a.linha.setAttribute("x2",xx); a.linha.setAttribute("visibility","visible");
-    if (yy!=null){ a.pto.setAttribute("cx",xx); a.pto.setAttribute("cy",yy); a.pto.setAttribute("visibility","visible"); } else a.pto.setAttribute("visibility","hidden");
-    if (a!==alvos[0]) { a.tip.style.opacity=0; return; }
-    var z = o.s==null?null:zonaDe(o.s);
-    a.tip.innerHTML='<b>Semana de '+fmtData(o.d)+'</b><div class="l"><span>Preço</span><span class="num">'+fmtUSD(o.p)+'</span></div><div class="l"><span>Nota</span><span class="num">'+(o.s==null?"–":sinal(o.s))+'</span></div>'+
-      (z?'<div class="l"><span>Zona</span><span style="color:'+z.hex+';font-weight:600">'+z.nome+'</span></div>':"");
-    var r=a.svg.getBoundingClientRect(), sx=r.width/a.W, left=xx*sx+14; if (left+190>r.width) left=xx*sx-190;
-    a.tip.style.left=left+"px"; a.tip.style.top="12px"; a.tip.style.opacity=1;
-  }
+  function hexA(h,a){ var n=parseInt(h.slice(1),16); return "rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")"; }
 
   /* Macro */
   var mc = D.macro_cards||[];
@@ -744,7 +691,6 @@ function iniciar(D){
     return '<article class="mcard"><p class="rotulo">'+m.nome+'</p><div class="v num">'+m.valor+'</div><div class="un">'+m.unidade+'</div><p>'+m.leitura+'</p><div class="fonte">'+m.fonte+' · '+m.data+'</div></article>'; }).join("");
 
   EB.onPer(function(p){ periodo = p==="1a"?1 : p==="4a"?4 : 0; desenhar(); });
-  var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt=setTimeout(desenhar,120); });
 }
 EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(function(e){
   console.error(e); document.getElementById("c-term-z").textContent="Dados indisponíveis";
@@ -763,51 +709,8 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
   function usd(v){if(v==null)return "sem dado";if(v>=1000)return "US$ "+br(v/1000,1)+" mil";return "US$ "+br(v,v<10?2:0);}
   function zonaDe(m,zs){for(var i=0;i<zs.length;i++){if(m<zs[i].ate)return zs[i].id;}return zs[zs.length-1].id;}
 
-  function chart(box,rows,o){
-    box.innerHTML="";var svg=document.createElementNS(NS,"svg");box.appendChild(svg);
-    var tip=document.createElement("div");tip.className="p-tip";box.appendChild(tip);
-    function draw(){
-      var W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
-      while(svg.firstChild)svg.removeChild(svg.firstChild);
-      svg.setAttribute("viewBox","0 0 "+W+" "+H);
-      var narrow=W<520,L=narrow?44:62,R=W-(narrow?10:16),T=14,B=H-26;
-      var vals=[];rows.forEach(function(r){o.series.forEach(function(s){var v=r[s.k];if(v!=null&&(!o.log||v>0))vals.push(v);});});
-      (o.hl||[]).forEach(function(h){vals.push(h.v);}); if(o.bars)vals.push(0);
-      var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
-      if(o.log){lo=Math.log10(lo*0.92);hi=Math.log10(hi*1.08);}else{var pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;}
-      var y=function(v){var t=o.log?Math.log10(v):v;return B-(t-lo)/(hi-lo)*(B-T);};
-      var n=rows.length,x=function(i){return L+(n<2?0:i/(n-1))*(R-L);};
-      function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
-      if(o.zonas){for(var i=0;i<n;i++){var r=rows[i];if(r.mvrv==null)continue;var z=zonaDe(r.mvrv,o.zonas);if(z==="intermediaria")continue;
-        var x0=i?(x(i-1)+x(i))/2:L,x1=i<n-1?(x(i)+x(i+1))/2:R;el("rect",{x:x0,y:T,width:Math.max(1,x1-x0),height:B-T,fill:ZC[z],opacity:.14});}}
-      var ticks=[];
-      if(o.log){var a=Math.floor(lo),b=Math.ceil(hi);for(var e=a;e<=b;e++){[1,2,5].forEach(function(m){var v=m*Math.pow(10,e);var t=Math.log10(v);if(t>=lo&&t<=hi)ticks.push(v);});}
-        if(ticks.length>7)ticks=ticks.filter(function(v){var m=v/Math.pow(10,Math.floor(Math.log10(v)));return Math.round(m)===1||Math.round(m)===5;});}
-      else{var st=(hi-lo)/4,mag=Math.pow(10,Math.floor(Math.log10(st))),nice=[1,2,2.5,5,10].map(function(k){return k*mag;}).find(function(k){return k>=st;});for(var v=Math.ceil(lo/nice)*nice;v<=hi;v+=nice)ticks.push(+v.toFixed(6));}
-      ticks.forEach(function(v){el("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:"#2b2b2b"});var t=el("text",{x:L-6,y:y(v)+4,fill:"#737373","font-size":11,"text-anchor":"end","font-family":"Inter"});t.textContent=o.fy?o.fy(v):br(v,v<10?1:0);});
-      var anos=rows.map(function(r){return r.d.slice(0,4);}),span=n?(new Date(rows[n-1].d)-new Date(rows[0].d))/864e5:0;
-      var step=span>3000?(narrow?4:2):span>900?1:0;
-      if(step){var vist={};anos.forEach(function(aa,i){if(vist[aa])return;vist[aa]=1;if((+aa)%step)return;if(i===0&&rows[0].d.slice(5)!=="01-01"&&n>60)return;var t=el("text",{x:x(i),y:H-8,fill:"#737373","font-size":11,"text-anchor":"middle","font-family":"Inter"});t.textContent=aa;el("line",{x1:x(i),x2:x(i),y1:B,y2:B+4,stroke:"#444"});});}
-      else{var ult="";rows.forEach(function(r,i){var m=r.d.slice(0,7);if(m===ult)return;ult=m;var mi=+r.d.slice(5,7);if(narrow?mi%3!==1:mi%2!==1)return;var t=el("text",{x:x(i),y:H-8,fill:"#737373","font-size":11,"text-anchor":"middle","font-family":"Inter"});t.textContent=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][mi-1]+(mi===1?" "+r.d.slice(2,4):"");});}
-      (o.hl||[]).forEach(function(h){el("line",{x1:L,x2:R,y1:y(h.v),y2:y(h.v),stroke:h.c,"stroke-dasharray":"5 5","stroke-width":1.5});var t=el("text",{x:R-4,y:y(h.v)-5,fill:h.c,"font-size":11,"text-anchor":"end","font-family":"Inter"});t.textContent=h.t;});
-      if(o.bars){var s=o.series[0],bw=Math.max(1,(R-L)/n*0.8);rows.forEach(function(r,i){var v=r[s.k];if(v==null)return;var y0=y(0),y1=y(v);el("rect",{x:x(i)-bw/2,y:Math.min(y0,y1),width:bw,height:Math.max(1,Math.abs(y1-y0)),fill:v>=0?"#4cbf7a":"#e5534b",opacity:.85});});el("line",{x1:L,x2:R,y1:y(0),y2:y(0),stroke:"#555"});}
-      else{o.series.forEach(function(s){var d="",pen=false;rows.forEach(function(r,i){var v=r[s.k];if(v==null||(o.log&&v<=0)){pen=false;return;}d+=(pen?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);pen=true;});
-        el("path",{d:d,fill:"none",stroke:s.c,"stroke-width":s.w||2,"stroke-dasharray":s.dash||"","stroke-linejoin":"round"});});}
-      var cur=el("line",{x1:0,x2:0,y1:T,y2:B,stroke:"#888","stroke-width":1,opacity:0});
-      function mover(ev){var bb=box.getBoundingClientRect(),px=ev.clientX-bb.left;if(px<L||px>R){sair();return;}
-        var i=Math.round((px-L)/(R-L)*(n-1));i=Math.max(0,Math.min(n-1,i));var r=rows[i];
-        cur.setAttribute("x1",x(i));cur.setAttribute("x2",x(i));cur.setAttribute("opacity",.7);
-        var h="<b>"+dm(r.d)+"</b>";o.series.concat(o.extra||[]).forEach(function(s){var v=r[s.k];if(v==null)return;h+="<br><i style='background:"+s.c+"'></i>"+s.n+": "+(s.f?s.f(v):usd(v));});
-        if(o.zonas&&r.mvrv!=null){var z=o.zonas.filter(function(q){return q.id===zonaDe(r.mvrv,o.zonas);})[0];h+="<br>Zona: "+z.nome;}
-        tip.innerHTML=h;tip.style.display="block";var tw=tip.offsetWidth;var tx=x(i)+12;if(tx+tw>W-4)tx=x(i)-tw-12;tip.style.left=Math.max(4,tx)+"px";tip.style.top=(T+6)+"px";}
-      function sair(){tip.style.display="none";cur.setAttribute("opacity",0);}
-      box.onpointermove=mover;box.onpointerdown=mover;box.onpointerleave=sair;
-    }
-    draw();
-    if(box._ro)box._ro.disconnect();box._ro=new ResizeObserver(draw);box._ro.observe(box);
-  }
+  var chart=EBG.chart;
   var PRO="../pro/?utm_source=site&utm_medium=eb&utm_campaign=grafico-pro";
-  function diaPro(id,rot,val,txt){var b=document.getElementById(id);if(!b)return;b.innerHTML="<p class='rotulo'>"+rot+"</p><div class='v num'>"+val+"</div><p class='s'>"+txt+"</p><a class='ir-pro' href='"+PRO+"'><span class='pro-tag'>PRO</span>Gráfico com todo o histórico no EB Pro →</a>";}
   function legenda(id,itens){var e=document.getElementById(id);if(!e)return;e.innerHTML=itens.map(function(s){return "<span><i class='"+(s.area?"area":"")+"' style='background:"+s.c+"'></i>"+s.n+"</span>";}).join("");}
 
   EB.carregar("d-series","../painel/series.json").then(function(S){
@@ -841,7 +744,9 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
       chart(document.getElementById("g-richter"),rows,{log:true,series:LR,zonas:zs,extra:[{k:"mvrv",n:"MVRV",c:"#a3a3a3",f:function(v){return br(v,2);}}],fy:function(v){return v>=1000?br(v/1000,0)+" mil":br(v,v<1?2:0);}});
       chart(document.getElementById("g-mvrv"),rows,{log:false,series:[{k:"mvrv",n:"MVRV",c:"#ffffff",w:1.8,f:function(v){return br(v,2);}}],zonas:zs,hl:[{v:1,t:"1: acumulação",c:"#6f9cf0"},{v:3,t:"3: euforia",c:"#e5534b"}],fy:function(v){return br(v,1);}});
       chart(document.getElementById("g-nupl"),rows,{log:false,series:[{k:"nupl",n:"NUPL",c:"#ffffff",w:1.8,f:function(v){return br(v,2);}}],zonas:zs,hl:[{v:0,t:"0: rede no prejuízo",c:"#6f9cf0"},{v:2/3,t:"0,67: euforia",c:"#e5534b"}],fy:function(v){return br(v,2);}});
+      chart(document.getElementById("g-puell"),rows,{log:false,series:[{k:"puell",n:"Puell",c:"#ffffff",w:1.8,f:function(v){return br(v,2);}}],hl:[{v:0.5,t:"",c:"#6f9cf0"},{v:2,t:"",c:"#e5534b"}],fy:function(v){return br(v,1);}});
       chart(document.getElementById("g-ativ"),rows.filter(function(r){return r.d>="2010-01-01";}),{log:false,series:[{k:"adr",n:"Endereços ativos",c:"#fddd10",w:1.8,f:function(v){return br(v/1000,0)+" mil";}},{k:"tx",n:"Transações",c:"#4cbf7a",w:1.8,f:function(v){return br(v/1000,0)+" mil";}}],fy:function(v){return v>=1e6?br(v/1e6,1)+" mi":br(v/1000,0)+" mil";}});
+      chart(document.getElementById("g-rcv"),rows,{bars:true,series:[{k:"rc_var_sem",n:"Variação semanal",c:"#4cbf7a",f:function(v){return (v>0?"+":"")+br(v,2)+"%";}}],fy:function(v){return br(v,1)+"%";}});
       chart(document.getElementById("g-mm"),rows,{log:p!=="1a",series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.8},{k:"mm200s",n:"Média de 200 semanas",c:"#fddd10",w:2.4}],fy:function(v){return v>=1000?br(v/1000,0)+" mil":br(v,0);}});
     });
     /* ===== Ciclo de preço e sinais (dez/2026) ===== */
@@ -859,18 +764,17 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
       var q=function(p){return res[Math.floor((res.length-1)*p)];},R05=q(.05),R95=q(.95);
       function plaw(r){var t=PA+PB*Math.log10(dias(r.d));r.pl=Math.pow(10,t);r.pl05=Math.pow(10,t+R05);r.pl95=Math.pow(10,t+R95);r.dd=r.ath?(r.preco/r.ath-1)*100:null;r.adoc=r.adr30&&r.adr365?(r.adr30/r.adr365-1)*100:null;}
       sem.forEach(plaw);dia.forEach(plaw);
-      /* Leitura do dia dos sinais que têm gráfico no EB Pro */
-      var h=dia[dia.length-1];
-      function ultimo(k){for(var i=dia.length-1;i>=0;i--){if(dia[i][k]!=null)return dia[i];}return null;}
-      if(u.puell!=null)diaPro("g-puell","Hoje, "+dm(u.data),br(u.puell,2),u.puell<0.5?"Abaixo de 0,5: mineradores apertados, comum perto de fundos.":u.puell>2?"Acima de 2: receita esticada, comum perto de topos.":"Entre 0,5 e 2: receita dos mineradores na faixa normal.");
-      if(u.rc_var_sem!=null)diaPro("g-rcv","Semana até "+dm(u.data),(u.rc_var_sem>0?"+":"")+br(u.rc_var_sem,2)+"%",u.rc_var_sem>=0?"Moedas mudando de mãos com lucro.":"Moedas mudando de mãos com prejuízo.");
-      var rp=ultimo("pi350x2");if(rp){var gap=(rp.pi111/rp.pi350x2-1)*100;diaPro("g-pi","Hoje, "+dm(rp.d),gap>=0?"Cruzou":pct(gap,0),gap>=0?"A média de 111 dias está acima do dobro da de 350: o sinal que marcou os topos.":"Distância da média de 111 dias até o dobro da de 350. Longe do cruzamento que marcou os topos.");}
-      if(h&&h.pl){var pos=(Math.log(h.preco)-Math.log(h.pl05))/(Math.log(h.pl95)-Math.log(h.pl05))*100;diaPro("g-pl","Hoje, "+dm(h.d),pct((h.preco/h.pl-1)*100,0),"Preço contra a tendência de longo prazo ("+mil(h.pl)+"). "+(pos<0?"Abaixo da faixa de baixo.":pos>100?"Acima da faixa de cima.":"Dentro das faixas, a "+br(pos,0)+"% do caminho entre a de baixo e a de cima."));}
-      var rv=ultimo("vol30");if(rv)diaPro("g-vol","Hoje, "+dm(rv.d),br(rv.vol30,0)+"% ao ano","Volatilidade de 30 dias. A de 1 ano está em "+br(rv.vol365,0)+"% ao ano.");
-      var ro=ultimo("mvrv_osc");if(ro)diaPro("g-osc","Hoje, "+dm(ro.d),pct(ro.mvrv_osc*100,0),ro.mvrv_osc>=0?"Acima de zero: tendência de alta.":"Abaixo de zero: tendência de baixa.");
-      var ra=ultimo("adr365");if(ra&&ra.adr30){var ad=(ra.adr30/ra.adr365-1)*100;diaPro("g-adoc","Hoje, "+dm(ra.d),pct(ad,1),ad>=0?"Média de 30 dias acima da de 1 ano: a rede está ganhando uso.":"Média de 30 dias abaixo da de 1 ano: a rede está perdendo uso.");}
+      legenda("leg-pi",[{n:"Preço",c:"#ffffff"},{n:"Média de 111 dias",c:AM},{n:"2 × média de 350 dias",c:VERM}]);
+      legenda("leg-pl",[{n:"Preço",c:"#ffffff"},{n:"Tendência",c:AM},{n:"Faixas de 5% e 95%",c:"#6f9cf0"}]);
+      legenda("leg-vol",[{n:"30 dias",c:"#ffffff"},{n:"1 ano",c:AM}]);
+      legenda("leg-adoc",[{n:"Média de 30 dias",c:AM},{n:"Média de 1 ano",c:"#a3a3a3"}]);
       EB.onPer(function(p){
         var rows=periodo(p);
+        chart(document.getElementById("g-pi"),rows,{log:true,series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.4},{k:"pi111",n:"Média de 111 dias",c:AM,w:2},{k:"pi350x2",n:"2 × média de 350 dias",c:VERM,w:2}],fy:mil});
+        chart(document.getElementById("g-pl"),rows,{log:true,series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.4},{k:"pl",n:"Tendência",c:AM,w:2},{k:"pl05",n:"Faixa de baixo",c:"#6f9cf0",w:1.4,dash:"5 4"},{k:"pl95",n:"Faixa de cima",c:"#6f9cf0",w:1.4,dash:"5 4"}],fy:mil});
+        chart(document.getElementById("g-vol"),rows.filter(function(r){return r.vol30!=null;}),{log:false,series:[{k:"vol30",n:"30 dias",c:"#ffffff",w:1.4,f:function(v){return br(v,0)+"% ao ano";}},{k:"vol365",n:"1 ano",c:AM,w:2.2,f:function(v){return br(v,0)+"% ao ano";}}],fy:function(v){return br(v,0)+"%";}});
+        chart(document.getElementById("g-osc"),rows.filter(function(r){return r.mvrv_osc!=null;}),{bars:true,series:[{k:"mvrv_osc",n:"Oscilador",c:VERDE,f:function(v){return pct(v*100,0);}}],fy:function(v){return br(v*100,0)+"%";}});
+        chart(document.getElementById("g-adoc"),rows.filter(function(r){return r.adr30!=null&&r.d>="2011-01-01";}),{log:false,series:[{k:"adr30",n:"Média de 30 dias",c:AM,w:2,f:function(v){return br(v/1000,0)+" mil";}},{k:"adr365",n:"Média de 1 ano",c:"#a3a3a3",w:2,f:function(v){return br(v/1000,0)+" mil";}}],extra:[{k:"adoc",n:"Diferença",c:"#ffffff",f:function(v){return pct(v,1);}}],fy:function(v){return v>=1e6?br(v/1e6,1)+" mi":br(v/1000,0)+" mil";}});
         chart(document.getElementById("g-dd"),rows,{log:false,series:[{k:"dd",n:"Abaixo da máxima",c:VERM,w:1.8,f:function(v){return pct(v,0);}}],extra:[{k:"ath",n:"Máxima até a data",c:"#a3a3a3"}],hl:[{v:-80,t:"−80%",c:"#6f9cf0"}],fy:function(v){return br(v,0)+"%";}});
       });
 
@@ -880,26 +784,17 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
       var ciclos=HALV.map(function(h,i){var fim=HALV[i+1]?HALV[i+1][0]:"9999";var rs=todos.filter(function(r){return r.d>=h[0]&&r.d<fim&&r.preco;});if(!rs.length)return null;var p0=rs[0].preco;
         return {n:h[1],c:h[2],w:i===HALV.length-1?2.8:1.6,pts:rs.map(function(r){return [(Date.parse(r.d)-Date.parse(h[0]))/864e5,r.preco/p0,r.d];})};}).filter(Boolean);
       legenda("leg-ciclos",ciclos.map(function(c){return {n:"Halving de "+c.n,c:c.c};}));
-      function desenharCiclos(){
-        var box=document.getElementById("g-ciclos");box.innerHTML="";var W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
-        var svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);box.appendChild(svg);
-        var tip=document.createElement("div");tip.className="p-tip";box.appendChild(tip);
-        function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
-        var narrow=W<520,L=narrow?44:58,R=W-(narrow?10:16),T=14,B=H-26,XM=1460;
-        var ys=[];ciclos.forEach(function(c){c.pts.forEach(function(p){if(p[0]<=XM)ys.push(p[1]);});});
-        var lo=Math.log10(Math.min.apply(null,ys)*0.9),hi=Math.log10(Math.max.apply(null,ys)*1.1);
-        var x=function(d){return L+d/XM*(R-L);},y=function(v){return B-(Math.log10(v)-lo)/(hi-lo)*(B-T);};
-        [0.5,1,2,5,10,20,50,100].forEach(function(v){var t=Math.log10(v);if(t<lo||t>hi)return;el("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:v===1?"#555":"#2b2b2b"});var tx=el("text",{x:L-6,y:y(v)+4,fill:"#737373","font-size":11,"text-anchor":"end","font-family":"Inter"});tx.textContent=br(v,v<1?1:0)+"×";});
-        for(var a=0;a<=4;a++){var tx=el("text",{x:x(a*365),y:H-8,fill:"#737373","font-size":11,"text-anchor":"middle","font-family":"Inter"});tx.textContent=a===0?"halving":"ano "+a;}
-        ciclos.forEach(function(c){var d="";c.pts.forEach(function(p,i){if(p[0]>XM)return;d+=(i?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1);});el("path",{d:d,fill:"none",stroke:c.c,"stroke-width":c.w,"stroke-linejoin":"round"});});
-        var cur=el("line",{x1:0,x2:0,y1:T,y2:B,stroke:"#888",opacity:0});
-        box.onpointermove=box.onpointerdown=function(ev){var bb=box.getBoundingClientRect(),px=ev.clientX-bb.left;if(px<L||px>R){tip.style.display="none";cur.setAttribute("opacity",0);return;}
-          var dd=(px-L)/(R-L)*XM,h="<b>Dia "+br(dd,0)+" depois do halving</b>";
-          ciclos.forEach(function(c){var best=null;c.pts.forEach(function(p){if(!best||Math.abs(p[0]-dd)<Math.abs(best[0]-dd))best=p;});if(best&&Math.abs(best[0]-dd)<10)h+="<br><i style='background:"+c.c+"'></i>"+c.n+": "+br(best[1],2)+"× ("+dm(best[2])+")";});
-          cur.setAttribute("x1",px);cur.setAttribute("x2",px);cur.setAttribute("opacity",.7);tip.innerHTML=h;tip.style.display="block";var tw=tip.offsetWidth,tx=px+12;if(tx+tw>W-4)tx=px-tw-12;tip.style.left=Math.max(4,tx)+"px";tip.style.top=(T+6)+"px";};
-        box.onpointerleave=function(){tip.style.display="none";cur.setAttribute("opacity",0);};
-      }
-      desenharCiclos();var bc=document.getElementById("g-ciclos");if(window.ResizeObserver)new ResizeObserver(desenharCiclos).observe(bc);
+      /* Eixo em semanas desde o halving: cada ciclo vira uma coluna; a data "falsa" começa em 01/01/2001 só para o motor do gráfico */
+      var BASE=Date.UTC(2001,0,1),porSem={};
+      ciclos.forEach(function(c,ci){c.pts.forEach(function(pt){if(pt[0]>1460)return;var w=Math.round(pt[0]/7);var r=porSem[w]=porSem[w]||{d:new Date(BASE+w*7*864e5).toISOString().slice(0,10)};r["c"+ci]=pt[1];r["d"+ci]=pt[2];});});
+      var crow=Object.keys(porSem).map(Number).sort(function(a,b){return a-b;}).map(function(w){return porSem[w];});
+      function diasDe(d){return Math.round((Date.parse(d+"T00:00:00Z")-BASE)/864e5);}
+      EBG.chart(document.getElementById("g-ciclos"),crow,{log:true,
+        series:ciclos.map(function(c,ci){return {k:"c"+ci,n:c.n,c:c.c,w:c.w,f:function(v){return br(v,2)+"×";}};}),
+        dica:function(r){var h="";ciclos.forEach(function(c,ci){if(r["d"+ci])h+="<br><span style='color:#8a8a8a'>"+c.n+": "+dm(r["d"+ci])+"</span>";});return h;},
+        fmtData:function(d){return "Dia "+br(diasDe(d),0)+" depois do halving";},
+        fmtEixo:function(d,tipo){var n=diasDe(d);if(tipo===0||n<4){var a=Math.round(n/365);return a?"ano "+a:"halving";}return "dia "+n;},
+        fy:function(v){return br(v,v<1?1:v<10?1:0)+"×";}});
 
       /* Zona Richter em reais: preço realizado e os cortes das zonas × dólar (ao vivo; se não houver, o último dólar mensal) */
       function zonaReais(dol,fonteDol){

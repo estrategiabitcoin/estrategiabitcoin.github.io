@@ -1,5 +1,5 @@
 """Põe o cabeçalho único do site (logo, 4 itens, botão EB Pro, menu do celular) nas páginas internas."""
-# Uso: python3 scripts/cabecalho.py (na raiz do repositório). Depois rode scripts/gerar_laboratorio.py.
+# Uso: python3 scripts/cabecalho.py (na raiz do repositório).
 import re, sys
 CSS = """<style id="cab-eb">
 /* Cabeçalho único do site: mesmos valores de assets/eb.css (brand kit). Não editar página por página. */
