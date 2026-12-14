@@ -165,6 +165,9 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
 .hoje .v{font-family:var(--display);font-weight:800;font-size:1.6rem}
 .hoje p{color:var(--texto-suave);font-size:.9rem}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.est.orc .orc-p{color:var(--texto-suave);font-size:.88rem;margin:8px 0 0;max-width:46em}
+.est.orc dl{grid-template-columns:repeat(2,auto auto);column-gap:22px}
+@media (max-width:720px){.est.orc dl{grid-template-columns:auto auto}}
 .est{background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--c);border-radius:12px;padding:18px 20px}
 .est h3{font-family:var(--display);font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:8px}
 .est h3 i{width:12px;height:12px;border-radius:3px;background:var(--c)}
@@ -231,7 +234,7 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
       <small>Aporte do período = aporte base × multiplicador da faixa em que o MVRV estava naquele dia. 0 = não compra.</small></div>
     <div class="campo"><label for="venda">Realizar lucro na euforia (swing)</label>
       <div class="linha2"><input type="number" id="venda" min="0" max="100" step="5" value="0" inputmode="decimal"><span class="unid">% do BTC vendido a cada período com MVRV de 3 ou mais</span></div>
-      <small>0 = nunca vende. Com venda, o dinheiro fica em caixa e volta para o bitcoin quando o MVRV cai abaixo de 1, um quarto do caixa por período.</small></div>
+      <small>0 = nunca vende. Com venda, o dinheiro fica em caixa e volta para o bitcoin quando o MVRV cai abaixo de 1, um quarto do caixa por período. <span id="venda-aviso"></span></small></div>
   </form>
 
   <div class="res" aria-live="polite">
@@ -240,6 +243,7 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
       <div class="est" style="--c:#ffffff"><h3><i></i>DCA simples</h3><dl id="r-dca"></dl></div>
       <div class="est" style="--c:#fddd10"><h3><i></i>DCA com a Escala de Richter</h3><dl id="r-ric"></dl></div>
     </div>
+    <div class="est orc" style="--c:#4cbf7a"><h3><i></i>Regra do Richter com o mesmo dinheiro</h3><p class="orc-p">Você separa o aporte base todo período, como no DCA simples. A regra só compra com o que já está separado: o que ela não usa fica em reserva, sem juros, e é usado quando o multiplicador pede mais.</p><dl id="r-orc"></dl></div>
     <p class="veredito" id="veredito"></p>
     <div class="g-card"><h3>Valor da carteira e total aportado</h3><p>Fundo azul: MVRV abaixo de 1 (acumulação). Fundo vermelho: MVRV de 3 ou mais (euforia).</p><div class="fig" id="g-val"></div><div class="p-leg" id="leg-val"></div></div>
     <div class="g-card"><h3>Quanto a regra aportou em cada período</h3><p id="g-ap-p">Cor da barra = faixa do MVRV no dia da compra.</p><div class="fig fig-s" id="g-ap"></div></div>
@@ -260,8 +264,8 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
         <h3>A regra</h3>
         <p><b>Escala de Richter.</b> Compara o preço de mercado com o preço realizado, o custo médio de todas as moedas gravado na blockchain. A razão entre os dois é o MVRV. Abaixo de 1, o detentor médio está no prejuízo (acumulação); acima de 3, muito no lucro (euforia).</p>
         <p><b>Faixas.</b> A calculadora divide a zona intermediária em duas (MVRV de 1 a 2 e de 2 a 3) para a regra ter mais graduação. Os multiplicadores são seus: as regras prontas são só pontos de partida.</p>
-        <p><b>Swing.</b> Com "Realizar lucro na euforia" acima de 0, a regra vende essa parte do bitcoin em cada período com MVRV de 3 ou mais e guarda o dinheiro em caixa. Quando o MVRV volta abaixo de 1, um quarto do caixa volta para o bitcoin a cada período. O valor da carteira soma bitcoin e caixa.</p>
-        <p><b>Comparação justa.</b> A regra do Richter pode aportar mais ou menos dinheiro que o DCA simples no total. Por isso olhe também o preço médio e a quantidade de BTC por real aportado, que não dependem do total.</p>
+        <p><b>Swing.</b> Com "Realizar lucro na euforia" acima de 0, a regra vende essa parte do bitcoin em cada período com MVRV de 3 ou mais e guarda o dinheiro em caixa. Quando o MVRV volta abaixo de 1, um quarto do caixa volta para o bitcoin a cada período. O valor da carteira soma bitcoin e caixa. O pico do MVRV cai a cada ciclo (6,6 em 2011; 4,3 em 2017; 4,0 em 2021) e, no ciclo de 2024–25, ele não chegou a 3: a regra de venda não vendeu nada perto do topo de outubro de 2025.</p>
+        <p><b>Comparação justa.</b> A regra do Richter aporta mais na acumulação e menos na euforia, então o total aportado muda e o dinheiro extra do fundo precisaria estar guardado antes. Por isso a calculadora mostra a regra com o mesmo dinheiro do DCA simples: o aporte base é separado todo período, a regra compra só com o que já está separado e o que sobra fica em reserva, sem juros (no Brasil, esse dinheiro renderia CDI). É essa comparação que diz se a regra ganhou do DCA. O preço médio e o BTC por real aportado mostram outra coisa: se as compras da regra saíram mais baratas.</p>
       </div>
       <div>
         <h3>Os dados</h3>
@@ -367,6 +371,9 @@ var EBC=(function(){
     function fx(d){var k=d.slice(0,7);if(FX[k])return FX[k];var best=null;for(var m in FX){if(m<=k&&(!best||m>best))best=m;}return best?FX[best]:fxUlt;}
     if(!D){document.querySelector('[data-moeda="BRL"]').disabled=true;}
     var u=S.ultimo;
+    var MX=sem.filter(function(r){return r.d>="2023-01-01";}).reduce(function(m,r){return r.mvrv>m.v?{v:r.mvrv,d:r.d}:m;},{v:0,d:null});
+    var AVISO_SW=MX.d&&MX.v<3?"No ciclo de 2024–25 o MVRV chegou no máximo a "+br(MX.v,2)+" ("+MES[+MX.d.slice(5,7)-1]+"/"+MX.d.slice(0,4)+"), abaixo de 3: a venda não teria disparado perto do topo de outubro de 2025.":"";
+    document.getElementById("venda-aviso").textContent=AVISO_SW;
     var st={moeda:D?"BRL":"USD",freq:"m",preset:"padrao",mult:PRESETS.padrao.slice(),valor:100,venda:0,inicio:"2018-01"};
 
     /* Início */
@@ -412,11 +419,15 @@ var EBC=(function(){
       var rows=sem.filter(function(r){return r.d>=st.inicio+"-01";});
       if(st.freq==="m"){var vist={};rows=rows.filter(function(r){var k=r.d.slice(0,7);if(vist[k])return false;vist[k]=1;return true;});}
       var A={inv:0,btc:0},B={inv:0,btc:0,caixa:0,vendido:0,recomprado:0},serie=[],ap=[],anos={},pr=[],marcas=[],venda=st.venda/100;
-      var SW=[],ep=null;OPS=[];
+      var SW=[],ep=null;OPS=[];var C={inv:0,btc:0,cx:0};
       rows.forEach(function(r,i){
         var taxa=st.moeda==="BRL"?fx(r.d):1, preco=r.preco*taxa, fi=faixaDe(r.mvrv), mult=st.mult[fi];
         var a=st.valor, b=st.valor*mult, nota=[];
         A.inv+=a;A.btc+=a/preco;B.inv+=b;B.btc+=b/preco;
+        /* mesmo dinheiro: separa o aporte base e compra só com o que já está separado */
+        C.inv+=a;C.cx+=a;var cb=Math.min(C.cx,b);if(cb>0){C.btc+=cb/preco;C.cx-=cb;}
+        if(fi===3&&venda>0&&C.btc>0){var qc=C.btc*venda;C.btc-=qc;C.cx+=qc*preco;}
+        else if(fi===0&&venda>0&&C.cx>0.01){var cc=C.cx<=st.valor?C.cx:C.cx*RECOMPRA;C.btc+=cc/preco;C.cx-=cc;}
         if(b>0){OPS.push({d:r.d,tipo:fi===0?"Compra na acumulação":"Compra",fi:fi,mvrv:r.mvrv,preco:preco,valor:b,btc:b/preco});marcas.push({i:i,k:"p",c:FAIXAS[fi].cor,r:Math.min(7,2.5+mult*1.3)});nota.push("compra "+moeda(b,0)+" ("+fmtX(mult)+")");}
         else{OPS.push({d:r.d,tipo:"Pausa",fi:fi,mvrv:r.mvrv,preco:preco,valor:0,btc:0});nota.push("não compra (0×)");}
         if(fi===3&&venda>0&&B.btc>0){var q=B.btc*venda,v=q*preco;B.btc-=q;B.caixa+=v;B.vendido+=v;
@@ -430,7 +441,7 @@ var EBC=(function(){
           var falta=c;SW.forEach(function(e){if(falta<=0||e.resto<=0)return;var u2=Math.min(e.resto,falta);e.resto-=u2;falta-=u2;e.rIni=e.rIni||r.d;e.rFim=r.d;e.btcR+=u2/preco;e.valR+=u2;});}
         var cart=B.btc*preco+B.caixa;
         for(var k=OPS.length-1;k>=0&&OPS[k].d===r.d;k--){OPS[k].saldo=B.btc;OPS[k].caixa=B.caixa;OPS[k].carteira=cart;}
-        serie.push({d:r.d,mvrv:r.mvrv,va:A.btc*preco,vb:cart,ia:A.inv,ib:B.inv});
+        serie.push({d:r.d,mvrv:r.mvrv,va:A.btc*preco,vb:cart,vc:C.btc*preco+C.cx,ia:A.inv,ib:B.inv});
         pr.push({d:r.d,p:preco,mvrv:r.mvrv,op:nota.join("; ")});
         ap.push({d:r.d,v:b,fi:fi,mvrv:r.mvrv,mult:mult});
         var y=r.d.slice(0,4);anos[y]=anos[y]||{ia:0,ib:0,ba:0,bb:0,vd:0};anos[y].ia+=a;anos[y].ib+=b;anos[y].ba+=a/preco;anos[y].bb+=b/preco;
@@ -444,11 +455,14 @@ var EBC=(function(){
         (x.vendido?'<dt>Vendido na euforia</dt><dd>'+moeda(x.vendido,0)+'</dd><dt>Recomprado na acumulação</dt><dd>'+moeda(x.recomprado,0)+'</dd><dt>Caixa hoje</dt><dd>'+moeda(x.caixa,0)+'</dd>':'')+
         '<div class="grande"><dt>Valor hoje</dt><dd>'+moeda(x.val,0)+'</dd></div><dt>Resultado</dt><dd class="'+(x.ret>=0?"pos":"neg")+'">'+(x.ret>=0?"+":"")+br(x.ret,0)+'%</dd>';}
       document.getElementById("r-dca").innerHTML=dl(a);document.getElementById("r-ric").innerHTML=dl(b);
+      var cv=C.btc*pHoje+C.cx,cret=C.inv?(cv/C.inv-1)*100:0,dorc=a.val?(cv/a.val-1)*100:0;
+      document.getElementById("r-orc").innerHTML='<dt>Dinheiro separado</dt><dd>'+moeda(C.inv,0)+'</dd><dt>BTC acumulado</dt><dd>'+br(C.btc,4)+'</dd><dt>Reserva não usada</dt><dd>'+moeda(C.cx,0)+'</dd><dt>Valor hoje</dt><dd>'+moeda(cv,0)+'</dd><dt>Resultado</dt><dd class="'+(cret>=0?"pos":"neg")+'">'+(cret>=0?"+":"")+br(cret,0)+'%</dd><dt>Contra o DCA simples</dt><dd class="'+(dorc>=0?"pos":"neg")+'">'+(dorc>=0?"+":"−")+br(Math.abs(dorc),1)+'%</dd>';
       var v=document.getElementById("veredito");
       if(b.inv&&a.inv){var dpm=b.pm&&a.pm?(b.pm/a.pm-1)*100:null,ra=a.val/a.inv,rb=b.val/b.inv,dres=(rb/ra-1)*100;
         v.className="veredito"+(dres<0?" pior":"");
         v.innerHTML=(dpm!=null&&Math.abs(dpm)<0.05&&!venda)?"Com esses multiplicadores, a regra do Richter é igual ao DCA simples.":
-          "Cada "+(st.moeda==="BRL"?"real":"dólar")+" aportado pela regra do Richter vale hoje <b>"+br(Math.abs(dres),1)+"% "+(dres>=0?"mais":"menos")+"</b> que no DCA simples"+(dpm!=null?", com preço médio <b>"+br(Math.abs(dpm),1)+"% "+(dpm<0?"menor":"maior")+"</b>":"")+". O total aportado foi "+moeda(b.inv,0)+", contra "+moeda(a.inv,0)+" no DCA simples."+(venda?" As vendas não contam imposto: na vida real, lucro acima da isenção paga IR.":"");}
+          "Com o mesmo dinheiro do DCA simples, a regra do Richter termina com a carteira <b>"+br(Math.abs(dorc),1)+"% "+(dorc>=0?"maior":"menor")+"</b>"+(C.cx>1?", contando "+moeda(C.cx,0)+" de reserva que ela não chegou a usar":"")+". Olhando só o que a regra comprou, cada "+(st.moeda==="BRL"?"real":"dólar")+" aportado vale hoje "+br(Math.abs(dres),1)+"% "+(dres>=0?"mais":"menos")+" que no DCA simples"+(dpm!=null?", com preço médio "+br(Math.abs(dpm),1)+"% "+(dpm<0?"menor":"maior"):"")+", mas essa conta ignora que o dinheiro extra do fundo precisaria estar guardado antes."+(venda?" As vendas não contam imposto: na vida real, lucro acima da isenção paga IR.":"");
+        v.className="veredito"+(dorc<0?" pior":"");}
       else{v.className="veredito pior";v.textContent="Com esses multiplicadores, a regra do Richter não comprou nada no período escolhido.";}
       /* Hoje */
       var fh=faixaDe(u.mvrv),mh=st.mult[fh];document.getElementById("hoje").style.setProperty("--zc",FAIXAS[fh].cor);
@@ -458,9 +472,9 @@ var EBC=(function(){
       /* Gráficos */
       var log=serie.length&&serie[serie.length-1].va/Math.max(1,serie[0].ia)>40;
       EBC.chart(document.getElementById("g-val"),serie,{log:log,zonas:[{ate:1,nome:"Acumulação",cor:"#3d74e0"},{ate:2,nome:"Intermediária baixa"},{ate:3,nome:"Intermediária alta"},{ate:99,nome:"Euforia",cor:"#e5534b"}],
-        series:[{k:"vb",n:"Valor · Richter",c:"#fddd10",w:2.4,f:compacto},{k:"va",n:"Valor · DCA simples",c:"#ffffff",w:1.8,f:compacto},{k:"ib",n:"Aportado · Richter",c:"#fddd10",w:1.4,dash:"5 4",f:compacto},{k:"ia",n:"Aportado · DCA simples",c:"#a3a3a3",w:1.4,dash:"5 4",f:compacto}],
+        series:[{k:"vb",n:"Valor · Richter",c:"#fddd10",w:2.4,f:compacto},{k:"vc",n:"Valor · Richter, mesmo dinheiro",c:"#4cbf7a",w:1.8,f:compacto},{k:"va",n:"Valor · DCA simples",c:"#ffffff",w:1.8,f:compacto},{k:"ib",n:"Aportado · Richter",c:"#fddd10",w:1.4,dash:"5 4",f:compacto},{k:"ia",n:"Aportado · DCA simples",c:"#a3a3a3",w:1.4,dash:"5 4",f:compacto}],
         extra:[{k:"mvrv",n:"MVRV",c:"#737373",f:function(v){return br(v,2);}}],fy:compacto});
-      EBC.legenda("leg-val",[{n:"Valor · Richter",c:"#fddd10"},{n:"Valor · DCA simples",c:"#ffffff"},{n:"Aportado · Richter",c:"#fddd10",dash:1},{n:"Aportado · DCA simples",c:"#a3a3a3",dash:1}]);
+      EBC.legenda("leg-val",[{n:"Valor · Richter",c:"#fddd10"},{n:"Valor · Richter, mesmo dinheiro",c:"#4cbf7a"},{n:"Valor · DCA simples",c:"#ffffff"},{n:"Aportado · Richter",c:"#fddd10",dash:1},{n:"Aportado · DCA simples",c:"#a3a3a3",dash:1}]);
       EBC.chart(document.getElementById("g-ops"),pr,{log:true,zonas:[{ate:1,nome:"Acumulação",cor:"#3d74e0"},{ate:2,nome:"Intermediária baixa"},{ate:3,nome:"Intermediária alta"},{ate:99,nome:"Euforia",cor:"#e5534b"}],
         series:[{k:"p",n:"Preço do BTC",c:"#ffffff",w:1.4,f:function(v){return moeda(v,0);}}],extra:[{k:"op",n:"Regra",c:"#fddd10",f:String},{k:"mvrv",n:"MVRV",c:"#737373",f:function(v){return br(v,2);}}],marcas:marcas,fy:compacto});
       var leg=[{n:"Compra (bolinha maior = aporte maior; cor = faixa do MVRV)",c:"#3d74e0"}];if(venda)leg.push({n:"Venda na euforia",c:"#e5534b"},{n:"Recompra com o caixa",c:"#4cbf7a"});
@@ -474,9 +488,9 @@ var EBC=(function(){
       /* Swing trades */
       var sc=document.getElementById("swing-card");
       if(!venda){sc.hidden=false;document.getElementById("swing-p").innerHTML="A regra escolhida só compra. Para ver os swing trades, coloque um percentual em <b>Realizar lucro na euforia</b> ou escolha a regra pronta <b>Swing Richter</b>.";document.getElementById("swing").innerHTML="";}
-      else if(!SW.length){sc.hidden=false;document.getElementById("swing-p").textContent="No período escolhido o MVRV não chegou a 3, então a regra não vendeu nada. Comece a simulação antes de 2021 para ver uma euforia.";document.getElementById("swing").innerHTML="";}
+      else if(!SW.length){sc.hidden=false;document.getElementById("swing-p").textContent="No período escolhido o MVRV não chegou a 3, então a regra não vendeu nada. "+AVISO_SW+" Comece a simulação antes de 2021 para ver uma euforia.";document.getElementById("swing").innerHTML="";}
       else{sc.hidden=false;
-        document.getElementById("swing-p").textContent="Cada linha é um ciclo: a regra vende na euforia e recompra quando o MVRV volta abaixo de 1. Se a recompra sai mais barata que a venda, o ciclo termina com mais bitcoin do que antes.";
+        document.getElementById("swing-p").textContent="Cada linha é um ciclo: a regra vende na euforia e recompra quando o MVRV volta abaixo de 1. Se a recompra sai mais barata que a venda, o ciclo termina com mais bitcoin do que antes. "+AVISO_SW;
         document.getElementById("swing").innerHTML="<thead><tr><th>Venda</th><th>BTC vendido</th><th>Preço médio de venda</th><th class='l'>Recompra</th><th>BTC recomprado</th><th>Preço médio de recompra</th><th>Resultado em BTC</th></tr></thead><tbody>"+
           SW.map(function(e){var pv=e.valV/e.btcV,pr2=e.btcR?e.valR/e.btcR:null,res=e.btcR?(e.btcR/e.btcV-1)*100:null,falta=e.resto;
             return "<tr><td>"+dm(e.vIni).slice(3)+(e.vFim!==e.vIni?" a "+dm(e.vFim).slice(3):"")+"</td><td class='num'>"+br(e.btcV,5)+"</td><td class='num'>"+moeda(pv,0)+"</td><td class='l'>"+(e.rIni?dm(e.rIni).slice(3)+(e.rFim!==e.rIni?" a "+dm(e.rFim).slice(3):""):"ainda não houve")+"</td><td class='num'>"+(e.btcR?br(e.btcR,5):"–")+"</td><td class='num'>"+(pr2?moeda(pr2,0):"–")+"</td><td class='num "+(res==null?"":res>=0?"pos":"neg")+"'>"+(res==null?"caixa de "+moeda(falta,0)+" esperando":(res>=0?"+":"")+br(res,0)+"% de BTC"+(falta>1?" (resta caixa)":""))+"</td></tr>";}).join("")+"</tbody>";}
