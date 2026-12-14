@@ -136,7 +136,7 @@
     function botao(txt, rot, fn){ var b = el("button", {type:"button", class:"mini", title:rot, "aria-label":rot, text:txt}); b.addEventListener("click", fn); return b; }
     function desenhar(){
       grade.innerHTML = "";
-      if(!itens.length) grade.appendChild(el("p", {class:"suave", text:"Seu painel está vazio. Adicione um gráfico abaixo ou fixe um pela bancada."}));
+      if(!itens.length) grade.appendChild(el("p", {class:"suave", text:"Seu painel está vazio. Adicione um gráfico abaixo ou fixe um pela página de Gráficos."}));
       itens.forEach(function(it, i){
         var m = CAT.porId(it.id); if(!m) return;
         var cmp = it.cmp ? CAT.porId(it.cmp) : null, v = CAT.valor(it.id);
@@ -154,7 +154,7 @@
             ])
           ]), fig]);
         grade.appendChild(card);
-        requestAnimationFrame(function(){ CAT.grafico(fig, it.id, {cmp:it.cmp, dias:it.dias}); });
+        requestAnimationFrame(function(){ CAT.grafico(fig, it.id, {cmp:it.cmp, dias:0, janela:it.dias}); });
       });
     }
     function adicionar(){
@@ -173,13 +173,13 @@
       var padrao = el("button", {type:"button", class:"btn btn-contorno", text:"Voltar ao painel padrão"});
       padrao.addEventListener("click", function(){ itens = CAT.PADRAO.map(function(x){ return {id:x.id, cmp:null, dias:x.dias}; }); desenhar(); salvar(); });
       return el("div", {class:"painel-add"}, [sel, per, bt, padrao,
-        el("a", {class:"link", href:EB.raiz + "membros/indicadores/", text:"Abrir a bancada para comparar indicadores"}), msg]);
+        el("a", {class:"link", href:EB.raiz + "membros/indicadores/", text:"Abrir os Gráficos para comparar indicadores"}), msg]);
     }
     Promise.all([CAT.carregar(), EB.rpc("meu_painel")]).then(function(r){
       itens = Array.isArray(r[1]) ? r[1] : CAT.PADRAO.map(function(x){ return {id:x.id, cmp:null, dias:x.dias}; });
       itens = itens.filter(function(it){ return CAT.temDado(CAT.porId(it.id)); });
       alvo.innerHTML = "";
-      alvo.appendChild(el("p", {class:"suave", style:"max-width:70ch", text:"Os gráficos que você escolheu, sempre atualizados. Arraste e dê zoom em cada um; ordene, tire e adicione gráficos como quiser. Para comparar dois indicadores, monte na bancada e clique em “Fixar no meu painel”."}));
+      alvo.appendChild(el("p", {class:"suave", style:"max-width:70ch", text:"Os gráficos que você escolheu, sempre atualizados. Arraste e dê zoom em cada um; ordene, tire e adicione gráficos como quiser. Para comparar dois indicadores, monte na página de Gráficos e clique em “Fixar no meu painel”."}));
       alvo.appendChild(grade); alvo.appendChild(adicionar());
       desenhar();
     }).catch(function(e){ console.error(e); alvo.innerHTML = ""; EB.aviso(alvo, "Não foi possível carregar o seu painel agora. Tente de novo em instantes.", "erro"); });
@@ -195,7 +195,7 @@
     var alvoP = el("div"); box.appendChild(alvoP); meuPainel(alvoP);
     box.appendChild(el("h2", {class:"disp", text:"Ferramentas do Pro"}));
     box.appendChild(el("div", {class:"grade", style:"margin-top:12px"}, [
-      ["membros/indicadores/", "Bancada de gráficos", "Todos os indicadores, comparar dois no mesmo gráfico e o histórico dia a dia."],
+      ["membros/indicadores/", "Gráficos", "Todas as métricas com busca, comparar duas no mesmo gráfico e o histórico dia a dia."],
       ["membros/alocacao/", "Simulador de alocação", "Quanto da carteira em bitcoin, com rebalanceamento, contra o CDI, em reais."],
       ["membros/imposto/", "Imposto sobre bitcoin", "DARF do mês, imposto do exterior e o que vai na declaração."],
       ["membros/carta/", "Carta do mês", "O resumo do mês para o seu cliente, com a marca da sua empresa."]
