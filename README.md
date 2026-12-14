@@ -59,3 +59,7 @@ O nome do arquivo não muda, para não quebrar links já enviados. Para uma edi�
 - Regra grátis × Pro: dado público com gráfico e histórico é grátis; a camada do EB (níveis, STH/LTH, alertas, comparação, painel pessoal, indicadores próprios como o histórico do Prêmio Brasil) é Pro.
 - EB Pro: `assets/pro/catalogo.js` (catálogo e dados dos indicadores), `/membros/indicadores/` = bancada (comparar no eixo da esquerda, tabela dia a dia, "Fixar no meu painel"), `/membros/#painel` = painel pessoal (Supabase: `paineis_pro`, funções `meu_painel` e `salvar_painel`, migração `20261214160000_painel_pessoal.sql`).
 - Desde 14/12/2026 (rastreio do site): o custo de curto e longo prazo (STH/LTH) não sai mais em painel/series.json; o Prêmio Brasil público tem só 45 dias e um resumo (o histórico fica no Supabase, tabela premio_brasil, coletada por coletar_premio às 8h35 e 20h35); o custo médio dos ETFs e os fundos fundo a fundo são do EB Pro (assets/pro/catalogo.js).
+
+## Versão dos arquivos (cache)
+
+A Cloudflare manda o navegador guardar JS e CSS por 4 horas. Depois de mudar qualquer arquivo de `assets/`, rode `python3 scripts/versao.py`: ele põe `?v=` com o hash do arquivo nos links das páginas, e o navegador baixa a versão nova na hora.
