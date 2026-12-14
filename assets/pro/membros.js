@@ -134,6 +134,8 @@
     box.appendChild(conteudos(area.conteudos || []));
     box.appendChild(el("h2", {class:"disp", text:"Preferências"}));
     box.appendChild(preferencias(p));
+    if(p.papel === "admin") box.appendChild(el("div", {class:"aviso-box", style:"margin-top:32px"}, [
+      el("b", {text:"Área do fundador: "}), el("a", {class:"link", href:EB.raiz + "membros/admin/", text:"liberar e revogar acessos ao Pro"})]));
   }
 
   EB.sessao().then(function(s){
