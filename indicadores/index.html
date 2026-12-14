@@ -456,7 +456,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
       <div>
         <h3>Fontes</h3>
         <ul class="fontes">
-          <li><a href="https://coinmetrics.io/community-network-data/" target="_blank" rel="noopener">Coin Metrics Community</a> (CC BY-NC 4.0): preço, MVRV, preço e capitalização realizados, oferta e hashrate. Emissão diária (base do múltiplo de Puell), endereços ativos e transações. O NUPL é calculado a partir do MVRV.</li>
+          <li><a href="https://bitview.space/" target="_blank" rel="noopener">Bitview (bitview.space)</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>: preço, MVRV, preço e capitalização realizados, oferta e hashrate. Emissão diária (base do múltiplo de Puell), endereços ativos e transações. O NUPL é calculado a partir do MVRV.</li>
           <li>Gráficos: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ (Apache 2.0).</li>
           <li><a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a>: Fear &amp; Greed.</li>
           <li><a href="https://dadosabertos.bcb.gov.br/" target="_blank" rel="noopener">Banco Central (SGS)</a> e <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>: juros, inflação e dólar.</li>
@@ -728,7 +728,7 @@ EBV.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(func
         $id("cong-p").textContent="A zona de cada dia é gravada no próprio dia e nunca mais muda, mesmo que a fonte revise o dado depois. É o registro público do que a Escala dizia em cada data. Gravando desde "+dm(Z.desde)+".";
         $id("tab-cong").innerHTML="<thead><tr><th>Dia</th><th>Zona</th><th>MVRV</th><th>Preço</th><th>Preço realizado</th></tr></thead><tbody>"+L.slice(0,14).map(function(r){return "<tr><td>"+dm(r.d)+"</td><td><span style='color:"+ZC[r.zona]+"'>●</span> "+(nome[r.zona]||r.zona)+"</td><td class='num'>"+br(r.mvrv,3)+"</td><td class='num'>"+usd(r.preco)+"</td><td class='num'>"+usd(r.realizado)+"</td></tr>";}).join("")+"</tbody>";
       }).catch(function(){$id("tab-cong").innerHTML="<tbody><tr><td class='vazio'>A gravação começa na próxima atualização diária.</td></tr></tbody>";});
-      $id("ciclo-fonte").textContent="Fontes: Coin Metrics Community (CC BY-NC 4.0) para preço, MVRV e endereços ativos; mempool.space para a rede; Banco Central e AwesomeAPI para o dólar. Lei de potência: ajuste do EB, log do preço contra log dos dias desde 03/01/2009 (b = "+br(PB,2)+"). Conteúdo educacional; não é recomendação de investimento.";
+      $id("ciclo-fonte").textContent="Fontes: Bitview (bitview.space), CC BY 4.0 para preço, MVRV e endereços ativos; mempool.space para a rede; Banco Central e AwesomeAPI para o dólar. Lei de potência: ajuste do EB, log do preço contra log dos dias desde 03/01/2009 (b = "+br(PB,2)+"). Conteúdo educacional; não é recomendação de investimento.";
       /* Macro dos EUA: M2 e balanço do Fed (FRED, gravados pelo Termômetro) */
       EBV.carregar("d-termometro","../termometro/dados.json").then(function(T){
         var M=(T.macro||{}),m2=M.m2||[],bal=M.balanco||[];if(!m2.length&&!bal.length)return;
@@ -834,7 +834,7 @@ var EBLive=(function(){
 </script>
 <script src="../assets/pro/config.js?v=cf94ac13"></script>
 <script src="../assets/pro/cliente.js?v=a41d0fb9" defer data-raiz="../"></script>
-<script src="../assets/plataforma.js?v=c5f27844" defer data-pagina="indicadores"></script>
+<script src="../assets/plataforma.js?v=b0adf693" defer data-pagina="indicadores"></script>
 <script src="../assets/painel-richter.js?v=41f63b0b" defer></script>
 </body>
 </html>

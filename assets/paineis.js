@@ -10,9 +10,10 @@
   var RAIZ = (window.EBPL && window.EBPL.raiz) || EB.raiz;
 
   var PAINEIS = {
-    ciclo: {grupo:"On-chain", titulo:"Ciclo e Escala de Richter", desc:"Onde o preço está em relação ao custo médio de todas as moedas, a régua da Escala de Richter, e os níveis de custo de quem chegou agora e de quem segura há tempo.", m:["mvrv", "realizado", "custos", "zscore", "osc"]},
+    ciclo: {grupo:"On-chain", titulo:"Ciclo e Escala de Richter", desc:"Onde o preço está em relação ao custo médio de todas as moedas, a régua da Escala de Richter, e os níveis de custo de quem chegou agora e de quem segura há tempo.", m:["mvrv", "realizado", "custos", "tmm", "bandas", "zscore", "osc"]},
     lucro: {grupo:"On-chain", titulo:"Lucro, prejuízo e holders", desc:"Quanto do mercado está no lucro, se as moedas trocam de mãos com lucro ou prejuízo e há quanto tempo cada parte da oferta está parada.", m:["ondas", "nupl", "lucro", "rcv", "realizado"]},
-    rede: {grupo:"On-chain", titulo:"Rede e mineração", desc:"Uso da rede e a saúde dos mineradores: endereços, transações, a receita de quem minera e o poder de processamento.", m:["adocao", "atividade", "puell", "hashrate", "dificuldade"]},
+    holders: {grupo:"On-chain", titulo:"Holders e SOPR", desc:"Quem está vendendo e com que lucro: o SOPR de quem chegou agora e de quem segura há tempo, as moedas antigas voltando a circular, quanto cada grupo guarda e o mapa de custo do mercado.", m:["sopr", "sopr-coortes", "cdd", "oferta-coortes", "vida", "lucro-coortes", "urpd"]},
+    rede: {grupo:"On-chain", titulo:"Rede e mineração", desc:"Uso da rede e a saúde dos mineradores: endereços, transações, a receita de quem minera e o poder de processamento.", m:["pools", "hashrate", "puell", "enderecos", "novos", "adocao", "dificuldade"]},
     preco: {grupo:"Mercado", titulo:"Preço e tendência", desc:"A tendência de longo prazo do preço e os sinais clássicos de topo e de fundo de ciclo.", m:["lei", "mm200s", "pi", "queda", "vol"]},
     etfs: {grupo:"Mercado", titulo:"ETFs dos EUA", desc:"Quanto bitcoin os ETFs à vista dos EUA compram ou vendem, quanto guardam e a que preço médio entraram.", m:["etf-fluxo", "etf-saldo", "etf-custo"], extra:{url:"etfs/", texto:"Tabela pregão a pregão e os fundos brasileiros"}},
     brasil: {grupo:"Brasil", titulo:"Painel Brasil", desc:"O bitcoin visto daqui: o Prêmio Brasil, quanto rendeu contra o CDI, o preço em reais e o que fazem os fundos de bitcoin brasileiros.", m:["premio", "btc-cdi", "btc-brl", "fundos-fluxo", "fundos-pl", "fundos-ranking", "fundos-pl-fundo"], extra:{url:"brasil/", texto:"Prêmio ao vivo, calculadora de imposto, leis e projetos"}},
@@ -88,7 +89,8 @@
       el("p", {class:"pl-trilha", text:P.grupo + " · Painel"}),
       el("h1", {class:"pl-h1", text:P.titulo}),
       el("p", {class:"pl-desc", text:P.desc}),
-      el("p", {class:"pl-meta"}, [P.m.length + " gráficos · ", el("span", {text:"clique no nome para abrir em tela cheia"}), P.extra ? el("a", {class:"pn-extra", href:RAIZ + P.extra.url, text:P.extra.texto}) : null])
+      el("p", {class:"pl-meta"}, [P.m.length + " gráficos · ", el("span", {text:"clique no nome para abrir em tela cheia"}), P.extra ? el("a", {class:"pn-extra", href:RAIZ + P.extra.url, text:P.extra.texto}) : null,
+        P.grupo === "On-chain" ? el("span", {}, [" · Dados on-chain: ", el("a", {href:"https://bitview.space/", target:"_blank", rel:"noopener", text:"Bitview (bitview.space)"}), ", ", el("a", {href:"https://creativecommons.org/licenses/by/4.0/deed.pt-br", target:"_blank", rel:"noopener", text:"CC BY 4.0"})]) : null])
     ]);
     box.appendChild(cab);
     if(plano === "visitante") box.appendChild(el("div", {class:"pn-faixa"}, [el("span", {}, [el("b", {text:"Modo visitante."}), " Você vê as métricas abertas com os últimos 12 meses. Com a conta grátis: os insights do EB, 4 anos de histórico e os textos pagos da newsletter."]), el("a", {class:"st-bt", href:RAIZ + "cadastro/?volta=" + volta(), text:"Criar conta grátis"})]));

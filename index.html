@@ -221,7 +221,7 @@
     <div class="card hist">
       <p class="rot" style="margin-bottom:12px">Preço do bitcoin e a zona de cada semana, desde 2011 (escala log)</p>
       <svg id="hist" viewBox="0 0 640 380" aria-label="Preço do bitcoin desde 2011 com o fundo colorido pela zona da Escala de Richter"></svg>
-      <p class="hist-n">Fonte: Coin Metrics Community (CC BY-NC 4.0), uma leitura por semana. <a class="link" href="graficos/?m=mvrv&amp;d=0">Abrir o MVRV na plataforma</a></p>
+      <p class="hist-n">Fonte: Bitview (bitview.space), CC BY 4.0, uma leitura por semana. <a class="link" href="graficos/?m=mvrv&amp;d=0">Abrir o MVRV na plataforma</a></p>
     </div>
   </div>
 </section>
@@ -306,7 +306,7 @@
       <details open><summary>O que é grátis?</summary><p>Sem cadastro: a leitura do dia, as métricas comuns (MVRV, preço realizado, Puell, ETFs) e a macro com os últimos 12 meses, os textos grátis da newsletter, a biblioteca, a calculadora DCA e a Academia. Com a conta grátis (só o e-mail, sem cartão): os insights do EB, como o Prêmio Brasil, o Bitcoin × CDI e os fundos brasileiros, 4 anos de histórico e os textos pagos da newsletter. <a href="planos/">Comparar os planos</a>.</p></details>
       <details><summary>O que o EB Pro acrescenta?</summary><p>A camada do Estratégia Bitcoin por cima do dado público: os níveis da Escala de Richter, as métricas dia a dia, as comparações, o painel pessoal, as ferramentas, os alertas, a pesquisa mensal e o acesso ao analista, num contrato anual de R$ 10 mil. <a href="pro/">Ver o que está incluído</a>.</p></details>
       <details><summary>Preciso entender de bitcoin para começar?</summary><p>Não. Cada gráfico traz a explicação de como ler, e a Academia parte do básico. O relatório de 2027 e os textos da newsletter são boas portas de entrada.</p></details>
-      <details><summary>De onde vêm os dados?</summary><p>De fontes públicas e citadas em cada gráfico: Coin Metrics Community para a rede, CVM para os fundos brasileiros, Banco Central e IBGE para juros, câmbio e inflação, FRED para a macro dos EUA e as corretoras para o Prêmio Brasil.</p></details>
+      <details><summary>De onde vêm os dados?</summary><p>De fontes públicas e citadas em cada gráfico: Bitview (bitview.space, CC BY 4.0) para a rede, CVM para os fundos brasileiros, Banco Central e IBGE para juros, câmbio e inflação, FRED para a macro dos EUA e as corretoras para o Prêmio Brasil.</p></details>
       <details><summary>Quem faz o Estratégia Bitcoin?</summary><p>Ricardo Richter, que escreve a newsletter desde 2021 e assina a Escala de Richter. O método é o mesmo desde o primeiro texto: ler os clássicos, olhar os dados da rede e pensar no longo prazo.</p></details>
       <details><summary>Isso é recomendação de investimento?</summary><p>Não. O conteúdo é educativo e informativo: explica conceitos, história e dados para você tomar as suas próprias decisões.</p></details>
     </div>
@@ -377,7 +377,7 @@
     if(S&&S.ultimo){var u=S.ultimo,z=ZN[u.zona||zonaDe(u.mvrv)]||ZN.intermediaria;
       $("h-zona").textContent=z.n;$("h-zona").style.color=z.c;$("h-sub").textContent=z.t;
       $("h-preco").textContent=usd(u.preco);$("h-real").textContent=usd(u.realizado);$("h-mvrv").textContent=br(u.mvrv,2);
-      $("h-data").textContent="Dado de "+dm(u.data)+" · Coin Metrics";
+      $("h-data").textContent="Dado de "+dm(u.data)+" · Bitview";
       var c=S.cols,im=c.indexOf("mvrv"),sem=S.semanal.slice(-156);
       spark($("h-graf"),[{v:sem.map(function(x){return x[im];}),c:"#fddd10",w:2,area:true}],{w:600,h:150,min:.6,max:3.2,linhas:[{v:1,c:"#6f9cf0"},{v:3,c:"#e5534b"}]});
     }

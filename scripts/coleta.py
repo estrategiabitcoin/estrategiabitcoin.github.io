@@ -29,6 +29,43 @@ def get(url, as_json=True):
 CM_METRICS = ["PriceUSD", "CapMVRVCur", "CapMrktCurUSD", "SplyCur", "HashRate",
               "IssTotUSD", "AdrActCnt", "TxCnt"]  # as três últimas: Puell e atividade da rede (painel)
 
+BV = "https://bitview.space/api/series/"
+BV_MAPA = {"PriceUSD": "price_close", "CapMVRVCur": "mvrv", "SplyCur": "circulating_supply", "HashRate": "hashrate",
+           "IssTotUSD": "subsidy_sum_24h_usd", "AdrActCnt": "active_address_count_sum_24h", "TxCnt": "tx_count_sum_24h"}
+
+def bitview_api():
+    """Dado on-chain do Bitview (bitview.space), CC BY 4.0, uso comercial com crédito. Mesmo formato da Coin Metrics.
+    Índice day1 do Bitview: 0 = 2009-01-01. HashRate vira TH/s, como na Coin Metrics."""
+    base = date(2009, 1, 1)
+    por = {}
+    for chave, serie in BV_MAPA.items():
+        j = get(BV + serie + "/day1?start=0")
+        ini = int(j["start"])
+        for i, v in enumerate(j["data"]):
+            if v is None:
+                continue
+            d = (base + timedelta(days=ini + i)).isoformat()
+            if d < "2010-07-18" or d > date.today().isoformat():
+                continue
+            por.setdefault(d, {"d": d})[chave] = (v / 1e12) if chave == "HashRate" else v
+    rows = [por[d] for d in sorted(por)]
+    for r in rows:
+        if r.get("PriceUSD") and r.get("SplyCur"):
+            r["CapMrktCurUSD"] = r["PriceUSD"] * r["SplyCur"]
+        if not r.get("PriceUSD"):
+            r["PriceUSD"] = None
+    if len(rows) < 3000 or not rows[-1].get("PriceUSD"):
+        raise RuntimeError("Bitview: série curta ou sem preço")
+    return rows
+
+def onchain_api():
+    """Bitview primeiro (licença comercial); Coin Metrics Community só se o Bitview falhar."""
+    try:
+        return bitview_api()
+    except Exception as e:
+        print("AVISO: Bitview falhou, usando Coin Metrics:", e)
+        return coinmetrics_api()
+
 def coinmetrics_api():
     url = ("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
            f"?assets=btc&metrics={','.join(CM_METRICS)}&frequency=1d"
@@ -276,7 +313,7 @@ if __name__ == "__main__":
     ap.add_argument("--csv"); ap.add_argument("--fng"); ap.add_argument("--macro")
     ap.add_argument("--saida", default="dados.json")
     a = ap.parse_args()
-    cm = coinmetrics_csv(a.csv) if a.csv else coinmetrics_api()
+    cm = coinmetrics_csv(a.csv) if a.csv else onchain_api()
     try:
         fng = fear_greed(a.fng) if (a.fng or not a.csv) else {}
     except Exception as e:

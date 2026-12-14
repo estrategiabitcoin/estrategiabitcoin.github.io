@@ -15,7 +15,7 @@ Uso:
 
 Fontes (gratuitas, sem chave):
   BGeometrics (bitcoin-data.com) /v1/etf-flow-btc  soma diária das entradas e saídas dos ETFs à vista, em BTC
-  Coin Metrics Community API     PriceUSD diário (licença CC BY-NC 4.0)
+  Bitview (bitview.space)        preço diário (CC BY 4.0); Coin Metrics Community de reserva
   Banco Central, SGS 3698        dólar (venda), média mensal
 Se uma fonte falhar, o script mantém o arquivo anterior daquela parte e registra um aviso.
 """
@@ -48,6 +48,13 @@ def precos(path=None):
     if path:
         with open(path, newline="") as f:
             return {r["time"][:10]: float(r["PriceUSD"]) for r in csv.DictReader(f) if r.get("PriceUSD")}
+    # Bitview (bitview.space, CC BY 4.0) primeiro; Coin Metrics Community só se ele falhar
+    try:
+        out = {r["d"]: float(r["PriceUSD"]) for r in coleta.bitview_api() if r.get("PriceUSD") and r["d"] >= "2024-01-01"}
+        if out:
+            return out
+    except Exception as e:
+        print("AVISO: Bitview falhou, usando Coin Metrics:", e)
     url = ("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
            "?assets=btc&metrics=PriceUSD&frequency=1d&start_time=2024-01-01&page_size=10000")
     out = {}
@@ -97,7 +104,7 @@ def main():
             linhas.append([d, F[d], round(pr, 2)])
         etf = {"gerado_em": agora, "data_ref": linhas[-1][0], "preco_atual": round(P[max(P)], 2),
                "preco_data": max(P), "cols": ["d", "fluxo_btc", "preco"], "fluxos": linhas,
-               "fontes": "BGeometrics (fluxo líquido diário e BTC guardado nos ETFs de Bitcoin à vista dos EUA) e Coin Metrics Community (preço, CC BY-NC 4.0).",
+               "fontes": "BGeometrics (fluxo líquido diário e BTC guardado nos ETFs de Bitcoin à vista dos EUA) e Bitview (bitview.space, CC BY 4.0) para o preço.",
                "avisos": []}
         # BTC guardado somando todos os ETFs (dez/2026); se falhar, mantém a série anterior
         try:
