@@ -1,0 +1,81 @@
+/* Estratégia Bitcoin · base do site (brand kit: claude.ai/artifact/AoP3jJhe1gw8Ajk5FzRiAs).
+   Tokens, cabeçalho, botões, seções e rodapé. As páginas da área paga usam assets/pro/pro.css,
+   com os mesmos valores. Mudou algo aqui? Mude lá também. */
+:root{
+  --fundo:#171717; --superficie:#232323; --texto:#ffffff; --texto-suave:#a3a3a3; --linha:#333333;
+  --tinta:#171717; --claro:#ffffff; --claro-sup:#f5f5f4; --claro-suave:#525252; --claro-linha:#e5e5e5;
+  --verde-bandeira:#27934b; --verde-destaque:#16a34a; --verde-claro:#15803d; --verde-botao:#15803d; --verde-hover:#166534;
+  --amarelo-ouro:#fddd10; --azul-anil:#21428b;
+  --z-acumulacao:#3d74e0; --z-intermediaria:#7a7a7a; --z-euforia:#e5534b;
+  --display:"Inter Tight","SF Pro Display",system-ui,-apple-system,sans-serif;
+  --sans:Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1180px; --raio:8px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4,p,dl,dd,figure{margin:0}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--amarelo-ouro);outline-offset:3px;border-radius:4px}
+.light :focus-visible{outline-color:var(--verde-botao)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.disp{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+.rotulo{font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave)}
+.light .rotulo{color:var(--claro-suave)}
+.u{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:.09em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.num{font-variant-numeric:tabular-nums}
+.light{background:var(--claro);color:var(--tinta);color-scheme:light}
+
+/* Botões: um verde por bloco; o resto é contorno ou link */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;white-space:nowrap;min-height:50px;padding:0 24px;font-family:var(--sans);font-weight:700;font-size:.875rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:var(--raio);border:1.5px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.btn-green{background:var(--verde-botao);color:#fff}
+.btn-green:hover{background:var(--verde-hover)}
+.btn-line{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
+.btn-line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.light .btn-line{border-color:var(--tinta);color:var(--tinta)}
+.light .btn-line:hover{background:rgba(23,23,23,.05)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:.78rem}
+.link-seta{display:inline-flex;align-items:center;gap:.4em;font-weight:700;text-decoration:none;color:inherit;border-bottom:2px solid var(--amarelo-ouro);padding-bottom:1px}
+.link-seta::after{content:"→";transition:transform .15s}
+.link-seta:hover::after{transform:translateX(3px)}
+.link-seta.ext::after{content:"↗"}
+
+/* Cabeçalho */
+.top{position:sticky;top:0;z-index:30;background:rgba(23,23,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--texto)}
+.logo img{width:40px;height:auto;border-radius:2px}
+.logo b{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.selo-pro{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.12em;color:var(--tinta);background:var(--amarelo-ouro);padding:2px 6px;border-radius:4px}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{font-weight:600;font-size:.92rem;text-decoration:none;color:var(--texto-suave)}
+.nav a:hover,.nav a[aria-current]{color:#fff}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;place-items:center;background:transparent;border:1px solid var(--linha);border-radius:var(--raio);color:#fff;cursor:pointer}
+.menu-mob{border-top:1px solid var(--linha);padding:8px 24px 16px;background:var(--fundo)}
+.menu-mob a{display:block;padding:12px 0;border-bottom:1px solid var(--linha);text-decoration:none;font-weight:600}
+.menu-mob a:last-child{border-bottom:0}
+@media (max-width:860px){.nav{display:none}.menu-btn{display:grid}.top .btn{display:none}}
+
+/* Seções */
+.sec{padding:96px 0}
+.sec-head{max-width:720px}
+.sec-head h2{margin-top:14px;font-size:clamp(2.1rem,4.6vw,3.3rem)}
+.sec-head p{margin-top:16px;font-size:1.1rem;color:var(--texto-suave)}
+.sec-head p.rotulo{margin-top:0;font-size:.75rem}
+.light .sec-head p{color:var(--claro-suave)}
+@media (max-width:640px){.sec{padding:64px 0}}
+
+/* Rodapé */
+.foot{border-top:1px solid var(--linha);padding:56px 0 32px;color:var(--texto-suave);font-size:.92rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.foot-grid p{margin-top:14px;max-width:26em}
+.foot h4{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave);margin-bottom:12px}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{margin:8px 0}
+.foot a{text-decoration:none;color:var(--texto)}
+.foot a:hover{text-decoration:underline;text-decoration-color:var(--amarelo-ouro)}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--linha);font-size:.82rem}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}}

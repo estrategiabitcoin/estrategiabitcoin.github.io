@@ -20,7 +20,7 @@
     el("div", {class:"campo"}, [el("label", {for:"r-nome", text:"Nome"}), nome]),
     el("div", {class:"campo"}, [el("label", {for:"r-email", text:"E-mail"}), email]),
     erro, bt,
-    el("p", {class:"pequeno suave", style:"margin-top:10px", text:"Você entra na lista do EB Pro e recebe o aviso quando abrir vagas. Sem spam; sai quando quiser."})
+    el("p", {class:"pequeno suave", style:"margin-top:10px", text:"Usamos o seu e-mail só para mandar o relatório e as novidades do Estratégia Bitcoin. Sem spam; sai quando quiser."})
   ]);
   box.appendChild(f);
 

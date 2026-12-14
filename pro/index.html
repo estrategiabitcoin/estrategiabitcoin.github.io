@@ -12,34 +12,42 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../assets/pro/pro.css">
 <style>
-.hero-pro{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start;padding:56px 0 32px}
-.hero-pro h1.disp{font-size:clamp(2.1rem,5vw,3.2rem)}
+.hero-pro{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;padding:40px 0 72px}
+.hero-pro h1.disp{font-size:clamp(2.4rem,5vw,3.8rem);margin-top:14px}
+.hero-pro .u{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:.09em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 .hero-pro .lead{font-size:1.12rem;color:var(--texto-suave);max-width:56ch}
-.oferta{background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--amarelo-ouro);border-radius:14px;padding:26px}
+.oferta{background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--amarelo-ouro);border-radius:8px;padding:28px}
 .oferta .preco{font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1.05}
 .oferta .preco small{font-size:1rem;font-weight:700;color:var(--texto-suave)}
 .form select,.form textarea{width:100%;padding:12px 14px;font:inherit;color:var(--texto);background:var(--fundo);border:1.5px solid var(--linha);border-radius:8px}
 .form select{min-height:50px} .form textarea{min-height:90px;resize:vertical}
 .oferta .form input{background:var(--fundo)}
 .form input[type=tel]{width:100%;min-height:50px;padding:0 14px;font:inherit;color:var(--texto);background:var(--fundo);border:1.5px solid var(--linha);border-radius:8px}
-.sec-pro{padding:40px 0;border-top:1px solid var(--linha)}
-.sec-pro .grade{margin-top:20px}
+.sec-pro{padding:72px 0;border-top:1px solid var(--linha)}
+.sec-pro h2.disp{font-size:clamp(2rem,4vw,2.8rem);margin-top:14px}
+.sec-pro .grade{gap:16px}
+.sec-pro .grade{margin-top:40px}
 .sec-pro .cartao h3{font-family:var(--display);font-size:1.15rem;margin:0 0 10px}
 .sec-pro .cartao ul{margin:0;padding-left:18px;color:var(--texto-suave);font-size:.95rem}
 .sec-pro .cartao li{margin-bottom:6px}
 .passos{counter-reset:p;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.passos li{counter-increment:p;background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:20px}
-.passos li::before{content:counter(p);display:block;font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--amarelo-ouro);margin-bottom:6px}
-.faq details{border-top:1px solid var(--linha);padding:14px 0}
-.faq summary{cursor:pointer;font-weight:700}
-.faq p{color:var(--texto-suave);margin:10px 0 0;max-width:70ch}
+.passos li{counter-increment:p;background:var(--superficie);border:1px solid var(--linha);border-radius:8px;padding:24px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:28px;height:28px;border-radius:9999px;background:var(--azul-anil);color:#fff;font-family:var(--mono);font-size:.75rem;margin-bottom:12px}
+.faq h2.disp{margin-bottom:24px}
+.faq details{border-top:1px solid var(--linha)}
+.faq details:last-child{border-bottom:1px solid var(--linha)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font-family:var(--display);font-weight:700;font-size:1.12rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-weight:500;color:var(--texto-suave);font-size:1.2rem}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--texto-suave);margin:0 0 22px;max-width:70ch}
 @media (max-width:820px){.hero-pro{grid-template-columns:minmax(0,1fr);padding-top:32px}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="../"><b>Estratégia Bitcoin</b><span class="selo">PRO</span></a>
+    <a class="logo" href="../" aria-label="Estratégia Bitcoin, início"><img src="../assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b><span class="selo">PRO</span></a>
     <nav aria-label="Principal"><a href="../indicadores/">Indicadores</a><a href="#incluido">O que inclui</a><a href="../membros/" data-entrar>Entrar</a></nav>
   </div>
 </header>
@@ -48,7 +56,7 @@
     <section class="hero-pro">
       <div>
         <p class="rotulo">EB Pro</p>
-        <h1 class="disp">Inteligência de mercado do bitcoin, com o olhar do Brasil.</h1>
+        <h1 class="disp">Inteligência de mercado do bitcoin, <span class="u">com o olhar do Brasil.</span></h1>
         <p class="lead">Para gestoras, family offices, assessorias, empresas e investidores com patrimônio relevante em bitcoin. A plataforma de dados, a pesquisa e o analista, num contrato só.</p>
         <p class="suave pequeno" style="margin-top:18px">Conteúdo educativo e informativo. Não é recomendação de investimento.</p>
       </div>
