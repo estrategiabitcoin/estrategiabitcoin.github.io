@@ -5,16 +5,16 @@
    Marca: verde #27934b/#16a34a, amarelo #fddd10, azul #21428b; Inter Tight, Inter, IBM Plex Mono. */
 html:has(body.pl){-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body.pl{
-  --fundo:#111214; --superficie:#18191c; --superficie-2:#1f2024; --linha:#2a2b30; --linha-forte:#3a3b42;
-  --texto:#f2f2f3; --texto-suave:#a1a3ab; --texto-fraco:#6e717a;
+  --fundo:#0d0e10; --superficie:#17181b; --superficie-2:#1e1f23; --linha:#26272c; --linha-forte:#383a41;
+  --texto:#f4f4f5; --texto-suave:#a1a3ab; --texto-fraco:#6e717a;
   --verde:#16a34a; --verde-botao:#15803d; --amarelo-ouro:#fddd10; --azul-anil:#21428b;
   --pl-topo:56px; --pl-lado:248px; --wrap:1240px;
-  background:var(--fundo); color:var(--texto); padding-top:var(--pl-topo); font-size:15.5px;
+  background:var(--fundo); color:var(--texto); padding-top:var(--pl-topo); font-size:16px;
 }
 body.pl.pl-sem-lado{--pl-lado:0px}
 
 /* ===== Barra de cima ===== */
-.pl-topo{position:fixed;z-index:60;top:0;left:0;right:0;height:var(--pl-topo);display:flex;align-items:center;gap:6px;padding:0 16px 0 14px;background:#0c0d0f;border-bottom:1px solid var(--linha)}
+.pl-topo{position:fixed;z-index:60;top:0;left:0;right:0;height:var(--pl-topo);display:flex;align-items:center;gap:6px;padding:0 16px 0 14px;background:rgba(13,14,16,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
 .pl-marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--texto);margin-right:18px;flex:none}
 .pl-marca img{width:32px;height:auto;border-radius:2px}
 .pl-marca b{font-family:var(--display);font-weight:800;font-size:1rem;letter-spacing:-.01em;white-space:nowrap}
@@ -94,7 +94,7 @@ body.pl > main{min-height:calc(100vh - var(--pl-topo));padding:0}
 .pl .light th,.pl .light td{border-bottom-color:var(--linha)}
 .pl .light a{color:var(--texto)}
 .pl .cta,.pl .foot,.pl .ferr,.pl .menu-mob{display:none!important}
-.pl .subnav{position:sticky;top:var(--pl-topo);z-index:20;background:rgba(17,18,20,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
+.pl .subnav{position:sticky;top:var(--pl-topo);z-index:20;background:rgba(13,14,16,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
 .pl .subnav .wrap{gap:4px;padding-top:0;padding-bottom:0}
 .pl .subnav a{border:0;border-radius:0;padding:12px 10px;border-bottom:2px solid transparent;font-size:.84rem}
 .pl .subnav a:hover{border-bottom-color:var(--linha-forte)}
@@ -169,8 +169,8 @@ a.pl-card:hover{border-color:var(--linha-forte);background:var(--superficie-2)}
 .pl .st-acoes{display:flex;gap:8px;flex-wrap:wrap}
 .pl .st-sel{font:inherit;font-size:.86rem;color:var(--texto);background:var(--superficie);border:1px solid var(--linha);border-radius:8px;padding:0 10px;height:36px;max-width:280px}
 .pl .st-sel:disabled{opacity:.6}
-.pl .st-bt,.pl .st-bt2{display:inline-flex;align-items:center;justify-content:center;font:600 .84rem/1 var(--sans);text-decoration:none;color:#fff;background:var(--verde-botao);border:0;border-radius:8px;padding:0 14px;height:36px;cursor:pointer}
-.pl .st-bt:hover{background:#166534}
+.pl .st-bt,.pl .st-bt2{display:inline-flex;align-items:center;justify-content:center;font:600 .84rem/1 var(--sans);text-decoration:none;color:#111;background:var(--amarelo-ouro);border:0;border-radius:8px;padding:0 14px;height:36px;cursor:pointer}
+.pl .st-bt:hover{background:#ffe63d}
 .pl .st-bt2{background:transparent;border:1px solid var(--linha-forte);color:var(--texto)}
 .pl .st-bt2:hover{border-color:#6a6c74}
 .pl .grafico{background:var(--superficie);border:1px solid var(--linha);border-radius:10px}
@@ -207,3 +207,6 @@ a.pl-card:hover{border-color:var(--linha-forte);background:var(--superficie-2)}
   .pl .grafico.st-graf{height:60vh;min-height:320px}
   .st-lista-topo{top:-16px}
 }
+
+/* Botão principal igual em todo o site: amarelo com texto escuro (o verde fica para sinais de alta e entradas) */
+.pl .btn-green{background:var(--amarelo-ouro);color:#111}.pl .btn-green:hover{background:#ffe63d}

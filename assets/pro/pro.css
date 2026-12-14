@@ -11,7 +11,7 @@
   --wrap:1180px; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 :focus-visible{outline:3px solid var(--amarelo-ouro);outline-offset:3px;border-radius:4px}
@@ -32,8 +32,8 @@ h3{font-family:var(--display);font-size:1.2rem;margin:28px 0 8px}
 .rotulo{font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave);margin:0 0 8px}
 .suave{color:var(--texto-suave)} .pequeno{font-size:.88rem}
 .link{color:var(--verde-destaque);text-decoration:underline;text-underline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font-family:var(--sans);font-weight:700;font-size:.875rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid transparent;cursor:pointer;background:var(--verde-botao);color:#fff}
-.btn:hover{background:#166534} .btn[disabled]{opacity:.55;cursor:default}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font-family:var(--sans);font-weight:700;font-size:.875rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid transparent;cursor:pointer;background:var(--amarelo-ouro);color:#111}
+.btn:hover{background:#ffe63d} .btn[disabled]{opacity:.55;cursor:default}
 .btn-contorno{background:transparent;border-color:rgba(255,255,255,.45);color:var(--texto)} .btn-contorno:hover{border-color:#fff;background:rgba(255,255,255,.06)}
 .btn-bloco{display:flex;width:100%} .btn-grande{min-height:56px;font-size:.95rem}
 .form .campo{margin-bottom:16px} .form label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
