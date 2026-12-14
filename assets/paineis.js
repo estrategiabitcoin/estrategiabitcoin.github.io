@@ -66,7 +66,7 @@
       if(g && g.cortado) art.appendChild(el("a", {class:"pn-corte", href:RAIZ + "cadastro/?volta=" + volta()}, [el("span", {text:"Você vê os últimos 12 meses."}), el("b", {text:"Ver desde 2010 com a conta grátis"})]));
     }
     PER.forEach(function(p){ var b = el("button", {type:"button", text:p[0], "aria-pressed":String(p[1] === dias)}); b.addEventListener("click", function(){ dias = p[1]; per.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); }); janela(fig, g, dias); }); per.appendChild(b); });
-    art._desenha = desenha;
+    art._desenha = function(){ if(art._feito) return; art._feito = true; desenha(); };
     return art;
   }
 
@@ -87,10 +87,13 @@
     var cards = P.m.map(function(mid, i){ return cartao(mid, i === 0); }).filter(Boolean);
     cards.forEach(function(c){ grade.appendChild(c); });
     /* desenha quando o cartão chega perto da tela (muitos gráficos por página) */
+    /* os dois primeiros na hora; os outros quando chegam perto da tela, e todos em até 1,5 s (navegadores embutidos às vezes não avisam a rolagem) */
+    cards.slice(0, 2).forEach(function(c){ c._desenha(); });
     if("IntersectionObserver" in window){
       var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); e.target._desenha(); } }); }, {rootMargin:"300px 0px"});
       cards.forEach(function(c){ io.observe(c); });
-    } else cards.forEach(function(c){ c._desenha(); });
+    }
+    setTimeout(function(){ cards.forEach(function(c){ c._desenha(); }); }, 1500);
     document.title = P.titulo + " · Plataforma · Estratégia Bitcoin";
     window.scrollTo(0, 0);
   }
