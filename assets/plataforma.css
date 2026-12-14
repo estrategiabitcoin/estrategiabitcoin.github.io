@@ -230,6 +230,7 @@ a.pl-card:hover{border-color:var(--linha-forte);background:var(--superficie-2)}
 .pl-seta{width:7px;height:7px;border-right:1.6px solid var(--texto-fraco);border-bottom:1.6px solid var(--texto-fraco);transform:rotate(45deg);margin:-3px 4px 0 0;transition:transform .15s}
 .pl-gbt[aria-expanded=false] .pl-seta{transform:rotate(-45deg);margin-top:0}
 .pl-gcorpo{display:flex;flex-direction:column;gap:1px;margin:1px 0 4px}
+.pl-gcorpo[hidden],.pl-grupo[hidden],.pl-item[hidden]{display:none}
 .pl-nesta{margin:2px 0 6px 26px}
 .pl-nesta:empty{display:none}
 .pl-arvore-compacta{margin-top:14px;padding-top:10px;border-top:1px solid var(--linha)}
