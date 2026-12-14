@@ -149,7 +149,7 @@
       {id:"premio", fonte:"br", nome:"Prêmio Brasil", fmt:sinal, destaque:1,
        linhas:function(d){ return [{nome:"Prêmio do dia", cor:C.cinza, v:col(d,1), fina:true}, {nome:"Mediana de 30 dias", cor:C.ouro, v:col(d,2)}]; },
        texto:"Preço do bitcoin no Mercado Bitcoin contra o preço global (Coinbase) convertido pela PTAX do dia. A faixa sombreada é a faixa normal: onde a mediana de 30 dias ficou em 80% dos dias. Acima dela, procura brasileira mais forte que o normal; abaixo, mais fraca. Indicador próprio do EB. No grátis, os últimos 45 dias; no EB Pro, desde 2020."},
-      {id:"btc-cdi", fonte:"mensal", nome:"Bitcoin × CDI, IPCA e dólar", log:true, fmt:b100, destaque:0,
+      {id:"btc-cdi", fonte:"mensal", semCorte:true, nome:"Bitcoin × CDI, IPCA e dólar", log:true, fmt:b100, destaque:0,
        linhas:function(d){ return [{nome:"Bitcoin em reais", cor:C.ouro, v:col(d,1)}, {nome:"CDI", cor:C.verde, v:col(d,2)}, {nome:"Dólar", cor:C.azul, v:col(d,3)}, {nome:"IPCA", cor:C.verm, v:col(d,4)}]; },
        texto:"Quanto R$ 100 aplicados em agosto de 2015 teriam virado em cada opção, mês a mês: bitcoin em reais, CDI, dólar e a inflação (IPCA) como régua. Escala log: a mesma distância vertical é a mesma variação em %."},
       {id:"btc-brl", fonte:"mensal", nome:"Bitcoin em reais", log:true, fmt:brl,
@@ -189,7 +189,7 @@
   var CORES_F = ["#fddd10", "#16a34a", "#60a5fa", "#f87171", "#c084fc", "#f97316", "#14b8a6", "#a3a3a3", "#e879f9", "#84cc16"];
   var EM_BREVE = ["Derivativos: funding, juros em aberto e liquidações", "Fluxo e saldo de cada ETF (BlackRock, Fidelity e os outros)", "Taxas e uso da rede (transações por dia)"];
   var PERIODOS = [["1 ano",365],["2 anos",730],["4 anos",1461],["Tudo",0]];
-  var estado = {m:TODAS[0], dias:1461, pro:false, on:[], rede:[], faixas:[], s:[], scols:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], mx:{}};
+  var estado = {m:TODAS[0], dias:1461, pro:false, conta:false, on:[], rede:[], faixas:[], s:[], scols:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], mx:{}};
 
   // Séries públicas do site que, no EB Pro, ganham o gráfico com todo o histórico.
   function quantil(v, p){ var s = v.filter(function(x){ return x != null && isFinite(x); }).sort(function(a, b){ return a - b; }); return s.length ? s[Math.floor((s.length - 1) * p)] : null; }
@@ -341,13 +341,17 @@
     }
     datas.sort();
     var rows = datas.map(function(x){ return porData[x]; });
+    /* Visitante sem conta: os últimos 12 meses. Conta grátis: o histórico inteiro. EB Pro: o histórico inteiro, dia a dia. */
+    var cortado = false;
+    if(!estado.pro && !estado.conta && !m.semCorte && rows.length){ var ultD = String(datas[datas.length - 1]); if(ultD.length === 7) ultD += "-01"; var lim = new Date(new Date(ultD.slice(0, 10) + "T00:00:00Z").getTime() - 365 * 864e5).toISOString().slice(0, 10);
+      var antes = rows.length; rows = rows.filter(function(r){ return String(r.d).length === 7 ? r.d + "-01" >= lim : r.d >= lim; }); cortado = rows.length < antes; }
     if(op.dias){ var corte = new Date(new Date(datas[datas.length - 1] + "T00:00:00Z").getTime() - op.dias * 864e5).toISOString().slice(0, 10); rows = rows.filter(function(r){ return r.d >= corte; }); }
     var faixas = cmp || m.ondas ? null : (m.faixas || []).map(function(f){ return {de:f[0] == null ? -1e9 : f[0], ate:f[1] == null ? 1e15 : f[1], cor:f[2]}; });
     (m.faixas || []).forEach(function(f){ if(!cmp) leg.push({nome:f[3], cor:f[2], bloco:true}); });
     var o = {roda:!!op.roda, bars:!!(m.barras && !cmp), series:series, log:!!m.log, logEsq:!!(cmp && cmp.log), faixas:faixas, fy:eixo(m)};
     if(m.ondas){ o.min = 0; o.max = 100; o.fy = function(v){ return num(v, 0) + "%"; }; }
     else if(!cmp){ if(m.min != null) o.min = m.min; if(m.max != null) o.max = m.max; }
-    return {m:m, cmp:cmp, rows:rows, opcoes:o, legenda:leg};
+    return {m:m, cmp:cmp, rows:rows, opcoes:o, legenda:leg, cortado:cortado};
   }
   function tabelaFundos(caixa){
     var R = estado.ranking.slice().sort(function(a, b){ return (b.pl || 0) - (a.pl || 0); });
@@ -390,6 +394,7 @@
       estado.on = (on && on.serie) || []; estado.faixas = (on && on.faixas) || []; estado.rede = (rede && rede.serie) || [];
       estado.fonteOn = on && on.fonte; estado.fonteRede = rede && rede.fonte;
       estado.pro = !!(on && on.serie && on.serie.length);
+      try{ estado.conta = estado.pro || !!localStorage.getItem("eb-conta") || !!localStorage.getItem("eb-sessao"); }catch(e){ estado.conta = estado.pro; }
       return estado;
     });
   }

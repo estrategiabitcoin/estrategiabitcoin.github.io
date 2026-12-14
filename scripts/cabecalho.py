@@ -27,12 +27,12 @@ def header(p, atual):
     def a(href, txt, chave):
         cur = ' aria-current="page"' if chave == atual else ''
         return f'<a href="{p}{href}"{cur}>{txt}</a>'
-    nav = a("indicadores/", "Plataforma", "indicadores") + a("graficos/", "Gráficos", "graficos") + a("brasil/", "Brasil", "brasil") + a("#pesquisa", "Pesquisa", "pesquisa") + a("biblioteca/", "Biblioteca", "biblioteca") + a("relatorio/", "Relatório 2027", "relatorio")
+    nav = a("indicadores/", "Plataforma", "indicadores") + a("paineis/#brasil", "Brasil", "brasil") + a("#pesquisa", "Pesquisa", "pesquisa") + a("biblioteca/", "Biblioteca", "biblioteca") + a("planos/", "Planos", "planos")
     mob = "".join(f'<a href="{p}{h}">{t}</a>' for h, t in [("indicadores/", "Plataforma: o ciclo hoje"), ("graficos/", "Gráficos: todas as métricas"), ("brasil/", "Bitcoin no Brasil"), ("etfs/", "ETFs de bitcoin"), ("#pesquisa", "Pesquisa e textos"), ("biblioteca/", "Biblioteca gratuita"), ("relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu", "Relatório 2027 grátis"), ("pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu", "EB Pro")])
     return (f'<header class="top">\n  <div class="wrap">\n'
             f'    <a class="logo" href="{p}" aria-label="Estratégia Bitcoin, início"><img src="{p}assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>\n'
             f'    <nav class="nav" aria-label="Principal">{nav}</nav>\n'
-            f'    <a class="btn-pro" href="{p}pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=topo">EB Pro</a>\n'
+            f'    <a class="btn-pro" href="{p}cadastro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=topo">Criar conta grátis</a>\n'
             f'    <button class="menu-eb" type="button" aria-expanded="false" aria-controls="menu-eb" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>\n'
             f'  </div>\n  <nav class="menu-mob" id="menu-eb" aria-label="Menu" hidden>{mob}</nav>\n</header>')
 PAGINAS = {"biblioteca": "biblioteca", "relatorio": "relatorio", "obrigado": ""}  # as páginas de dados estão na Plataforma (scripts/plataforma.py)
