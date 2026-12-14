@@ -183,7 +183,7 @@
     if(CAT.trava(m) === "conta") return cadeadoConta(m);
     var base = CAT.porId(m.id === "etf-custo" ? "etf-saldo" : m.fonte === "rede" ? "atividade" : /fundos/.test(m.id) ? "fundos-pl" : "realizado");
     fig.classList.remove("grafico-tab");
-    CAT.grafico(fig, base.id, {dias:0});
+    CAT.grafico(fig, base.id, {dias:0, vis:{semBotoes:true}});
     fig.classList.add("st-bloq");
     var volta = encodeURIComponent(location.pathname + location.search);
     fig.appendChild(el("div", {class:"st-cadeado"}, [
@@ -204,7 +204,7 @@
   function cadeadoConta(m){
     var base = CAT.porId(/fundos/.test(m.id) ? "btc-brl" : "realizado");
     fig.classList.remove("grafico-tab");
-    CAT.grafico(fig, base.id, {dias:0});
+    CAT.grafico(fig, base.id, {dias:0, vis:{semBotoes:true}});
     fig.classList.add("st-bloq");
     var volta = encodeURIComponent(location.pathname + location.search);
     fig.appendChild(el("div", {class:"st-cadeado"}, [el("div", {class:"st-cad-in"}, [

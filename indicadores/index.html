@@ -377,7 +377,6 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 
     <div class="sub-head">
       <div><h3>A nota ao longo dos ciclos</h3><p>O fundo do gráfico de preço mostra a zona de cada semana. Azul apareceu perto dos fundos de 2015, 2018, 2020 e 2022; vermelho, perto dos topos.</p></div>
-      <div class="per" role="group" aria-label="Período dos gráficos"><button type="button" data-per="1a">1 ano</button><button type="button" data-per="4a">4 anos</button><button type="button" data-per="tudo">Tudo</button></div>
     </div>
     <div class="grafico-box">
       <div class="grafico-head"><h3>Preço do Bitcoin (US$, escala log) e zona da semana</h3><div class="t-leg" id="leg-zonas"></div></div>
@@ -399,7 +398,6 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
     <div class="r-kpis" id="r-kpis"></div>
     <div class="sub-head" style="margin-top:0">
       <div><h3>Preço spot e preço realizado</h3></div>
-      <div class="per" role="group" aria-label="Período dos gráficos"><button type="button" data-per="1a">1 ano</button><button type="button" data-per="4a">4 anos</button><button type="button" data-per="tudo">Tudo</button></div>
     </div>
     <div class="fig" id="g-richter"></div>
     <div class="p-leg" id="leg-richter"></div>
@@ -472,7 +470,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 </main>
 
 <script src="../assets/lightweight-charts.standalone.production.js?v=0d188aa8"></script>
-<script src="../assets/graficos.js?v=0ef9c88d"></script>
+<script src="../assets/graficos.js?v=c6cf59bc"></script>
 <script type="application/json" id="d-termometro"></script>
 <script type="application/json" id="d-series"></script>
 <script>
@@ -485,7 +483,7 @@ var EBV = (function(){
     if (!memo[url]) memo[url]=fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
     return memo[url];
   }
-  var per="4a", ouvintes=[];
+  var per="tudo", ouvintes=[];  /* cada gráfico tem a sua barra de opções (assets/graficos.js); aqui vai todo o histórico */
   function setPer(p){
     per=p;
     document.querySelectorAll("[data-per]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.per===p?"true":"false"); });
@@ -581,8 +579,8 @@ function iniciar(D){
     var zfun=function(r){ if(r.s==null) return null; var zz=zonaDe(r.s); return zz.n===0?null:hexA(zz.hex,.28); };
     var dicaZ=function(r){ if(r.s==null) return ""; var zz=zonaDe(r.s); return "<br>Nota: "+sinal(r.s)+" · <span style='color:"+zz.hex+";font-weight:600'>"+zz.nome+"</span>"; };
     var rows=serie.map(function(o){ return {d:o.d, p:o.p, s:o.s}; });
-    EBG.chart($id("g-preco"), rows, {log:true, grupo:"termometro", series:[{k:"p",n:"Preço",c:"#ffffff",w:2,f:fmtUSD}], fundo:zfun, dica:dicaZ, fmtData:function(d){return "Semana de "+fmtData(d);}, fy:function(v){return v>=1000?(v/1000).toLocaleString("pt-BR",{maximumFractionDigits:0})+" mil":v.toLocaleString("pt-BR",{maximumFractionDigits:v<10?2:0});}});
-    EBG.chart($id("g-score"), rows, {grupo:"termometro", min:-2, max:2, series:[{k:"s",n:"Nota",c:"#ffffff",w:2,f:sinal}],
+    EBG.chart($id("g-preco"), rows, {log:true, per:1461, grupo:"termometro", series:[{k:"p",n:"Preço",c:"#ffffff",w:2,f:fmtUSD}], fundo:zfun, dica:dicaZ, fmtData:function(d){return "Semana de "+fmtData(d);}, fy:function(v){return v>=1000?(v/1000).toLocaleString("pt-BR",{maximumFractionDigits:0})+" mil":v.toLocaleString("pt-BR",{maximumFractionDigits:v<10?2:0});}});
+    EBG.chart($id("g-score"), rows, {per:1461, grupo:"termometro", min:-2, max:2, series:[{k:"s",n:"Nota",c:"#ffffff",w:2,f:sinal}],
       faixas:[{de:1.5,ate:2,cor:hexA(ZONAS[0].hex,.14)},{de:0.5,ate:1.5,cor:hexA(ZONAS[1].hex,.12)},{de:-1.5,ate:-0.5,cor:hexA(ZONAS[3].hex,.12)},{de:-2,ate:-1.5,cor:hexA(ZONAS[4].hex,.14)}],
       dica:function(r){ return r.s==null?"":"<br>Zona: "+zonaDe(r.s).nome; }, fmtData:function(d){return "Semana de "+fmtData(d);}, fy:function(v){return (v>0?"+":"")+v.toLocaleString("pt-BR",{maximumFractionDigits:1});}});
 
@@ -616,7 +614,7 @@ EBV.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(func
   function usd(v){if(v==null)return "sem dado";if(v>=1000)return "US$ "+br(v/1000,1)+" mil";return "US$ "+br(v,v<10?2:0);}
   function zonaDe(m,zs){for(var i=0;i<zs.length;i++){if(m<zs[i].ate)return zs[i].id;}return zs[zs.length-1].id;}
 
-  var chart=EBG.chart;
+  var chart=function(b,r,o){ if(o.per==null) o.per=1461; return EBG.chart(b,r,o); };
   var PRO="../pro/?utm_source=site&utm_medium=eb&utm_campaign=grafico-pro";
   function legenda(id,itens){var e=$id(id);if(!e)return;e.innerHTML=itens.map(function(s){return "<span><i class='"+(s.area?"area":"")+"' style='background:"+s.c+"'></i>"+s.n+"</span>";}).join("");}
 
@@ -645,7 +643,8 @@ EBV.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(func
     legenda("leg-richter",LR.concat([{n:"Zona de acumulação",c:ZC.acumulacao,area:1},{n:"Zona de euforia",c:ZC.euforia,area:1}]));
     legenda("leg-ativ",[{n:"Endereços ativos",c:"#fddd10"},{n:"Transações",c:"#4cbf7a"}]);
     legenda("leg-mm",[{n:"Preço",c:"#ffffff"},{n:"Média de 200 semanas",c:"#fddd10"}]);
-    function periodo(p){ if(p==="1a")return dia.slice(-365); if(p==="4a")return sem.slice(-209); return sem.filter(function(r){return r.d>="2012-01-01";}); }
+    /* semanal desde 2012 e diário no último ano, numa série só; a barra de cada gráfico escolhe período, resolução e média */
+    function periodo(p){ if(p==="1a")return dia.slice(-365); if(p==="4a")return sem.slice(-209); var d0=dia.length?dia[0].d:"9999"; return sem.filter(function(r){return r.d>="2012-01-01"&&r.d<d0;}).concat(dia); }
     EBV.onPer(function(p){
       var rows=periodo(p);
       chart($id("g-richter"),rows,{log:true,series:LR,zonas:zs,extra:[{k:"mvrv",n:"MVRV",c:"#a3a3a3",f:function(v){return br(v,2);}}],fy:function(v){return v>=1000?br(v/1000,0)+" mil":br(v,v<1?2:0);}});
