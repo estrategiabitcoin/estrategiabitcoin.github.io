@@ -11,23 +11,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../../assets/pro/pro.css">
+<link rel="stylesheet" href="../../assets/plataforma.css">
 </head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="../../" aria-label="Estratégia Bitcoin, início"><img src="../../assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b><span class="selo">PRO</span></a>
-    <nav aria-label="Área Pro" id="nav-pro"><a href="../" data-pg="painel">Painel</a><a href="../indicadores/" data-pg="indicadores">Gráficos</a><a href="../alocacao/" data-pg="alocacao">Alocação</a><a href="../imposto/" data-pg="imposto">Imposto</a><a href="../carta/" data-pg="carta">Carta do mês</a><a href="../../" class="nav-site">Site</a></nav>
-  </div>
-</header>
+<body class="pl">
 <main>
   <div class="wrap" id="alocacao-box" aria-live="polite"><p class="suave">Carregando...</p></div>
 </main>
-<footer><div class="wrap">Estratégia Bitcoin · conteúdo educativo, não é recomendação de investimento.</div></footer>
 <script src="../../assets/lightweight-charts.standalone.production.js"></script>
 <script src="../../assets/graficos.js"></script>
 <script src="../../assets/pro/config.js"></script>
 <script src="../../assets/pro/cliente.js" defer data-raiz="../../"></script>
 <script src="../../assets/pro/trava.js" defer></script>
 <script src="../../assets/pro/alocacao.js" defer></script>
+<script src="../../assets/plataforma.js" defer data-pagina="alocacao"></script>
 </body>
 </html>

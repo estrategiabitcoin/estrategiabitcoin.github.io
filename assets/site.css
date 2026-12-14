@@ -1,0 +1,80 @@
+/* Site do Estratégia Bitcoin (home, EB Pro e páginas institucionais): o lado de "vendas", como glassnode.com.
+   Mesma marca e as mesmas cores da Plataforma (assets/plataforma.css): fundo quase preto, verde #16a34a, amarelo #fddd10, azul #21428b.
+   Inter Tight nos títulos, Inter no texto, IBM Plex Mono nos rótulos e números pequenos. */
+:root{
+  --fundo:#0d0e10; --fundo-2:#121316; --superficie:#17181b; --superficie-2:#1e1f23; --linha:#26272c; --linha-forte:#383a41;
+  --texto:#f4f4f5; --texto-suave:#a1a3ab; --texto-fraco:#6e717a;
+  --verde:#16a34a; --verde-botao:#15803d; --amarelo:#fddd10; --azul:#21428b; --azul-claro:#6f9cf0; --verm:#e5534b;
+  --z-acumulacao:#3d74e0; --z-intermediaria:#6b6e76; --z-euforia:#e5534b;
+  --display:"Inter Tight","SF Pro Display",system-ui,-apple-system,sans-serif;
+  --sans:Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1200px; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit} img{max-width:100%;display:block}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.num{font-variant-numeric:tabular-nums}
+.rot{font:500 .72rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--texto-fraco)}
+.rot.amarelo{color:var(--amarelo)}
+.tit{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+.u{background:linear-gradient(transparent 82%,rgba(253,221,16,.9) 82%,rgba(253,221,16,.9) 92%,transparent 92%)}
+
+/* Botões */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:9px;font:600 .92rem/1 var(--sans);text-decoration:none;white-space:nowrap;border:1px solid transparent;cursor:pointer}
+.bt-1{background:var(--amarelo);color:#111}.bt-1:hover{background:#ffe63d}
+.bt-2{border-color:var(--linha-forte);color:var(--texto)}.bt-2:hover{border-color:#6a6c74;background:rgba(255,255,255,.03)}
+.bt-v{background:var(--verde-botao);color:#fff}.bt-v:hover{background:#166534}
+.bt-p{height:38px;padding:0 14px;font-size:.86rem}
+.seta::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-left:2px}
+.link{color:var(--amarelo);text-decoration:none;font-weight:600}.link:hover{text-decoration:underline}
+
+/* Cabeçalho do site */
+.cab{position:sticky;top:0;z-index:40;background:rgba(13,14,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.cab .wrap{display:flex;align-items:center;gap:24px;height:66px}
+.marca{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.marca img{width:36px;height:auto;border-radius:2px}
+.marca b{font-family:var(--display);font-weight:800;font-size:1.08rem;letter-spacing:-.01em;white-space:nowrap}
+.cab .wrap > nav{display:flex;gap:4px;margin-left:12px}
+.cab .wrap > nav a{padding:8px 12px;border-radius:8px;font-size:.92rem;font-weight:500;color:var(--texto-suave);text-decoration:none;white-space:nowrap}
+.cab .wrap > nav a:hover,.cab .wrap > nav a[aria-current=page]{color:var(--texto);background:var(--superficie)}
+.cab .dir{margin-left:auto;display:flex;align-items:center;gap:8px}
+.cab .menu{display:none;width:42px;height:42px;place-items:center;background:transparent;border:1px solid var(--linha);border-radius:9px;color:var(--texto);cursor:pointer}
+.cab-mob{display:none}
+@media (max-width:960px){
+  .cab .wrap > nav,.cab .dir .bt-2{display:none}
+  .cab .menu{display:grid}
+  .cab-mob{display:block;border-top:1px solid var(--linha);padding:6px 20px 16px;background:var(--fundo)}
+  .cab-mob[hidden]{display:none}
+  .cab-mob a{display:block;padding:13px 2px;border-bottom:1px solid var(--linha);text-decoration:none;font-weight:600}
+  .cab-mob a:last-child{border-bottom:0}
+}
+@media (max-width:520px){.marca b{display:none}.wrap{padding:0 18px}}
+
+/* Seções */
+.sec{padding:96px 0;border-top:1px solid var(--linha)}
+.sec-cab{max-width:760px;margin-bottom:44px}
+.sec-cab .tit{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-top:14px}
+.sec-cab p.l{margin-top:16px;font-size:1.08rem;color:var(--texto-suave);max-width:40em}
+@media (max-width:760px){.sec{padding:64px 0}}
+
+/* Cartões */
+.card{background:var(--superficie);border:1px solid var(--linha);border-radius:14px;padding:22px}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s,background .15s}
+a.card:hover{border-color:var(--linha-forte);background:var(--superficie-2)}
+.tier{display:inline-block;font:600 .6rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 5px;border-radius:4px}
+.tier.gratis{color:#86d39b;background:rgba(22,163,74,.12)} .tier.pro{color:#111;background:var(--amarelo)}
+
+/* Rodapé */
+.rod{border-top:1px solid var(--linha);padding:56px 0 36px;background:var(--fundo-2);font-size:.9rem}
+.rod-g{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+.rod h4{font:500 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--texto-fraco);margin-bottom:14px}
+.rod ul{list-style:none;padding:0;margin:0}.rod li{margin:0 0 9px}
+.rod a{color:var(--texto-suave);text-decoration:none}.rod a:hover{color:var(--texto)}
+.rod p{color:var(--texto-suave);max-width:30em}
+.rod-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid var(--linha);font-size:.8rem;color:var(--texto-fraco)}
+@media (max-width:900px){.rod-g{grid-template-columns:1fr 1fr}.rod-g > div:first-child{grid-column:1/-1}}

@@ -190,45 +190,16 @@ img{max-width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 </style>
-<style id="cab-eb">
-/* Cabeçalho único do site: mesmos valores de assets/eb.css (brand kit). Não editar página por página. */
-.top{position:sticky;top:0;z-index:30;background:rgba(23,23,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #333}
-.top .wrap{display:flex;align-items:center;gap:28px;height:68px;min-height:0;max-width:1180px;margin:0 auto;padding:0 24px}
-.top .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.top .logo img{width:40px;height:auto;border-radius:2px}
-.top .logo b{font-family:"Inter Tight","SF Pro Display",system-ui,sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
-.top .nav{display:flex;gap:26px;margin-left:auto;font-size:.92rem}
-.top .nav a{font-weight:600;font-size:.92rem;text-decoration:none;color:#a3a3a3}
-.top .nav a:hover,.top .nav a[aria-current]{color:#fff}
-.top .btn-pro{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-family:Inter,"SF Pro Text",system-ui,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid rgba(255,255,255,.45);color:#fff;white-space:nowrap}
-.top .btn-pro:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-.top .menu-eb{display:none;margin-left:auto;width:44px;height:44px;place-items:center;background:transparent;border:1px solid #333;border-radius:8px;color:#fff;cursor:pointer}
-.top .menu-mob{display:block;margin:0;border-top:1px solid #333;padding:8px 24px 16px;background:#171717}
-.top .menu-mob[hidden]{display:none}
-.top .menu-mob a{display:block;padding:12px 0;border-bottom:1px solid #333;text-decoration:none;font-weight:600;color:#fff}
-.top .menu-mob a:last-child{border-bottom:0}
-@media (max-width:860px){.top .nav,.top .btn-pro{display:none}.top .menu-eb{display:grid}}
-</style>
+<link rel="stylesheet" href="../assets/plataforma.css">
 </head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="../" aria-label="Estratégia Bitcoin, início"><img src="../assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
-    <nav class="nav" aria-label="Principal"><a href="../indicadores/">Indicadores</a><a href="../brasil/" aria-current="page">Brasil</a><a href="../#textos">Textos</a><a href="../biblioteca/">Biblioteca</a></nav>
-    <a class="btn-pro" href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=topo">EB Pro</a>
-    <button class="menu-eb" type="button" aria-expanded="false" aria-controls="menu-eb" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  </div>
-  <nav class="menu-mob" id="menu-eb" aria-label="Menu" hidden><a href="../indicadores/">Indicadores ao vivo</a><a href="../brasil/">Painel Brasil</a><a href="../etfs/">ETFs de bitcoin</a><a href="../dca/">Calculadora DCA</a><a href="../#textos">Textos da newsletter</a><a href="../biblioteca/">Biblioteca gratuita</a><a href="../relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">Relatório 2027 grátis</a><a href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">EB Pro</a></nav>
-</header>
-
-<nav class="ferr" aria-label="Ferramentas"><div class="wrap"><a href="../indicadores/">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/" aria-current="page">Painel Brasil</a><a href="../metricas/">Métricas</a><a href="../aprenda/">Aprenda</a></div></nav>
+<body class="pl">
 <nav class="subnav" aria-label="Nesta página"><div class="wrap"><a href="#premio">Prêmio Brasil</a><a href="#comparador">Bitcoin × investimentos</a><a href="#imposto">Imposto</a><a href="#fundos">Fundos de bitcoin</a><a href="#linha">Leis</a><a href="#projetos">Projetos no Congresso</a></div></nav>
 <main id="topo">
 <section class="hero" aria-labelledby="t-hero">
   <div class="wrap">
-    <p class="rotulo">Painel Brasil · <span class="vivo">ao vivo</span></p>
-    <h1 class="disp" id="t-hero">O bitcoin visto <span class="u">daqui do Brasil</span></h1>
-    <p class="hero-sub">Quanto o bitcoin custa em reais, se o brasileiro está pagando mais caro que o resto do mundo, como ele se saiu contra o CDI e a poupança, quanto de imposto se paga ao vender e o que a lei diz. Tudo com dado público e atualizado sozinho.</p>
+    <p class="pl-trilha">Painéis · Brasil · <span class="vivo">ao vivo</span></p>
+  <h1 class="disp" id="t-hero">Bitcoin no Brasil</h1>
+  <p class="hero-sub">Bitcoin em reais, Prêmio Brasil ao vivo, bitcoin contra CDI e poupança, imposto na venda, fundos brasileiros e o que diz a lei. Dado público, atualizado sozinho.</p>
     <div class="kpis" id="kpis">
       <div><p class="rotulo">Bitcoin em reais</p><div class="v num" id="k-brl">–</div><p class="d" id="k-brl-d">carregando</p></div>
       <div><p class="rotulo">Prêmio Brasil agora</p><div class="v num" id="k-pr">–</div><p class="d" id="k-pr-d">carregando</p></div>
@@ -386,10 +357,8 @@ img{max-width:100%;display:block}
     </div>
   </div>
 </section>
-<section class="cta" aria-labelledby="t-cta"><div class="wrap"><div><h2 class="disp" id="t-cta">A leitura do mercado, com o olho no Brasil, toda semana no seu e-mail.</h2><p>A newsletter explica o que mudou nos indicadores e o que isso quer dizer para quem investe em reais.</p></div><a class="btn btn-green" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=brasil-cta-final" target="_blank" rel="noopener">Assinar grátis</a></div></section>
 </main>
 
-<footer class="foot"><div class="wrap"><span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span><span>Leis revisadas a cada quinze dias (última conferência: 11/12/2026). Mercado: ao vivo e todo dia.</span></div></footer>
 <script src="../assets/lightweight-charts.standalone.production.js"></script>
 <script src="../assets/graficos.js"></script>
 <script>/* Gráficos do Estratégia Bitcoin (SVG, sem biblioteca). EBC.chart(box, rows, opções) */
@@ -630,8 +599,6 @@ var EBC=(function(){
 })();
 </script>
 
-<script id="cab-eb-js">(function(){var b=document.querySelector('.menu-eb'),m=document.getElementById('menu-eb');if(!b||!m)return;
-b.addEventListener('click',function(){var a=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',a?'false':'true');m.hidden=a;});
-m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.hidden=true;b.setAttribute('aria-expanded','false');}});})();</script>
+<script src="../assets/plataforma.js" defer data-pagina="brasil"></script>
 </body>
 </html>

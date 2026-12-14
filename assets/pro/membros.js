@@ -141,7 +141,7 @@
         var m = CAT.porId(it.id); if(!m) return;
         var cmp = it.cmp ? CAT.porId(it.cmp) : null, v = CAT.valor(it.id);
         var fig = el("div", {class:"grafico grafico-p"});
-        var url = EB.raiz + "membros/indicadores/?m=" + encodeURIComponent(it.id) + "&d=" + (it.dias || 0) + (it.cmp ? "&cmp=" + encodeURIComponent(it.cmp) : "");
+        var url = EB.raiz + "graficos/?m=" + encodeURIComponent(it.id) + "&d=" + (it.dias || 0) + (it.cmp ? "&cmp=" + encodeURIComponent(it.cmp) : "");
         var card = el("article", {class:"cartao painel-card"}, [
           el("div", {class:"painel-topo"}, [
             el("div", {}, [el("a", {class:"painel-tit", href:url, text:m.nome + (cmp ? " × " + cmp.nome : "")}),
@@ -173,7 +173,7 @@
       var padrao = el("button", {type:"button", class:"btn btn-contorno", text:"Voltar ao painel padrão"});
       padrao.addEventListener("click", function(){ itens = CAT.PADRAO.map(function(x){ return {id:x.id, cmp:null, dias:x.dias}; }); desenhar(); salvar(); });
       return el("div", {class:"painel-add"}, [sel, per, bt, padrao,
-        el("a", {class:"link", href:EB.raiz + "membros/indicadores/", text:"Abrir os Gráficos para comparar indicadores"}), msg]);
+        el("a", {class:"link", href:EB.raiz + "graficos/", text:"Abrir os Gráficos para comparar indicadores"}), msg]);
     }
     Promise.all([CAT.carregar(), EB.rpc("meu_painel")]).then(function(r){
       itens = Array.isArray(r[1]) ? r[1] : CAT.PADRAO.map(function(x){ return {id:x.id, cmp:null, dias:x.dias}; });
@@ -195,7 +195,7 @@
     var alvoP = el("div"); box.appendChild(alvoP); meuPainel(alvoP);
     box.appendChild(el("h2", {class:"disp", text:"Ferramentas do Pro"}));
     box.appendChild(el("div", {class:"grade", style:"margin-top:12px"}, [
-      ["membros/indicadores/", "Gráficos", "Todas as métricas com busca, comparar duas no mesmo gráfico e o histórico dia a dia."],
+      ["graficos/", "Gráficos", "Todas as métricas com busca, comparar duas no mesmo gráfico e o histórico dia a dia."],
       ["membros/alocacao/", "Simulador de alocação", "Quanto da carteira em bitcoin, com rebalanceamento, contra o CDI, em reais."],
       ["membros/imposto/", "Imposto sobre bitcoin", "DARF do mês, imposto do exterior e o que vai na declaração."],
       ["membros/carta/", "Carta do mês", "O resumo do mês para o seu cliente, com a marca da sua empresa."]

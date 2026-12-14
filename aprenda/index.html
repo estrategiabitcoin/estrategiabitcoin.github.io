@@ -169,42 +169,14 @@ img{max-width:100%;display:block}
 .foot{padding:28px 0;color:var(--texto-fraco);font-size:.84rem}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
-<style id="cab-eb">
-/* Cabeçalho único do site: mesmos valores de assets/eb.css (brand kit). Não editar página por página. */
-.top{position:sticky;top:0;z-index:30;background:rgba(23,23,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #333}
-.top .wrap{display:flex;align-items:center;gap:28px;height:68px;min-height:0;max-width:1180px;margin:0 auto;padding:0 24px}
-.top .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.top .logo img{width:40px;height:auto;border-radius:2px}
-.top .logo b{font-family:"Inter Tight","SF Pro Display",system-ui,sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
-.top .nav{display:flex;gap:26px;margin-left:auto;font-size:.92rem}
-.top .nav a{font-weight:600;font-size:.92rem;text-decoration:none;color:#a3a3a3}
-.top .nav a:hover,.top .nav a[aria-current]{color:#fff}
-.top .btn-pro{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-family:Inter,"SF Pro Text",system-ui,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid rgba(255,255,255,.45);color:#fff;white-space:nowrap}
-.top .btn-pro:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-.top .menu-eb{display:none;margin-left:auto;width:44px;height:44px;place-items:center;background:transparent;border:1px solid #333;border-radius:8px;color:#fff;cursor:pointer}
-.top .menu-mob{display:block;margin:0;border-top:1px solid #333;padding:8px 24px 16px;background:#171717}
-.top .menu-mob[hidden]{display:none}
-.top .menu-mob a{display:block;padding:12px 0;border-bottom:1px solid #333;text-decoration:none;font-weight:600;color:#fff}
-.top .menu-mob a:last-child{border-bottom:0}
-@media (max-width:860px){.top .nav,.top .btn-pro{display:none}.top .menu-eb{display:grid}}
-</style>
+<link rel="stylesheet" href="../assets/plataforma.css">
 </head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="../" aria-label="Estratégia Bitcoin, início"><img src="../assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
-    <nav class="nav" aria-label="Principal"><a href="../indicadores/">Indicadores</a><a href="../brasil/">Brasil</a><a href="../#textos">Textos</a><a href="../biblioteca/">Biblioteca</a></nav>
-    <a class="btn-pro" href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=topo">EB Pro</a>
-    <button class="menu-eb" type="button" aria-expanded="false" aria-controls="menu-eb" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  </div>
-  <nav class="menu-mob" id="menu-eb" aria-label="Menu" hidden><a href="../indicadores/">Indicadores ao vivo</a><a href="../brasil/">Painel Brasil</a><a href="../etfs/">ETFs de bitcoin</a><a href="../dca/">Calculadora DCA</a><a href="../#textos">Textos da newsletter</a><a href="../biblioteca/">Biblioteca gratuita</a><a href="../relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">Relatório 2027 grátis</a><a href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">EB Pro</a></nav>
-</header>
-<nav class="ferr" aria-label="Ferramentas"><div class="wrap"><a href="../indicadores/">Indicadores</a><a href="../etfs/">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/">Painel Brasil</a><a href="../metricas/">Métricas</a><a href="../aprenda/" aria-current="page">Aprenda</a></div></nav>
+<body class="pl">
 <nav class="subnav" aria-label="Nesta página"><div class="wrap"><a href="#guia">Guia do holder</a><a href="#aula1">Aula 1: atividade da rede</a><a href="#aula2">Aula 2: lucro e prejuízo do mercado</a><a href="#proximas">Próximas aulas</a></div></nav>
 <main id="topo">
 <section class="hero" aria-labelledby="t-hero"><div class="wrap">
-  <p class="rotulo">Aprenda on-chain · grátis</p>
-  <h1 class="disp" id="t-hero">Ler o Bitcoin pela <span class="u">própria rede</span></h1>
+  <p class="pl-trilha">Academia · Aprenda on-chain</p>
+  <h1 class="disp" id="t-hero">Aprenda on-chain</h1>
   <p class="hero-sub">O blockchain do Bitcoin é público: dá para ver quanto cada moeda custou, há quanto tempo está parada e quanta gente está usando a rede. Aqui a gente ensina a ler esses dados, com os gráficos atualizados de hoje.</p>
 </div></section>
 
@@ -252,7 +224,6 @@ img{max-width:100%;display:block}
   <p><a class="btn btn-green" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=aprenda" target="_blank" rel="noopener">Assinar grátis</a></p>
 </div></section>
 </main>
-<footer class="foot"><div class="wrap"><span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span><span>Dados: Coin Metrics Community (CC BY-NC 4.0) e BGeometrics, atualizados todo dia.</span></div></footer>
 <script>/* Gráficos do Estratégia Bitcoin (SVG, sem biblioteca). EBC.chart(box, rows, opções) */
 var EBC=(function(){
   var NS="http://www.w3.org/2000/svg";
@@ -341,19 +312,19 @@ var EBC=(function(){
     var P=[
       {q:"A tendência é de alta ou de baixa?",chip:osc==null?"Sem dado":osc>=0?"Alta":"Baixa",cor:osc>=0?"#4cbf7a":"#e5534b",
        a:osc==null?"O oscilador ainda não tem dado.":"O MVRV está "+br(Math.abs(osc*100),0)+"% "+(osc>=0?"acima":"abaixo")+" da própria média de um ano. "+(osc>=0?"O lucro do mercado está crescendo mais que o normal recente, típico de alta.":"O lucro do mercado está encolhendo em relação ao último ano, típico de baixa."),
-       l:"../indicadores/#ciclo",lt:"Oscilador de tendência do MVRV"},
+       l:"../graficos/",lt:"Oscilador de tendência do MVRV"},
       {q:"Quem guarda há muito tempo está no lucro?",chip:"EB Pro",cor:"#fddd10",pro:1,
        a:"O custo médio de quem segura há mais de 155 dias é um dos níveis da Escala de Richter. Quando até esse grupo fica no prejuízo, o mercado costuma estar perto de um fundo profundo; no lucro, ele não tem pressa de vender. O nível de hoje e a distância do preço até ele ficam no EB Pro.",
        l:"../pro/?utm_source=site&utm_medium=eb&utm_campaign=aprenda-lth",lt:"Conhecer o EB Pro"},
       {q:"Estamos perto do topo do ciclo?",chip:pi!=null&&pi>-10||nupl>0.6?"Atenção":"Longe",cor:pi!=null&&pi>-10||nupl>0.6?"#f2c94c":"#4cbf7a",
        a:"O NUPL está em "+(nupl<0?"−":"")+br(Math.abs(nupl),2)+" (topos passados ficaram acima de 0,67)"+(pi!=null?" e a média de 111 dias está "+br(Math.abs(pi),0)+"% "+(pi>=0?"acima":"abaixo")+" da linha do Pi Cycle, que costuma ser cruzada perto do topo":"")+".",
-       l:"../indicadores/#ciclo",lt:"Pi Cycle Top e NUPL"},
+       l:"../graficos/",lt:"Pi Cycle Top e NUPL"},
       {q:"O bitcoin está caro ou barato?",chip:zona.nome,cor:EBC.ZC[zona.id]||"#a3a3a3",
        a:"A Escala de Richter está na zona "+zona.nome.toLowerCase()+" (MVRV "+br(u.mvrv,2)+"). Na lei de potência ajustada pelo EB, a tendência de hoje é de US$ "+br(Math.pow(10,PA+PB*Math.log10(dias(u.d)))/1000,0)+" mil; o preço está "+(rHoje<0?"abaixo":"acima")+" dela"+(rHoje<0?(pctl<=1?", tão abaixo quanto em quase nenhuma semana desde 2011":", e só "+pctl+"% das semanas desde 2011 ficaram ainda mais abaixo"):"")+". O modelo é estatístico: quando o preço fica muito tempo fora da faixa, é a tendência que precisa ser revista.",
        l:"../indicadores/#richter",lt:"Escala de Richter e lei de potência"},
       {q:"A adoção está crescendo?",chip:adoc==null?"Sem dado":adoc>=0?"Sim":"Não",cor:adoc>=0?"#4cbf7a":"#e5534b",
        a:adoc==null?"Sem dado de endereços ativos hoje.":"Os endereços ativos em média de 30 dias ("+mil(u.adr30)+") estão "+pct(adoc,1)+" contra a média de um ano ("+mil(u.adr365)+"). "+(adoc>=0?"A rede está ganhando uso.":"A rede está perdendo uso no curto prazo."),
-       l:"../indicadores/#ciclo",lt:"Momentum da adoção"}
+       l:"../graficos/",lt:"Momentum da adoção"}
     ];
     document.getElementById("guia-lista").innerHTML=P.map(function(p,i){return "<li><div class='gq'><span class='gn'>"+(i+1)+"</span><h3>"+p.q+"</h3><span class='gchip' style='--c:"+p.cor+"'>"+p.chip+"</span></div><p>"+p.a+"</p><a href='"+p.l+"'>Ver o gráfico: "+p.lt+"</a></li>";}).join("");
     document.getElementById("guia-fonte").textContent="Dados de "+dm(u.d)+". Coin Metrics Community (CC BY-NC 4.0) e BGeometrics (custo de longo prazo, cerca de 7 dias de atraso). Conteúdo educacional; não é recomendação de investimento.";
@@ -369,8 +340,6 @@ var EBC=(function(){
   }).catch(function(e){console.error(e);document.getElementById("guia-lista").innerHTML="<li class='vazio'>Os dados não carregaram agora. Tente recarregar a página.</li>";});
 })();
 </script>
-<script id="cab-eb-js">(function(){var b=document.querySelector('.menu-eb'),m=document.getElementById('menu-eb');if(!b||!m)return;
-b.addEventListener('click',function(){var a=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',a?'false':'true');m.hidden=a;});
-m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.hidden=true;b.setAttribute('aria-expanded','false');}});})();</script>
+<script src="../assets/plataforma.js" defer data-pagina="aprenda"></script>
 </body>
 </html>

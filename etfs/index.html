@@ -174,44 +174,15 @@ tbody tr:last-child td{border-bottom:0}
 @media (max-width:960px){.topo,.g2,.metodo2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.kpis{grid-template-columns:minmax(0,1fr)}}
 </style>
-<style id="cab-eb">
-/* Cabeçalho único do site: mesmos valores de assets/eb.css (brand kit). Não editar página por página. */
-.top{position:sticky;top:0;z-index:30;background:rgba(23,23,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #333}
-.top .wrap{display:flex;align-items:center;gap:28px;height:68px;min-height:0;max-width:1180px;margin:0 auto;padding:0 24px}
-.top .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.top .logo img{width:40px;height:auto;border-radius:2px}
-.top .logo b{font-family:"Inter Tight","SF Pro Display",system-ui,sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
-.top .nav{display:flex;gap:26px;margin-left:auto;font-size:.92rem}
-.top .nav a{font-weight:600;font-size:.92rem;text-decoration:none;color:#a3a3a3}
-.top .nav a:hover,.top .nav a[aria-current]{color:#fff}
-.top .btn-pro{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-family:Inter,"SF Pro Text",system-ui,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid rgba(255,255,255,.45);color:#fff;white-space:nowrap}
-.top .btn-pro:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-.top .menu-eb{display:none;margin-left:auto;width:44px;height:44px;place-items:center;background:transparent;border:1px solid #333;border-radius:8px;color:#fff;cursor:pointer}
-.top .menu-mob{display:block;margin:0;border-top:1px solid #333;padding:8px 24px 16px;background:#171717}
-.top .menu-mob[hidden]{display:none}
-.top .menu-mob a{display:block;padding:12px 0;border-bottom:1px solid #333;text-decoration:none;font-weight:600;color:#fff}
-.top .menu-mob a:last-child{border-bottom:0}
-@media (max-width:860px){.top .nav,.top .btn-pro{display:none}.top .menu-eb{display:grid}}
-</style>
+<link rel="stylesheet" href="../assets/plataforma.css">
 </head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="../" aria-label="Estratégia Bitcoin, início"><img src="../assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
-    <nav class="nav" aria-label="Principal"><a href="../indicadores/">Indicadores</a><a href="../brasil/">Brasil</a><a href="../#textos">Textos</a><a href="../biblioteca/">Biblioteca</a></nav>
-    <a class="btn-pro" href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=topo">EB Pro</a>
-    <button class="menu-eb" type="button" aria-expanded="false" aria-controls="menu-eb" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  </div>
-  <nav class="menu-mob" id="menu-eb" aria-label="Menu" hidden><a href="../indicadores/">Indicadores ao vivo</a><a href="../brasil/">Painel Brasil</a><a href="../etfs/">ETFs de bitcoin</a><a href="../dca/">Calculadora DCA</a><a href="../#textos">Textos da newsletter</a><a href="../biblioteca/">Biblioteca gratuita</a><a href="../relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">Relatório 2027 grátis</a><a href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">EB Pro</a></nav>
-</header>
-<nav class="ferr" aria-label="Ferramentas"><div class="wrap"><a href="../indicadores/">Indicadores</a><a href="../etfs/" aria-current="page">ETFs</a><a href="../dca/">Calculadora DCA</a><a href="../brasil/">Painel Brasil</a><a href="../metricas/">Métricas</a><a href="../aprenda/">Aprenda</a></div></nav>
-
+<body class="pl">
 <main id="topo">
 <section class="hero" aria-labelledby="t-hero">
   <div class="wrap">
-    <p class="rotulo">ETFs de Bitcoin à vista · Estados Unidos</p>
-    <h1 class="disp" id="t-hero">Os ETFs estão <span class="u">comprando ou vendendo?</span></h1>
-    <p class="hero-sub">Desde janeiro de 2024, fundos como os da BlackRock e da Fidelity compram e vendem bitcoin todo dia conforme os investidores entram e saem. O saldo líquido mostra se o dinheiro institucional está chegando ou indo embora.</p>
+    <p class="pl-trilha">Painéis · ETFs de bitcoin</p>
+  <h1 class="disp" id="t-hero">ETFs de bitcoin</h1>
+  <p class="hero-sub">Quanto bitcoin os ETFs à vista dos EUA compram ou vendem por dia, quanto guardam no total e o que fazem os fundos de bitcoin brasileiros. Atualizado todo dia.</p>
     <div class="topo">
       <div class="kpis" id="kpis"></div>
       <div class="custo" id="custo">
@@ -291,10 +262,7 @@ tbody tr:last-child td{border-bottom:0}
     </div>
   </div>
 </section>
-<section class="cta" aria-labelledby="t-cta"><div class="wrap"><div><h2 class="disp" id="t-cta">A leitura dos indicadores, toda semana, no seu e-mail.</h2><p>A newsletter explica o que mudou e o que os livros da Biblioteca dizem sobre isso.</p></div><a class="btn btn-green" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=etfs-cta-final" target="_blank" rel="noopener">Assinar grátis</a></div></section>
 </main>
-<footer class="foot"><div class="wrap"><span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span><span>Dados públicos, atualizados uma vez por dia.</span></div></footer>
-
 <script type="application/json" id="d-etf"></script>
 <script src="../assets/lightweight-charts.standalone.production.js"></script>
 <script src="../assets/graficos.js"></script>
@@ -531,8 +499,6 @@ var EBLive=(function(){
   }).catch(function(e){console.error(e);document.getElementById("br-kpis").innerHTML="<div><p>Os dados dos fundos brasileiros ainda não estão disponíveis. Tente mais tarde.</p></div>";});
 })();
 </script>
-<script id="cab-eb-js">(function(){var b=document.querySelector('.menu-eb'),m=document.getElementById('menu-eb');if(!b||!m)return;
-b.addEventListener('click',function(){var a=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',a?'false':'true');m.hidden=a;});
-m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.hidden=true;b.setAttribute('aria-expanded','false');}});})();</script>
+<script src="../assets/plataforma.js" defer data-pagina="etfs"></script>
 </body>
 </html>

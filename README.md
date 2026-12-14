@@ -59,3 +59,16 @@ O nome do arquivo não muda, para não quebrar links já enviados. Para uma edi�
 - Regra grátis × Pro: dado público com gráfico e histórico é grátis; a camada do EB (níveis, STH/LTH, alertas, comparação, painel pessoal, indicadores próprios como o histórico do Prêmio Brasil) é Pro.
 - EB Pro: `assets/pro/catalogo.js` (catálogo e dados dos indicadores), `/membros/indicadores/` = bancada (comparar no eixo da esquerda, tabela dia a dia, "Fixar no meu painel"), `/membros/#painel` = painel pessoal (Supabase: `paineis_pro`, funções `meu_painel` e `salvar_painel`, migração `20261214160000_painel_pessoal.sql`).
 - Desde 14/12/2026 (rastreio do site): o custo de curto e longo prazo (STH/LTH) não sai mais em painel/series.json; o Prêmio Brasil público tem só 45 dias e um resumo (o histórico fica no Supabase, tabela premio_brasil, coletada por coletar_premio às 8h35 e 20h35); o custo médio dos ETFs e os fundos fundo a fundo são do EB Pro (assets/pro/catalogo.js).
+
+## Plataforma (desde dez/2026)
+
+O site tem dois lados, como o Glassnode:
+
+- **Site** (home, `/pro/`, `/relatorio/`, `/biblioteca/`, termos): `assets/site.css` (home e futuras páginas) e o cabeçalho de `scripts/cabecalho.py` (biblioteca, relatório, obrigado).
+- **Plataforma** (todas as páginas de dados): barra de cima com as seções (Visão geral, Gráficos, Painéis, Ferramentas, Academia), busca de métricas (tecla /) e menu lateral, montados por `assets/plataforma.js` + `assets/plataforma.css`.
+  - Visão geral: `/indicadores/` (ciclo hoje: ao vivo, Termômetro, Escala de Richter, macro).
+  - Gráficos: `/graficos/` (todas as métricas, grátis e Pro). Catálogo em `assets/pro/catalogo.js`; página em `assets/pro/indicadores.js`. `/membros/indicadores/` redireciona para cá.
+  - Painéis: `/etfs/`, `/brasil/`, `/membros/` (Meu painel, Pro). Ferramentas: `/dca/` e, no Pro, `/membros/alocacao/`, `/membros/imposto/`, `/membros/carta/`. Academia: `/aprenda/`, `/metricas/`.
+  - `scripts/plataforma.py` põe as páginas de dados antigas dentro da casca (tira cabeçalho, faixa de ferramentas, convite da newsletter e rodapé). Não rodar `scripts/cabecalho.py` nelas.
+  - Métrica nova: acrescente no catálogo (`GRUPOS`, com `pro:true` se for só do EB Pro) e na lista `METRICAS` de `assets/plataforma.js` (a busca).
+  - Grátis: dado público, uma leitura por semana nas métricas on-chain (`painel/series.json`). EB Pro: as mesmas métricas dia a dia (Supabase), as métricas só do Pro, comparar, tabela dia a dia e painel pessoal.

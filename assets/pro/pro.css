@@ -2,7 +2,7 @@
    Mesmos valores de assets/eb.css (base do site e do brand kit): cabeçalho de 68px com o logo, raio de 8px,
    botão verde #15803d com hover #166534, cores das zonas iguais às de /indicadores/. Mudou lá? Mude aqui. */
 :root{
-  --fundo:#171717; --superficie:#232323; --texto:#ffffff; --texto-suave:#a3a3a3; --linha:#333333;
+  --fundo:#0d0e10; --superficie:#17181b; --texto:#f4f4f5; --texto-suave:#a1a3ab; --linha:#26272c;
   --verde-bandeira:#27934b; --verde-destaque:#16a34a; --verde-botao:#15803d; --amarelo-ouro:#fddd10; --azul-anil:#21428b;
   --erro:#f87171;
   --display:"Inter Tight","SF Pro Display",system-ui,-apple-system,sans-serif;
@@ -17,13 +17,13 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--amarelo-ouro);outline-offset:3px;border-radius:4px}
 .estreito{max-width:520px;margin:0 auto}
 .medio{max-width:760px;margin:0 auto}
-.top{position:sticky;top:0;z-index:30;background:rgba(23,23,23,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.top{position:sticky;top:0;z-index:30;background:rgba(13,14,16,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .logo img{width:40px;height:auto;border-radius:2px}
 .logo b{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
 .logo .selo{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.12em;color:var(--fundo);background:var(--amarelo-ouro);padding:2px 6px;border-radius:4px}
-.top nav{margin-left:auto;display:flex;gap:26px;font-size:.92rem;font-weight:600}
+.top nav{margin-left:auto;display:flex;gap:22px;font-size:.92rem;font-weight:600}
 .top nav a{text-decoration:none;color:var(--texto-suave)} .top nav a:hover{color:var(--texto)}
 main{padding:48px 0 80px}
 .disp{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0 0 12px}
