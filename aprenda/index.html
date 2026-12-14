@@ -337,14 +337,14 @@ var EBC=(function(){
     var PB=sxy/sxx,PA=my-PB*mx,res=X.map(function(x,i){return Y[i]-(PA+PB*x);}).sort(function(a,b){return a-b;});
     var rHoje=Math.log10(u.preco)-(PA+PB*Math.log10(dias(u.d))),pctl=Math.round(res.filter(function(v){return v<=rHoje;}).length/res.length*100);
 
-    var osc=u.mvrv_osc,lth=S.ultimo.lth,nupl=1-1/u.mvrv,pi=u.pi111&&u.pi350x2?(u.pi111/u.pi350x2-1)*100:null,adoc=u.adr30&&u.adr365?(u.adr30/u.adr365-1)*100:null;
+    var osc=u.mvrv_osc,lth=null,nupl=1-1/u.mvrv,pi=u.pi111&&u.pi350x2?(u.pi111/u.pi350x2-1)*100:null,adoc=u.adr30&&u.adr365?(u.adr30/u.adr365-1)*100:null;
     var P=[
       {q:"A tendência é de alta ou de baixa?",chip:osc==null?"Sem dado":osc>=0?"Alta":"Baixa",cor:osc>=0?"#4cbf7a":"#e5534b",
        a:osc==null?"O oscilador ainda não tem dado.":"O MVRV está "+br(Math.abs(osc*100),0)+"% "+(osc>=0?"acima":"abaixo")+" da própria média de um ano. "+(osc>=0?"O lucro do mercado está crescendo mais que o normal recente, típico de alta.":"O lucro do mercado está encolhendo em relação ao último ano, típico de baixa."),
        l:"../indicadores/#ciclo",lt:"Oscilador de tendência do MVRV"},
-      {q:"Quem guarda há muito tempo está no lucro?",chip:lth?(u.preco>=lth?"Sim":"Não"):"Sem dado",cor:lth&&u.preco>=lth?"#4cbf7a":"#e5534b",
-       a:lth?"O preço (" +usd(u.preco)+") está "+br(Math.abs((u.preco/lth-1)*100),0)+"% "+(u.preco>=lth?"acima":"abaixo")+" do custo médio de quem segura há mais de 155 dias ("+usd(lth)+"). "+(u.preco>=lth?"Holder de longo prazo no lucro não tem pressa de vender.":"Quando até o holder de longo prazo fica no prejuízo, o mercado costuma estar perto de um fundo profundo."):"Sem dado do custo de longo prazo hoje.",
-       l:"../indicadores/#richter",lt:"Custo de longo prazo (LTH)"},
+      {q:"Quem guarda há muito tempo está no lucro?",chip:"EB Pro",cor:"#fddd10",pro:1,
+       a:"O custo médio de quem segura há mais de 155 dias é um dos níveis da Escala de Richter. Quando até esse grupo fica no prejuízo, o mercado costuma estar perto de um fundo profundo; no lucro, ele não tem pressa de vender. O nível de hoje e a distância do preço até ele ficam no EB Pro.",
+       l:"../pro/?utm_source=site&utm_medium=eb&utm_campaign=aprenda-lth",lt:"Conhecer o EB Pro"},
       {q:"Estamos perto do topo do ciclo?",chip:pi!=null&&pi>-10||nupl>0.6?"Atenção":"Longe",cor:pi!=null&&pi>-10||nupl>0.6?"#f2c94c":"#4cbf7a",
        a:"O NUPL está em "+(nupl<0?"−":"")+br(Math.abs(nupl),2)+" (topos passados ficaram acima de 0,67)"+(pi!=null?" e a média de 111 dias está "+br(Math.abs(pi),0)+"% "+(pi>=0?"acima":"abaixo")+" da linha do Pi Cycle, que costuma ser cruzada perto do topo":"")+".",
        l:"../indicadores/#ciclo",lt:"Pi Cycle Top e NUPL"},

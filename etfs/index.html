@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ETFs de Bitcoin · Estratégia Bitcoin</title>
-<meta name="description" content="Entradas e saídas diárias dos ETFs de Bitcoin à vista dos EUA, em BTC e em dólares, com o custo médio estimado de quem entrou pelos ETFs.">
+<meta name="description" content="Entradas e saídas diárias dos ETFs de Bitcoin à vista dos EUA, em BTC e em dólares, e se quem entrou pelos ETFs está no lucro ou no prejuízo.">
 <meta name="theme-color" content="#171717">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,6 +154,11 @@ tbody tr:last-child td{border-bottom:0}
 .g-card h3{font-family:var(--display);font-weight:800;font-size:1.15rem}
 .g-card>p{color:var(--texto-suave);font-size:.88rem;margin:6px 0 12px;max-width:52em}
 .g-card .fig{background:var(--fundo)}
+.dia-pro{border:1px dashed #4a4a4a;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;margin-top:12px}
+.dia-pro .s{color:var(--texto-suave);font-size:.88rem;margin-bottom:6px}
+.ir-pro{font-size:.86rem;font-weight:600;color:var(--amarelo-ouro);text-decoration:none}
+.ir-pro:hover{text-decoration:underline}
+.pro-tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;color:var(--fundo);background:var(--amarelo-ouro);padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:1px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .g2 .g-card{margin-top:16px}
 .tabela{overflow-x:auto;border:1px solid var(--linha);border-radius:12px;margin-top:16px}
@@ -210,10 +215,10 @@ tbody tr:last-child td{border-bottom:0}
     <div class="topo">
       <div class="kpis" id="kpis"></div>
       <div class="custo" id="custo">
-        <p class="rotulo">Custo médio estimado de quem entrou pelos ETFs</p>
-        <div class="big num" id="c-v">–</div>
+        <p class="rotulo">Quem entrou pelos ETFs está</p>
+        <div class="big" id="c-v">–</div>
         <p class="ds" id="c-d"></p>
-        <div class="cmp" aria-hidden="true"><div class="trilho"></div><div id="c-marcas"></div></div>
+        <a class="ir-pro" href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=etf-custo"><span class="pro-tag">PRO</span>O custo médio estimado, a distância do preço e o gráfico desde 2024 →</a>
         <p class="seq" id="seq" hidden></p>
       </div>
     </div>
@@ -233,8 +238,7 @@ tbody tr:last-child td{border-bottom:0}
       <div class="seg" role="group" aria-label="Período"><button type="button" data-p="3m" aria-pressed="false">3 meses</button><button type="button" data-p="1a" aria-pressed="true">1 ano</button><button type="button" data-p="tudo" aria-pressed="false">Desde o início</button></div>
     </div>
     <div class="g-card"><h3 id="g1-t">Fluxo líquido semanal</h3><p id="g1-p"></p><div class="fig" id="g-fluxo"></div></div>
-    <div class="g2">
-      <div class="g-card"><h3>Preço × custo médio estimado dos ETFs</h3><p>Quando o preço fica abaixo da linha amarela, quem entrou pelos ETFs está, em média, no prejuízo.</p><div class="fig fig-s" id="g-custo"></div><div class="p-leg" id="leg-custo"></div></div>
+    <div>
       <div class="g-card"><h3>Entrada líquida acumulada</h3><p>Soma de todas as entradas menos as saídas desde 11/01/2024, em BTC. Quando a linha cai, os fundos estão devolvendo moedas.</p><div class="fig fig-s" id="g-acum"></div></div>
     </div>
 
@@ -259,7 +263,7 @@ tbody tr:last-child td{border-bottom:0}
       <div class="g-card"><h3>Patrimônio dos fundos (R$)</h3><p>Quanto os fundos guardam somados. Passe o mouse para ver também o número de cotistas.</p><div class="fig fig-s" id="g-br-pl"></div><div class="p-leg" id="leg-br-pl"></div></div>
     </div>
     <div class="sub-head"><div><h3>Fundo a fundo</h3><p>Fundos de cotas e fundos-mestre ficam de fora para o mesmo dinheiro não ser contado duas vezes.</p></div></div>
-    <div class="tabela"><table id="tab-br-fundos"></table></div>
+    <div class="dia-pro"><p class="rotulo" id="br-nf">Fundos acompanhados</p><p class="s">Qual fundo está captando e qual está perdendo dinheiro, a participação de cada um no patrimônio somado e o histórico de cada fundo.</p><a class="ir-pro" href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=fundos-pro"><span class="pro-tag">PRO</span>Ranking e histórico fundo a fundo no EB Pro →</a></div>
     <div class="sub-head"><div><h3>ETFs de bitcoin na B3</h3><p>Os ETFs de bitcoin registrados na CVM. A CVM não publica o fluxo diário dos ETFs e a cotação da B3 exige licença paga; por isso aqui fica a lista, atualizada pelo cadastro oficial.</p></div></div>
     <div class="tabela"><table id="tab-br-etfs"></table></div>
     <p class="atualizado" id="br-fonte"></p>
@@ -438,12 +442,11 @@ var EBLive=(function(){
     document.getElementById("kpis").innerHTML=K.map(function(k){return '<div><p class="rotulo">'+k[0]+'</p><div class="v num '+(k[1]>=0?"pos":"neg")+'">'+btc(k[1])+'</div><p class="d">≈ '+usdc(k[2])+'</p></div>';}).join("");
 
     /* Custo médio */
-    var cbox=document.getElementById("custo"); cbox.style.setProperty("--zc", dif>=0?VERDE:VERM);
-    document.getElementById("c-v").textContent=usdp(cm);
+    /* O custo médio estimado é do EB Pro (14/12/2026): aqui só se está no lucro ou no prejuízo. */
+    var cbox=document.getElementById("custo");
     function custoVs(p,vivo){var dif=(p/cm-1)*100;cbox.style.setProperty("--zc", dif>=0?VERDE:VERM);
-      document.getElementById("c-d").textContent=(vivo?"Preço agora":"Preço em "+dm(E.preco_data||u.d))+": "+usdp(p)+". Em média, quem entrou pelos ETFs está "+(dif>=0?br(dif,0)+"% no lucro.":br(-dif,0)+"% no prejuízo.");
-      var lo=Math.min(cm,p)*0.85, hi=Math.max(cm,p)*1.1, pos=function(v){return ((v-lo)/(hi-lo)*100).toFixed(1)+"%";};
-      document.getElementById("c-marcas").innerHTML='<div class="marca" style="left:'+pos(cm)+'"><i style="background:#fddd10"></i>custo '+usdp(cm)+'</div><div class="marca" style="left:'+pos(p)+';top:'+(Math.abs(cm-p)/(hi-lo)<0.25?"-2px":"14px")+'"><i style="background:#fff"></i>'+(vivo?"agora ":"preço ")+usdp(p)+'</div>';}
+      document.getElementById("c-v").textContent=dif>=0?"No lucro":"No prejuízo";
+      document.getElementById("c-d").textContent="Em média, as moedas que entraram pelos ETFs à vista dos EUA desde janeiro de 2024 valem "+(dif>=0?"mais":"menos")+" hoje do que custaram ("+(vivo?"preço agora":"preço em "+dm(E.preco_data||u.d))+": "+usdp(p)+").";}
     custoVs(pAtual,false);
     if(window.EBLive)EBLive.ouvir(function(st){if(st.preco)custoVs(st.preco,true);});
     var nseq=0,sin=Math.sign(u.fluxo_btc);for(var i=F.length-1;i>=0&&Math.sign(F[i].fluxo_btc)===sin;i--)nseq++;
@@ -476,13 +479,12 @@ var EBLive=(function(){
       EBC.chart(document.getElementById("g-fluxo"),rows,{bars:true,series:[{k:"v",n:"Fluxo",c:VERDE,f:function(v){return st.u==="btc"?btc(v):usdc(v);}}],
         rotulo:function(r){return st.g==="m"?MES[+r.d.slice(5,7)-1]+"/"+r.d.slice(0,4):st.g==="s"?"Semana de "+dm(r.d):dm(r.d);},
         fy:function(v){return st.u==="btc"?(Math.abs(v)>=1000?br(v/1000,0)+" mil":br(v,0)):(Math.abs(v)>=1e9?br(v/1e9,1)+" bi":br(v/1e6,0)+" mi");}});
-      EBC.chart(document.getElementById("g-custo"),base,{series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.6,f:usdp},{k:"custo",n:"Custo médio estimado",c:"#fddd10",w:2.4,f:usdp}],fy:function(v){return br(v/1000,0)+" mil";}});
       if(E.saldo&&E.saldo.length){var SD=E.saldo.filter(function(a){return a[0]>=ci;}).map(function(a){return {d:a[0],v:a[1]};});var sb=document.getElementById("g-saldo-card");sb.hidden=false;
         var us=E.saldo[E.saldo.length-1];document.getElementById("g-saldo-p").textContent="Quantos bitcoins todos os ETFs à vista dos EUA guardam somados: "+br(us[1],0)+" BTC em "+dm(us[0])+", cerca de "+br(us[1]/21e6*100,1)+"% de todo o bitcoin que vai existir. O saldo por fundo (BlackRock, Fidelity, Grayscale…) entra quando houver uma fonte grátis e confiável.";
         EBC.chart(document.getElementById("g-saldo"),SD,{series:[{k:"v",n:"BTC nos ETFs",c:"#fddd10",w:2.2,f:function(v){return br(v,0)+" BTC";}}],fy:function(v){return br(v/1000,0)+" mil";}});}
       EBC.chart(document.getElementById("g-acum"),base,{series:[{k:"acum",n:"Acumulado",c:"#5b8def",w:2.2,f:function(v){return br(v,0)+" BTC";}}],fy:function(v){return br(v/1000,0)+" mil";}});
     }
-    EBC.legenda("leg-custo",[{n:"Preço",c:"#ffffff"},{n:"Custo médio estimado dos ETFs",c:"#fddd10"}]);
+
     document.querySelectorAll("[data-u],[data-g],[data-p]").forEach(function(b){b.addEventListener("click",function(){
       var k=b.dataset.u?"u":b.dataset.g?"g":"p"; st[k]=b.dataset[k];
       document.querySelectorAll("[data-"+k+"]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
@@ -522,8 +524,7 @@ var EBLive=(function(){
     var P=D.slice(-370).map(function(r){return {d:r.d,patrimonio:r.patrimonio,cot:r.cotistas,cot_m:r.cotistas};});
     EBC.chart(document.getElementById("g-br-pl"),P,{series:[{k:"patrimonio",n:"Patrimônio",c:"#fddd10",w:2.2,f:reais}],extra:[{k:"cot",n:"Cotistas",c:"#a3a3a3",f:function(v){return br(v,0);}}],fy:curto});
     EBC.legenda("leg-br-pl",[{n:"Patrimônio (R$)",c:"#fddd10"}]);
-    document.getElementById("tab-br-fundos").innerHTML="<thead><tr><th class='txt'>Fundo</th><th>Patrimônio</th><th>Cotistas</th><th>Entrada líquida em 30 dias</th></tr></thead><tbody>"+
-      B.fundos.map(function(f){return "<tr><td class='txt'>"+titulo(f.nome)+"</td><td>"+reais(f.pl)+"</td><td>"+br(f.cotistas,0)+"</td><td class='"+(f.liquido_30d>0?"pos":f.liquido_30d<0?"neg":"")+"'>"+sreais(f.liquido_30d)+"</td></tr>";}).join("")+"</tbody>";
+    document.getElementById("br-nf").textContent=B.fundos.length+" fundos acompanhados";
     document.getElementById("tab-br-etfs").innerHTML="<thead><tr><th class='txt'>Código</th><th class='txt'>Fundo</th><th class='txt'>Situação na CVM</th></tr></thead><tbody>"+
       B.etfs.map(function(e){return "<tr><td class='txt' style='min-width:5em'><b>"+(e.ticker||"–")+"</b></td><td class='txt'>"+titulo(e.nome)+"</td><td class='txt'>"+esc(e.situacao||"")+"</td></tr>";}).join("")+"</tbody>";
     document.getElementById("br-fonte").textContent="Fonte: Portal Dados Abertos da CVM (licença ODbL), Informe Diário e cadastro de fundos. Dados até "+dm(u.d)+"; atualizado todo dia. Conteúdo educacional; não é recomendação de investimento.";

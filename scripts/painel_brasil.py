@@ -137,6 +137,39 @@ def parte_premio(cb, mb, ptax):
             "nota": "Fechamento diário às 21h de Brasília (00:00 UTC). A PTAX é do mesmo dia, das 13h, e o dólar anda entre os dois horários: por isso o gráfico mostra também a mediana de 30 dias."}
 
 
+def mediana(v):
+    v = sorted(v); n = len(v)
+    return None if not n else (v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2)
+
+
+def quantil(v, q):
+    b = sorted(x for x in v if x is not None)
+    if not b: return None
+    i = (len(b) - 1) * q; lo, hi = int(i), min(int(i) + 1, len(b) - 1)
+    return b[lo] + (b[hi] - b[lo]) * (i - lo)
+
+
+DIAS_PUBLICOS = 45
+
+
+def premio_publico(p):
+    """Histórico do Prêmio Brasil é do EB Pro (14/12/2026): o arquivo público leva só os últimos 45 dias
+    e um resumo (mediana de 30 dias de hoje e a faixa normal, p10 a p90, calculada sobre todo o histórico).
+    O Supabase guarda o histórico (coletar_premio lê estes 45 dias duas vezes por dia)."""
+    if not p or not p.get("linhas"):
+        return p
+    L = p["linhas"]
+    if "resumo" in p and len(L) <= DIAS_PUBLICOS:   # já é a versão pública (veio da versão anterior)
+        return p
+    ps = [r[4] for r in L]
+    m30 = [mediana(ps[max(0, i - 29):i + 1]) if i >= 9 else None for i in range(len(ps))]
+    ms = [x for x in m30 if x is not None]
+    resumo = {"d": L[-1][0], "desde": L[0][0], "m30": round(m30[-1], 3) if m30[-1] is not None else None,
+              "p10": round(quantil(ms, .1), 3), "p90": round(quantil(ms, .9), 3), "dias": len(L)}
+    return {"cols": p["cols"], "linhas": L[-DIAS_PUBLICOS:], "resumo": resumo,
+            "nota": "Prévia grátis: os últimos 45 dias. O histórico diário desde 2020 é do EB Pro."}
+
+
 def parte_mensal(cb, ptax):
     ini = INICIO_MENSAL
     cdi, selic, poup, ipca, usd = (mensal_sgs(s, ini) for s in (4391, 4390, 7828, 433, 3696))
@@ -207,7 +240,7 @@ def main():
     mb = tentar("_mb", mercado_bitcoin_diario) or {}
     ptax = tentar("_ptax", lambda: sgs(1, "2019-12-01")) or []
     out["hoje"] = tentar("hoje", lambda: parte_hoje(ptax))
-    out["premio"] = tentar("premio", lambda: parte_premio(cb, mb, ptax))
+    out["premio"] = premio_publico(tentar("premio", lambda: parte_premio(cb, mb, ptax)))
     out["mensal"] = tentar("mensal", lambda: parte_mensal(cb, ptax))
     out["fontes"] = ("Coinbase Exchange (BTC-USD diário), Mercado Bitcoin (BTC-BRL diário) e Banco Central do "
                      "Brasil, SGS: PTAX (1), dólar fim de mês (3696), CDI (4391), Selic (4390), poupança (7828), "

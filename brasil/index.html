@@ -589,7 +589,9 @@ var EBC=(function(){
       rows.forEach(function(r){if(r.p<lo||r.p>hi){r.fora=r.p;r.p=null;}});
       PR=rows;desenharPremio();
       var ms=rows.map(function(r){return r.m30;}).filter(function(v){return v!=null;});
-      var p10=quantil(ms,.1),p90=quantil(ms,.9);
+      var p10=quantil(ms,.1),p90=quantil(ms,.9),RS=D.premio.resumo;
+      /* o arquivo público tem só 45 dias: a faixa normal e a mediana de hoje vêm do resumo, calculado sobre o histórico inteiro */
+      if(RS){p10=RS.p10;p90=RS.p90;rows[0]={d:RS.desde};rows[rows.length-1].m30=RS.m30;}
       if(p10!=null){el("l-alto").textContent="Acima de "+pct(p90,1);el("l-meio").textContent="Entre "+pct(p10,1)+" e "+pct(p90,1);el("l-baixo").textContent="Abaixo de "+pct(p10,1);
         var u=rows[rows.length-1];
         el("pr-frase").textContent="A mediana dos últimos 30 dias tira o ruído do horário do dólar. Em 80% dos dias desde "+dm(rows[0].d)+", ela ficou entre "+pct(p10,1)+" e "+pct(p90,1)+": essa é a faixa normal.";

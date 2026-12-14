@@ -107,3 +107,5 @@ footer a{color:var(--texto)}
 .mini:hover{color:var(--texto);border-color:#666}
 .grafico-p{height:260px}
 .painel-add{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.grafico.grafico-tab{height:auto;overflow:auto;border:0;background:transparent}
+.tab-wrap td.pos{color:#4cbf7a}.tab-wrap td.neg{color:#f87171}
