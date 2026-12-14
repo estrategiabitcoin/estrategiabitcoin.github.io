@@ -370,6 +370,7 @@
     caixa.classList.remove("grafico-tab");
     var g = montar(id, op);
     if(!g){ caixa.innerHTML = "<p class='suave' style='padding:16px'>Sem dados para este gráfico.</p>"; return null; }
+    if(op && op.vis) Object.keys(op.vis).forEach(function(k){ g.opcoes[k] = op.vis[k]; });
     window.EBG.chart(caixa, g.rows, g.opcoes);
     /* janela: o histórico inteiro fica no gráfico e só os últimos N dias aparecem; arrastar mostra o resto */
     if(op && op.janela && g.rows.length && caixa._eb){

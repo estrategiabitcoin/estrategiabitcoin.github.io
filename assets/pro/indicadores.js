@@ -3,7 +3,9 @@
    À direita, o gráfico grande: o histórico inteiro fica carregado e os botões de período só mudam o trecho visível.
    Grátis: o gráfico com todo o histórico (uma leitura por semana nas métricas on-chain).
    EB Pro: dia a dia, as métricas só do Pro, comparar duas no mesmo gráfico, a tabela dia a dia e fixar no painel pessoal.
-   Métrica do Pro para quem não assina: prévia desfocada com o convite. Catálogo e dados: assets/pro/catalogo.js. */
+   Métrica do Pro para quem não assina: prévia desfocada com o convite. Catálogo e dados: assets/pro/catalogo.js.
+   Barra de opções (como no Glassnode Studio): resolução, média móvel, escala, estilo, períodos (7d a Tudo, no ano, datas),
+   imagem PNG com a marca e o navegador do histórico embaixo do gráfico. Tudo vai na URL (r, mm, esc, est, d, de, ate). */
 (function(){
   "use strict";
   var EB = window.EB, el = EB.el, CAT = window.EBCAT;
@@ -11,10 +13,22 @@
   if(!box) return;
   var RAIZ = (window.EBPL && window.EBPL.raiz) || EB.raiz;
 
-  var PERIODOS = [["3M",91],["6M",182],["1A",365],["2A",730],["4A",1461],["Tudo",0]];
+  /* -1 = no ano (desde 1º de janeiro); -2 = datas escolhidas no calendário */
+  var PERIODOS = [["7d",7,"Últimos 7 dias"],["2s",14,"Últimas 2 semanas"],["1m",30,"Último mês"],["3m",91,"Últimos 3 meses"],["6m",182,"Últimos 6 meses"],["1a",365,"Último ano"],["Ano",-1,"Desde 1º de janeiro"],["4a",1461,"Últimos 4 anos"],["Tudo",0,"Todo o histórico"]];
+  var OPCOES = {
+    r:[["d","Dia"],["s","Semana"],["m","Mês"]],
+    mm:[["0","Sem média"],["7","7 dias"],["30","30 dias"],["90","90 dias"],["200","200 dias"],["365","365 dias"]],
+    esc:[["","Automática"],["lin","Linear"],["log","Logarítmica"]],
+    est:[["linha","Linha"],["area","Área"],["colunas","Colunas"]]
+  };
   var q = new URLSearchParams(location.search);
-  var estado = {id:q.get("m") || "", cmp:q.get("cmp") || "", dias:q.has("d") ? Number(q.get("d")) || 0 : 1461, linhasTab:30};
-  if(!PERIODOS.some(function(p){ return p[1] === estado.dias; })) estado.dias = 1461;
+  function daUrl(k, lista, pad){ var v = q.get(k); return lista.some(function(o){ return o[0] === v; }) ? v : pad; }
+  var reData = /^\d{4}-\d{2}-\d{2}$/;
+  var estado = {id:q.get("m") || "", cmp:q.get("cmp") || "", dias:q.has("d") ? Number(q.get("d")) || 0 : 1461, linhasTab:30,
+    r:daUrl("r", OPCOES.r, "d"), mm:daUrl("mm", OPCOES.mm, "0"), esc:daUrl("esc", OPCOES.esc, ""), est:daUrl("est", OPCOES.est, "linha"),
+    de:reData.test(q.get("de") || "") ? q.get("de") : "", ate:reData.test(q.get("ate") || "") ? q.get("ate") : ""};
+  if(estado.dias === -2 && !(estado.de && estado.ate)) estado.dias = 1461;
+  if(estado.dias !== -2 && !PERIODOS.some(function(p){ return p[1] === estado.dias; })) estado.dias = 1461;
 
   function sem(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   function dataLonga(d){ d = String(d); if(d.length === 7) return new Date(d + "-15T12:00:00Z").toLocaleDateString("pt-BR", {month:"long", year:"numeric"}); return new Date(String(d).slice(0, 10) + "T12:00:00Z").toLocaleDateString("pt-BR", {day:"2-digit", month:"short", year:"numeric"}); }
@@ -36,6 +50,27 @@
   var fig = el("div", {class:"grafico st-graf"}), legenda = el("ul", {class:"legenda"});
   var sobre = el("p", {class:"st-sobre"});
   var tabBox = el("details", {class:"tab-hist"}), tab = el("table", {}), maisBt = el("button", {type:"button", class:"btn btn-contorno", text:"Mostrar mais 90 dias"});
+  /* Barra de opções, calendário, imagem e navegador */
+  var opBox = el("div", {class:"st-opcoes"}), sels = {};
+  var ROT = {r:"Resolução", mm:"Média móvel", esc:"Escala", est:"Estilo"};
+  Object.keys(OPCOES).forEach(function(k){
+    var s = el("select", {class:"st-op", "aria-label":ROT[k]});
+    OPCOES[k].forEach(function(o){ s.appendChild(el("option", {value:o[0], text:o[1]})); });
+    s.value = estado[k];
+    s.addEventListener("change", function(){ estado[k] = s.value; desenhar(); });
+    sels[k] = s;
+    opBox.appendChild(el("label", {class:"st-op-l"}, [el("span", {text:ROT[k]}), s]));
+  });
+  var btCal = el("button", {type:"button", class:"st-ico", title:"Escolher as datas", "aria-label":"Escolher as datas", "aria-expanded":"false"});
+  btCal.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+  var btFoto = el("button", {type:"button", class:"st-ico", title:"Baixar a imagem do gráfico", "aria-label":"Baixar a imagem do gráfico"});
+  btFoto.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
+  var calDe = el("input", {type:"date", "aria-label":"De"}), calAte = el("input", {type:"date", "aria-label":"Até"});
+  var calOk = el("button", {type:"button", class:"st-bt", text:"Aplicar"});
+  var cal = el("div", {class:"st-cal", hidden:""}, [el("label", {}, [el("span", {text:"De"}), calDe]), el("label", {}, [el("span", {text:"Até"}), calAte]), calOk]);
+  var navBox = el("div", {class:"st-nav", hidden:""}), navGraf = el("div", {class:"st-nav-g"});
+  var jan = el("div", {class:"st-nav-jan"}, [el("span", {class:"st-nav-al e"}), el("span", {class:"st-nav-al d"})]);
+  navBox.appendChild(navGraf); navBox.appendChild(jan);
   var nota = el("div", {class:"st-nota"}), dica = el("p", {class:"st-dica", text:"Arraste para mover. Zoom com a roda do mouse ou com dois dedos. Duplo clique no eixo de valores volta ao normal."});
 
   function montarLista(){
@@ -78,11 +113,29 @@
   btLista.addEventListener("click", function(){ if(window.EBPL) window.EBPL.abrir(); });
 
   PERIODOS.forEach(function(p){
-    var b = el("button", {type:"button", text:p[0], "data-d":String(p[1]), title:p[1] ? "Últimos " + p[1] + " dias" : "Todo o histórico"});
+    var b = el("button", {type:"button", text:p[0], "data-d":String(p[1]), title:p[2]});
     b.addEventListener("click", function(){ estado.dias = p[1]; marcarPeriodo(); aplicarPeriodo(); gravarUrl(); });
     periodos.appendChild(b);
   });
-  function marcarPeriodo(){ periodos.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-d")) === estado.dias)); }); }
+  btCal.addEventListener("click", function(){
+    var on = cal.hidden; cal.hidden = !on; btCal.setAttribute("aria-expanded", String(on));
+    if(on && atual && atual.rows && atual.rows.length){
+      var pri = String(atual.rows[0].d).slice(0, 10), ult = String(atual.rows[atual.rows.length - 1].d).slice(0, 10);
+      if(pri.length === 7) pri += "-01"; if(ult.length === 7) ult += "-01";
+      calDe.min = calAte.min = pri; calDe.max = calAte.max = ult;
+      var rg = fig._eb && fig._eb.timeScale().getVisibleRange();
+      calDe.value = estado.de || (rg ? isoT(rg.from) : pri); calAte.value = estado.ate || (rg ? isoT(rg.to) : ult);
+    }
+  });
+  calOk.addEventListener("click", function(){
+    var a = calDe.value, b = calAte.value; if(!a || !b) return;
+    if(a > b){ var t = a; a = b; b = t; }
+    estado.de = a; estado.ate = b; estado.dias = -2; cal.hidden = true; btCal.setAttribute("aria-expanded", "false");
+    marcarPeriodo(); aplicarPeriodo(); gravarUrl();
+  });
+  btFoto.addEventListener("click", baixarImagem);
+  function isoT(t){ if(typeof t === "string") return t.slice(0, 10); if(typeof t === "number") return new Date(t * 1000).toISOString().slice(0, 10); return t.year + "-" + String(t.month).padStart(2, "0") + "-" + String(t.day).padStart(2, "0"); }
+  function marcarPeriodo(){ periodos.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-d")) === estado.dias)); }); btCal.setAttribute("aria-pressed", String(estado.dias === -2)); }
 
   var atual = null, mexendo = false;
   function aplicarPeriodo(){
@@ -92,13 +145,14 @@
     mexendo = true;
     try{
       if(!estado.dias) c.timeScale().fitContent();
-      else { var de = menosDias(ult, estado.dias); c.timeScale().setVisibleRange({from:de < pri ? pri : de, to:ult}); }
+      else if(estado.dias === -2) c.timeScale().setVisibleRange({from:estado.de < pri ? pri : estado.de, to:estado.ate > ult ? ult : estado.ate});
+      else { var de = estado.dias === -1 ? ult.slice(0, 4) + "-01-01" : menosDias(ult, estado.dias); c.timeScale().setVisibleRange({from:de < pri ? pri : de, to:ult}); }
     }catch(e){ c.timeScale().fitContent(); }
     setTimeout(function(){ mexendo = false; }, 150);
   }
   function vigiarZoom(){
     var c = fig._eb; if(!c) return;
-    c.timeScale().subscribeVisibleTimeRangeChange(function(){ if(mexendo) return; periodos.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", "false"); }); });
+    c.timeScale().subscribeVisibleTimeRangeChange(function(){ posJanela(); if(mexendo) return; periodos.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", "false"); }); btCal.setAttribute("aria-pressed", "false"); });
   }
   selCmp.addEventListener("change", function(){ estado.cmp = selCmp.value; desenhar(); });
   maisBt.addEventListener("click", function(){ estado.linhasTab += 90; tabela(); });
@@ -118,6 +172,8 @@
   function gravarUrl(){
     var u = new URL(location.href); u.searchParams.set("m", estado.id); u.searchParams.set("d", String(estado.dias));
     if(estado.cmp) u.searchParams.set("cmp", estado.cmp); else u.searchParams.delete("cmp");
+    [["r", "d"], ["mm", "0"], ["esc", ""], ["est", "linha"]].forEach(function(p){ if(estado[p[0]] !== p[1]) u.searchParams.set(p[0], estado[p[0]]); else u.searchParams.delete(p[0]); });
+    if(estado.dias === -2){ u.searchParams.set("de", estado.de); u.searchParams.set("ate", estado.ate); } else { u.searchParams.delete("de"); u.searchParams.delete("ate"); }
     history.replaceState(null, "", u);
   }
   function grupoDe(m){ var n = ""; CAT.GRUPOS.forEach(function(g){ if(g.itens.indexOf(m) >= 0) n = g.nome; }); return n; }
@@ -171,15 +227,22 @@
     trilha.innerHTML = ""; trilha.appendChild(el("a", {href:RAIZ + "graficos/", text:"Gráficos"})); trilha.appendChild(document.createTextNode(" / " + grupoDe(m)));
     titulo.innerHTML = ""; titulo.appendChild(document.createTextNode(m.nome + " ")); titulo.appendChild(tier(m));
     selCmp.value = estado.cmp; selCmp.disabled = !!(!pro || m.ondas || m.tabela); selCmp.hidden = bloq; dica.hidden = bloq || !!m.tabela; periodos.hidden = !!(m.tabela || bloq);
+    var semOp = !!(m.tabela || bloq); opBox.hidden = semOp; btCal.hidden = semOp; btFoto.hidden = semOp; if(semOp) cal.hidden = true;
+    var simples = !m.ondas; sels.est.disabled = !simples; sels.mm.disabled = !simples;
+    Object.keys(sels).forEach(function(k){ sels[k].value = estado[k]; });
     btFixar.hidden = !pro;
     var v = CAT.valor(m.id); valor.textContent = bloq ? "" : v.texto; valor.hidden = bloq;
     quando.textContent = bloq ? "" : (v.data ? "Último dado: " + dataLonga(v.data) + " · " : "") + "Fonte: " + CAT.fonteDe(m);
     fig.classList.remove("st-bloq");
     marcarPeriodo();
-    if(bloq) atual = cadeado(m);
+    if(bloq){ atual = cadeado(m); navBox.hidden = true; }
     else {
-      atual = CAT.grafico(fig, m.id, {cmp:estado.cmp, dias:0, roda:true});
-      aplicarPeriodo(); vigiarZoom();
+      var esc = estado.esc || (m.log ? "log" : "lin");
+      if(estado.est === "colunas") esc = "lin";
+      var vis = {res:estado.r, mm:Number(estado.mm) || 0, log:esc === "log", estilo:m.ondas ? "linha" : estado.est, marca:"Estratégia Bitcoin", semBotoes:true};
+      if(m.ondas) vis.mm = 0;
+      atual = CAT.grafico(fig, m.id, {cmp:estado.cmp, dias:0, roda:true, vis:vis});
+      navegador(); aplicarPeriodo(); vigiarZoom(); posJanela();
     }
     fig.classList.toggle("st-graf-tab", !!(atual && atual.tabela));
     legenda.innerHTML = "";
@@ -196,6 +259,103 @@
     msg.textContent = "";
     tabela(); gravarUrl();
     document.title = m.nome + " · Gráficos · Estratégia Bitcoin";
+  }
+
+  /* Navegador: o histórico inteiro em miniatura, com a janela do trecho visível (arraste a janela ou as alças) */
+  var nav = null, LW = window.LightweightCharts, MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  function dia(d){ d = String(d); return d.length === 7 ? d + "-01" : d.slice(0, 10); }
+  function navegador(){
+    if(nav){ try{ nav.remove(); }catch(e){} nav = null; }
+    navGraf.innerHTML = "";
+    var R = fig._ebRows, s0 = atual && atual.opcoes && atual.opcoes.series && atual.opcoes.series[0];
+    if(!LW || !fig._eb || !R || R.length < 3 || !s0 || (atual && atual.m && atual.m.ondas)){ navBox.hidden = true; return; }
+    navBox.hidden = false;
+    nav = LW.createChart(navGraf, {autoSize:true,
+      layout:{background:{type:"solid", color:"transparent"}, textColor:"#6f7178", fontFamily:"Inter, system-ui, sans-serif", fontSize:10, attributionLogo:false},
+      grid:{vertLines:{visible:false}, horzLines:{visible:false}},
+      rightPriceScale:{visible:false}, leftPriceScale:{visible:false},
+      timeScale:{borderVisible:false, fixLeftEdge:true, fixRightEdge:true, minBarSpacing:0.001,
+        tickMarkFormatter:function(t, tipo){ var d = isoT(t); return tipo === 0 ? d.slice(0, 4) : MES[+d.slice(5, 7) - 1] + " " + d.slice(2, 4); }},
+      crosshair:{vertLine:{visible:false, labelVisible:false}, horzLine:{visible:false, labelVisible:false}},
+      handleScroll:false, handleScale:false});
+    var positivo = R.every(function(r){ return r[s0.k] == null || r[s0.k] > 0; });
+    if(fig._eb.priceScale("right").options().mode === LW.PriceScaleMode.Logarithmic && positivo) nav.priceScale("right").applyOptions({mode:LW.PriceScaleMode.Logarithmic});
+    var cor = s0.c || "#fddd10";
+    var se = nav.addSeries(LW.AreaSeries, {lineColor:cor, topColor:"rgba(253,221,16,.10)", bottomColor:"rgba(253,221,16,0)", lineWidth:1, priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false});
+    se.setData(R.map(function(r){ var v = r[s0.k]; return v == null || !isFinite(v) ? {time:dia(r.d)} : {time:dia(r.d), value:v}; }));
+    nav.timeScale().fitContent();
+    if(nav.timeScale().subscribeSizeChange) nav.timeScale().subscribeSizeChange(function(){ setTimeout(posJanela, 0); });
+    setTimeout(posJanela, 0);
+  }
+  function posJanela(){
+    if(!nav || !fig._eb) return;
+    var rg = fig._eb.timeScale().getVisibleRange(); if(!rg) return;
+    var ts = nav.timeScale(), W = navGraf.clientWidth;
+    var x1 = ts.timeToCoordinate(rg.from), x2 = ts.timeToCoordinate(rg.to);
+    if(x1 == null) x1 = 0; if(x2 == null) x2 = W;
+    x1 = Math.max(0, Math.min(W, x1)); x2 = Math.max(0, Math.min(W, x2));
+    jan.style.left = x1 + "px"; jan.style.width = Math.max(8, x2 - x1) + "px";
+  }
+  function irPara(x1, x2){
+    var R = fig._ebRows; if(!nav || !R || !R.length) return;
+    var ts = nav.timeScale();
+    function ix(x){ var l = ts.coordinateToLogical(x); l = l == null ? 0 : Math.round(l); return Math.max(0, Math.min(R.length - 1, l)); }
+    var a = ix(x1), b = ix(x2); if(b <= a) b = Math.min(R.length - 1, a + 1);
+    mexendo = false;
+    try{ fig._eb.timeScale().setVisibleRange({from:dia(R[a].d), to:dia(R[b].d)}); }catch(e){}
+  }
+  (function(){
+    var modo = null, x0 = 0, e0 = 0, l0 = 0;
+    function px(ev){ return ev.clientX - navGraf.getBoundingClientRect().left; }
+    navBox.addEventListener("pointerdown", function(ev){
+      if(!nav) return;
+      var alvo = ev.target, x = px(ev), esq = parseFloat(jan.style.left) || 0, larg = parseFloat(jan.style.width) || 0;
+      modo = alvo.classList.contains("e") ? "e" : alvo.classList.contains("d") ? "d" : alvo === jan ? "mover" : "pular";
+      if(modo === "pular"){ var W = navGraf.clientWidth; esq = Math.max(0, Math.min(W - larg, x - larg / 2)); jan.style.left = esq + "px"; irPara(esq, esq + larg); modo = "mover"; }
+      x0 = x; e0 = esq; l0 = larg;
+      navBox.setPointerCapture(ev.pointerId); ev.preventDefault();
+    });
+    navBox.addEventListener("pointermove", function(ev){
+      if(!modo) return;
+      var W = navGraf.clientWidth, dx = px(ev) - x0, esq = e0, larg = l0;
+      if(modo === "mover") esq = Math.max(0, Math.min(W - l0, e0 + dx));
+      else if(modo === "e"){ esq = Math.max(0, Math.min(e0 + l0 - 8, e0 + dx)); larg = e0 + l0 - esq; }
+      else { larg = Math.max(8, Math.min(W - e0, l0 + dx)); }
+      jan.style.left = esq + "px"; jan.style.width = larg + "px";
+      irPara(esq, esq + larg);
+    });
+    function fim(){ modo = null; }
+    navBox.addEventListener("pointerup", fim); navBox.addEventListener("pointercancel", fim);
+  })();
+
+  /* Imagem PNG: título, valor, gráfico e rodapé com a fonte e o endereço do site */
+  function baixarImagem(){
+    var c = fig._eb, m = atual && atual.m; if(!c || !m) return;
+    var shot = c.takeScreenshot(), r = shot.width / Math.max(1, fig.clientWidth);
+    var top = Math.round(78 * r), pe = Math.round(44 * r), pad = Math.round(20 * r);
+    var cv = document.createElement("canvas"); cv.width = shot.width + pad * 2; cv.height = shot.height + top + pe;
+    var g = cv.getContext("2d");
+    g.fillStyle = "#0d0e10"; g.fillRect(0, 0, cv.width, cv.height);
+    g.fillStyle = "#f4f4f5"; g.font = "800 " + Math.round(21 * r) + "px 'Inter Tight', Inter, sans-serif"; g.textBaseline = "alphabetic";
+    g.fillText(m.nome, pad, Math.round(34 * r));
+    g.fillStyle = "#a1a3ab"; g.font = "500 " + Math.round(13 * r) + "px Inter, sans-serif";
+    var leg = (atual.legenda || []).map(function(l){ return l.nome; }).join(" · ");
+    var rg = c.timeScale().getVisibleRange(), per = rg ? EB.data(isoT(rg.from)) + " a " + EB.data(isoT(rg.to)) : "";
+    var detalhes = [valor.textContent ? "Hoje: " + valor.textContent : "", per, OPCOES.r.filter(function(o){ return o[0] === estado.r; })[0][1] + (estado.mm !== "0" ? ", média de " + estado.mm + " dias" : "")].filter(Boolean).join("  ·  ");
+    g.fillText(detalhes, pad, Math.round(56 * r));
+    if(leg){ g.fillStyle = "#6f7178"; g.font = "500 " + Math.round(11 * r) + "px Inter, sans-serif"; g.fillText(leg, pad, Math.round(72 * r)); }
+    g.drawImage(shot, pad, top);
+    g.fillStyle = "#fddd10"; g.fillRect(pad, cv.height - pe + Math.round(12 * r), Math.round(6 * r), Math.round(18 * r));
+    g.fillStyle = "#f4f4f5"; g.font = "700 " + Math.round(13 * r) + "px Inter, sans-serif";
+    g.fillText("Estratégia Bitcoin · estrategiabitcoin.com.br", pad + Math.round(14 * r), cv.height - Math.round(16 * r));
+    var fonte = "Fonte: " + CAT.fonteDe(m) + " · Gráfico: TradingView"; g.fillStyle = "#6f7178"; g.font = "500 " + Math.round(11 * r) + "px Inter, sans-serif";
+    g.textAlign = "right"; g.fillText(fonte, cv.width - pad, cv.height - Math.round(16 * r));
+    cv.toBlob(function(b){
+      if(!b) return;
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b);
+      a.download = "estrategia-bitcoin-" + m.id + "-" + new Date().toISOString().slice(0, 10) + ".png";
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    }, "image/png");
   }
 
   btFixar.addEventListener("click", function(){
@@ -220,8 +380,9 @@
     tabBox.appendChild(el("div", {class:"tab-wrap"}, [tab])); tabBox.appendChild(maisBt);
     [btLista, trilha,
      el("div", {class:"st-cab"}, [titulo, el("div", {class:"st-linha"}, [valor, quando])]),
-     el("div", {class:"st-barra"}, [periodos, el("div", {class:"st-acoes"}, [selCmp, btFixar])]),
-     msg, fig,
+     el("div", {class:"st-barra"}, [opBox, el("div", {class:"st-acoes"}, [selCmp, btFixar])]),
+     el("div", {class:"st-barra st-barra2"}, [periodos, el("div", {class:"st-ferr"}, [btCal, btFoto]), cal]),
+     msg, fig, navBox,
      dica,
      legenda, sobre, nota, tabBox
     ].forEach(function(x){ box.appendChild(x); });
