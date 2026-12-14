@@ -32,7 +32,7 @@
 
   function cartao(id, largo){
     var m = CAT.porId(id); if(!m || !CAT.disponivel(m)) return null;
-    var bloq = CAT.bloqueada(m), v = CAT.valor(id);
+    var bloq = CAT.bloqueada(m), tipo = CAT.trava(m), v = CAT.valor(id);
     var art = el("article", {class:"pn-card" + (largo ? " largo" : "") + (bloq ? " pn-bloq" : "")});
     var info = el("button", {type:"button", class:"pn-info", "aria-label":"Sobre esta métrica", "aria-expanded":"false", text:"i"});
     var sobre = el("p", {class:"pn-sobre", hidden:"", text:m.texto});
@@ -41,7 +41,7 @@
     var fig = el("div", {class:"grafico pn-graf"});
     art.appendChild(el("header", {class:"pn-cab"}, [
       el("a", {class:"pn-t", href:RAIZ + "graficos/?m=" + id, title:"Abrir em tela cheia"}, [m.nome]),
-      CAT.ehPro(m) ? el("span", {class:"pl-tier pro", text:"Pro"}) : null, info
+      CAT.ehPro(m) ? el("span", {class:"pl-tier pro", text:"Pro"}) : CAT.ehConta(m) ? el("span", {class:"pl-tier conta", text:"Conta"}) : null, info
     ]));
     if(!bloq) art.appendChild(el("div", {class:"pn-v"}, [el("b", {class:"num", text:v.texto}), el("span", {text:v.data ? dataCurta(v.data) : ""})]));
     art.appendChild(sobre);
@@ -49,6 +49,16 @@
     art.appendChild(fig);
     var g = null, dias = m.fonte === "mensal" || m.fonte.slice(0, 3) === "mx:" ? 0 : 1461;
     function desenha(){
+      if(bloq && tipo === "conta"){
+        CAT.grafico(fig, /fundos/.test(m.id) ? "btc-brl" : "realizado", {dias:0}); fig.classList.add("st-bloq");
+        fig.appendChild(el("div", {class:"st-cadeado"}, [el("div", {class:"st-cad-in pn-cad"}, [
+          el("span", {class:"pl-tier conta", text:"Conta grátis"}),
+          el("h3", {text:"Insight do EB, com a conta grátis"}),
+          el("p", {text:m.texto.split(". ")[0] + "."}),
+          el("div", {class:"st-cad-bts"}, [el("a", {class:"st-bt", href:RAIZ + "cadastro/?volta=" + volta(), text:"Criar conta grátis"}), el("a", {class:"st-bt2", href:RAIZ + "planos/", text:"Ver os planos"})])
+        ])]));
+        return;
+      }
       if(bloq){
         var base = CAT.porId(m.id === "etf-custo" ? "etf-saldo" : m.fonte === "rede" ? "atividade" : /fundos/.test(m.id) ? "fundos-pl" : "realizado");
         CAT.grafico(fig, base.id, {dias:0}); fig.classList.add("st-bloq");
@@ -63,7 +73,9 @@
       g = CAT.grafico(fig, id, {dias:0});
       if(g && !g.tabela){ janela(fig, g, dias); }
       if(g && g.cortado) per.hidden = true;
-      if(g && g.cortado) art.appendChild(el("a", {class:"pn-corte", href:RAIZ + "cadastro/?volta=" + volta()}, [el("span", {text:"Você vê os últimos 12 meses."}), el("b", {text:"Ver desde 2010 com a conta grátis"})]));
+      if(g && g.cortado) art.appendChild(CAT.estado.conta
+        ? el("a", {class:"pn-corte", href:RAIZ + "planos/?utm_source=plataforma&utm_medium=historico"}, [el("span", {text:"Conta grátis: os últimos 4 anos."}), el("b", {text:"Desde 2010, dia a dia, no EB Pro"})])
+        : el("a", {class:"pn-corte", href:RAIZ + "cadastro/?volta=" + volta()}, [el("span", {text:"Você vê os últimos 12 meses."}), el("b", {text:"4 anos e os insights do EB com a conta grátis"})]));
     }
     PER.forEach(function(p){ var b = el("button", {type:"button", text:p[0], "aria-pressed":String(p[1] === dias)}); b.addEventListener("click", function(){ dias = p[1]; per.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); }); janela(fig, g, dias); }); per.appendChild(b); });
     art._desenha = function(){ if(art._feito) return; art._feito = true; desenha(); };
@@ -82,7 +94,7 @@
       el("p", {class:"pl-meta"}, [P.m.length + " gráficos · ", el("span", {text:"clique no nome para abrir em tela cheia"}), P.extra ? el("a", {class:"pn-extra", href:RAIZ + P.extra.url, text:P.extra.texto}) : null])
     ]);
     box.appendChild(cab);
-    if(plano === "visitante") box.appendChild(el("div", {class:"pn-faixa"}, [el("span", {}, [el("b", {text:"Modo visitante."}), " Os gráficos mostram os últimos 12 meses. Com a conta grátis, o histórico inteiro desde 2010."]), el("a", {class:"st-bt", href:RAIZ + "cadastro/?volta=" + volta(), text:"Criar conta grátis"})]));
+    if(plano === "visitante") box.appendChild(el("div", {class:"pn-faixa"}, [el("span", {}, [el("b", {text:"Modo visitante."}), " Você vê as métricas abertas com os últimos 12 meses. Com a conta grátis: os insights do EB, 4 anos de histórico e os textos pagos da newsletter."]), el("a", {class:"st-bt", href:RAIZ + "cadastro/?volta=" + volta(), text:"Criar conta grátis"})]));
     var grade = el("div", {class:"pn-grade"}); box.appendChild(grade);
     var cards = P.m.map(function(mid, i){ return cartao(mid, i === 0); }).filter(Boolean);
     cards.forEach(function(c){ grade.appendChild(c); });

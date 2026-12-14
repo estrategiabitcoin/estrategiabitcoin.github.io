@@ -29,6 +29,34 @@
     }).catch(function(){ EB.aviso(conversas, "Não foi possível carregar os pedidos de conversa.", "erro"); });
   }
 
+  /* Contas grátis (/cadastro/): o benefício "textos pagos da newsletter" é dado à mão no Substack, como cortesia.
+     O CSV traz só os e-mails novos desde a última exportação neste navegador (ou todos, no outro botão). */
+  var contas = el("div");
+  function csv(linhas){ return "email\n" + linhas.map(function(c){ return String(c.email).replace(/[\r\n,;"]/g, ""); }).join("\n") + "\n"; }
+  function baixar(nome, texto){ var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto], {type:"text/csv"})); a.download = nome; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  var PERF = {pf:"Pessoa física", assessor:"Assessor", gestora:"Gestora / family office", empresa:"Empresa", outro:"Outro"};
+  function carregarContas(){
+    contas.innerHTML = "";
+    EB.rpc("admin_contas_gratis").then(function(cs){
+      cs = cs || [];
+      var ult = ""; try{ ult = localStorage.getItem("eb-admin-substack") || ""; }catch(e){}
+      var novas = cs.filter(function(c){ return !ult || c.criado_em > ult; });
+      contas.appendChild(el("h2", {class:"disp", text:"Contas grátis (" + cs.length + ")"}));
+      contas.appendChild(el("p", {class:"suave pequeno", text:"Quem cria a conta grátis ganha os textos pagos da newsletter. No Substack: Subscribers, Add subscribers, envie o CSV e escolha dar a assinatura paga de cortesia (complimentary). Faça uma vez por semana; a página promete em até 2 dias úteis."}));
+      var b1 = el("button", {class:"btn", type:"button", text:"Baixar CSV das novas (" + novas.length + ")"});
+      var b2 = el("button", {class:"btn btn-contorno", type:"button", style:"margin-left:8px", text:"Baixar CSV de todas"});
+      b1.disabled = !novas.length;
+      b1.addEventListener("click", function(){ baixar("contas-gratis-novas-" + new Date().toISOString().slice(0, 10) + ".csv", csv(novas)); try{ localStorage.setItem("eb-admin-substack", cs.length ? cs[0].criado_em : new Date().toISOString()); }catch(e){} carregarContas(); });
+      b2.addEventListener("click", function(){ baixar("contas-gratis-todas-" + new Date().toISOString().slice(0, 10) + ".csv", csv(cs)); });
+      contas.appendChild(el("p", {}, [b1, b2]));
+      if(ult) contas.appendChild(el("p", {class:"suave pequeno", text:"Última exportação das novas: " + EB.data(ult) + "."}));
+      if(!cs.length){ contas.appendChild(el("p", {class:"suave", text:"Nenhuma conta ainda."})); return; }
+      contas.appendChild(tabela(["Quando", "Nome", "E-mail", "Perfil", "Novidades"], cs.slice(0, 50).map(function(c){
+        return [EB.data(c.criado_em), c.nome || "sem nome", c.email, PERF[c.perfil] || c.perfil || "sem perfil", c.novidades ? "sim" : "não"];
+      })));
+    }).catch(function(e){ EB.aviso(contas, MSG[e && e.codigo] || "Não foi possível carregar as contas grátis.", "erro"); });
+  }
+
   function prazo(v){ return v ? "até " + EB.data(v) : "sem prazo"; }
 
   function carregar(){
@@ -110,10 +138,12 @@
       box.appendChild(el("h1", {class:"disp", text:"Clientes e pedidos"}));
       box.appendChild(el("p", {class:"suave", text:"Enquanto o pagamento não é automático, o Pro só abre para os e-mails que você liberar aqui. A pessoa entra em estrategiabitcoin.com.br/entrar/ com esse e-mail e recebe o link de acesso."}));
       box.appendChild(conversas);
+      box.appendChild(contas);
       box.appendChild(el("h2", {class:"disp", text:"Liberar acesso"}));
       box.appendChild(formulario());
       box.appendChild(lista);
       carregarConversas();
+      carregarContas();
       carregar();
     });
   }).catch(function(){ EB.aviso(box, "Não foi possível abrir agora. Tente de novo em instantes.", "erro"); });

@@ -2,13 +2,13 @@
    Uso na página: <body class="pl"> ... <script src="(raiz)assets/plataforma.js" data-pagina="etfs" defer></script>
    data-lado="proprio": a página põe o próprio menu lateral (Gráficos). data-lado="nenhum": sem menu lateral.
    Barra de cima: seções, busca de métricas e páginas (tecla /), conta. Menu lateral: itens da seção e "Nesta página".
-   METRICAS é gerada de assets/pro/catalogo.js (id, nome, grupo, só Pro): mudou o catálogo, atualize aqui. */
+   METRICAS é gerada de assets/pro/catalogo.js (id, nome, grupo, nível: 0 aberto, 2 conta grátis, 3 Pro): mudou o catálogo, atualize aqui. */
 (function(){
   "use strict";
   var me = document.currentScript;
   var RAIZ = me.src.replace(/assets\/plataforma\.js.*$/, "");
   var PAG = me.getAttribute("data-pagina") || "", LADO = me.getAttribute("data-lado") || "";
-  var METRICAS = [["mvrv","MVRV e Zona Richter","Ciclo",0],["realizado","Preço realizado","Ciclo",0],["custos","Níveis da Escala: custo de curto e longo prazo","Ciclo",1],["nupl","NUPL (lucro não realizado)","Ciclo",0],["zscore","MVRV Z-Score","Ciclo",1],["osc","Oscilador de tendência do MVRV","Ciclo",0],["lucro","Oferta em lucro","Ciclo",1],["ondas","Ondas HODL","Ciclo",1],["rcv","Capitalização realizada: variação semanal","Ciclo",0],["mm200s","Média de 200 semanas","Preço",0],["pi","Pi Cycle Top","Preço",0],["lei","Lei de potência","Preço",0],["queda","Queda desde a máxima histórica","Preço",0],["vol","Volatilidade","Preço",0],["adocao","Momentum da adoção","Rede e mineração",0],["atividade","Endereços ativos e transações","Rede e mineração",0],["puell","Puell Multiple","Rede e mineração",0],["hashrate","Hashrate e Hash Ribbons","Rede e mineração",1],["dificuldade","Dificuldade","Rede e mineração",1],["etf-fluxo","Fluxo diário dos ETFs","ETFs dos EUA",0],["etf-saldo","Bitcoin guardado nos ETFs","ETFs dos EUA",0],["etf-custo","Custo médio estimado dos ETFs","ETFs dos EUA",1],["premio","Prêmio Brasil","Brasil",0],["btc-cdi","Bitcoin × CDI, IPCA e dólar","Brasil",0],["btc-brl","Bitcoin em reais","Brasil",0],["fundos-fluxo","Fundos brasileiros: entrada por semana","Brasil",0],["fundos-pl","Fundos brasileiros: patrimônio","Brasil",0],["fundos-ranking","Fundos brasileiros: fundo a fundo","Brasil",1],["fundos-pl-fundo","Fundos brasileiros: patrimônio por fundo","Brasil",1],["juros-br","Selic e inflação (IPCA 12 meses)","Macro",0],["dolar","Dólar","Macro",0],["juros-eua","Juro do Fed e Treasury de 10 anos","Macro",0],["m2","M2 dos EUA","Macro",0],["balanco","Balanço do Fed","Macro",0]];
+  var METRICAS = [["mvrv", "MVRV e Zona Richter", "Ciclo", 0], ["realizado", "Preço realizado", "Ciclo", 0], ["custos", "Níveis da Escala: custo de curto e longo prazo", "Ciclo", 3], ["nupl", "NUPL (lucro não realizado)", "Ciclo", 0], ["zscore", "MVRV Z-Score", "Ciclo", 3], ["osc", "Oscilador de tendência do MVRV", "Ciclo", 2], ["lucro", "Oferta em lucro", "Ciclo", 3], ["ondas", "Ondas HODL", "Ciclo", 3], ["rcv", "Capitalização realizada: variação semanal", "Ciclo", 2], ["mm200s", "Média de 200 semanas", "Preço", 0], ["pi", "Pi Cycle Top", "Preço", 0], ["lei", "Lei de potência", "Preço", 2], ["queda", "Queda desde a máxima histórica", "Preço", 0], ["vol", "Volatilidade", "Preço", 0], ["adocao", "Momentum da adoção", "Rede e mineração", 2], ["atividade", "Endereços ativos e transações", "Rede e mineração", 0], ["puell", "Puell Multiple", "Rede e mineração", 0], ["hashrate", "Hashrate e Hash Ribbons", "Rede e mineração", 3], ["dificuldade", "Dificuldade", "Rede e mineração", 3], ["etf-fluxo", "Fluxo diário dos ETFs", "ETFs dos EUA", 0], ["etf-saldo", "Bitcoin guardado nos ETFs", "ETFs dos EUA", 0], ["etf-custo", "Custo médio estimado dos ETFs", "ETFs dos EUA", 3], ["premio", "Prêmio Brasil", "Brasil", 2], ["btc-cdi", "Bitcoin × CDI, IPCA e dólar", "Brasil", 2], ["btc-brl", "Bitcoin em reais", "Brasil", 0], ["fundos-fluxo", "Fundos brasileiros: entrada por semana", "Brasil", 2], ["fundos-pl", "Fundos brasileiros: patrimônio", "Brasil", 2], ["fundos-ranking", "Fundos brasileiros: fundo a fundo", "Brasil", 3], ["fundos-pl-fundo", "Fundos brasileiros: patrimônio por fundo", "Brasil", 3], ["juros-br", "Selic e inflação (IPCA 12 meses)", "Macro", 0], ["dolar", "Dólar", "Macro", 0], ["juros-eua", "Juro do Fed e Treasury de 10 anos", "Macro", 0], ["m2", "M2 dos EUA", "Macro", 0], ["balanco", "Balanço do Fed", "Macro", 0]];
   /* O mapa inteiro da plataforma, como a coluna da esquerda do Glassnode: grupos que abrem e fecham, sempre visíveis.
      url "paineis/#x" = um painel em grade (assets/paineis.js). pro:1 = só no EB Pro. */
   var ARVORE = [
@@ -19,7 +19,7 @@
     {grupo:"Macro", ico:"globo", itens:[{id:"p-macro", nome:"Juros, câmbio e liquidez", url:"paineis/#macro"}]},
     {grupo:"Ferramentas", ico:"chave", itens:[{id:"dca", nome:"Calculadora DCA", url:"dca/"}, {id:"alocacao", nome:"Simulador de alocação", url:"membros/alocacao/", pro:1}, {id:"imposto", nome:"Imposto sobre bitcoin", url:"membros/imposto/", pro:1}, {id:"carta", nome:"Carta do mês", url:"membros/carta/", pro:1}]},
     {grupo:"Explorar", ico:"lupa", itens:[{id:"graficos", nome:"Todas as métricas", url:"graficos/"}, {id:"metricas", nome:"Catálogo de métricas", url:"metricas/"}, {id:"aprenda", nome:"Aprenda on-chain", url:"aprenda/"}]},
-    {id:"painel", nome:"Meu painel", url:"membros/", ico:"estrela", pro:1}
+    {id:"painel", nome:"Minha conta", url:"membros/", ico:"estrela", pro:1}
   ];
   var ICO = {casa:"M3 9.5L10 4l7 5.5V16H3z", cubo:"M10 3l6 3.5v7L10 17l-6-3.5v-7zM4 6.5l6 3.5 6-3.5M10 10v7", linha:"M3 15l4-5 3 3 6-8", bandeira:"M5 17V3M5 4h9l-2 3 2 3H5", globo:"M10 3a7 7 0 100 14 7 7 0 000-14zM3 10h14M10 3c2.5 2.6 2.5 11.4 0 14M10 3c-2.5 2.6-2.5 11.4 0 14", chave:"M4 16l6-6M12.5 3.5a3.5 3.5 0 110 7 3.5 3.5 0 010-7z", lupa:"M8.5 3a5.5 5.5 0 110 11 5.5 5.5 0 010-11zM13 13l4 4", estrela:"M10 3l2.1 4.4 4.9.6-3.6 3.3.9 4.8L10 13.8 5.7 16.1l.9-4.8L3 8l4.9-.6z"};
   /* conta: Pro (sessão do Supabase) > conta grátis (cadastro) > visitante */
@@ -29,7 +29,8 @@
   function el(t, a, f){ var e = document.createElement(t); if(a) for(var k in a){ if(a[k] == null) continue; if(k === "class") e.className = a[k]; else if(k === "text") e.textContent = a[k]; else e.setAttribute(k, a[k]); }
     (f || []).forEach(function(x){ if(x) e.appendChild(typeof x === "string" ? document.createTextNode(x) : x); }); return e; }
   function sem(s){ return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-  function tier(pro){ return el("span", {class:"pl-tier " + (pro ? "pro" : "gratis"), text:pro ? "Pro" : "Grátis"}); }
+  /* selo do nível: 3 ou true = Pro, 2 = conta grátis, 0 = aberto */
+  function tier(n){ n = n === true ? 3 : n; return n === 3 ? el("span", {class:"pl-tier pro", text:"Pro"}) : n === 2 ? el("span", {class:"pl-tier conta", text:"Conta"}) : el("span", {class:"pl-tier gratis", text:"Aberto"}); }
   function atualId(){ return PAG === "paineis" ? "p-" + (location.hash.slice(1) || "ciclo") : PAG; }
   /* ===== Barra de cima ===== */
   var bMenu = el("button", {type:"button", class:"pl-menu", "aria-label":"Abrir o menu", "aria-expanded":"false"});
@@ -40,7 +41,7 @@
   var res = el("div", {class:"pl-res", role:"listbox"});
   var busca = el("div", {class:"pl-busca", role:"search"}, [inp, el("kbd", {text:"/"}), res]);
   busca.insertAdjacentHTML("afterbegin", '<svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
-  var caixaConta = el("div", {class:"pl-conta"}, plano === "pro" ? [el("span", {class:"pl-tier pro", text:"Pro"}), el("a", {class:"pl-bt", href:RAIZ + "membros/", text:"Área Pro"})]
+  var caixaConta = el("div", {class:"pl-conta"}, plano === "pro" ? [el("span", {class:"pl-tier pro", text:"Pro"}), el("a", {class:"pl-bt", href:RAIZ + "membros/", text:"Minha conta"})]
     : plano === "gratis" ? [el("span", {class:"pl-plano", text:"Conta grátis"}), el("a", {class:"pl-bt pl-bt-pro", href:RAIZ + "planos/?utm_source=plataforma&utm_medium=topo", text:"Conhecer o Pro"})]
     : [el("a", {class:"pl-bt", href:RAIZ + "entrar/", text:"Entrar"}), el("a", {class:"pl-bt pl-bt-pro", href:RAIZ + "cadastro/?volta=" + encodeURIComponent(location.pathname + location.search + location.hash), text:"Criar conta grátis"})]);
   var topo = el("header", {class:"pl-topo"}, [bMenu, marca, busca, secoes, caixaConta]);
@@ -53,7 +54,7 @@
     var t = sem(inp.value.trim()); res.innerHTML = ""; sel = 0;
     achados = !t ? ALVOS.filter(function(a){ return a.pag; }) : ALVOS.filter(function(a){ return t.split(/\s+/).every(function(p){ return a.chave.indexOf(p) >= 0; }); }).slice(0, 12);
     if(!achados.length){ res.appendChild(el("p", {text:"Nada com esse nome. Tente MVRV, ETF, prêmio, Selic..."})); }
-    achados.forEach(function(a, i){ var l = el("a", {href:a.url, role:"option", class:i === 0 ? "sel" : null}, [el("span", {}, [a.nome, " ", el("small", {text:a.sub})]), tier(a.pro)]); res.appendChild(l); });
+    achados.forEach(function(a, i){ var l = el("a", {href:a.url, role:"option", class:i === 0 ? "sel" : null}, [el("span", {}, [a.nome, " ", el("small", {text:a.sub})]), a.pro ? tier(a.pro) : null]); res.appendChild(l); });
     res.classList.add("on");
   }
   inp.addEventListener("focus", mostrar); inp.addEventListener("input", mostrar);
@@ -75,7 +76,7 @@
   var filtro = el("input", {type:"search", class:"pl-filtro", placeholder:"Filtrar o menu", "aria-label":"Filtrar o menu", autocomplete:"off"});
   var arvore = el("nav", {class:"pl-arvore", "aria-label":"Plataforma"});
   var links = [];
-  function item(i, sub){ var a2 = el("a", {class:"pl-item" + (sub ? " pl-sub" : ""), href:RAIZ + i.url, "data-id":i.id, "data-busca":sem(i.nome)}, [i.ico ? ico(i.ico) : null, el("span", {text:i.nome}), i.pro ? tier(1) : null]); links.push(a2); return a2; }
+  function item(i, sub){ var a2 = el("a", {class:"pl-item" + (sub ? " pl-sub" : ""), href:RAIZ + i.url, "data-id":i.id, "data-busca":sem(i.nome)}, [i.ico ? ico(i.ico) : null, el("span", {text:i.nome}), i.pro ? tier(3) : null]); links.push(a2); return a2; }
   ARVORE.forEach(function(g){
     if(!g.grupo){ arvore.appendChild(item(g)); return; }
     var aberto = !fechados[g.grupo];
@@ -104,10 +105,10 @@
   lado.appendChild(el("nav", {class:"pl-mob-links", "aria-label":"Atalhos"}, [el("a", {href:RAIZ + "planos/", text:"Planos"}), el("a", {href:RAIZ + "#pesquisa", text:"Pesquisa"}), el("a", {href:RAIZ, text:"Site"})]));
   if(plano !== "pro"){
     lado.appendChild(el("div", {class:"pl-promo"}, plano === "visitante" ? [el("span", {class:"pl-tier gratis", text:"Grátis"}), el("b", {text:"Crie sua conta grátis"}),
-      el("p", {text:"Histórico completo desde 2010 em todos os gráficos grátis, favoritos e o resumo semanal da Zona Richter."}),
+      el("p", {text:"Os insights do EB (Prêmio Brasil, Bitcoin × CDI, fundos brasileiros e mais), 4 anos de histórico e os textos pagos da newsletter."}),
       el("a", {href:RAIZ + "cadastro/?volta=" + encodeURIComponent(location.pathname + location.search + location.hash), text:"Criar conta grátis"})]
-      : [el("span", {class:"pl-tier pro", text:"EB Pro"}), el("b", {text:"Os níveis, o dia a dia e o analista"}),
-      el("p", {text:"Níveis da Escala de Richter, métricas dia a dia, comparar, painel pessoal, ferramentas, pesquisa e o analista."}),
+      : [el("span", {class:"pl-tier pro", text:"EB Pro"}), el("b", {text:"Tudo, desde 2010, e a estratégia"}),
+      el("p", {text:"Níveis da Escala de Richter e alertas, histórico dia a dia desde 2010, comparar, ferramentas, pesquisa e o analista."}),
       el("a", {href:RAIZ + "planos/?utm_source=plataforma&utm_medium=lateral", text:"Comparar os planos"})]));
   }
   function gaveta(on){ lado.classList.toggle("aberto", on); veu.hidden = !on; bMenu.setAttribute("aria-expanded", String(on)); document.body.classList.toggle("pl-preso", on); }

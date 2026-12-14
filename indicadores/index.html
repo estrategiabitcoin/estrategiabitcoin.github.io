@@ -288,14 +288,14 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 .ferr a[aria-current]{color:#171717;background:#fff;border-color:#fff}
 @media (max-width:1100px){.nav{display:none}.top .btn{margin-left:auto}.ferr{display:block}}
 </style>
-<link rel="stylesheet" href="../assets/plataforma.css?v=d6202182">
+<link rel="stylesheet" href="../assets/plataforma.css?v=7a61ef05">
 <script>/* Visão geral: os blocos de gráficos foram para /graficos/; quem ainda procura um elemento que saiu recebe um elemento vazio. */function $id(i){return document.getElementById(i)||document.createElement("div");}</script>
 </head>
 <body class="pl">
 
 <nav class="subnav" aria-label="Seções desta página">
   <div class="wrap">
-    <a href="#termometro">Termômetro</a><a href="#richter">Escala de Richter</a><a href="#macro">Juros, inflação e dólar</a><a href="#metodo">Como funciona</a><a href="../graficos/">Todas as métricas</a>
+    <a href="#painel-richter">Painel Richter</a><a href="#termometro">Termômetro</a><a href="#richter">Escala de Richter</a><a href="#macro">Juros, inflação e dólar</a><a href="#metodo">Como funciona</a><a href="../graficos/">Todas as métricas</a>
   </div>
 </nav>
 
@@ -341,7 +341,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
         <p class="ds" id="c-rich-d">Quanto o preço está acima do custo médio de todas as moedas.</p>
         <span class="ir">Ver o gráfico desde 2012 ↓</span>
       </a>
-      <a class="lcard" href="../pro/?utm_source=plataforma&amp;utm_medium=visao-geral" id="c-pain" style="--zc:var(--amarelo-ouro)">
+      <a class="lcard" href="#painel-richter" id="c-pain" style="--zc:var(--amarelo-ouro)">
         <p class="rotulo"><span class="pro-tag">PRO</span>Painel Richter</p>
         <div class="big" style="font-size:clamp(1.9rem,4vw,2.5rem)">Níveis e alertas</div>
         <p class="ds">O custo de quem chegou agora e de quem guarda, a distância do preço até cada nível e o aviso na hora em que a zona muda.</p>
@@ -349,6 +349,17 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
       </a>
     </div>
     <p class="atualizado"><span id="at-t"></span> <span id="at-p"></span></p>
+  </div>
+</section>
+
+<!-- PAINEL RICHTER: aberto para o EB Pro, borrado para os outros (assets/painel-richter.js) -->
+<section class="sec" id="painel-richter" aria-labelledby="t-pr" data-curto="Painel Richter">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="rotulo">EB Pro · Painel Richter</p><h2 class="disp" id="t-pr">Os níveis da Escala, hoje</h2></div>
+      <p>A camada do Estratégia Bitcoin em cima da leitura do dia: os níveis de custo que costumam virar suporte e resistência, a distância do preço até cada um e os alertas.</p>
+    </div>
+    <div id="pr-box"></div>
   </div>
 </section>
 
@@ -466,7 +477,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 <script type="application/json" id="d-series"></script>
 <script>
 /* Carregamento e período compartilhado */
-var EB = (function(){
+var EBV = (function(){
   var memo={};
   function carregar(id,url){
     var t=$id(id), b=t?t.textContent.trim():"";
@@ -503,7 +514,7 @@ function zonaDe(s){ for (var i=0;i<ZONAS.length;i++) if (s>=ZONAS[i].min) return
 function zonaNota(n){ return ZONAS.filter(function(z){return z.n===n;})[0]; }
 var fmtN = function(v,d){ return v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}); };
 var fmtUSD = function(v){ return "US$ " + Math.round(v).toLocaleString("pt-BR"); };
-var fmtData = EB.dm;
+var fmtData = EBV.dm;
 var MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 var fmtMes = function(iso){ var p=iso.split("-"); return MESES[+p[1]-1]+"/"+p[0].slice(2); };
 function fmtVal(ind){ if (ind.valor==null) return "–"; if (ind.fmt==="x") return fmtN(ind.valor,2)+"x"; if (ind.fmt==="z") return fmtN(ind.valor,2); return fmtN(ind.valor,0); }
@@ -586,9 +597,9 @@ function iniciar(D){
   $id("macro-cards").innerHTML = mc.map(function(m){
     return '<article class="mcard"><p class="rotulo">'+m.nome+'</p><div class="v num">'+m.valor+'</div><div class="un">'+m.unidade+'</div><p>'+m.leitura+'</p><div class="fonte">'+m.fonte+' · '+m.data+'</div></article>'; }).join("");
 
-  EB.onPer(function(p){ periodo = p==="1a"?1 : p==="4a"?4 : 0; desenhar(); });
+  EBV.onPer(function(p){ periodo = p==="1a"?1 : p==="4a"?4 : 0; desenhar(); });
 }
-EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(function(e){
+EBV.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(function(e){
   console.error(e); $id("c-term-z").textContent="Dados indisponíveis";
   $id("cards").innerHTML='<p class="vazio">Não foi possível carregar o Termômetro agora. Tente recarregar a página.</p>';
 });
@@ -600,7 +611,7 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
 (function(){
   var ZC={acumulacao:"#3d74e0",intermediaria:"#a3a3a3",euforia:"#e5534b"};
   var ZCARD={acumulacao:"#3d74e0",intermediaria:"#7a7a7a",euforia:"#e5534b"};
-  var NS="http://www.w3.org/2000/svg", dm=EB.dm;
+  var NS="http://www.w3.org/2000/svg", dm=EBV.dm;
   function br(n,d){return Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
   function usd(v){if(v==null)return "sem dado";if(v>=1000)return "US$ "+br(v/1000,1)+" mil";return "US$ "+br(v,v<10?2:0);}
   function zonaDe(m,zs){for(var i=0;i<zs.length;i++){if(m<zs[i].ate)return zs[i].id;}return zs[zs.length-1].id;}
@@ -609,11 +620,11 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
   var PRO="../pro/?utm_source=site&utm_medium=eb&utm_campaign=grafico-pro";
   function legenda(id,itens){var e=$id(id);if(!e)return;e.innerHTML=itens.map(function(s){return "<span><i class='"+(s.area?"area":"")+"' style='background:"+s.c+"'></i>"+s.n+"</span>";}).join("");}
 
-  EB.carregar("d-series","../painel/series.json").then(function(S){
+  EBV.carregar("d-series","../painel/series.json").then(function(S){
     var cols=S.cols;function obj(a){var o={};cols.forEach(function(c,i){o[c]=a[i];});o.nupl=o.mvrv?1-1/o.mvrv:null;return o;}
     var sem=S.semanal.map(obj),dia=S.diario.map(obj),u=S.ultimo,zs=S.zonas;
     var zona=zs.filter(function(z){return z.id===u.zona;})[0];
-    EB.richter={realizado:u.realizado,zonas:zs,preco_dia:u.preco,data:u.data||S.data_ref,mvrv:u.mvrv};document.dispatchEvent(new Event("eb-richter"));
+    EBV.richter={realizado:u.realizado,zonas:zs,preco_dia:u.preco,data:u.data||S.data_ref,mvrv:u.mvrv};document.dispatchEvent(new Event("eb-richter"));
 
     /* Cartão-resumo */
     var c=$id("c-rich"); c.style.setProperty("--zc",ZCARD[u.zona]);
@@ -624,7 +635,7 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
 
     var k=[["Spot contra realizado",(u.desvio_pct>0?"+":"")+br(u.desvio_pct,1)+"%","MVRV "+br(u.mvrv,2)+" · NUPL "+br(1-1/u.mvrv,2)+" · zona "+zona.nome.toLowerCase()],
       ["Preço realizado",usd(u.realizado),"custo médio de todas as moedas da rede"],
-      ["<span class='pro-tag'>PRO</span>Distância até cada nível","No EB Pro","<a class='ir-pro' href='"+PRO+"'>custo de curto e longo prazo e os níveis da Escala →</a>"],
+      ["<span class='pro-tag'>PRO</span>Distância até cada nível","No EBV Pro","<a class='ir-pro' href='"+PRO+"'>custo de curto e longo prazo e os níveis da Escala →</a>"],
       ["Cap. realizada na semana",u.rc_var_sem==null?"sem dado":(u.rc_var_sem>0?"+":"")+br(u.rc_var_sem,2)+"%",u.rc_var_sem==null?"":(u.rc_var_sem>=0?"moedas mudando de mãos com lucro":"moedas mudando de mãos com prejuízo")]];
     $id("r-kpis").innerHTML=k.map(function(x){return "<div class='kpi'><div class='rotulo'>"+x[0]+"</div><div class='v'>"+x[1]+"</div><div class='s'>"+x[2]+"</div></div>";}).join("");
     $id("r-zonas").innerHTML=zs.map(function(z,i){var faixa=i===0?"MVRV abaixo de "+br(z.ate,0):i===zs.length-1?"MVRV de "+br(zs[i-1].ate,0)+" ou mais":"MVRV de "+br(zs[i-1].ate,0)+" a "+br(z.ate,0);
@@ -635,7 +646,7 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
     legenda("leg-ativ",[{n:"Endereços ativos",c:"#fddd10"},{n:"Transações",c:"#4cbf7a"}]);
     legenda("leg-mm",[{n:"Preço",c:"#ffffff"},{n:"Média de 200 semanas",c:"#fddd10"}]);
     function periodo(p){ if(p==="1a")return dia.slice(-365); if(p==="4a")return sem.slice(-209); return sem.filter(function(r){return r.d>="2012-01-01";}); }
-    EB.onPer(function(p){
+    EBV.onPer(function(p){
       var rows=periodo(p);
       chart($id("g-richter"),rows,{log:true,series:LR,zonas:zs,extra:[{k:"mvrv",n:"MVRV",c:"#a3a3a3",f:function(v){return br(v,2);}}],fy:function(v){return v>=1000?br(v/1000,0)+" mil":br(v,v<1?2:0);}});
       chart($id("g-mvrv"),rows,{log:false,series:[{k:"mvrv",n:"MVRV",c:"#ffffff",w:1.8,f:function(v){return br(v,2);}}],zonas:zs,hl:[{v:1,t:"1: acumulação",c:"#6f9cf0"},{v:3,t:"3: euforia",c:"#e5534b"}],fy:function(v){return br(v,1);}});
@@ -664,7 +675,7 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
       legenda("leg-pl",[{n:"Preço",c:"#ffffff"},{n:"Tendência",c:AM},{n:"Faixas de 5% e 95%",c:"#6f9cf0"}]);
       legenda("leg-vol",[{n:"30 dias",c:"#ffffff"},{n:"1 ano",c:AM}]);
       legenda("leg-adoc",[{n:"Média de 30 dias",c:AM},{n:"Média de 1 ano",c:"#a3a3a3"}]);
-      EB.onPer(function(p){
+      EBV.onPer(function(p){
         var rows=periodo(p);
         chart($id("g-pi"),rows,{log:true,series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.4},{k:"pi111",n:"Média de 111 dias",c:AM,w:2},{k:"pi350x2",n:"2 × média de 350 dias",c:VERM,w:2}],fy:mil});
         chart($id("g-pl"),rows,{log:true,series:[{k:"preco",n:"Preço",c:"#ffffff",w:1.4},{k:"pl",n:"Tendência",c:AM,w:2},{k:"pl05",n:"Faixa de baixo",c:"#6f9cf0",w:1.4,dash:"5 4"},{k:"pl95",n:"Faixa de cima",c:"#6f9cf0",w:1.4,dash:"5 4"}],fy:mil});
@@ -698,10 +709,10 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
         var lin=[["Preço do bitcoin em reais (fechamento)",u.preco*dol],["Custo médio da rede · abaixo dele, zona de acumulação",R*dol],["Começo da zona de euforia (MVRV "+br(c3,0)+")",R*c3*dol]];
         $id("zbr").innerHTML="<table class='mini'>"+lin.map(function(l){return "<tr><td>"+l[0]+"</td><td class='num'>R$ "+br(l[1],0)+"</td></tr>";}).join("")+"</table><p class='mini-n'>Preço realizado de "+dm(S.data_ref)+" (US$ "+br(R,0)+") × dólar "+fonteDol+" (R$ "+br(dol,4)+"). Zona de hoje: <b>"+zona.nome+"</b>.</p>";
       }
-      fetch("../ferramentas/dolar.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(dj){var m=dj.mensal[dj.mensal.length-1];if(!EB._dolarVivo)zonaReais(m[1],"médio de "+m[0].slice(5)+"/"+m[0].slice(0,4));}).catch(function(){});
-      if(window.EBLive)EBLive.ouvir(function(st){if(st.dolar&&EB._dolarVivo!==st.dolar){EB._dolarVivo=st.dolar;zonaReais(st.dolar,"de agora");}});
+      fetch("../ferramentas/dolar.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(dj){var m=dj.mensal[dj.mensal.length-1];if(!EBV._dolarVivo)zonaReais(m[1],"médio de "+m[0].slice(5)+"/"+m[0].slice(0,4));}).catch(function(){});
+      if(window.EBLive)EBLive.ouvir(function(st){if(st.dolar&&EBV._dolarVivo!==st.dolar){EBV._dolarVivo=st.dolar;zonaReais(st.dolar,"de agora");}});
 
-      /* A rede agora: ajuste de dificuldade e Lightning (mempool.space; quando o nó do EB existir, troca o endereço) */
+      /* A rede agora: ajuste de dificuldade e Lightning (mempool.space; quando o nó do EBV existir, troca o endereço) */
       var MP=(window.EBLive&&EBLive.fontes&&EBLive.fontes.mempool)||"https://mempool.space";
       Promise.allSettled([fetch(MP+"/api/v1/difficulty-adjustment").then(function(r){return r.json();}),fetch(MP+"/api/v1/lightning/statistics/latest").then(function(r){return r.json();})]).then(function(rs){
         var h="<table class='mini'>";
@@ -720,7 +731,7 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
       }).catch(function(){$id("tab-cong").innerHTML="<tbody><tr><td class='vazio'>A gravação começa na próxima atualização diária.</td></tr></tbody>";});
       $id("ciclo-fonte").textContent="Fontes: Coin Metrics Community (CC BY-NC 4.0) para preço, MVRV e endereços ativos; mempool.space para a rede; Banco Central e AwesomeAPI para o dólar. Lei de potência: ajuste do EB, log do preço contra log dos dias desde 03/01/2009 (b = "+br(PB,2)+"). Conteúdo educacional; não é recomendação de investimento.";
       /* Macro dos EUA: M2 e balanço do Fed (FRED, gravados pelo Termômetro) */
-      EB.carregar("d-termometro","../termometro/dados.json").then(function(T){
+      EBV.carregar("d-termometro","../termometro/dados.json").then(function(T){
         var M=(T.macro||{}),m2=M.m2||[],bal=M.balanco||[];if(!m2.length&&!bal.length)return;
         $id("macro-g").hidden=false;
         var r2=m2.map(function(x,i){return {d:x.d,v:x.v/1000,yoy:i>=12?(x.v/m2[i-12].v-1)*100:null};}).filter(function(r){return r.yoy!=null;});
@@ -734,7 +745,7 @@ EB.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(funct
 </script>
 <script>/* Dados ao vivo do Estratégia Bitcoin.
    Preço: WebSocket público da Coinbase (BTC-USD); se cair, preço do mempool a cada 30 s.
-   Rede: API do mempool (blocos, taxas, fila). Hoje mempool.space; quando o nó do EB estiver no ar,
+   Rede: API do mempool (blocos, taxas, fila). Hoje mempool.space; quando o nó do EBV estiver no ar,
    basta trocar FONTES.mempool pelo endereço do nó (o mempool roda sobre o Bitcoin Core com a mesma API).
    Dólar: AwesomeAPI (USD-BRL) a cada 5 min. Nada aqui entra nas notas diárias: é só leitura ao vivo. */
 var EBLive=(function(){
@@ -792,14 +803,14 @@ var EBLive=(function(){
   var CORZ={acumulacao:"#3d74e0",intermediaria:"#7a7a7a",euforia:"#e5534b"};
   var ultPreco=null;
   function pintar(st){
-    var R=EB.richter;
+    var R=EBV.richter;
     if(st.preco){
       box.classList.add("on");
       var el=$id("v-preco");el.textContent="US$ "+br(st.preco,0);
       if(ultPreco&&Math.round(ultPreco)!==Math.round(st.preco)){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}
       ultPreco=st.preco;
       var partes=[];if(st.dolar)partes.push("R$ "+br(st.preco*st.dolar/1000,1)+" mil");
-      if(R&&R.preco_dia){var v=(st.preco/R.preco_dia-1)*100;partes.push((v>=0?"+":"")+br(v,1)+"% sobre o fechamento de "+EB.dm(R.data).slice(0,5));}
+      if(R&&R.preco_dia){var v=(st.preco/R.preco_dia-1)*100;partes.push((v>=0?"+":"")+br(v,1)+"% sobre o fechamento de "+EBV.dm(R.data).slice(0,5));}
       $id("v-preco-d").textContent=partes.join(" · ");
       if(R&&R.realizado){
         var mv=st.preco/R.realizado,z=R.zonas.filter(function(q){return mv<q.ate;})[0]||R.zonas[R.zonas.length-1];
@@ -822,6 +833,9 @@ var EBLive=(function(){
   setInterval(function(){var st=EBLive.estado();if(st.bloco)$id("v-bloco-d").textContent=haQuanto(st.bloco.hora)+" · "+br(st.bloco.txs,0)+" transações"+(st.bloco.pool?" · "+st.bloco.pool:"");},30000);
 })();
 </script>
-<script src="../assets/plataforma.js?v=96a34c69" defer data-pagina="indicadores"></script>
+<script src="../assets/pro/config.js?v=cf94ac13"></script>
+<script src="../assets/pro/cliente.js?v=a41d0fb9" defer data-raiz="../"></script>
+<script src="../assets/plataforma.js?v=c5f27844" defer data-pagina="indicadores"></script>
+<script src="../assets/painel-richter.js?v=41f63b0b" defer></script>
 </body>
 </html>

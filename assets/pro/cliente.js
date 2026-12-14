@@ -190,7 +190,7 @@
   function marcarCabecalho(){
     var s = lerSessao();
     document.querySelectorAll("[data-entrar]").forEach(function(a){
-      if(s && s.access_token){ a.textContent = "Área Pro"; a.setAttribute("href", raiz + "membros/"); }
+      if(s && s.access_token){ a.textContent = "Minha conta"; a.setAttribute("href", raiz + "membros/"); }
     });
   }
   /* Menu do celular: um botão "Menu" abre a lista de links do cabeçalho. Marca a página atual da área Pro. */

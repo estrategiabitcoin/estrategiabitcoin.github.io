@@ -1,4 +1,5 @@
-/* EB Pro · /membros/: situação do Pro, Painel Richter de hoje, preferências de alerta e conteúdos.
+/* EB Pro · /membros/ = Minha conta: painel pessoal, ferramentas, textos do Pro, alertas e dados. O Painel Richter de hoje fica na Visão geral
+   (/indicadores/, assets/painel-richter.js), aberto para o Pro; aqui ele não se repete. Antes: situação do Pro, Painel Richter de hoje, preferências de alerta e conteúdos.
    Quem não é Pro vê o convite para o /pro/. O dado do painel vem só pela função painel_richter (membro Pro). */
 (function(){
   "use strict";
@@ -187,10 +188,9 @@
 
   function telaPro(area){
     var p = area.perfil;
-    box.appendChild(el("p", {class:"rotulo", text:"EB Pro · ativo" + (p.pro_ate && p.pro_ate !== "infinity" ? " até " + EB.data(p.pro_ate) : "")}));
+    box.appendChild(el("p", {class:"rotulo", text:"Minha conta · EB Pro ativo" + (p.pro_ate && p.pro_ate !== "infinity" ? " até " + EB.data(p.pro_ate) : "")}));
     box.appendChild(el("h1", {class:"disp", text:"Olá, " + (p.nome || p.email)}));
-    box.appendChild(el("h2", {class:"disp", text:"Painel Richter"}));
-    var alvo = el("div"); box.appendChild(alvo); painel(alvo);
+    box.appendChild(el("div", {class:"aviso-box ok", style:"margin-top:8px"}, [el("b", {text:"O Painel Richter de hoje está na Visão geral, "}), "aberto para você: os níveis de curto e longo prazo, a distância do preço e os últimos alertas. ", el("a", {class:"link", href:EB.raiz + "indicadores/#painel-richter", text:"Abrir a Visão geral"})]));
     box.appendChild(el("h2", {class:"disp", id:"painel", text:"Meu painel"}));
     var alvoP = el("div"); box.appendChild(alvoP); meuPainel(alvoP);
     box.appendChild(el("h2", {class:"disp", text:"Ferramentas do Pro"}));

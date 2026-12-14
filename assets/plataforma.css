@@ -280,3 +280,26 @@ a.pl-card:hover{border-color:var(--linha-forte);background:var(--superficie-2)}
 .pn-corte:hover b{text-decoration:underline}
 @media (max-width:860px){.pn-grade{grid-template-columns:minmax(0,1fr)}.pl .grafico.pn-graf,.pn-card.largo .grafico.pn-graf{height:260px}}
 .st-nota p.st-corte{border-left-color:#16a34a}.st-nota p.st-corte a{color:#86d39b}
+.pl-tier.conta{color:#86d39b;background:transparent;box-shadow:inset 0 0 0 1px rgba(22,163,74,.55)}
+.st-cad-mini{font-size:.8rem!important;color:var(--texto-fraco)!important;margin-top:-8px!important}
+
+/* ===== Painel Richter dentro da Visão geral ===== */
+.pr-zona{color:var(--texto-suave);font-size:.95rem;margin:0 0 12px}
+.pr-z{font-weight:700}.pr-z.acumulacao{color:#8fb0ee}.pr-z.intermediaria{color:#d4d4d8}.pr-z.euforia{color:#f19a94}
+.pr-grade{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pr-destaque{border-color:rgba(253,221,16,.35);background:linear-gradient(180deg,rgba(253,221,16,.06),var(--superficie))}
+.pr-alertas{margin-top:14px;padding:12px 14px;border:1px solid var(--linha);border-radius:10px;background:var(--superficie)}
+.pr-al{margin:6px 0 0;font-size:.88rem;color:var(--texto)}.pr-al span{font-family:var(--mono);font-size:.74rem;color:var(--texto-fraco);margin-right:8px}
+.pr-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:.88rem}.pr-links a{color:var(--amarelo-ouro);text-decoration:none;font-weight:600}
+.pr-trava{position:relative}
+.pr-falso{filter:blur(6px);opacity:.55;pointer-events:none;user-select:none}
+.pr-convite{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92%);text-align:center;background:rgba(20,21,24,.94);border:1px solid var(--linha-forte);border-radius:12px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.pr-convite h3{font-family:var(--display);font-size:1.2rem;margin:10px 0 8px}
+.pr-convite p{font-size:.88rem;color:var(--texto-suave);margin:0 0 14px;line-height:1.55}
+/* detalhe do Termômetro e da Escala para o visitante: borrado, com o convite da conta grátis */
+.nv2 .wrap > :not(.sec-head):not(.nv2-aviso){filter:blur(7px);opacity:.5;pointer-events:none;user-select:none;max-height:520px;overflow:hidden}
+.nv2-aviso{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px;padding:14px 16px;border:1px solid rgba(22,163,74,.4);background:rgba(22,163,74,.07);border-radius:10px}
+.nv2-aviso b{font-size:.95rem}.nv2-aviso p{margin:6px 0 0;font-size:.86rem;color:var(--texto-suave)}
+.pl .st-bt{white-space:nowrap}
+@media (max-width:1100px){.pr-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-grade > :last-child{grid-column:1/-1}}
+@media (max-width:640px){.pr-convite{position:relative;left:auto;top:auto;transform:none;width:auto;margin-top:-320px}}

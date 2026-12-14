@@ -49,7 +49,7 @@
   var dois = function(v){ return num(v, 2); };
 
   /* Cada métrica: fonte do dado do EB Pro (on = nó/UTXO, rede = mineração) e, quando existe, "livre" = a mesma métrica
-     com o dado público (semanal). pro:true = só no EB Pro (sem versão grátis). linhas(dados) → [{nome, cor, v, fina}] */
+     com o dado público (semanal). Níveis: sem marca = nível 1, aberto a todos (métricas comuns e macro); nivel:2 = com a conta grátis (os insights do EB); pro:true = só no EB Pro. linhas(dados) → [{nome, cor, v, fina}] */
   var GRUPOS = [
     {nome:"Ciclo", itens:[
       {id:"mvrv", fonte:"on", nome:"MVRV e Zona Richter", fmt:dois,
@@ -78,7 +78,7 @@
          return [{nome:"Z-Score", cor:C.azul, v:z}];
        },
        texto:"Distância entre o valor de mercado e o valor realizado, medida em desvios-padrão da história. Abaixo de 0 marcou os fundos de ciclo; acima de 7, os topos."},
-      {id:"osc", fonte:"on", nome:"Oscilador de tendência do MVRV", fmt:sinal,
+      {id:"osc", nivel:2, fonte:"on", nome:"Oscilador de tendência do MVRV", fmt:sinal,
        faixas:[[null,0,"rgba(248,113,113,.12)","Tendência de baixa"],[0,null,"rgba(22,163,74,.12)","Tendência de alta"]],
        linhas:function(d){ var m = col(d,5), a = media(m, 365); return [{nome:"Oscilador", cor:C.ouro, v:m.map(function(x, i){ return x != null && a[i] ? (x / a[i] - 1) * 100 : null; })}]; },
        livre:function(d){ return [{nome:"Oscilador", cor:C.ouro, v:sc(d,"mvrv_osc").map(function(x){ return x == null ? null : x * 100; })}]; },
@@ -88,7 +88,7 @@
        texto:"Parte do bitcoin em circulação comprada abaixo do preço de hoje. Perto de 100% indica mercado aquecido; abaixo de 50%, a maioria está no prejuízo."},
       {id:"ondas", fonte:"on", pro:true, nome:"Ondas HODL", ondas:true, fmt:pct,
        texto:"Quanto da oferta está parado em cada faixa de idade desde a última movimentação. Faixas jovens crescendo indicam moedas antigas sendo vendidas; faixas velhas crescendo indicam acumulação."},
-      {id:"rcv", fonte:"on", nome:"Capitalização realizada: variação semanal", fmt:sinal,
+      {id:"rcv", nivel:2, fonte:"on", nome:"Capitalização realizada: variação semanal", fmt:sinal,
        faixas:[[null,0,"rgba(248,113,113,.10)","Moedas mudando de mãos com prejuízo"],[0,null,"rgba(22,163,74,.10)","Com lucro"]],
        linhas:function(d){ var c = d.map(function(r){ return r[2] != null && r[8] != null ? r[2] * r[8] : null; }); return [{nome:"Variação em 7 dias", cor:C.verde, v:c.map(function(x, i){ return i >= 7 && x && c[i - 7] ? (x / c[i - 7] - 1) * 100 : null; })}]; },
        livre:function(d){ return [{nome:"Variação em 7 dias", cor:C.verde, v:sc(d,"rc_var_sem")}]; },
@@ -103,7 +103,7 @@
        linhas:function(d){ var p = col(d,5), a = media(p,111), b = media(p,350).map(function(x){ return x == null ? null : x * 2; }); return [{nome:"Preço", cor:C.cinza, v:p, fina:true}, {nome:"Média 111 dias", cor:C.ouro, v:a}, {nome:"Média 350 dias × 2", cor:C.verm, v:b}]; },
        livre:function(d){ return [{nome:"Preço", cor:C.cinza, v:sc(d,"preco"), fina:true}, {nome:"Média 111 dias", cor:C.ouro, v:sc(d,"pi111")}, {nome:"Média 350 dias × 2", cor:C.verm, v:sc(d,"pi350x2")}]; },
        texto:"Quando a média de 111 dias cruza acima do dobro da média de 350 dias, o indicador marcou os topos de ciclo com poucos dias de diferença."},
-      {id:"lei", fonte:"on", nome:"Lei de potência", log:true, fmt:usd, destaque:0,
+      {id:"lei", nivel:2, fonte:"on", nome:"Lei de potência", log:true, fmt:usd, destaque:0,
        linhas:function(d){ var l = leiPotencia(d); if(!l) return [{nome:"Preço", cor:C.branco, v:col(d,1)}]; return [{nome:"Preço", cor:C.branco, v:col(d,1), fina:true}, {nome:"Tendência", cor:C.ouro, v:l.meio}, {nome:"Faixa de baixo (5%)", cor:C.azul, v:l.baixo}, {nome:"Faixa de cima (95%)", cor:C.azul, v:l.cima}]; },
        livre:function(d){ return this.linhas(d); },
        texto:"A tendência de longo prazo do preço, ajustada pelo EB sobre todo o histórico desde 2011 (log do preço contra log dos dias desde o bloco gênese). Em 90% dos dias, o preço ficou entre as duas faixas. É um modelo, não uma previsão: quando o preço passa muito tempo fora das faixas, o próprio modelo pode precisar de revisão."},
@@ -116,7 +116,7 @@
        texto:"Quanto o preço oscila, em % ao ano: em 30 dias (o momento) e em 1 ano (a tendência). A volatilidade do bitcoin cai a cada ciclo; picos de curto prazo costumam vir em capitulações e em topos."}
     ]},
     {nome:"Rede e mineração", itens:[
-      {id:"adocao", fonte:"s", nome:"Momentum da adoção", fmt:mil, destaque:0,
+      {id:"adocao", nivel:2, fonte:"s", nome:"Momentum da adoção", fmt:mil, destaque:0,
        linhas:function(d){ return [{nome:"Endereços ativos, média de 30 dias", cor:C.ouro, v:sc(d,"adr30")}, {nome:"Média de 1 ano", cor:C.cinza, v:sc(d,"adr365")}]; },
        texto:"Endereços ativos em média de 30 dias contra a média de 1 ano. Curta acima da longa: a rede está ganhando uso. Abaixo: perdendo. Conta endereços, não pessoas."},
       {id:"atividade", fonte:"s", nome:"Endereços ativos e transações", fmt:mil, destaque:0,
@@ -146,19 +146,19 @@
        texto:"O preço médio das moedas que entraram pelos ETFs de bitcoin à vista dos EUA desde 11/01/2024. Cada dia de entrada líquida conta como compra ao preço do dia; cada dia de saída, como venda ao custo médio do momento. Preço abaixo da linha: quem entrou pelos ETFs está, em média, no prejuízo. Estimativa do EB."}
     ]},
     {nome:"Brasil", itens:[
-      {id:"premio", fonte:"br", nome:"Prêmio Brasil", fmt:sinal, destaque:1,
+      {id:"premio", nivel:2, fonte:"br", nome:"Prêmio Brasil", fmt:sinal, destaque:1,
        linhas:function(d){ return [{nome:"Prêmio do dia", cor:C.cinza, v:col(d,1), fina:true}, {nome:"Mediana de 30 dias", cor:C.ouro, v:col(d,2)}]; },
        texto:"Preço do bitcoin no Mercado Bitcoin contra o preço global (Coinbase) convertido pela PTAX do dia. A faixa sombreada é a faixa normal: onde a mediana de 30 dias ficou em 80% dos dias. Acima dela, procura brasileira mais forte que o normal; abaixo, mais fraca. Indicador próprio do EB. No grátis, os últimos 45 dias; no EB Pro, desde 2020."},
-      {id:"btc-cdi", fonte:"mensal", semCorte:true, nome:"Bitcoin × CDI, IPCA e dólar", log:true, fmt:b100, destaque:0,
+      {id:"btc-cdi", nivel:2, fonte:"mensal", semCorte:true, nome:"Bitcoin × CDI, IPCA e dólar", log:true, fmt:b100, destaque:0,
        linhas:function(d){ return [{nome:"Bitcoin em reais", cor:C.ouro, v:col(d,1)}, {nome:"CDI", cor:C.verde, v:col(d,2)}, {nome:"Dólar", cor:C.azul, v:col(d,3)}, {nome:"IPCA", cor:C.verm, v:col(d,4)}]; },
        texto:"Quanto R$ 100 aplicados em agosto de 2015 teriam virado em cada opção, mês a mês: bitcoin em reais, CDI, dólar e a inflação (IPCA) como régua. Escala log: a mesma distância vertical é a mesma variação em %."},
       {id:"btc-brl", fonte:"mensal", nome:"Bitcoin em reais", log:true, fmt:brl,
        linhas:function(d){ return [{nome:"Bitcoin em reais (fim do mês)", cor:C.ouro, v:col(d,5)}]; },
        texto:"Preço do bitcoin em reais no fim de cada mês: fechamento na Coinbase vezes o dólar de venda do fim do mês."},
-      {id:"fundos-fluxo", fonte:"fundos", nome:"Fundos brasileiros: entrada por semana", fmt:reais, barras:true,
+      {id:"fundos-fluxo", nivel:2, fonte:"fundos", nome:"Fundos brasileiros: entrada por semana", fmt:reais, barras:true,
        linhas:function(d){ return [{nome:"Entrada líquida da semana", cor:C.verde, v:col(d,1)}]; },
        texto:"Aplicações menos resgates, por semana, somando os fundos de bitcoin abertos ao público no Brasil (Hashdex, Itaú, BTG, Bradesco, BB e outros). Fundos de cotas e fundos-mestre ficam de fora para o mesmo dinheiro não ser contado duas vezes."},
-      {id:"fundos-pl", fonte:"fundos", nome:"Fundos brasileiros: patrimônio", fmt:reais, destaque:0,
+      {id:"fundos-pl", nivel:2, fonte:"fundos", nome:"Fundos brasileiros: patrimônio", fmt:reais, destaque:0,
        linhas:function(d){ return [{nome:"Patrimônio", cor:C.ouro, v:col(d,2)}]; },
        texto:"Quanto os fundos de bitcoin brasileiros guardam somados, no fim de cada semana."},
       {id:"fundos-ranking", fonte:"ranking", pro:true, nome:"Fundos brasileiros: fundo a fundo", tabela:true,
@@ -272,7 +272,10 @@
   function linhasDe(m, d){ return usaLivre(m) ? m.livre(d) : m.linhas(d); }
   function dadosDe(m){ var f = fonteEf(m); return f.slice(0, 3) === "mx:" ? (estado.mx[f.slice(3)] || []) : (estado[f] || []); }
   function ehPro(m){ return !!(m && m.pro); }
-  function bloqueada(m){ return ehPro(m) && !estado.pro; }
+  function ehConta(m){ return !!(m && m.nivel === 2); }
+  /* "pro" = precisa do EB Pro; "conta" = precisa da conta grátis; null = aberta */
+  function trava(m){ if(ehPro(m) && !estado.pro) return "pro"; if(ehConta(m) && !estado.conta) return "conta"; return null; }
+  function bloqueada(m){ return !!trava(m); }
   function disponivel(m){ return bloqueada(m) || temDado(m); }
   function porId(id){ return TODAS.filter(function(m){ return m.id === id; })[0] || null; }
   function temDado(m){
@@ -341,9 +344,9 @@
     }
     datas.sort();
     var rows = datas.map(function(x){ return porData[x]; });
-    /* Visitante sem conta: os últimos 12 meses. Conta grátis: o histórico inteiro. EB Pro: o histórico inteiro, dia a dia. */
-    var cortado = false;
-    if(!estado.pro && !estado.conta && !m.semCorte && rows.length){ var ultD = String(datas[datas.length - 1]); if(ultD.length === 7) ultD += "-01"; var lim = new Date(new Date(ultD.slice(0, 10) + "T00:00:00Z").getTime() - 365 * 864e5).toISOString().slice(0, 10);
+    /* Visitante: os últimos 12 meses. Conta grátis: os últimos 4 anos (um ciclo). EB Pro: o histórico inteiro desde 2010, dia a dia. */
+    var cortado = false, janelaPlano = estado.pro ? 0 : estado.conta ? 1461 : 365;
+    if(janelaPlano && !m.semCorte && rows.length){ var ultD = String(datas[datas.length - 1]); if(ultD.length === 7) ultD += "-01"; var lim = new Date(new Date(ultD.slice(0, 10) + "T00:00:00Z").getTime() - janelaPlano * 864e5).toISOString().slice(0, 10);
       var antes = rows.length; rows = rows.filter(function(r){ return String(r.d).length === 7 ? r.d + "-01" >= lim : r.d >= lim; }); cortado = rows.length < antes; }
     if(op.dias){ var corte = new Date(new Date(datas[datas.length - 1] + "T00:00:00Z").getTime() - op.dias * 864e5).toISOString().slice(0, 10); rows = rows.filter(function(r){ return r.d >= corte; }); }
     var faixas = cmp || m.ondas ? null : (m.faixas || []).map(function(f){ return {de:f[0] == null ? -1e9 : f[0], ate:f[1] == null ? 1e15 : f[1], cor:f[2]}; });
@@ -402,5 +405,5 @@
   var PADRAO = [{id:"realizado", dias:1461}, {id:"custos", dias:730}, {id:"mvrv", dias:0}, {id:"premio", dias:730}];
 
   window.EBCAT = {GRUPOS:GRUPOS, TODAS:TODAS, EM_BREVE:EM_BREVE, PERIODOS:PERIODOS, PADRAO:PADRAO, ONDAS_COR:ONDAS_COR, estado:estado,
-    carregar:carregar, porId:porId, temDado:temDado, dadosDe:dadosDe, ehPro:ehPro, bloqueada:bloqueada, disponivel:disponivel, usaLivre:usaLivre, valor:valor, montar:montar, grafico:grafico, fonteDe:fonteDe, FONTES_PUB:FONTES_PUB};
+    carregar:carregar, porId:porId, temDado:temDado, dadosDe:dadosDe, ehPro:ehPro, ehConta:ehConta, trava:trava, bloqueada:bloqueada, disponivel:disponivel, usaLivre:usaLivre, valor:valor, montar:montar, grafico:grafico, fonteDe:fonteDe, FONTES_PUB:FONTES_PUB};
 })();
