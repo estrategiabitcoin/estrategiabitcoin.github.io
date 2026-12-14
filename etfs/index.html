@@ -267,7 +267,7 @@ tbody tr:last-child td{border-bottom:0}
 </main>
 <script type="application/json" id="d-etf"></script>
 <script src="../assets/lightweight-charts.standalone.production.js?v=0d188aa8"></script>
-<script src="../assets/graficos.js?v=0ef9c88d"></script>
+<script src="../assets/graficos.js?v=8ee34725"></script>
 <script>/* Gráficos do Estratégia Bitcoin (SVG, sem biblioteca). EBC.chart(box, rows, opções) */
 var EBC=(function(){
   var NS="http://www.w3.org/2000/svg";
@@ -332,7 +332,8 @@ var EBC=(function(){
   return {chart:chart,legenda:legenda,br:br,dm:dm,usd:usd,carregar:carregar,ZC:ZC};
 })();
 </script>
-<script>if(window.EBG&&window.LightweightCharts)EBC.chart=EBG.chart;</script>
+<script>/* Os gráficos dos ETFs dos EUA já têm unidade, agrupamento e período no topo da página: a barra de cada um fica só com escala, média e o menu */
+if(window.EBG&&window.LightweightCharts)EBC.chart=function(b,r,o){if(b&&!/^g-br/.test(b.id||""))o=Object.assign({},o,{barra:"min"});return EBG.chart(b,r,o);};</script>
 <script>/* Dados ao vivo do Estratégia Bitcoin.
    Preço: WebSocket público da Coinbase (BTC-USD); se cair, preço do mempool a cada 30 s.
    Rede: API do mempool (blocos, taxas, fila). Hoje mempool.space; quando o nó do EB estiver no ar,

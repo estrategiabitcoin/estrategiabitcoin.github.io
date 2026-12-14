@@ -31,7 +31,13 @@
      mm: N                                média móvel de N dias em todas as séries (janela por data)
      estilo: "linha" | "area" | "colunas" desenho da 1ª série
      marca: "texto"                       marca d'água no centro do gráfico
-     semBotoes: true                      sem os botões Log e ⟲ dentro do gráfico (a página tem os seus)
+     semBotoes: true                      sem a barra de opções (a página /graficos/ tem a sua, completa)
+   Barra de opções reduzida (todo gráfico do site, como nos painéis do Glassnode): resolução, Lin/Log, média móvel,
+   período e o menu ⋮ (abrir o gráfico completo, baixar a imagem, ver tudo). Fica logo acima do gráfico.
+     per: N                               período inicial em dias (0 = tudo, -1 = no ano)
+     link: "url"                          página do gráfico completo (/graficos/?m=...)
+     barra: "min"                        só escala, média e o menu (a página já controla resolução e período)
+     titulo, fonte                        vão na imagem baixada (sem título, usa o título mais próximo na página)
    Datas "AAAA-MM" (mensais) viram o dia 1 do mês.
 */
 (function(){
@@ -103,8 +109,9 @@
   function botao(txt,titulo){var b=document.createElement("button");b.type="button";b.textContent=txt;b.title=titulo;b.setAttribute("aria-label",titulo);return b;}
 
   function chart(box, rows, o){
-    o=o||{};
+    o=Object.assign({},o||{});
     if(!box)return null;
+    var rows0=rows;
     if(!LW){box.innerHTML="<p class='vazio' style='padding:16px'>Não foi possível carregar o gráfico.</p>";return null;}
     if(box._eb){ try{box._eb.remove();}catch(e){} if(box._ebGrupo){grupos[box._ebGrupo]=(grupos[box._ebGrupo]||[]).filter(function(c){return c!==box._eb;});} }
     box.innerHTML="";
@@ -172,6 +179,15 @@
     if(o.marca&&LW.createTextWatermark){try{LW.createTextWatermark(c.panes()[0],{horzAlign:"center",vertAlign:"center",lines:[{text:o.marca,color:"rgba(255,255,255,.07)",fontSize:44,fontFamily:"'Inter Tight', Inter, sans-serif",fontStyle:"bold"}]});}catch(e){}}
     c.timeScale().fitContent();
     box._ebRows=R;
+    var ultD=R.length?dia(R[R.length-1].d):null, priD=R.length?dia(R[0].d):null;
+    function aplicaPer(n){
+      if(!ultD)return;
+      try{ if(!n){c.timeScale().fitContent();return;}
+        var de=n===-1?ultD.slice(0,4)+"-01-01":new Date(Date.parse(ultD+"T00:00:00Z")-n*864e5).toISOString().slice(0,10);
+        c.timeScale().setVisibleRange({from:de<priD?priD:de,to:ultD}); }catch(e){c.timeScale().fitContent();}
+    }
+    if(o._rg){try{c.timeScale().setVisibleRange(o._rg);}catch(e){}}
+    else if(o.per)aplicaPer(o.per);
 
     /* Caixa de valores */
     var tip=document.createElement("div");tip.className="p-tip";box.appendChild(tip);
@@ -187,13 +203,12 @@
       tip.style.left=Math.max(4,tx)+"px";tip.style.top="36px";
     });
 
-    /* Botões: escala log e voltar ao início */
-    var bar=document.createElement("div");bar.className="g-tools";
-    if(positivo){var bl=botao("Log","Escala logarítmica");bl.setAttribute("aria-pressed",(o.log?"true":"false"));
-      bl.onclick=function(){var on=bl.getAttribute("aria-pressed")!=="true";bl.setAttribute("aria-pressed",on?"true":"false");
-        c.priceScale("right").applyOptions({mode:on?LW.PriceScaleMode.Logarithmic:LW.PriceScaleMode.Normal});};bar.appendChild(bl);}
-    var br0=botao("⟲","Mostrar todo o período");br0.onclick=function(){c.timeScale().fitContent();c.priceScale("right").applyOptions({autoScale:true});};bar.appendChild(br0);
-    if(!o.semBotoes)box.appendChild(bar);
+    /* Barra de opções reduzida, acima do gráfico */
+    if(box._ebBar){try{box._ebBar.remove();}catch(e){} box._ebBar=null;}
+    if(!o.semBotoes&&box.parentNode){
+      var bar=barra(box,c,o,{rows0:rows0,R:R,positivo:positivo,aplicaPer:aplicaPer});
+      box.parentNode.insertBefore(bar,box); box._ebBar=bar;
+    }
 
     /* A roda do mouse só dá zoom depois de clicar no gráfico, para não prender a rolagem da página */
     box.addEventListener("pointerleave",function(){tip.style.display="none";if(!o.roda)roda(false);});
@@ -211,13 +226,95 @@
     return c;
   }
 
+  /* Barra de opções reduzida: o que cabe em cada gráfico depende do dado (diário, semanal, mensal) e do desenho */
+  function sel(rot,ops,val,fn){
+    var s=document.createElement("select");s.className="g-sel";s.setAttribute("aria-label",rot);s.title=rot;
+    ops.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s.appendChild(op);});
+    s.value=String(val);s.addEventListener("change",function(){fn(s.value);});return s;
+  }
+  function freq(R){
+    if(R.length<3)return 1;var g=[];for(var i=Math.max(1,R.length-60);i<R.length;i++)g.push((tempo(R[i].d)-tempo(R[i-1].d))/864e5);
+    g.sort(function(a,b){return a-b;});return g[Math.floor(g.length/2)]||1;
+  }
+  function tituloDe(box,o){
+    if(o.titulo)return o.titulo;
+    var n=box;for(var i=0;i<5&&n;i++){n=n.parentElement;if(!n)break;var h=n.querySelector(".pn-t,h2,h3,h1");if(h&&!box.contains(h))return h.textContent.trim();}
+    return document.title.split("·")[0].trim();
+  }
+  function baixar(box,c,o){
+    var shot=c.takeScreenshot(),r=shot.width/Math.max(1,box.clientWidth),pad=Math.round(18*r),top=Math.round(56*r),pe=Math.round(40*r);
+    var cv=document.createElement("canvas");cv.width=shot.width+pad*2;cv.height=shot.height+top+pe;var g=cv.getContext("2d");
+    g.fillStyle="#0d0e10";g.fillRect(0,0,cv.width,cv.height);
+    g.fillStyle="#f4f4f5";g.font="800 "+Math.round(19*r)+"px 'Inter Tight', Inter, sans-serif";g.fillText(tituloDe(box,o),pad,Math.round(32*r));
+    var rg=c.timeScale().getVisibleRange();
+    if(rg){g.fillStyle="#a1a3ab";g.font="500 "+Math.round(12*r)+"px Inter, sans-serif";g.fillText(dm(iso(rg.from))+" a "+dm(iso(rg.to)),pad,Math.round(49*r));}
+    g.drawImage(shot,pad,top);
+    g.fillStyle="#fddd10";g.fillRect(pad,cv.height-pe+Math.round(11*r),Math.round(5*r),Math.round(16*r));
+    g.fillStyle="#f4f4f5";g.font="700 "+Math.round(12*r)+"px Inter, sans-serif";g.fillText("Estratégia Bitcoin · estrategiabitcoin.com.br",pad+Math.round(12*r),cv.height-Math.round(15*r));
+    g.fillStyle="#6f7178";g.font="500 "+Math.round(10*r)+"px Inter, sans-serif";g.textAlign="right";
+    g.fillText((o.fonte?"Fonte: "+o.fonte+" · ":"")+"Gráfico: TradingView",cv.width-pad,cv.height-Math.round(15*r));
+    cv.toBlob(function(b){if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);
+      a.download="estrategia-bitcoin-"+tituloDe(box,o).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)+".png";
+      document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);},"image/png");
+  }
+  function barra(box,c,o,x){
+    var bar=document.createElement("div");bar.className="g-barra";
+    var esq=document.createElement("div");esq.className="g-esq";var dir=document.createElement("div");dir.className="g-dir";
+    bar.appendChild(esq);bar.appendChild(dir);
+    function refaz(mud){var rg=null;try{rg=c.timeScale().getVisibleRange();}catch(e){}chart(box,x.rows0,Object.assign({},o,mud,{_rg:rg,per:o.per}));}
+    var f=freq(x.rows0.filter(function(r){return r&&r.d;})), simples=!(o.marcas&&o.marcas.length)&&!o.fmtEixo&&!o.series.some(function(s){return s.area;});
+    if(simples&&f<=26&&o.barra!=="min"){
+      var rs=f<=2?[["d","Dia"],["s","Semana"],["m","Mês"]]:[["s","Semana"],["m","Mês"]];
+      esq.appendChild(sel("Resolução",rs,o.res||(f<=2?"d":"s"),function(v){refaz({res:v==="d"?null:(f>2&&v==="s"?null:v)});}));
+    }
+    if(x.positivo&&!o.bars){
+      var bl=document.createElement("button");bl.type="button";bl.className="g-chip";bl.title="Escala linear ou logarítmica";
+      var log=c.priceScale("right").options().mode===LW.PriceScaleMode.Logarithmic;bl.textContent=log?"Log":"Lin";
+      bl.onclick=function(){log=!log;bl.textContent=log?"Log":"Lin";o.log=log;c.priceScale("right").applyOptions({mode:log?LW.PriceScaleMode.Logarithmic:LW.PriceScaleMode.Normal});};
+      esq.appendChild(bl);
+    }
+    if(simples&&f<=26){
+      var ms=[["0","Sem média"],["30","Média 30d"],["90","Média 90d"],["200","Média 200d"],["365","Média 365d"]];if(f<=2)ms.splice(1,0,["7","Média 7d"]);
+      esq.appendChild(sel("Média móvel",ms,o.mm||0,function(v){refaz({mm:Number(v)||0});}));
+    }
+    if(!o.fmtEixo&&o.barra!=="min"){
+      var ps=[["30","1m"],["91","3m"],["182","6m"],["365","1a"],["-1","Ano"],["1461","4a"],["0","Tudo"]];
+      var per=document.createElement("label");per.className="g-per";
+      per.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+      var sp=sel("Período",ps,o.per!=null?o.per:0,function(v){o.per=Number(v);x.aplicaPer(o.per);});
+      per.appendChild(sp);dir.appendChild(per);
+    }
+    var mb=document.createElement("button");mb.type="button";mb.className="g-chip g-mais";mb.setAttribute("aria-label","Mais opções");mb.title="Mais opções";mb.setAttribute("aria-expanded","false");mb.textContent="⋮";
+    var menu=document.createElement("div");menu.className="g-menu";menu.hidden=true;
+    function item(txt,fn,href){var a=document.createElement(href?"a":"button");if(href){a.href=href;}else{a.type="button";a.onclick=function(){fecha();fn();};}a.textContent=txt;menu.appendChild(a);}
+    if(o.link)item("Abrir o gráfico completo",null,o.link);
+    item("Baixar a imagem",function(){baixar(box,c,o);});
+    item("Ver todo o período",function(){c.timeScale().fitContent();c.priceScale("right").applyOptions({autoScale:true});if(sp)sp.value="0";o.per=0;});
+    function fecha(){menu.hidden=true;mb.setAttribute("aria-expanded","false");}
+    mb.onclick=function(e){e.stopPropagation();var on=menu.hidden;menu.hidden=!on;mb.setAttribute("aria-expanded",String(on));};
+    document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target)&&e.target!==mb)fecha();});
+    var caixa=document.createElement("div");caixa.className="g-maisbox";caixa.appendChild(mb);caixa.appendChild(menu);dir.appendChild(caixa);
+    return bar;
+  }
+
   /* Estilo dos botões e da dica (uma vez por página) */
   var css=document.createElement("style");
   css.textContent=".g-tools{position:absolute;top:8px;left:8px;z-index:3;display:flex;gap:6px}"+
     ".g-tools button{font:600 .72rem/1 'IBM Plex Mono',monospace;letter-spacing:.04em;min-height:26px;min-width:30px;padding:0 9px;border-radius:6px;border:1px solid #3a3a3a;background:rgba(13,13,13,.85);color:#a3a3a3;cursor:pointer}"+
     ".g-tools button:hover{color:#fff;border-color:#666}.g-tools button[aria-pressed=true]{color:#171717;background:#fddd10;border-color:#fddd10}"+
     ".g-dica{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:rgba(13,13,13,.9);border:1px solid #3a3a3a;border-radius:8px;padding:8px 12px;font-size:.8rem;color:#ddd;pointer-events:none;opacity:0;transition:opacity .2s}"+
-    ".g-dica.on{opacity:1}.g-ativo{outline:1px solid #555}";
+    ".g-dica.on{opacity:1}.g-ativo{outline:1px solid #555}"+
+    ".g-barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin:0 0 6px}"+
+    ".g-esq,.g-dir{display:flex;flex-wrap:wrap;gap:5px;align-items:center}"+
+    ".g-sel,.g-chip{font:600 .72rem/1 'IBM Plex Mono',monospace;color:#d4d4d8;background:#1b1c20;border:1px solid #2c2d33;border-radius:6px;height:26px;cursor:pointer}"+
+    ".g-sel{-webkit-appearance:none;appearance:none;padding:0 20px 0 8px;background-image:linear-gradient(45deg,transparent 50%,#8a8c94 50%),linear-gradient(135deg,#8a8c94 50%,transparent 50%);background-position:calc(100% - 11px) 11px,calc(100% - 7px) 11px;background-size:4px 4px;background-repeat:no-repeat}"+
+    ".g-chip{padding:0 9px;min-width:30px}.g-sel:hover,.g-chip:hover{border-color:#4a4b52;color:#fff}"+
+    ".g-per{display:inline-flex;align-items:center;gap:5px;color:#8a8c94}"+
+    ".g-maisbox{position:relative}.g-mais{font-size:1rem;padding:0;width:28px}"+
+    ".g-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:200px;display:flex;flex-direction:column;background:#17181b;border:1px solid #2c2d33;border-radius:8px;padding:4px;box-shadow:0 10px 28px rgba(0,0,0,.5)}"+
+    ".g-menu[hidden]{display:none}"+
+    ".g-menu a,.g-menu button{font:500 .84rem/1.2 Inter,system-ui,sans-serif;color:#e4e4e7;background:none;border:0;text-align:left;padding:8px 10px;border-radius:6px;text-decoration:none;cursor:pointer}"+
+    ".g-menu a:hover,.g-menu button:hover{background:#26272c;color:#fff}";
   document.head.appendChild(css);
 
   window.EBG={chart:chart,br:br,usd:usd,dm:dm};
