@@ -7,7 +7,27 @@
   var box = document.getElementById("admin-box");
   if(!EB.configurado()){ EB.avisoNaoConfigurado(box); return; }
   var MSG = {so_admin:"Esta página é só do fundador.", email_invalido:"Confira o e-mail.", prazo_invalido:"Prazo inválido."};
-  var lista = el("div");
+  var lista = el("div"), conversas = el("div");
+  var PERFIL = {gestora:"Gestora", family_office:"Family office", assessoria:"Assessoria", empresa:"Empresa", pessoa_fisica:"Pessoa física", outro:"Outro"};
+
+  function carregarConversas(){
+    conversas.innerHTML = "";
+    EB.rpc("admin_pedidos_conversa").then(function(ps){
+      ps = ps || [];
+      var novos = ps.filter(function(p){ return p.situacao === "novo"; }).length;
+      conversas.appendChild(el("h2", {class:"disp", text:"Pedidos de conversa (" + novos + " novos)"}));
+      conversas.appendChild(el("p", {class:"suave pequeno", text:"Vêm do formulário da página /pro/. Responda em até 2 dias úteis, como a página promete."}));
+      if(!ps.length){ conversas.appendChild(el("p", {class:"suave", text:"Nenhum ainda."})); return; }
+      conversas.appendChild(tabela(["Quando", "Quem", "Contato", "Mensagem", "Situação"], ps.map(function(p){
+        var sel = el("select", {}, ["novo","conversando","cliente","descartado"].map(function(s){ var o = el("option", {value:s, text:s}); if(s === p.situacao) o.selected = true; return o; }));
+        sel.addEventListener("change", function(){ EB.rpc("admin_situacao_conversa", {p_id:p.id, p_situacao:sel.value}).catch(function(){ alert("Não foi possível salvar agora."); }); });
+        return [EB.data(p.created_at),
+          el("span", {}, [el("b", {text:p.nome}), el("br"), document.createTextNode([p.empresa, PERFIL[p.perfil]].filter(Boolean).join(" · ") || "–")]),
+          el("span", {}, [el("a", {class:"link", href:"mailto:" + p.email, text:p.email}), el("br"), document.createTextNode(p.telefone || "")]),
+          p.mensagem || "–", sel];
+      })));
+    }).catch(function(){ EB.aviso(conversas, "Não foi possível carregar os pedidos de conversa.", "erro"); });
+  }
 
   function prazo(v){ return v ? "até " + EB.data(v) : "sem prazo"; }
 
@@ -87,10 +107,13 @@
       box.innerHTML = "";
       if(!p || p.papel !== "admin"){ EB.aviso(box, "Esta página é só do fundador.", "erro"); return; }
       box.appendChild(el("p", {class:"rotulo", text:"EB Pro · teste fechado"}));
-      box.appendChild(el("h1", {class:"disp", text:"Quem tem acesso ao Pro"}));
+      box.appendChild(el("h1", {class:"disp", text:"Clientes e pedidos"}));
       box.appendChild(el("p", {class:"suave", text:"Enquanto o pagamento não é automático, o Pro só abre para os e-mails que você liberar aqui. A pessoa entra em estrategiabitcoin.com.br/entrar/ com esse e-mail e recebe o link de acesso."}));
+      box.appendChild(conversas);
+      box.appendChild(el("h2", {class:"disp", text:"Liberar acesso"}));
       box.appendChild(formulario());
       box.appendChild(lista);
+      carregarConversas();
       carregar();
     });
   }).catch(function(){ EB.aviso(box, "Não foi possível abrir agora. Tente de novo em instantes.", "erro"); });
