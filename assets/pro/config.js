@@ -1,4 +1,4 @@
-/* Estratégia Bitcoin · EB Pro: configuração pública.
+/* Estratégia Bitcoin · EB Inteligência: configuração pública.
    SUPABASE_URL e SUPABASE_ANON_KEY → Supabase do EB ("estrategiabitcoin") > Project Settings > API.
    NUNCA cole aqui a chave service_role: este arquivo é público (o repositório do site é aberto).
    O dado pago (Painel Richter) não fica no site: só o Supabase entrega, e só para membro Pro. */

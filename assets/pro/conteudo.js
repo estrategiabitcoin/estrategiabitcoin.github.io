@@ -1,4 +1,4 @@
-/* EB Pro · um texto (análise de quarta e sexta, série, PDF). Título e resumo para todos;
+/* EB Inteligência · um texto (análise de quarta e sexta, série, PDF). Título e resumo para todos;
    o corpo só chega do banco se o texto for aberto ou a pessoa for Pro (função conteudo_detalhe). */
 (function(){
   "use strict";
@@ -11,17 +11,17 @@
   EB.rpc("conteudo_detalhe", {p_slug: slug}).then(function(c){
     box.innerHTML = "";
     if(!c || c.erro){ EB.aviso(box, "Texto não encontrado.", "erro"); return; }
-    document.title = c.titulo + " · EB Pro";
-    box.appendChild(el("p", {class:"rotulo", text:EB.data(c.publicado_em) + (c.nivel === "pro" ? " · EB Pro" : "")}));
+    document.title = c.titulo + " · EB Inteligência";
+    box.appendChild(el("p", {class:"rotulo", text:EB.data(c.publicado_em) + (c.nivel === "pro" ? " · EB Inteligência" : "")}));
     box.appendChild(el("h1", {class:"disp", text:c.titulo}));
     if(c.resumo) box.appendChild(el("p", {class:"suave", text:c.resumo}));
     if(!c.liberado){
       box.appendChild(el("div", {class:"aviso-box", style:"margin-top:24px"}, [
-        el("b", {text:"Este texto é do EB Pro. "}),
+        el("b", {text:"Este texto é do EB Inteligência. "}),
         c.logado ? "O Pro não está ativo neste e-mail." : "Entre com o e-mail da compra para ler.",
         el("div", {style:"margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"}, [
           c.logado ? null : el("a", {class:"btn", href:EB.raiz + "entrar/?volta=" + encodeURIComponent(location.pathname + location.search), text:"Entrar"}),
-          el("a", {class:"btn btn-contorno", href:EB.raiz + "pro/", text:"Conhecer o EB Pro"})
+          el("a", {class:"btn btn-contorno", href:EB.raiz + "pro/", text:"Conhecer o EB Inteligência"})
         ])
       ]));
       return;

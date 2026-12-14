@@ -1,5 +1,5 @@
-/* Estratégia Bitcoin · página do relatório grátis (/relatorio/), produto de entrada do EB Pro.
-   Formulário curto: grava o e-mail na lista de espera do EB Pro (origem "outlook-2027") e leva a /obrigado/, que baixa o PDF.
+/* Estratégia Bitcoin · página do relatório grátis (/relatorio/), produto de entrada do EB Inteligência.
+   Formulário curto: grava o e-mail na lista de espera do EB Inteligência (origem "outlook-2027") e leva a /obrigado/, que baixa o PDF.
    Regra de ouro, igual ao CE: o download NUNCA depende do Supabase. Sem chaves, com erro de rede
    ou com e-mail repetido, o PDF é liberado do mesmo jeito. */
 (function(){
@@ -20,12 +20,12 @@
     el("div", {class:"campo"}, [el("label", {for:"r-nome", text:"Nome"}), nome]),
     el("div", {class:"campo"}, [el("label", {for:"r-email", text:"E-mail"}), email]),
     erro, bt,
-    el("p", {class:"pequeno suave", style:"margin-top:10px", text:"Você entra na lista do EB Pro e recebe o aviso quando abrir vagas. Sem spam; sai quando quiser."})
+    el("p", {class:"pequeno suave", style:"margin-top:10px", text:"Você entra na lista do EB Inteligência e recebe o aviso quando abrir vagas. Sem spam; sai quando quiser."})
   ]);
   box.appendChild(f);
 
   function liberar(){
-    // P0 (dez/2026): depois do formulário, o lead vai para /obrigado/, que baixa o PDF e mostra o próximo passo (EB Pro)
+    // P0 (dez/2026): depois do formulário, o lead vai para /obrigado/, que baixa o PDF e mostra o próximo passo (EB Inteligência)
     EB.track("relatorio_download", {edicao: ORIGEM});
     location.assign(EB.raiz + "obrigado/?baixar=1");
   }

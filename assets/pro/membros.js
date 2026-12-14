@@ -1,4 +1,4 @@
-/* EB Pro · /membros/: situação do Pro, Painel Richter de hoje, preferências de alerta e conteúdos.
+/* EB Inteligência · /membros/: situação do Pro, Painel Richter de hoje, preferências de alerta e conteúdos.
    Quem não é Pro vê o convite para o /pro/. O dado do painel vem só pela função painel_richter (membro Pro). */
 (function(){
   "use strict";
@@ -83,7 +83,7 @@
 
   function telaNaoPro(area){
     var p = area.perfil;
-    box.appendChild(el("p", {class:"rotulo", text:"EB Pro"}));
+    box.appendChild(el("p", {class:"rotulo", text:"EB Inteligência"}));
     box.appendChild(el("h1", {class:"disp", text:"Olá, " + (p.nome || p.email)}));
     var pend = area.pedidos_abertos || [];
     if(pend.length){
@@ -95,7 +95,7 @@
                                           : "Sua conta está criada, mas o Pro ainda não está ativo neste e-mail."}));
       box.appendChild(el("p", {class:"pequeno suave", text:"Comprou com outro e-mail? Saia e entre com o e-mail da compra."}));
     }
-    var acoes = el("div", {style:"margin-top:12px"}, [el("a", {class:"btn btn-grande", href:EB.raiz + "pro/", text: "Conhecer o EB Pro"})]);
+    var acoes = el("div", {style:"margin-top:12px"}, [el("a", {class:"btn btn-grande", href:EB.raiz + "pro/", text: "Conhecer o EB Inteligência"})]);
     box.appendChild(acoes);
     oferecerBeta(acoes);
     box.appendChild(el("h2", {class:"disp", text:"Textos recentes"}));
@@ -122,7 +122,7 @@
 
   function telaPro(area){
     var p = area.perfil;
-    box.appendChild(el("p", {class:"rotulo", text:"EB Pro · ativo" + (p.pro_ate && p.pro_ate !== "infinity" ? " até " + EB.data(p.pro_ate) : "")}));
+    box.appendChild(el("p", {class:"rotulo", text:"EB Inteligência · ativo" + (p.pro_ate && p.pro_ate !== "infinity" ? " até " + EB.data(p.pro_ate) : "")}));
     box.appendChild(el("h1", {class:"disp", text:"Olá, " + (p.nome || p.email)}));
     box.appendChild(el("h2", {class:"disp", text:"Painel Richter"}));
     var alvo = el("div"); box.appendChild(alvo); painel(alvo);

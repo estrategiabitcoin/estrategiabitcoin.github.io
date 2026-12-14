@@ -1,4 +1,4 @@
-/* EB Pro · /membros/indicadores/: gráficos históricos dos indicadores do nó do EB (estilo Glassnode / LookIntoBitcoin).
+/* EB Inteligência · /membros/indicadores/: gráficos históricos dos indicadores do nó do EB (estilo Glassnode / LookIntoBitcoin).
    Dado só por serie_indicadores e serie_rede (membro Pro). A página desenha; não exporta o dado bruto. */
 (function(){
   "use strict";
@@ -130,7 +130,7 @@
   var PERIODOS = [["1 ano",365],["2 anos",730],["4 anos",1461],["Tudo",0]];
   var estado = {m:TODAS[0], dias:1461, on:[], rede:[], faixas:[], pub:[], br:[], fundos:[]};
 
-  // Séries públicas do site que, no EB Pro, ganham o gráfico com todo o histórico.
+  // Séries públicas do site que, no EB Inteligência, ganham o gráfico com todo o histórico.
   function quantil(v, p){ var s = v.filter(function(x){ return x != null && isFinite(x); }).sort(function(a, b){ return a - b; }); return s.length ? s[Math.floor((s.length - 1) * p)] : null; }
   function mediana(v){ return quantil(v, .5); }
   function publicas(S, P, B){
@@ -324,7 +324,7 @@
     estado.fonteOn = on && on.fonte; estado.fonteRede = rede && rede.fonte;
     var gratis = estado.fonteOn === "coinmetrics-community";
     box.innerHTML = "";
-    box.appendChild(el("p", {class:"rotulo", text:"EB Pro · indicadores on-chain"}));
+    box.appendChild(el("p", {class:"rotulo", text:"EB Inteligência · indicadores on-chain"}));
     box.appendChild(el("h1", {class:"disp", text:gratis ? "Indicadores on-chain" : "Indicadores do nó do EB"}));
     box.appendChild(el("p", {class:"suave", style:"max-width:68ch", text:gratis
       ? "Versão beta: dados abertos da Coin Metrics Community (licença CC BY-NC 4.0) e da BGeometrics, atualizados uma vez por dia. Os indicadores que dependem do nó próprio do EB aparecem em \u201cEm breve\u201d."
@@ -350,9 +350,9 @@
     if(e && e.codigo === "login_necessario"){ EB.irParaLogin(); return; }
     box.innerHTML = "";
     if(e && e.codigo === "so_membros_pro"){
-      box.appendChild(el("h1", {class:"disp", text:"Indicadores do EB Pro"}));
+      box.appendChild(el("h1", {class:"disp", text:"Indicadores do EB Inteligência"}));
       box.appendChild(el("p", {text:"Os gráficos históricos do nó do EB são para membros Pro."}));
-      box.appendChild(el("a", {class:"btn btn-grande", href:EB.raiz + "pro/", text:"Conhecer o EB Pro"}));
+      box.appendChild(el("a", {class:"btn btn-grande", href:EB.raiz + "pro/", text:"Conhecer o EB Inteligência"}));
       return;
     }
     EB.aviso(box, "Não foi possível carregar os indicadores agora. Tente de novo em instantes.", "erro");

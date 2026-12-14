@@ -1,4 +1,4 @@
-/* Estratégia Bitcoin · cliente do EB Pro (sem bibliotecas), copiado da escola do ConstruExpert:
+/* Estratégia Bitcoin · cliente do EB Inteligência (sem bibliotecas), copiado da escola do ConstruExpert:
    login por link mágico, chamadas ao banco (RPC), arquivos privados por URL assinada e checkout.
    Usa assets/pro/config.js (SUPABASE_URL e SUPABASE_ANON_KEY).
    Tudo o que o site lê e grava passa por funções do banco que conferem as regras (RLS). */
@@ -180,7 +180,7 @@
   function avisoNaoConfigurado(alvo){
     alvo.innerHTML = "";
     alvo.appendChild(el("div", {class:"aviso-box"}, [
-      el("b", {text:"O EB Pro está em configuração."}), " Volte em breve ou assine a ",
+      el("b", {text:"O EB Inteligência está em configuração."}), " Volte em breve ou assine a ",
       el("a", {class:"link", href:(C.LINKS || {}).newsletter || "https://estrategiabitcoin.substack.com/subscribe", target:"_blank", rel:"noopener", text:"newsletter grátis"}), "."
     ]));
   }

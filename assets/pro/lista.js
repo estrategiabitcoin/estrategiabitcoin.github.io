@@ -1,4 +1,4 @@
-/* EB Pro · lista de espera do /pro/ (sem login). Repetir o e-mail não duplica. */
+/* EB Inteligência · lista de espera do /pro/ (sem login). Repetir o e-mail não duplica. */
 (function(){
   "use strict";
   var EB = window.EB, el = EB.el;
@@ -33,7 +33,7 @@
     var vagas = b.vagas_restantes == null ? "" : " Restam " + b.vagas_restantes + " vagas.";
     box.insertBefore(el("div", {class:"aviso-box", style:"margin-bottom:24px"}, [
       el("b", {text:"Beta grátis aberto."}),
-      " Use o EB Pro de graça até o lançamento e diga o que achou." + vagas,
+      " Use o EB Inteligência de graça até o lançamento e diga o que achou." + vagas,
       el("div", {style:"margin-top:12px"}, [el("a", {class:"btn btn-grande", href:EB.raiz + "membros/?beta=1", text:"Entrar no beta grátis"})])
     ]), box.firstChild);
   }).catch(function(){ /* sem beta: fica só a lista */ });
