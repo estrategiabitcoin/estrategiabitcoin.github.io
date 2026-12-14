@@ -11,7 +11,7 @@
   function destino(){
     var v = q.get("volta") || "";
     if(/^\/(?!\/)/.test(v) && v.indexOf("\\") < 0) return v;
-    return EB.raiz + "membros/";
+    return EB.raiz + "indicadores/";
   }
   function seguir(){ location.href = destino(); }
   function titulo(t){ return el("h1", {class:"disp", id:"t-entrar", tabindex:"-1", text:t}); }

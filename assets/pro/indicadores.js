@@ -19,7 +19,7 @@
   function sem(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   function dataLonga(d){ d = String(d); if(d.length === 7) return new Date(d + "-15T12:00:00Z").toLocaleDateString("pt-BR", {month:"long", year:"numeric"}); return new Date(String(d).slice(0, 10) + "T12:00:00Z").toLocaleDateString("pt-BR", {day:"2-digit", month:"short", year:"numeric"}); }
   function menosDias(d, n){ return new Date(new Date(d + "T00:00:00Z").getTime() - n * 864e5).toISOString().slice(0, 10); }
-  function tier(pro){ return el("span", {class:"pl-tier " + (pro ? "pro" : "gratis"), text:pro ? "Pro" : "Grátis"}); }
+  function tier(m){ return CAT.ehPro(m) ? el("span", {class:"pl-tier pro", text:"Pro"}) : CAT.ehConta(m) ? el("span", {class:"pl-tier conta", text:"Conta"}) : el("span", {class:"pl-tier gratis", text:"Aberto"}); }
 
   /* Peças */
   var listaBox = el("div", {class:"st-listabox"});
@@ -45,7 +45,7 @@
       if(!com.length) return;
       var sec = el("div", {class:"st-grupo"}, [el("p", {class:"pl-gnome", text:g.nome})]);
       com.forEach(function(m){
-        var b = el("button", {type:"button", class:"st-item", "data-id":m.id, "data-busca":sem(m.nome + " " + g.nome + " " + m.id)}, [el("span", {text:m.nome}), CAT.ehPro(m) ? tier(1) : null]);
+        var b = el("button", {type:"button", class:"st-item", "data-id":m.id, "data-busca":sem(m.nome + " " + g.nome + " " + m.id)}, [el("span", {text:m.nome}), CAT.ehPro(m) || CAT.ehConta(m) ? tier(m) : null]);
         b.addEventListener("click", function(){ estado.id = m.id; if(estado.cmp === m.id) estado.cmp = ""; estado.linhasTab = 30; desenhar(); if(window.EBPL && innerWidth <= 980) window.EBPL.fechar(); window.scrollTo(0, 0); });
         sec.appendChild(b);
       });
@@ -124,6 +124,7 @@
 
   /* Métrica do EB Pro para quem não assina: prévia desfocada e o convite */
   function cadeado(m){
+    if(CAT.trava(m) === "conta") return cadeadoConta(m);
     var base = CAT.porId(m.id === "etf-custo" ? "etf-saldo" : m.fonte === "rede" ? "atividade" : /fundos/.test(m.id) ? "fundos-pl" : "realizado");
     fig.classList.remove("grafico-tab");
     CAT.grafico(fig, base.id, {dias:0});
@@ -143,6 +144,23 @@
     return {m:m, bloq:true, rows:[], legenda:[], opcoes:{series:[]}};
   }
 
+  /* Métrica do nível 2 para o visitante: prévia desfocada e o convite da conta grátis */
+  function cadeadoConta(m){
+    var base = CAT.porId(/fundos/.test(m.id) ? "btc-brl" : "realizado");
+    fig.classList.remove("grafico-tab");
+    CAT.grafico(fig, base.id, {dias:0});
+    fig.classList.add("st-bloq");
+    var volta = encodeURIComponent(location.pathname + location.search);
+    fig.appendChild(el("div", {class:"st-cadeado"}, [el("div", {class:"st-cad-in"}, [
+      el("span", {class:"pl-tier conta", text:"Conta grátis"}),
+      el("h2", {text:m.nome}),
+      el("p", {text:m.texto}),
+      el("p", {class:"st-cad-mini", text:"Um insight do Estratégia Bitcoin, liberado com a conta grátis: só o e-mail, sem cartão."}),
+      el("div", {class:"st-cad-bts"}, [el("a", {class:"st-bt", href:RAIZ + "cadastro/?volta=" + volta, text:"Criar conta grátis"}), el("a", {class:"st-bt2", href:RAIZ + "planos/", text:"Ver os planos"})])
+    ])]));
+    return {m:m, bloq:true, rows:[], legenda:[], opcoes:{series:[]}};
+  }
+
   function desenhar(){
     var m = CAT.porId(estado.id);
     if(!m || !CAT.disponivel(m)){ m = CAT.porId("mvrv"); if(!CAT.disponivel(m)) m = CAT.TODAS.filter(CAT.disponivel)[0]; estado.id = m.id; }
@@ -151,7 +169,7 @@
     lista.querySelectorAll(".st-item").forEach(function(b){ var on = b.getAttribute("data-id") === m.id; b.setAttribute("aria-current", on ? "true" : "false"); });
     btLista.innerHTML = ""; btLista.appendChild(el("span", {class:"st-abrir-r", text:"Métricas · " + grupoDe(m)})); btLista.appendChild(el("span", {text:m.nome}));
     trilha.innerHTML = ""; trilha.appendChild(el("a", {href:RAIZ + "graficos/", text:"Gráficos"})); trilha.appendChild(document.createTextNode(" / " + grupoDe(m)));
-    titulo.innerHTML = ""; titulo.appendChild(document.createTextNode(m.nome + " ")); titulo.appendChild(tier(CAT.ehPro(m)));
+    titulo.innerHTML = ""; titulo.appendChild(document.createTextNode(m.nome + " ")); titulo.appendChild(tier(m));
     selCmp.value = estado.cmp; selCmp.disabled = !!(!pro || m.ondas || m.tabela); selCmp.hidden = bloq; dica.hidden = bloq || !!m.tabela; periodos.hidden = !!(m.tabela || bloq);
     btFixar.hidden = !pro;
     var v = CAT.valor(m.id); valor.textContent = bloq ? "" : v.texto; valor.hidden = bloq;
@@ -170,8 +188,10 @@
     });
     sobre.textContent = bloq ? "" : m.texto + (atual && atual.cmp ? " Comparando com " + atual.cmp.nome + ", no eixo da esquerda (linha tracejada)." : "");
     nota.innerHTML = "";
-    if(!bloq && atual && atual.cortado) nota.appendChild(el("p", {class:"st-corte"}, ["Você vê os últimos 12 meses. ", el("a", {href:RAIZ + "cadastro/?volta=" + encodeURIComponent(location.pathname + location.search), text:"Crie sua conta grátis"}), " para ver o histórico inteiro, desde 2010."]));
-    else if(!bloq && !pro && CAT.usaLivre(m)) nota.appendChild(el("p", {}, ["Grátis: uma leitura por semana, com todo o histórico desde 2010. No ", el("a", {href:RAIZ + "pro/?utm_source=plataforma&utm_medium=nota", text:"EB Pro"}), ", dia a dia, com comparação, tabela e painel pessoal."]));
+    if(!bloq && atual && atual.cortado) nota.appendChild(CAT.estado.conta
+      ? el("p", {class:"st-corte"}, ["Conta grátis: os últimos 4 anos, um ciclo inteiro. No ", el("a", {href:RAIZ + "planos/?utm_source=plataforma&utm_medium=nota-historico", text:"EB Pro"}), ", o histórico desde 2010, dia a dia."])
+      : el("p", {class:"st-corte"}, ["Você vê os últimos 12 meses. ", el("a", {href:RAIZ + "cadastro/?volta=" + encodeURIComponent(location.pathname + location.search), text:"Crie sua conta grátis"}), " para ver 4 anos e os insights do EB."]));
+    else if(!bloq && !pro && CAT.usaLivre(m)) nota.appendChild(el("p", {}, ["Uma leitura por semana. No ", el("a", {href:RAIZ + "planos/?utm_source=plataforma&utm_medium=nota", text:"EB Pro"}), ", dia a dia desde 2010, com comparação, tabela e painel pessoal."]));
     if(!bloq && !pro && m.id === "premio") nota.appendChild(el("p", {}, ["Grátis: os últimos 45 dias. No ", el("a", {href:RAIZ + "pro/?utm_source=plataforma&utm_medium=nota-premio", text:"EB Pro"}), ", o histórico desde 2020 e o alerta quando o prêmio sai da faixa normal."]));
     msg.textContent = "";
     tabela(); gravarUrl();
