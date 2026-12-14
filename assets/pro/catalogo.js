@@ -118,15 +118,26 @@
        faixas:[[null,0,"rgba(248,113,113,.10)","Saiu mais do que entrou"],[0,null,"rgba(22,163,74,.10)","Entrou mais do que saiu"]],
        linhas:function(d){ return [{nome:"Entrada líquida da semana", cor:C.verde, v:col(d,1)}]; },
        texto:"Aplicações menos resgates, por semana, somando os fundos de bitcoin abertos ao público no Brasil (Hashdex, Itaú, BTG, Bradesco, BB e outros). Fundos de cotas e fundos-mestre ficam de fora para o mesmo dinheiro não ser contado duas vezes."},
+      {id:"fundos-ranking", fonte:"ranking", nome:"Fundos brasileiros: fundo a fundo", tabela:true,
+       texto:"Cada fundo de bitcoin aberto ao público no Brasil: patrimônio, participação no total, cotistas e quanto entrou ou saiu em 30 e em 90 dias. Mostra quem está captando e quem está perdendo dinheiro. Fundos de cotas e fundos-mestre ficam de fora para o mesmo dinheiro não ser contado duas vezes. Fonte: CVM, Informe Diário."},
+      {id:"fundos-pl-fundo", fonte:"fundos2", nome:"Fundos brasileiros: patrimônio por fundo", fmt:reais, destaque:0,
+       linhas:function(d){ return estado.nomesFundos.map(function(n, k){ return {nome:n, cor:CORES_F[k % CORES_F.length], v:col(d, k + 1)}; }); },
+       texto:"O patrimônio de cada fundo de bitcoin brasileiro, dia a dia. Mostra quem cresce mais rápido e para onde o dinheiro está indo."},
       {id:"fundos-pl", fonte:"fundos", nome:"Fundos brasileiros: patrimônio", fmt:reais, destaque:0,
        linhas:function(d){ return [{nome:"Patrimônio", cor:C.ouro, v:col(d,2)}]; },
        texto:"Quanto os fundos de bitcoin brasileiros guardam somados, no fim de cada semana."}
     ]}
   ];
-  var EM_BREVE = ["Derivativos: funding, juros em aberto e liquidações", "Fluxo dos ETFs à vista", "Taxas e uso da rede (transações por dia)"];
+  GRUPOS.splice(GRUPOS.length - 1, 0, {nome:"ETFs", itens:[
+      {id:"etf-custo", fonte:"etf", nome:"Custo médio estimado dos ETFs", log:true, fmt:usd, destaque:1,
+       linhas:function(d){ return [{nome:"Preço", cor:C.branco, v:col(d,1), fina:true}, {nome:"Custo médio estimado dos ETFs", cor:C.ouro, v:col(d,2)}]; },
+       texto:"O preço médio das moedas que entraram pelos ETFs de bitcoin à vista dos EUA desde 11/01/2024. Cada dia de entrada líquida conta como compra ao preço do dia; cada dia de saída, como venda ao custo médio do momento. Preço abaixo da linha: quem entrou pelos ETFs está, em média, no prejuízo. Estimativa do EB."}
+    ]});
   var TODAS = [].concat.apply([], GRUPOS.map(function(g){ return g.itens; }));
+  var CORES_F = ["#fddd10", "#16a34a", "#60a5fa", "#f87171", "#c084fc", "#f97316", "#14b8a6", "#a3a3a3", "#e879f9", "#84cc16"];
+  var EM_BREVE = ["Derivativos: funding, juros em aberto e liquidações", "Fluxo e saldo de cada ETF (BlackRock, Fidelity e os outros)", "Taxas e uso da rede (transações por dia)"];
   var PERIODOS = [["1 ano",365],["2 anos",730],["4 anos",1461],["Tudo",0]];
-  var estado = {m:TODAS[0], dias:1461, on:[], rede:[], faixas:[], pub:[], br:[], fundos:[]};
+  var estado = {m:TODAS[0], dias:1461, on:[], rede:[], faixas:[], pub:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[]};
 
   // Séries públicas do site que, no EB Pro, ganham o gráfico com todo o histórico.
   function quantil(v, p){ var s = v.filter(function(x){ return x != null && isFinite(x); }).sort(function(a, b){ return a - b; }); return s.length ? s[Math.floor((s.length - 1) * p)] : null; }
@@ -148,12 +159,35 @@
       estado.fundos = ord.map(function(k){ return sem[k]; });
     }
   }
+  function nomeCurto(n){
+    n = String(n || "").replace(/FUNDO DE INVESTIMENTO.*$/i, "").replace(/\b(FI|FIF|FIM|MULTIMERCADO|RESPONSABILIDADE LIMITADA|RESP LIMITADA|CLASSE)\b/gi, "").replace(/\s+/g, " ").trim();
+    var w = n.split(" ").filter(function(x){ return x && x !== "-"; }).slice(0, 4); while(w.length > 1 && /^(de|da|do|-)$/i.test(w[w.length - 1])) w.pop();
+    return w.map(function(w){ return /^(BB|BTG|QR|BTC|XP)$/i.test(w) ? w.toUpperCase() : w.charAt(0) + w.slice(1).toLowerCase(); }).join(" ");
+  }
+  function extras(E, B){
+    if(E && E.fluxos){ var c = E.cols, ip = c.indexOf("preco"), iff = c.indexOf("fluxo_btc"), q = 0, custo = 0;
+      estado.etf = E.fluxos.map(function(r){ var f = Number(r[iff] || 0), pr = Number(r[ip]);
+        if(f > 0){ custo += f * pr; q += f; } else if(q > 0){ var m = custo / q; q = Math.max(0, q + f); custo = m * q; }
+        return [r[0], pr, q > 0 ? custo / q : null]; }); }
+    if(B && B.serie_fundos && B.fundos){
+      var lista = B.fundos.map(function(f){ return f.cnpj; }), porDia = {};
+      estado.nomesFundos = B.fundos.map(function(f){ return nomeCurto(f.nome); });
+      lista.forEach(function(cnpj, k){ (B.serie_fundos[cnpj] || []).forEach(function(r){ var row = porDia[r[0]] = porDia[r[0]] || [r[0]].concat(lista.map(function(){ return null; })); row[k + 1] = r[3]; }); });
+      estado.fundos2 = Object.keys(porDia).sort().map(function(d){ return porDia[d]; });
+      var total = B.fundos.reduce(function(s, f){ return s + (f.pl || 0); }, 0);
+      estado.ranking = B.fundos.map(function(f, k){
+        var s = B.serie_fundos[f.cnpj] || [], ult = s.length ? s[s.length - 1][0] : null, liq = function(dias){ if(!ult) return null; var c = new Date(new Date(ult + "T12:00:00Z").getTime() - dias * 864e5).toISOString().slice(0, 10); return s.filter(function(r){ return r[0] > c; }).reduce(function(a, r){ return a + (r[1] || 0) - (r[2] || 0); }, 0); };
+        return {nome:estado.nomesFundos[k], pl:f.pl, part:total ? f.pl / total * 100 : null, cot:f.cotistas, l30:liq(30), l90:liq(90), data:f.data};
+      });
+      estado.dataFundos = B.fundos.reduce(function(m, f){ return f.data > m ? f.data : m; }, "");
+    }
+  }
   function json(u){ return fetch(u + "?t=" + Date.now(), {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(function(){ return null; }); }
   var FONTES = {
     "no-proprio": "nó próprio do EB",
     "coinmetrics-community": "Coin Metrics Community (CC BY-NC 4.0)"
   };
-  var FONTES_PUB = {pub:"Coin Metrics Community (CC BY-NC 4.0)", br:"Mercado Bitcoin, Coinbase e PTAX do Banco Central", fundos:"CVM, Informe Diário (licença ODbL)"};
+  var FONTES_PUB = {pub:"Coin Metrics Community (CC BY-NC 4.0)", br:"Mercado Bitcoin, Coinbase e PTAX do Banco Central", fundos:"CVM, Informe Diário (licença ODbL)", fundos2:"CVM, Informe Diário (licença ODbL)", ranking:"CVM, Informe Diário (licença ODbL)", etf:"fluxo dos ETFs (BGeometrics) e preço (Coin Metrics); custo estimado pelo EB"};
   function fonteDe(m){
     if(FONTES_PUB[m.fonte]) return FONTES_PUB[m.fonte];
     var f = m.fonte === "rede" ? estado.fonteRede : estado.fonteOn, nome = FONTES[f] || f || "nó próprio do EB";
@@ -161,18 +195,20 @@
     return nome;
   }
 
-  function dadosDe(m){ return m.fonte === "rede" ? estado.rede : m.fonte === "pub" ? estado.pub : m.fonte === "br" ? estado.br : m.fonte === "fundos" ? estado.fundos : estado.on; }
+  function dadosDe(m){ return m.fonte === "rede" ? estado.rede : m.fonte === "pub" ? estado.pub : m.fonte === "br" ? estado.br : m.fonte === "fundos" ? estado.fundos : m.fonte === "fundos2" ? estado.fundos2 : m.fonte === "etf" ? estado.etf : m.fonte === "ranking" ? estado.ranking : estado.on; }
   function porId(id){ return TODAS.filter(function(m){ return m.id === id; })[0] || null; }
   function temDado(m){
     if(!m) return false;
     var d = dadosDe(m); if(!d.length) return false;
     if(m.ondas) return d.some(function(r){ return r[7] && r[7].length; });
+    if(m.tabela) return true;
     return m.linhas(d).some(function(l){ return l.v.some(function(v){ return v != null && isFinite(v); }); });
   }
   function ultimo(l){ for(var i = l.v.length - 1; i >= 0; i--) if(l.v[i] != null && isFinite(l.v[i])) return l.v[i]; return null; }
   function valor(id){
     var m = porId(id), d = m ? dadosDe(m) : [], ult = d[d.length - 1];
     if(!ult) return {texto:"–", data:null};
+    if(m.tabela) return {texto:d.length + " fundos", data:estado.dataFundos || null};
     if(m.ondas){ var v = 0; (ult[7] || []).forEach(function(x, k){ if(k >= 6) v += Number(x); }); return {texto:pct(v) + " parado há 1 ano ou mais", data:ult[0]}; }
     var ls = m.linhas(d), l = ls[m.destaque != null ? m.destaque : ls.length - 1];
     return {texto:m.fmt(ultimo(l)), data:ult[0]};
@@ -192,7 +228,7 @@
   function montar(id, op){
     op = op || {};
     var m = porId(id); if(!temDado(m)) return null;
-    var cmp = op.cmp && op.cmp !== id ? porId(op.cmp) : null; if(cmp && (!temDado(cmp) || cmp.ondas || m.ondas)) cmp = null;
+    var cmp = op.cmp && op.cmp !== id ? porId(op.cmp) : null; if(cmp && (!temDado(cmp) || cmp.ondas || m.ondas || cmp.tabela)) cmp = null;
     var porData = {}, datas = [], series = [], leg = [];
     function linha(d){ if(!porData[d]){ porData[d] = {d:d}; datas.push(d); } return porData[d]; }
     var d = dadosDe(m);
@@ -228,7 +264,18 @@
     else if(!cmp){ if(m.min != null) o.min = m.min; if(m.max != null) o.max = m.max; }
     return {m:m, cmp:cmp, rows:rows, opcoes:o, legenda:leg};
   }
+  function tabelaFundos(caixa){
+    var R = estado.ranking.slice().sort(function(a, b){ return (b.pl || 0) - (a.pl || 0); });
+    function cel(v, f, cls){ return "<td class='num " + (cls || "") + "'>" + (v == null ? "–" : f(v)) + "</td>"; }
+    function sr(v){ return (v > 0 ? "+" : "") + reais(v); }
+    caixa.innerHTML = "<div class='tab-wrap' style='margin:0'><table><thead><tr><th>Fundo</th><th>Patrimônio</th><th>Participação</th><th>Cotistas</th><th>Entrada em 30 dias</th><th>Entrada em 90 dias</th></tr></thead><tbody>" +
+      R.map(function(r, i){ return "<tr><td>" + (i + 1) + ". " + r.nome.replace(/[<>&]/g, "") + "</td>" + cel(r.pl, reais) + cel(r.part, function(v){ return num(v, 1) + "%"; }) + cel(r.cot, function(v){ return num(v, 0); }) +
+        cel(r.l30, sr, r.l30 > 0 ? "pos" : r.l30 < 0 ? "neg" : "") + cel(r.l90, sr, r.l90 > 0 ? "pos" : r.l90 < 0 ? "neg" : "") + "</tr>"; }).join("") + "</tbody></table></div>";
+  }
   function grafico(caixa, id, op){
+    var m0 = porId(id);
+    if(m0 && m0.tabela){ caixa.classList.add("grafico-tab"); tabelaFundos(caixa); return {m:m0, tabela:true, legenda:[], rows:[], opcoes:{series:[]}}; }
+    caixa.classList.remove("grafico-tab");
     var g = montar(id, op);
     if(!g){ caixa.innerHTML = "<p class='suave' style='padding:16px'>Sem dados para este gráfico.</p>"; return null; }
     window.EBG.chart(caixa, g.rows, g.opcoes);
@@ -238,9 +285,11 @@
     return Promise.all([
       EB.rpc("serie_indicadores", {p_dias:0}),
       EB.rpc("serie_rede", {p_dias:0}).catch(function(e){ if(e && e.codigo === "so_membros_pro") throw e; return null; }),
-      json(EB.raiz + "painel/series.json"), json(EB.raiz + "ferramentas/painel_brasil.json"), json(EB.raiz + "ferramentas/brasil.json")
+      json(EB.raiz + "painel/series.json"),
+      EB.rpc("serie_premio").then(function(p){ return {premio:p}; }).catch(function(e){ if(e && e.codigo === "so_membros_pro") throw e; return null; }),
+      json(EB.raiz + "ferramentas/brasil.json"), json(EB.raiz + "ferramentas/etf.json")
     ]).then(function(r){
-      publicas(r[2], r[3], r[4]);
+      publicas(r[2], r[3], r[4]); extras(r[5], r[4]);
       var on = r[0], rede = r[1];
       estado.on = (on && on.serie) || []; estado.faixas = (on && on.faixas) || []; estado.rede = (rede && rede.serie) || [];
       estado.fonteOn = on && on.fonte; estado.fonteRede = rede && rede.fonte;

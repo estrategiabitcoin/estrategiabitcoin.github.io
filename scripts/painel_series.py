@@ -179,6 +179,17 @@ if __name__ == "__main__":
             AVISOS.append(f"{nome}: {e}; mantidos os valores anteriores")
             series[nome] = antigos(nome)
     dados = montar(cm, series["sth"], series["lth"], anterior)
+    # Custo de curto e longo prazo (STH/LTH) é do EB Pro desde 14/12/2026: fica fora do arquivo público.
+    # O EB Pro lê do Supabase (coletar_gratis / serie_indicadores). Aqui o dado só serve à conta interna.
+    for _c in ("sth", "lth"):
+        if _c in dados["cols"]:
+            _j = dados["cols"].index(_c)
+            dados["cols"].pop(_j)
+            for _r in dados["semanal"] + dados["diario"]:
+                _r.pop(_j)
+    for _k in ("sth", "sth_data", "lth", "lth_data"):
+        dados["ultimo"].pop(_k, None)
+    dados["fontes"] = dados["fontes"].split(" BGeometrics")[0]
     Path(a.saida).parent.mkdir(parents=True, exist_ok=True)
     with open(a.saida, "w") as f:
         json.dump(dados, f, ensure_ascii=False, separators=(",", ":"))

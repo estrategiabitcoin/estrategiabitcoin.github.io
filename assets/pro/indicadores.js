@@ -44,7 +44,7 @@
     selCmp.appendChild(el("option", {value:"", text:"Comparar com…"}));
     CAT.GRUPOS.forEach(function(g){
       var og = el("optgroup", {label:g.nome});
-      g.itens.filter(function(m){ return CAT.temDado(m) && !m.ondas; }).forEach(function(m){ og.appendChild(el("option", {value:m.id, text:m.nome})); });
+      g.itens.filter(function(m){ return CAT.temDado(m) && !m.ondas && !m.tabela; }).forEach(function(m){ og.appendChild(el("option", {value:m.id, text:m.nome})); });
       if(og.children.length) selCmp.appendChild(og);
     });
   }
@@ -59,7 +59,7 @@
   var atual = null;
   function tabela(){
     var g = atual; tab.innerHTML = "";
-    if(!g || g.m.ondas){ tabBox.hidden = true; return; }
+    if(!g || g.m.ondas || g.tabela){ tabBox.hidden = true; return; }
     tabBox.hidden = false;
     var cols = g.opcoes.series, rows = g.rows.filter(function(r){ return cols.some(function(s){ return r[s.k] != null; }); }).slice().reverse();
     var cab = el("tr", {}, [el("th", {text:"Dia"})].concat(cols.map(function(s){ return el("th", {text:s.n}); })));
@@ -75,7 +75,7 @@
     if(!CAT.temDado(m)){ m = CAT.TODAS.filter(CAT.temDado)[0]; estado.id = m.id; }
     lista.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-id") === m.id)); });
     periodos.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-d")) === estado.dias)); });
-    selCmp.value = estado.cmp; selCmp.disabled = !!m.ondas;
+    selCmp.value = estado.cmp; selCmp.disabled = !!(m.ondas || m.tabela); periodos.hidden = !!m.tabela;
     titulo.textContent = m.nome;
     var v = CAT.valor(m.id); valor.textContent = v.texto;
     quando.textContent = v.data ? "Último dado: " + dataLonga(v.data) + " · fonte: " + CAT.fonteDe(m) : "";
