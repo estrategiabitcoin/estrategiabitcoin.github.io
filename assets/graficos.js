@@ -18,6 +18,14 @@
        fmtData, fmtEixo                   troca o rótulo de data (ex.: dias desde o halving)
        grupo: "nome"                      gráficos do mesmo grupo andam juntos (zoom e arraste)
        dica: function(r)                  HTML extra na caixa de valores
+       rotulo: function(r)                título da caixa de valores a partir da linha
+       barCor: function(r,v)              cor de cada barra (com bars:true)
+       marcas: [{i, k, c, f:"v"|"^", r}]  marcadores na série k, na linha i (v = venda, ^ = recompra, sem f = bolinha)
+       zero: true                         linha do zero
+   Em cada série também: escala:"left" (2º eixo, para comparar), fy (formato do eixo dessa série),
+   area:true (área cheia na cor da série; em pilha, mande a de cima primeiro).
+   logEsq: true                         2º eixo em escala log
+   Datas "AAAA-MM" (mensais) viram o dia 1 do mês.
 */
 (function(){
   "use strict";
@@ -29,6 +37,8 @@
   function usd(v){if(v==null)return "sem dado";if(v>=1000)return "US$ "+br(v/1000,1)+" mil";return "US$ "+br(v,v<10?2:0);}
   function dm(iso){var p=String(iso).slice(0,10).split("-");return p[2]+"/"+p[1]+"/"+p[0];}
   function zonaDe(m,zs){for(var i=0;i<zs.length;i++){if(m<zs[i].ate)return zs[i];}return zs[zs.length-1];}
+  function hexA(h,a){if(!h||h.charAt(0)!=="#")return h;var n=parseInt(h.slice(1),16);return "rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")";}
+  function dia(d){d=String(d);return d.length===7?d+"-01":d.slice(0,10);}
   function iso(t){ if(typeof t==="string") return t; if(typeof t==="number") return new Date(t*1000).toISOString().slice(0,10);
     return t.year+"-"+String(t.month).padStart(2,"0")+"-"+String(t.day).padStart(2,"0"); }
 
@@ -63,9 +73,8 @@
     if(box._eb){ try{box._eb.remove();}catch(e){} if(box._ebGrupo){grupos[box._ebGrupo]=(grupos[box._ebGrupo]||[]).filter(function(c){return c!==box._eb;});} }
     box.innerHTML="";
     /* datas únicas e em ordem */
-    var vist={},R=[];rows.forEach(function(r){if(!r||!r.d)return;var d=String(r.d).slice(0,10);if(vist[d])return;vist[d]=1;R.push(r);});
-    R.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0;});
-    var porData={};R.forEach(function(r){porData[String(r.d).slice(0,10)]=r;});
+    var vist={},R=[],idx=[];rows.forEach(function(r,i){if(!r||!r.d)return;var d=dia(r.d);if(vist[d])return;vist[d]=1;R.push(r);idx.push(i);});
+    var porData={};R.forEach(function(r){porData[dia(r.d)]=r;});
 
     var positivo=!o.bars&&o.min==null&&R.every(function(r){return o.series.every(function(s){var v=r[s.k];return v==null||v>0;});});
     var fy=o.fy||function(v){return br(v,Math.abs(v)<10?2:0);};
@@ -86,21 +95,35 @@
     var auto=(o.min!=null||o.max!=null)?function(orig){var r=orig();if(!r)return r;return {priceRange:{minValue:o.min!=null?o.min:r.priceRange.minValue,maxValue:o.max!=null?o.max:r.priceRange.maxValue},margins:r.margins};}:undefined;
     var series=[];
     o.series.forEach(function(s,i){
-      var dados=[];R.forEach(function(r){var v=r[s.k];var t=String(r.d).slice(0,10);
-        if(v==null||!isFinite(v)){dados.push({time:t});return;}
-        if(o.bars)dados.push({time:t,value:v,color:v>=0?"rgba(76,191,122,.85)":"rgba(229,83,75,.85)"});else dados.push({time:t,value:v});});
-      var se=o.bars&&i===0?c.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastValueVisible:true,base:0,autoscaleInfoProvider:auto})
-        :c.addSeries(LW.LineSeries,{color:s.c,lineWidth:Math.max(1,Math.round(s.w||2)),lineStyle:s.dash?2:0,priceLineVisible:false,lastValueVisible:i<3,crosshairMarkerRadius:3,autoscaleInfoProvider:auto});
+      var dados=[];R.forEach(function(r){var v=r[s.k];var t=dia(r.d);
+        if(v==null||!isFinite(v))return;
+        if(o.bars)dados.push({time:t,value:v,color:o.barCor?hexA(o.barCor(r,v),.9):(v>=0?"rgba(76,191,122,.85)":"rgba(229,83,75,.85)")});else dados.push({time:t,value:v});});
+      var comum={priceLineVisible:false,lastValueVisible:i<3||s.escala==="left",autoscaleInfoProvider:s.escala==="left"?undefined:auto};
+      if(s.escala==="left")comum.priceScaleId="left";
+      if(s.fy)comum.priceFormat={type:"custom",formatter:s.fy,minMove:1e-9};
+      var se=o.bars&&i===0?c.addSeries(LW.HistogramSeries,Object.assign(comum,{base:0}))
+        :s.area?c.addSeries(LW.AreaSeries,Object.assign(comum,{lineColor:s.c,topColor:s.c,bottomColor:s.c,lineWidth:1,lastValueVisible:false,crosshairMarkerVisible:false}))
+        :c.addSeries(LW.LineSeries,Object.assign(comum,{color:s.c,lineWidth:Math.max(1,Math.round(s.w||2)),lineStyle:s.dash?2:0,crosshairMarkerRadius:3}));
       se.setData(dados);series.push(se);
     });
     var principal=series[0];
+    if(o.series.some(function(x){return x.area;}))c.priceScale("right").applyOptions({scaleMargins:{top:.02,bottom:0}});
+    if(o.series.some(function(s){return s.escala==="left";}))c.priceScale("left").applyOptions({visible:true,borderVisible:false,mode:o.logEsq?LW.PriceScaleMode.Logarithmic:LW.PriceScaleMode.Normal,scaleMargins:{top:.08,bottom:.06}});
+    if(o.zero&&!o.bars)principal.createPriceLine({price:0,color:"#555",lineWidth:1,lineStyle:0,axisLabelVisible:false,title:""});
     (o.hl||[]).forEach(function(h){principal.createPriceLine({price:h.v,color:h.c,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:h.t||""});});
 
     var cores=[];
     if(o.zonas||o.fundo){R.forEach(function(r){var cor=null;
-      if(o.fundo)cor=o.fundo(r);else if(r.mvrv!=null)cor=ZC[zonaDe(r.mvrv,o.zonas).id]||null;
-      cores.push({t:String(r.d).slice(0,10),cor:cor});});}
+      if(o.fundo)cor=o.fundo(r);else if(r.mvrv!=null){var zz=zonaDe(r.mvrv,o.zonas);cor=zz.cor?hexA(zz.cor,.14):(ZC[zz.id]||null);}
+      cores.push({t:dia(r.d),cor:cor});});}
     if(cores.length||o.faixas)principal.attachPrimitive(new Fundo(cores,o.faixas));
+    if(o.marcas&&o.marcas.length&&LW.createSeriesMarkers){
+      var porSerie={};
+      o.marcas.forEach(function(m){var r=rows[m.i];if(!r)return;var v=r[m.k];if(v==null)return;
+        var si=Math.max(0,o.series.map(function(s){return s.k;}).indexOf(m.k));
+        (porSerie[si]=porSerie[si]||[]).push({time:dia(r.d),position:m.f==="v"?"aboveBar":m.f==="^"?"belowBar":"inBar",shape:m.f==="v"?"arrowDown":m.f==="^"?"arrowUp":"circle",color:m.c,size:Math.max(.4,(m.r||4)/5)});});
+      Object.keys(porSerie).forEach(function(si){var ms=porSerie[si].sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0;});LW.createSeriesMarkers(series[si],ms);});
+    }
     c.timeScale().fitContent();
 
     /* Caixa de valores */
@@ -108,9 +131,9 @@
     c.subscribeCrosshairMove(function(p){
       if(!p||!p.time||!p.point||p.point.x<0){tip.style.display="none";return;}
       var d=iso(p.time),r=porData[d];if(!r){tip.style.display="none";return;}
-      var h="<b>"+(o.fmtData?o.fmtData(d):dm(d))+"</b>";
+      var h="<b>"+(o.rotulo?o.rotulo(r):o.fmtData?o.fmtData(d):dm(d))+"</b>";
       o.series.concat(o.extra||[]).forEach(function(s){var v=r[s.k];if(v==null)return;h+="<br><i style='background:"+s.c+"'></i>"+s.n+": "+(s.f?s.f(v):usd(v));});
-      if(o.zonas&&r.mvrv!=null)h+="<br>Zona: "+zonaDe(r.mvrv,o.zonas).nome;
+      if(o.zonas&&r.mvrv!=null)h+="<br>"+(o.zonas[0].cor?"Faixa":"Zona")+": "+zonaDe(r.mvrv,o.zonas).nome;
       if(o.dica)h+=o.dica(r)||"";
       tip.innerHTML=h;tip.style.display="block";
       var W=box.clientWidth,tw=tip.offsetWidth,tx=p.point.x+14;if(tx+tw>W-70)tx=p.point.x-tw-14;

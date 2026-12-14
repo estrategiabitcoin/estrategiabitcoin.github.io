@@ -390,6 +390,8 @@ img{max-width:100%;display:block}
 </main>
 
 <footer class="foot"><div class="wrap"><span>© 2026 Estratégia Bitcoin. Conteúdo educacional; não é recomendação de investimento.</span><span>Leis revisadas a cada quinze dias (última conferência: 11/12/2026). Mercado: ao vivo e todo dia.</span></div></footer>
+<script src="../assets/lightweight-charts.standalone.production.js"></script>
+<script src="../assets/graficos.js"></script>
 <script>/* Gráficos do Estratégia Bitcoin (SVG, sem biblioteca). EBC.chart(box, rows, opções) */
 var EBC=(function(){
   var NS="http://www.w3.org/2000/svg";
@@ -482,6 +484,7 @@ var EBC=(function(){
   }).catch(function(e){console.error(e);document.getElementById("lista-proj").innerHTML="<li class='vazio'>A lista de projetos não carregou agora. Tente recarregar a página.</li>";});
 })();
 </script>
+<script>if(window.EBG&&window.LightweightCharts)EBC.chart=EBG.chart;</script>
 <script>
 /* Painel Brasil do Estratégia Bitcoin.
    Ao vivo (a cada 30 s, pausa com a aba escondida): preço global na Coinbase (BTC-USD), dólar comercial

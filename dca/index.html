@@ -311,6 +311,8 @@ input[type=number]:focus,select:focus{outline:none;border-color:var(--amarelo-ou
 
 <script type="application/json" id="d-series"></script>
 <script type="application/json" id="d-dolar"></script>
+<script src="../assets/lightweight-charts.standalone.production.js"></script>
+<script src="../assets/graficos.js"></script>
 <script>/* Gráficos do Estratégia Bitcoin (SVG, sem biblioteca). EBC.chart(box, rows, opções) */
 var EBC=(function(){
   var NS="http://www.w3.org/2000/svg";
@@ -379,6 +381,7 @@ var EBC=(function(){
   return {chart:chart,legenda:legenda,br:br,dm:dm,usd:usd,carregar:carregar,ZC:ZC};
 })();
 </script>
+<script>if(window.EBG&&window.LightweightCharts)EBC.chart=EBG.chart;</script>
 <script>
 (function(){
   var br=EBC.br, dm=EBC.dm;
