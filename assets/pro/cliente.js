@@ -147,7 +147,8 @@
   }
   var ZONAS = {acumulacao:"Acumulação", intermediaria:"Intermediária", euforia:"Euforia"};
   function dolar(v){ return v == null ? "–" : "US$ " + Number(v).toLocaleString("pt-BR", {maximumFractionDigits:0}); }
-  function data(iso){ try{ return new Date(iso).toLocaleDateString("pt-BR", {day:"2-digit", month:"long", year:"numeric"}); }catch(e){ return iso; } }
+  /* "AAAA-MM-DD" é um dia, não um instante: lê ao meio-dia para o fuso de Brasília não voltar um dia. */
+  function data(iso){ try{ var t = /^\d{4}-\d{2}-\d{2}$/.test(String(iso)) ? iso + "T12:00:00" : iso; return new Date(t).toLocaleDateString("pt-BR", {day:"2-digit", month:"long", year:"numeric"}); }catch(e){ return iso; } }
   /* Texto de aula: parágrafos, "## título" e "- item". Sempre como texto (nunca HTML).
      Endereços https:// viram link clicável (abre em outra aba); o resto continua texto puro. */
   function comLinks(s){

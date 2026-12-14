@@ -120,15 +120,79 @@
     }).catch(function(){});
   }
 
+  /* Painel pessoal: os gráficos que o membro escolheu (meu_painel / salvar_painel no Supabase).
+     Quem ainda não montou o dele vê o painel padrão (EBCAT.PADRAO). */
+  function meuPainel(alvo){
+    var CAT = window.EBCAT;
+    if(!CAT || !window.EBG){ alvo.appendChild(el("p", {class:"suave", text:"O painel não carregou. Recarregue a página."})); return; }
+    alvo.appendChild(el("p", {class:"suave", text:"Carregando o seu painel…"}));
+    var itens = [], grade = el("div", {class:"painel-grade"}), msg = el("p", {class:"pequeno suave", role:"status"});
+    var PER = {0:"tudo", 365:"1 ano", 730:"2 anos", 1461:"4 anos"};
+    function salvar(){
+      msg.textContent = "Salvando…";
+      return EB.rpc("salvar_painel", {p_itens:itens}).then(function(r){ itens = r || itens; msg.textContent = "Painel salvo."; })
+        .catch(function(){ msg.textContent = "Não foi possível salvar agora. Tente de novo."; });
+    }
+    function botao(txt, rot, fn){ var b = el("button", {type:"button", class:"mini", title:rot, "aria-label":rot, text:txt}); b.addEventListener("click", fn); return b; }
+    function desenhar(){
+      grade.innerHTML = "";
+      if(!itens.length) grade.appendChild(el("p", {class:"suave", text:"Seu painel está vazio. Adicione um gráfico abaixo ou fixe um pela bancada."}));
+      itens.forEach(function(it, i){
+        var m = CAT.porId(it.id); if(!m) return;
+        var cmp = it.cmp ? CAT.porId(it.cmp) : null, v = CAT.valor(it.id);
+        var fig = el("div", {class:"grafico grafico-p"});
+        var url = EB.raiz + "membros/indicadores/?m=" + encodeURIComponent(it.id) + "&d=" + (it.dias || 0) + (it.cmp ? "&cmp=" + encodeURIComponent(it.cmp) : "");
+        var card = el("article", {class:"cartao painel-card"}, [
+          el("div", {class:"painel-topo"}, [
+            el("div", {}, [el("a", {class:"painel-tit", href:url, text:m.nome + (cmp ? " × " + cmp.nome : "")}),
+                           el("div", {class:"painel-val", text:v.texto}),
+                           el("div", {class:"pequeno suave", text:(PER[it.dias] || "") + (v.data ? " · dado de " + v.data.split("-").reverse().join("/") : "")})]),
+            el("div", {class:"painel-acoes"}, [
+              botao("↑", "Subir", function(){ if(i > 0){ var t = itens[i - 1]; itens[i - 1] = itens[i]; itens[i] = t; desenhar(); salvar(); } }),
+              botao("↓", "Descer", function(){ if(i < itens.length - 1){ var t = itens[i + 1]; itens[i + 1] = itens[i]; itens[i] = t; desenhar(); salvar(); } }),
+              botao("✕", "Tirar do painel", function(){ itens.splice(i, 1); desenhar(); salvar(); })
+            ])
+          ]), fig]);
+        grade.appendChild(card);
+        requestAnimationFrame(function(){ CAT.grafico(fig, it.id, {cmp:it.cmp, dias:it.dias}); });
+      });
+    }
+    function adicionar(){
+      var sel = el("select", {"aria-label":"Gráfico para adicionar"}), per = el("select", {"aria-label":"Período"});
+      CAT.GRUPOS.forEach(function(g){
+        var og = el("optgroup", {label:g.nome});
+        g.itens.filter(CAT.temDado).forEach(function(m){ og.appendChild(el("option", {value:m.id, text:m.nome})); });
+        if(og.children.length) sel.appendChild(og);
+      });
+      [[1461,"4 anos"],[730,"2 anos"],[365,"1 ano"],[0,"Tudo"]].forEach(function(p){ per.appendChild(el("option", {value:String(p[0]), text:p[1]})); });
+      var bt = el("button", {type:"button", class:"btn", text:"Adicionar ao painel"});
+      bt.addEventListener("click", function(){
+        if(itens.length >= 24){ msg.textContent = "O painel aceita até 24 gráficos."; return; }
+        itens.push({id:sel.value, cmp:null, dias:Number(per.value)}); desenhar(); salvar();
+      });
+      var padrao = el("button", {type:"button", class:"btn btn-contorno", text:"Voltar ao painel padrão"});
+      padrao.addEventListener("click", function(){ itens = CAT.PADRAO.map(function(x){ return {id:x.id, cmp:null, dias:x.dias}; }); desenhar(); salvar(); });
+      return el("div", {class:"painel-add"}, [sel, per, bt, padrao,
+        el("a", {class:"link", href:EB.raiz + "membros/indicadores/", text:"Abrir a bancada para comparar indicadores"}), msg]);
+    }
+    Promise.all([CAT.carregar(), EB.rpc("meu_painel")]).then(function(r){
+      itens = Array.isArray(r[1]) ? r[1] : CAT.PADRAO.map(function(x){ return {id:x.id, cmp:null, dias:x.dias}; });
+      itens = itens.filter(function(it){ return CAT.temDado(CAT.porId(it.id)); });
+      alvo.innerHTML = "";
+      alvo.appendChild(el("p", {class:"suave", style:"max-width:70ch", text:"Os gráficos que você escolheu, sempre atualizados. Arraste e dê zoom em cada um; ordene, tire e adicione gráficos como quiser. Para comparar dois indicadores, monte na bancada e clique em “Fixar no meu painel”."}));
+      alvo.appendChild(grade); alvo.appendChild(adicionar());
+      desenhar();
+    }).catch(function(e){ console.error(e); alvo.innerHTML = ""; EB.aviso(alvo, "Não foi possível carregar o seu painel agora. Tente de novo em instantes.", "erro"); });
+  }
+
   function telaPro(area){
     var p = area.perfil;
     box.appendChild(el("p", {class:"rotulo", text:"EB Pro · ativo" + (p.pro_ate && p.pro_ate !== "infinity" ? " até " + EB.data(p.pro_ate) : "")}));
     box.appendChild(el("h1", {class:"disp", text:"Olá, " + (p.nome || p.email)}));
     box.appendChild(el("h2", {class:"disp", text:"Painel Richter"}));
     var alvo = el("div"); box.appendChild(alvo); painel(alvo);
-    box.appendChild(el("div", {style:"display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"}, [
-      el("a", {class:"btn btn-grande", href:EB.raiz + "membros/indicadores/", text:"Ver os gráficos dos indicadores"})
-    ]));
+    box.appendChild(el("h2", {class:"disp", id:"painel", text:"Meu painel"}));
+    var alvoP = el("div"); box.appendChild(alvoP); meuPainel(alvoP);
     box.appendChild(el("h2", {class:"disp", text:"Textos do Pro"}));
     box.appendChild(conteudos(area.conteudos || []));
     box.appendChild(el("h2", {class:"disp", text:"Preferências"}));

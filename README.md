@@ -53,3 +53,8 @@ O nome do arquivo não muda, para não quebrar links já enviados. Para uma edi�
 - Páginas grátis mostram a leitura do dia; o gráfico com histórico desses sinais fica em /membros/indicadores/ (assets/pro/indicadores.js).
 - A calculadora é uma só e é grátis: dca/index.html, com a venda na euforia (swing) inclusa. Desde 14/12/2026 não existe mais o Laboratório do EB Pro: /membros/laboratorio/ só redireciona para /dca/.
 - Trava atual: as páginas Pro só desenham para quem tem acesso ativo, mas as séries tiradas de dados públicos (preço, MVRV, Prêmio Brasil, fundos da CVM) seguem nos JSON do repositório. Antes de abrir o lote pago, tirar do repositório o que for dado do nó ou licenciado (custo de curto e longo prazo hoje).
+
+## Gráficos interativos e painel do Pro (desde 14/12/2026)
+- Todos os gráficos do site usam `assets/graficos.js` (`EBG.chart`), sobre a TradingView Lightweight Charts™ 5.4 (`assets/lightweight-charts.standalone.production.js`, Apache 2.0, licença em `assets/lightweight-charts.LICENSE.txt`; o logo da TradingView no gráfico é o crédito exigido). Em /brasil/, /etfs/ e /dca/ o `EBC.chart` antigo (SVG) fica só de reserva, se a biblioteca não carregar.
+- Regra grátis × Pro: dado público com gráfico e histórico é grátis; a camada do EB (níveis, STH/LTH, alertas, comparação, painel pessoal, indicadores próprios como o histórico do Prêmio Brasil) é Pro.
+- EB Pro: `assets/pro/catalogo.js` (catálogo e dados dos indicadores), `/membros/indicadores/` = bancada (comparar no eixo da esquerda, tabela dia a dia, "Fixar no meu painel"), `/membros/#painel` = painel pessoal (Supabase: `paineis_pro`, funções `meu_painel` e `salvar_painel`, migração `20261214160000_painel_pessoal.sql`).
