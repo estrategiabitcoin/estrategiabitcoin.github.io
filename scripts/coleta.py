@@ -145,7 +145,7 @@ def macro_api():
     m = {}
     for chave, fn in {
         "selic": lambda: sgs(432, 12),
-        "selic_hist": lambda: sgs(432, 108),      # Selic meta diária desde 2017 (para o juro real)
+        "selic_hist": lambda: sgs(432, 96),       # Selic meta diária, 9 anos (o BC aceita até 10 por consulta)
         "ipca_esp": lambda: focus_ipca12(),       # Focus: IPCA esperado nos próximos 12 meses
         "dxy": lambda: fred("DTWEXBGS", 2600),    # índice amplo do dólar (Fed), diário
         "juro_real_eua": lambda: fred("DFII10", 2600),
