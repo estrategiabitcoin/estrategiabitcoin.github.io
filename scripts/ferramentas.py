@@ -15,7 +15,7 @@ Uso:
 
 Fontes (gratuitas, sem chave):
   BGeometrics (bitcoin-data.com) /v1/etf-flow-btc  soma diária das entradas e saídas dos ETFs à vista, em BTC
-  Bitview (bitview.space)        preço diário (CC BY 4.0); Coin Metrics Community de reserva
+  Bitview (bitview.space)        preço diário (CC BY 4.0, uso comercial com crédito)
   Banco Central, SGS 3698        dólar (venda), média mensal
 Se uma fonte falhar, o script mantém o arquivo anterior daquela parte e registra um aviso.
 """
@@ -48,25 +48,12 @@ def precos(path=None):
     if path:
         with open(path, newline="") as f:
             return {r["time"][:10]: float(r["PriceUSD"]) for r in csv.DictReader(f) if r.get("PriceUSD")}
-    # Bitview (bitview.space, CC BY 4.0) primeiro; Coin Metrics Community só se ele falhar
-    try:
-        out = {r["d"]: float(r["PriceUSD"]) for r in coleta.bitview_api() if r.get("PriceUSD") and r["d"] >= "2024-01-01"}
-        if out:
-            return out
-    except Exception as e:
-        print("AVISO: Bitview falhou, usando Coin Metrics:", e)
-    url = ("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
-           "?assets=btc&metrics=PriceUSD&frequency=1d&start_time=2024-01-01&page_size=10000")
-    out = {}
-    while url:
-        j = coleta.get(url)
-        for r in j.get("data", []):
-            if r.get("PriceUSD"):
-                out[r["time"][:10]] = float(r["PriceUSD"])
-        url = j.get("next_page_url")
+    # Bitview (bitview.space, CC BY 4.0). Sem reserva na Coin Metrics (licença não comercial) desde 15/12/2026.
+    out = {r["d"]: float(r["PriceUSD"]) for r in coleta.bitview_api() if r.get("PriceUSD") and r["d"] >= "2024-01-01"}
     if not out:
-        raise ValueError("preços vazios")
+        raise ValueError("Bitview sem preço")
     return out
+
 
 def dolar_mensal(path=None):
     j = json.load(open(path)) if path else coleta.get(

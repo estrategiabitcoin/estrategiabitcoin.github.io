@@ -13,18 +13,16 @@ Uso:
   python scripts/painel_series.py --saida painel/series.json
   python scripts/painel_series.py --csv btc.csv --sth sth.json --lth lth.json --saida x.json   (teste)
 
-Fontes (gratuitas, sem chave):
-  Coin Metrics Community API  preço, MVRV, valor de mercado, oferta (licença CC BY-NC 4.0)
-  BGeometrics (bitcoin-data.com) custo dos holders de curto e de longo prazo (plano gratuito,
-                              histórico desde 2022 e cerca de 7 dias de atraso)
-Se uma fonte falhar, o script mantém os valores do series.json anterior e registra um aviso.
+Fonte: Bitview (bitview.space), CC BY 4.0, uso comercial com crédito: preço, MVRV, valor de mercado, oferta,
+emissão, endereços ativos e transações. O custo dos holders de curto e de longo prazo é do EB Pro e vem do
+Supabase (Bitview), fora deste arquivo público. Se o Bitview falhar, o series.json anterior fica no ar.
 """
 import argparse, json, math, sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import coleta  # reaproveita a leitura da Coin Metrics do Termômetro
+import coleta  # reaproveita a leitura do Bitview do Termômetro
 
 ZONAS = [  # cortes do MVRV usados no artigo
     (1.0, "acumulacao", "Acumulação", "Preço spot abaixo do preço realizado: o detentor médio está no prejuízo. Historicamente, zona de capitulação e de acumulação de longo prazo."),
@@ -101,6 +99,27 @@ def montar(cm, sth, lth, anterior):
     vol30, vol365 = vol(30), vol(365)
     adr30, adr365 = media_movel(adr, 30), media_movel(adr, 365)
     mvrv365 = media_movel(mvrv, 365)
+    # Contas do EB (dez/2026): média de 2 anos, Delta price, Sharpe de 1 ano e percentil histórico do MVRV
+    mm2a = media_movel(preco, 730)
+    delta, soma_cap = [], 0.0
+    for k in range(len(preco)):
+        cap = preco[k] * float(cm[k]["SplyCur"])
+        soma_cap += cap
+        media_cap = soma_cap / (k + 1)                       # média de todo o valor de mercado até o dia
+        delta.append((rc[k] - media_cap) / float(cm[k]["SplyCur"]) if k >= 365 else None)
+    sharpe = []
+    for k in range(len(ret)):
+        jan = [v for v in ret[max(1, k - 364):k + 1] if v is not None] if k >= 365 else []
+        if len(jan) < 330:
+            sharpe.append(None); continue
+        mu = sum(jan) / len(jan)
+        dp = math.sqrt(sum((v - mu) ** 2 for v in jan) / (len(jan) - 1))
+        sharpe.append(mu * 365 / (dp * math.sqrt(365)) if dp else None)
+    import bisect
+    vistos, mvrv_pct = [], []
+    for k, v in enumerate(mvrv):
+        bisect.insort(vistos, v)
+        mvrv_pct.append(bisect.bisect_left(vistos, v) / (len(vistos) - 1) * 100 if k >= 365 else None)
 
     # STH e LTH: usa o último valor conhecido até cada data (a fonte tem atraso)
     def preencher(serie):
@@ -120,7 +139,8 @@ def montar(cm, sth, lth, anterior):
                 r2(pi111[i]), r2(pi350[i] * 2) if pi350[i] else None, r2(ath[i]),
                 r2(vol30[i], 1), r2(vol365[i], 1),
                 round(adr30[i]) if adr30[i] else None, round(adr365[i]) if adr365[i] else None,
-                r2(mvrv[i] / mvrv365[i] - 1, 3) if mvrv365[i] else None]
+                r2(mvrv[i] / mvrv365[i] - 1, 3) if mvrv365[i] else None,
+                r2(mm2a[i]), r2(delta[i]), r2(sharpe[i], 2), r2(mvrv_pct[i], 1)]
 
     n = len(datas)
     semanal = [linha(i) for i in range(n) if date.fromisoformat(datas[i]).weekday() == 6 or i == n - 1]
@@ -145,7 +165,8 @@ def montar(cm, sth, lth, anterior):
         "ultimo": ultimo,
         "zonas": [{"id": z, "nome": nome, "ate": corte, "texto": txt} for corte, z, nome, txt in ZONAS],
         "cols": ["d", "preco", "realizado", "mvrv", "mm200s", "rc_var_sem", "sth", "lth", "puell", "adr", "tx",
-                 "pi111", "pi350x2", "ath", "vol30", "vol365", "adr30", "adr365", "mvrv_osc"],
+                 "pi111", "pi350x2", "ath", "vol30", "vol365", "adr30", "adr365", "mvrv_osc",
+                 "mm2a", "delta", "sharpe", "mvrv_pct"],
         "semanal": semanal,
         "diario": diario,
         "fontes": "Bitview (bitview.space), CC BY 4.0: preço, MVRV, capitalização realizada, emissão (Puell), endereços ativos e transações. ",
@@ -169,15 +190,10 @@ if __name__ == "__main__":
     try:
         cm = coleta.coinmetrics_csv(a.csv) if a.csv else coleta.onchain_api()
     except Exception as e:
-        print(f"erro: Coin Metrics falhou ({e}); series.json não foi alterado", file=sys.stderr)
+        print(f"erro: Bitview falhou ({e}); series.json não foi alterado", file=sys.stderr)
         sys.exit(0)
-    series = {}
-    for nome, ep, path in (("sth", "sth-realized-price", a.sth), ("lth", "lth-realized-price", a.lth)):
-        try:
-            series[nome] = bgeo(ep, path)
-        except Exception as e:
-            AVISOS.append(f"{nome}: {e}; mantidos os valores anteriores")
-            series[nome] = antigos(nome)
+    # Custo de curto e longo prazo saiu deste arquivo (é do EB Pro, no Supabase); a BGeometrics não é mais lida aqui.
+    series = {"sth": json.load(open(a.sth)) if a.sth else {}, "lth": json.load(open(a.lth)) if a.lth else {}}
     dados = montar(cm, series["sth"], series["lth"], anterior)
     # Custo de curto e longo prazo (STH/LTH) é do EB Pro desde 14/12/2026: fica fora do arquivo público.
     # O EB Pro lê do Supabase (coletar_gratis / serie_indicadores). Aqui o dado só serve à conta interna.

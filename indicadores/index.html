@@ -257,6 +257,7 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
 .zchip i{width:10px;height:10px;border-radius:50%}
 .fontes{margin:8px 0 0;padding-left:18px;color:#404040;font-size:.9rem}
 .fontes li{margin-bottom:6px}
+.card .credito{font-family:var(--mono);font-size:.68rem;color:var(--texto-fraco);margin:6px 0 0}.card .credito a{color:inherit}
 .light a{color:#15803d;font-weight:600}
 .metodo-rod{margin-top:36px;padding-top:24px;border-top:1px solid #e5e5e5;display:grid;grid-template-columns:2fr 1fr;gap:40px}
 
@@ -459,7 +460,8 @@ th{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.06em;
         <ul class="fontes">
           <li><a href="https://bitview.space/" target="_blank" rel="noopener">Bitview (bitview.space)</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>: preço, MVRV, preço e capitalização realizados, oferta e hashrate. Emissão diária (base do múltiplo de Puell), endereços ativos e transações. O NUPL é calculado a partir do MVRV.</li>
           <li>Gráficos: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ (Apache 2.0).</li>
-          <li><a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a>: Fear &amp; Greed.</li>
+          <li>Fear &amp; Greed: dados da <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">Alternative.me</a> (uso comercial permitido com crédito junto ao dado).</li>
+          <li><a href="https://olinda.bcb.gov.br/" target="_blank" rel="noopener">Banco Central, PTAX</a>: dólar ao vivo (último boletim do dia).</li>
           <li><a href="https://dadosabertos.bcb.gov.br/" target="_blank" rel="noopener">Banco Central (SGS)</a> e <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a>: juros, inflação e dólar.</li>
         </ul>
       </div>
@@ -564,7 +566,7 @@ function iniciar(D){
         '</div><div class="regua-pino" style="left:'+pos(i.valor).toFixed(1)+'%"></div><div class="regua-cortes">'+c.map(function(x,k){return '<span style="left:'+((k+1)*20)+'%">'+fmtCorte(i,x)+'</span>';}).join("")+'</div></div>';
     }
     return '<article class="card" style="border-left-color:'+z.hex+'"><div class="card-top"><div><h3>'+i.nome+'</h3></div><span class="t-chip" style="background:'+z.hex+'">'+NOTA_ROT[String(i.nota)]+'</span></div>'+
-      '<div class="val num">'+fmtVal(i)+'</div>'+regua+'<p>'+i.explica+'</p></article>';
+      '<div class="val num">'+fmtVal(i)+'</div>'+regua+'<p>'+i.explica+'</p>'+(i.id==="fng"?'<p class="credito">Dados: <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">Alternative.me</a></p>':'')+'</article>';
   }).join("");
 
   /* Histórico */
@@ -710,17 +712,15 @@ EBV.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(func
         $id("zbr").innerHTML="<table class='mini'>"+lin.map(function(l){return "<tr><td>"+l[0]+"</td><td class='num'>R$ "+br(l[1],0)+"</td></tr>";}).join("")+"</table><p class='mini-n'>Preço realizado de "+dm(S.data_ref)+" (US$ "+br(R,0)+") × dólar "+fonteDol+" (R$ "+br(dol,4)+"). Zona de hoje: <b>"+zona.nome+"</b>.</p>";
       }
       fetch("../ferramentas/dolar.json?h="+Math.floor(Date.now()/36e5)).then(function(r){return r.json();}).then(function(dj){var m=dj.mensal[dj.mensal.length-1];if(!EBV._dolarVivo)zonaReais(m[1],"médio de "+m[0].slice(5)+"/"+m[0].slice(0,4));}).catch(function(){});
-      if(window.EBLive)EBLive.ouvir(function(st){if(st.dolar&&EBV._dolarVivo!==st.dolar){EBV._dolarVivo=st.dolar;zonaReais(st.dolar,"de agora");}});
+      if(window.EBLive)EBLive.ouvir(function(st){if(st.dolar&&EBV._dolarVivo!==st.dolar){EBV._dolarVivo=st.dolar;zonaReais(st.dolar,"PTAX "+(st.dolarBoletim||"mais recente"));}});
 
-      /* A rede agora: ajuste de dificuldade e Lightning (mempool.space; quando o nó do EBV existir, troca o endereço) */
-      var MP=(window.EBLive&&EBLive.fontes&&EBLive.fontes.mempool)||"https://mempool.space";
-      Promise.allSettled([fetch(MP+"/api/v1/difficulty-adjustment").then(function(r){return r.json();}),fetch(MP+"/api/v1/lightning/statistics/latest").then(function(r){return r.json();})]).then(function(rs){
+      /* A rede agora: ajuste de dificuldade (Bitview, mesma API do mempool; quando o nó do EB existir, troca o endereço) */
+      var MP=(window.EBLive&&EBLive.fontes&&EBLive.fontes.rede)||"https://bitview.space";
+      Promise.allSettled([fetch(MP+"/api/v1/difficulty-adjustment").then(function(r){return r.json();})]).then(function(rs){
         var h="<table class='mini'>";
         if(rs[0].status==="fulfilled"){var a=rs[0].value,dt=new Date(a.estimatedRetargetDate);
           h+="<tr><td>Próximo ajuste de dificuldade</td><td class='num'>"+pct(a.difficultyChange,2)+"</td></tr><tr><td>Quando</td><td class='num'>em "+br(a.remainingBlocks,0)+" blocos, por volta de "+dt.toLocaleDateString("pt-BR")+"</td></tr><tr><td>Período atual</td><td class='num'>"+br(a.progressPercent,0)+"% concluído</td></tr>";}
-        if(rs[1].status==="fulfilled"){var l=rs[1].value.latest||rs[1].value;
-          h+="<tr><td>Capacidade da Lightning</td><td class='num'>"+br(l.total_capacity/1e8,0)+" BTC</td></tr><tr><td>Canais · nós</td><td class='num'>"+br(l.channel_count,0)+" · "+br(l.node_count,0)+"</td></tr>";}
-        $id("rede").innerHTML=h+"</table><p class='mini-n'>Fonte: mempool.space, ao vivo. Dificuldade positiva quer dizer que entrou mais poder de mineração na rede.</p>";
+        $id("rede").innerHTML=h+"</table><p class='mini-n'>Fonte: Bitview (bitview.space), ao vivo. Dificuldade positiva quer dizer que entrou mais poder de mineração na rede.</p>";
       });
 
       /* Leitura congelada */
@@ -729,7 +729,7 @@ EBV.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(func
         $id("cong-p").textContent="A zona de cada dia é gravada no próprio dia e nunca mais muda, mesmo que a fonte revise o dado depois. É o registro público do que a Escala dizia em cada data. Gravando desde "+dm(Z.desde)+".";
         $id("tab-cong").innerHTML="<thead><tr><th>Dia</th><th>Zona</th><th>MVRV</th><th>Preço</th><th>Preço realizado</th></tr></thead><tbody>"+L.slice(0,14).map(function(r){return "<tr><td>"+dm(r.d)+"</td><td><span style='color:"+ZC[r.zona]+"'>●</span> "+(nome[r.zona]||r.zona)+"</td><td class='num'>"+br(r.mvrv,3)+"</td><td class='num'>"+usd(r.preco)+"</td><td class='num'>"+usd(r.realizado)+"</td></tr>";}).join("")+"</tbody>";
       }).catch(function(){$id("tab-cong").innerHTML="<tbody><tr><td class='vazio'>A gravação começa na próxima atualização diária.</td></tr></tbody>";});
-      $id("ciclo-fonte").textContent="Fontes: Bitview (bitview.space), CC BY 4.0 para preço, MVRV e endereços ativos; mempool.space para a rede; Banco Central e AwesomeAPI para o dólar. Lei de potência: ajuste do EB, log do preço contra log dos dias desde 03/01/2009 (b = "+br(PB,2)+"). Conteúdo educacional; não é recomendação de investimento.";
+      $id("ciclo-fonte").textContent="Fontes: Bitview (bitview.space), CC BY 4.0 para preço, MVRV, endereços ativos e a rede; Banco Central (PTAX) para o dólar. Lei de potência: ajuste do EB, log do preço contra log dos dias desde 03/01/2009 (b = "+br(PB,2)+"). Conteúdo educacional; não é recomendação de investimento.";
       /* Macro dos EUA: M2 e balanço do Fed (FRED, gravados pelo Termômetro) */
       EBV.carregar("d-termometro","../termometro/dados.json").then(function(T){
         var M=(T.macro||{}),m2=M.m2||[],bal=M.balanco||[];if(!m2.length&&!bal.length)return;
@@ -744,37 +744,21 @@ EBV.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(func
 })();
 </script>
 <script>/* Dados ao vivo do Estratégia Bitcoin.
-   Preço: WebSocket público da Coinbase (BTC-USD); se cair, preço do mempool a cada 30 s.
-   Rede: API do mempool (blocos, taxas, fila). Hoje mempool.space; quando o nó do EBV estiver no ar,
-   basta trocar FONTES.mempool pelo endereço do nó (o mempool roda sobre o Bitcoin Core com a mesma API).
-   Dólar: AwesomeAPI (USD-BRL) a cada 5 min. Nada aqui entra nas notas diárias: é só leitura ao vivo. */
+   Preço e rede: Bitview (bitview.space), instância grátis do Bitcoin Research Kit. Dado em CC BY 4.0, uso comercial com crédito.
+   O preço é estimado pela própria blockchain, sem ler corretora. Blocos, taxas e fila vêm do mempool do nó do Bitview,
+   com a mesma API do mempool.space: quando o nó do EB estiver no ar, basta trocar FONTES.rede pelo endereço do nó.
+   Dólar: PTAX do Banco Central, último boletim publicado (abertura, intermediários ou fechamento), a cada 10 min.
+   Nada aqui entra nas notas diárias: é só leitura ao vivo. */
 var EBLive=(function(){
-  var FONTES={mempool:"https://mempool.space",precoWS:"wss://ws-feed.exchange.coinbase.com",dolar:"https://economia.awesomeapi.com.br/json/last/USD-BRL"};
-  var st={preco:null,precoHora:null,precoFonte:null,dolar:null,bloco:null,taxas:null,fila:null,ok:false};
-  var ouv=[],ws=null,tPoll=null,tRede=null,tDolar=null,tentativas=0,pausado=false;
+  var FONTES={rede:"https://bitview.space",mempool:"https://bitview.space",dolar:"https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"};
+  var st={preco:null,precoHora:null,precoFonte:null,dolar:null,dolarBoletim:null,bloco:null,taxas:null,fila:null,ok:false};
+  var ouv=[],tPreco=null,tRede=null,tDolar=null,pausado=false;
   function avisar(){ouv.forEach(function(f){try{f(st);}catch(e){console.error(e);}});}
   function j(url){return fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
-  function preco(v,fonte){v=+v;if(!(v>1000))return;st.preco=v;st.precoHora=Date.now();st.precoFonte=fonte;st.ok=true;avisar();}
-  function conectarWS(){
-    if(pausado||typeof WebSocket==="undefined")return pollPreco();
-    try{ws=new WebSocket(FONTES.precoWS);}catch(e){return pollPreco();}
-    var aberto=false,ultimo=0;
-    ws.onopen=function(){aberto=true;tentativas=0;ws.send(JSON.stringify({type:"subscribe",product_ids:["BTC-USD"],channels:["ticker"]}));};
-    ws.onmessage=function(ev){var m;try{m=JSON.parse(ev.data);}catch(e){return;}
-      if(m.type==="ticker"&&m.price){var agora=Date.now();if(agora-ultimo<1000)return;ultimo=agora;preco(m.price,"Coinbase");}};
-    ws.onclose=function(){ws=null;if(pausado)return;tentativas++;
-      if(!aberto||tentativas>3)pollPreco(); else setTimeout(conectarWS,2000*tentativas);};
-    ws.onerror=function(){try{ws.close();}catch(e){}};
-    setTimeout(function(){if(!st.preco)pollPreco();},8000);
-  }
-  function pollPreco(){
-    if(tPoll)return;
-    function um(){if(pausado)return;j(FONTES.mempool+"/api/v1/prices").then(function(p){preco(p.USD,"mempool");}).catch(function(){});}
-    um();tPoll=setInterval(um,30000);
-  }
+  function preco(){if(pausado)return;j(FONTES.rede+"/api/v1/prices").then(function(p){var v=+p.USD;if(!(v>1000))return;st.preco=v;st.precoHora=Date.now();st.precoFonte="Bitview";st.ok=true;avisar();}).catch(function(){});}
   function rede(){
     if(pausado)return;
-    var b=FONTES.mempool+"/api";
+    var b=FONTES.rede+"/api";
     Promise.allSettled([j(b+"/v1/blocks"),j(b+"/v1/fees/recommended"),j(b+"/mempool")]).then(function(r){
       if(r[0].status==="fulfilled"&&r[0].value.length){var k=r[0].value[0];st.bloco={altura:k.height,hora:k.timestamp*1000,txs:k.tx_count,pool:k.extras&&k.extras.pool?k.extras.pool.name:null};}
       if(r[1].status==="fulfilled")st.taxas=r[1].value;
@@ -782,9 +766,14 @@ var EBLive=(function(){
       if(r.some(function(x){return x.status==="fulfilled";}))avisar();
     });
   }
-  function dolar(){if(pausado)return;j(FONTES.dolar).then(function(d){var v=+(d.USDBRL&&d.USDBRL.bid);if(v>1){st.dolar=v;avisar();}}).catch(function(){});}
-  function iniciar(){pausado=false;conectarWS();rede();dolar();tRede=setInterval(rede,30000);tDolar=setInterval(dolar,300000);}
-  function parar(){pausado=true;if(ws){try{ws.close();}catch(e){}ws=null;}clearInterval(tPoll);tPoll=null;clearInterval(tRede);clearInterval(tDolar);}
+  function dataBC(d){return ("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+"-"+d.getFullYear();}
+  function dolar(){
+    if(pausado)return;
+    var url=FONTES.dolar+"CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='USD'&@dataInicial='"+dataBC(new Date(Date.now()-7*864e5))+"'&@dataFinalCotacao='"+dataBC(new Date())+"'&$format=json";
+    j(encodeURI(url)).then(function(d){var a=(d&&d.value)||[],u=a[a.length-1];if(!u)return;var v=+u.cotacaoVenda;if(v>1){st.dolar=v;st.dolarBoletim=(u.tipoBoletim||"")+" de "+String(u.dataHoraCotacao||"").slice(8,10)+"/"+String(u.dataHoraCotacao||"").slice(5,7);avisar();}}).catch(function(){});
+  }
+  function iniciar(){pausado=false;preco();rede();dolar();tPreco=setInterval(preco,15000);tRede=setInterval(rede,30000);tDolar=setInterval(dolar,600000);}
+  function parar(){pausado=true;clearInterval(tPreco);clearInterval(tRede);clearInterval(tDolar);}
   document.addEventListener("visibilitychange",function(){if(document.hidden)parar();else if(ouv.length)iniciar();});
   return {
     ouvir:function(f){ouv.push(f);if(ouv.length===1)iniciar();},
@@ -820,7 +809,7 @@ var EBLive=(function(){
         var cv=$id("c-rich-v");if(cv){cv.textContent=(dsv>0?"+":"")+br(dsv,1)+"%";$id("c-rich-pin").style.left=(Math.min(mv,4)/4*100).toFixed(1)+"%";}
       }
       var seg=Math.round((Date.now()-st.precoHora)/1000);
-      $id("v-status").textContent="Ao vivo · preço "+(st.precoFonte==="Coinbase"?"da Coinbase, a cada segundo":"do mempool.space, a cada 30 s")+" · rede pelo mempool.space";
+      $id("v-status").textContent="Ao vivo · preço do Bitview, estimado pela própria blockchain, a cada 15 s · rede pelo nó do Bitview";
     }
     if(st.bloco){$id("v-bloco").textContent=br(st.bloco.altura,0);
       $id("v-bloco-d").textContent=haQuanto(st.bloco.hora)+" · "+br(st.bloco.txs,0)+" transações"+(st.bloco.pool?" · "+st.bloco.pool:"");}
@@ -835,7 +824,7 @@ var EBLive=(function(){
 </script>
 <script src="../assets/pro/config.js?v=cf94ac13"></script>
 <script src="../assets/pro/cliente.js?v=a41d0fb9" defer data-raiz="../"></script>
-<script src="../assets/plataforma.js?v=13cae66e" defer data-pagina="indicadores"></script>
+<script src="../assets/plataforma.js?v=a4638c01" defer data-pagina="indicadores"></script>
 <script src="../assets/painel-richter.js?v=41f63b0b" defer></script>
 </body>
 </html>

@@ -335,37 +335,21 @@ var EBC=(function(){
 <script>/* Os gráficos dos ETFs dos EUA já têm unidade, agrupamento e período no topo da página: a barra de cada um fica só com escala, média e o menu */
 if(window.EBG&&window.LightweightCharts)EBC.chart=function(b,r,o){if(b&&!/^g-br/.test(b.id||""))o=Object.assign({},o,{barra:"min"});return EBG.chart(b,r,o);};</script>
 <script>/* Dados ao vivo do Estratégia Bitcoin.
-   Preço: WebSocket público da Coinbase (BTC-USD); se cair, preço do mempool a cada 30 s.
-   Rede: API do mempool (blocos, taxas, fila). Hoje mempool.space; quando o nó do EB estiver no ar,
-   basta trocar FONTES.mempool pelo endereço do nó (o mempool roda sobre o Bitcoin Core com a mesma API).
-   Dólar: AwesomeAPI (USD-BRL) a cada 5 min. Nada aqui entra nas notas diárias: é só leitura ao vivo. */
+   Preço e rede: Bitview (bitview.space), instância grátis do Bitcoin Research Kit. Dado em CC BY 4.0, uso comercial com crédito.
+   O preço é estimado pela própria blockchain, sem ler corretora. Blocos, taxas e fila vêm do mempool do nó do Bitview,
+   com a mesma API do mempool.space: quando o nó do EB estiver no ar, basta trocar FONTES.rede pelo endereço do nó.
+   Dólar: PTAX do Banco Central, último boletim publicado (abertura, intermediários ou fechamento), a cada 10 min.
+   Nada aqui entra nas notas diárias: é só leitura ao vivo. */
 var EBLive=(function(){
-  var FONTES={mempool:"https://mempool.space",precoWS:"wss://ws-feed.exchange.coinbase.com",dolar:"https://economia.awesomeapi.com.br/json/last/USD-BRL"};
-  var st={preco:null,precoHora:null,precoFonte:null,dolar:null,bloco:null,taxas:null,fila:null,ok:false};
-  var ouv=[],ws=null,tPoll=null,tRede=null,tDolar=null,tentativas=0,pausado=false;
+  var FONTES={rede:"https://bitview.space",mempool:"https://bitview.space",dolar:"https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"};
+  var st={preco:null,precoHora:null,precoFonte:null,dolar:null,dolarBoletim:null,bloco:null,taxas:null,fila:null,ok:false};
+  var ouv=[],tPreco=null,tRede=null,tDolar=null,pausado=false;
   function avisar(){ouv.forEach(function(f){try{f(st);}catch(e){console.error(e);}});}
   function j(url){return fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
-  function preco(v,fonte){v=+v;if(!(v>1000))return;st.preco=v;st.precoHora=Date.now();st.precoFonte=fonte;st.ok=true;avisar();}
-  function conectarWS(){
-    if(pausado||typeof WebSocket==="undefined")return pollPreco();
-    try{ws=new WebSocket(FONTES.precoWS);}catch(e){return pollPreco();}
-    var aberto=false,ultimo=0;
-    ws.onopen=function(){aberto=true;tentativas=0;ws.send(JSON.stringify({type:"subscribe",product_ids:["BTC-USD"],channels:["ticker"]}));};
-    ws.onmessage=function(ev){var m;try{m=JSON.parse(ev.data);}catch(e){return;}
-      if(m.type==="ticker"&&m.price){var agora=Date.now();if(agora-ultimo<1000)return;ultimo=agora;preco(m.price,"Coinbase");}};
-    ws.onclose=function(){ws=null;if(pausado)return;tentativas++;
-      if(!aberto||tentativas>3)pollPreco(); else setTimeout(conectarWS,2000*tentativas);};
-    ws.onerror=function(){try{ws.close();}catch(e){}};
-    setTimeout(function(){if(!st.preco)pollPreco();},8000);
-  }
-  function pollPreco(){
-    if(tPoll)return;
-    function um(){if(pausado)return;j(FONTES.mempool+"/api/v1/prices").then(function(p){preco(p.USD,"mempool");}).catch(function(){});}
-    um();tPoll=setInterval(um,30000);
-  }
+  function preco(){if(pausado)return;j(FONTES.rede+"/api/v1/prices").then(function(p){var v=+p.USD;if(!(v>1000))return;st.preco=v;st.precoHora=Date.now();st.precoFonte="Bitview";st.ok=true;avisar();}).catch(function(){});}
   function rede(){
     if(pausado)return;
-    var b=FONTES.mempool+"/api";
+    var b=FONTES.rede+"/api";
     Promise.allSettled([j(b+"/v1/blocks"),j(b+"/v1/fees/recommended"),j(b+"/mempool")]).then(function(r){
       if(r[0].status==="fulfilled"&&r[0].value.length){var k=r[0].value[0];st.bloco={altura:k.height,hora:k.timestamp*1000,txs:k.tx_count,pool:k.extras&&k.extras.pool?k.extras.pool.name:null};}
       if(r[1].status==="fulfilled")st.taxas=r[1].value;
@@ -373,9 +357,14 @@ var EBLive=(function(){
       if(r.some(function(x){return x.status==="fulfilled";}))avisar();
     });
   }
-  function dolar(){if(pausado)return;j(FONTES.dolar).then(function(d){var v=+(d.USDBRL&&d.USDBRL.bid);if(v>1){st.dolar=v;avisar();}}).catch(function(){});}
-  function iniciar(){pausado=false;conectarWS();rede();dolar();tRede=setInterval(rede,30000);tDolar=setInterval(dolar,300000);}
-  function parar(){pausado=true;if(ws){try{ws.close();}catch(e){}ws=null;}clearInterval(tPoll);tPoll=null;clearInterval(tRede);clearInterval(tDolar);}
+  function dataBC(d){return ("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+"-"+d.getFullYear();}
+  function dolar(){
+    if(pausado)return;
+    var url=FONTES.dolar+"CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='USD'&@dataInicial='"+dataBC(new Date(Date.now()-7*864e5))+"'&@dataFinalCotacao='"+dataBC(new Date())+"'&$format=json";
+    j(encodeURI(url)).then(function(d){var a=(d&&d.value)||[],u=a[a.length-1];if(!u)return;var v=+u.cotacaoVenda;if(v>1){st.dolar=v;st.dolarBoletim=(u.tipoBoletim||"")+" de "+String(u.dataHoraCotacao||"").slice(8,10)+"/"+String(u.dataHoraCotacao||"").slice(5,7);avisar();}}).catch(function(){});
+  }
+  function iniciar(){pausado=false;preco();rede();dolar();tPreco=setInterval(preco,15000);tRede=setInterval(rede,30000);tDolar=setInterval(dolar,600000);}
+  function parar(){pausado=true;clearInterval(tPreco);clearInterval(tRede);clearInterval(tDolar);}
   document.addEventListener("visibilitychange",function(){if(document.hidden)parar();else if(ouv.length)iniciar();});
   return {
     ouvir:function(f){ouv.push(f);if(ouv.length===1)iniciar();},
@@ -502,6 +491,6 @@ var EBLive=(function(){
   }).catch(function(e){console.error(e);document.getElementById("br-kpis").innerHTML="<div><p>Os dados dos fundos brasileiros ainda não estão disponíveis. Tente mais tarde.</p></div>";});
 })();
 </script>
-<script src="../assets/plataforma.js?v=13cae66e" defer data-pagina="etfs"></script>
+<script src="../assets/plataforma.js?v=a4638c01" defer data-pagina="etfs"></script>
 </body>
 </html>

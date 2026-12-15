@@ -8,11 +8,13 @@ Uso:
   python coleta.py --csv btc.csv        # usa um CSV da Coin Metrics já baixado
   python coleta.py --fng fng.json --macro macro.json   # arquivos extras já baixados
 
-Fontes (todas gratuitas, sem chave):
-  Coin Metrics Community API  preço, MVRV, valor de mercado, oferta, hashrate
-  alternative.me              Fear & Greed
-  Banco Central (SGS)         Selic meta (432), IPCA 12 meses (13522), dólar PTAX (1)
-  FRED                        juro do Fed (DFF), Treasury 10 anos (DGS10)
+Fontes (todas gratuitas, sem chave, com uso comercial permitido):
+  Bitview (bitview.space)     preço, MVRV, valor de mercado, oferta, hashrate (CC BY 4.0, com crédito)
+  alternative.me              Fear & Greed (uso comercial com crédito junto ao dado)
+  Banco Central (SGS, Focus)  Selic meta (432), IPCA 12 meses (13522), dólar PTAX (1), IPCA esperado em 12 meses (Focus)
+  FRED                        juro do Fed (DFF), Treasury 10 anos (DGS10), M2, balanço do Fed, dólar amplo (DTWEXBGS),
+                              juro real (DFII10), inflação implícita (T10YIE), conta do Tesouro (WTREGEN), reverse repo (RRPONTSYD)
+Se o Bitview falhar, o script para e o dados.json anterior fica no ar (sem reserva de fonte não comercial).
 """
 import argparse, csv, json, math, statistics, sys, urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -59,14 +61,11 @@ def bitview_api():
     return rows
 
 def onchain_api():
-    """Bitview primeiro (licença comercial); Coin Metrics Community só se o Bitview falhar."""
-    try:
-        return bitview_api()
-    except Exception as e:
-        print("AVISO: Bitview falhou, usando Coin Metrics:", e)
-        return coinmetrics_api()
+    """Só o Bitview (CC BY 4.0, uso comercial com crédito). Desde 15/12/2026 não há reserva na Coin Metrics
+    Community (licença não comercial): se o Bitview falhar, quem chama mantém o arquivo anterior."""
+    return bitview_api()
 
-def coinmetrics_api():
+def coinmetrics_api():  # só para testes locais com arquivo baixado; não é chamada pelo robô
     url = ("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
            f"?assets=btc&metrics={','.join(CM_METRICS)}&frequency=1d"
            "&start_time=2010-07-18&page_size=10000")
@@ -104,10 +103,55 @@ def fred(serie, n=400):
     out = [{"d": r[0], "v": float(r[1])} for r in rows if r[1] not in (".", "")]
     return out[-n:]
 
+def focus_ipca12(n=2600):
+    """IPCA esperado para os próximos 12 meses, mediana suavizada do Focus (Banco Central, ODbL)."""
+    j = get("https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses"
+            f"?$format=json&$top={n}&$orderby=Data%20desc"
+            "&$filter=Indicador%20eq%20'IPCA'%20and%20Suavizada%20eq%20'S'%20and%20baseCalculo%20eq%200"
+            "&$select=Data,Mediana")
+    out = [{"d": x["Data"][:10], "v": float(x["Mediana"])} for x in j.get("value", []) if x.get("Mediana") is not None]
+    out.sort(key=lambda x: x["d"])
+    return out
+
+def ultimo_ate(serie, d):
+    """Último valor da série com data até d (as séries vêm ordenadas)."""
+    v = None
+    for x in serie:
+        if x["d"] > d:
+            break
+        v = x["v"]
+    return v
+
+def derivadas(m):
+    """Séries calculadas pelo EB a partir das oficiais."""
+    if m.get("selic_hist") and m.get("ipca_esp"):
+        jr = []
+        for x in m["ipca_esp"]:
+            s = ultimo_ate(m["selic_hist"], x["d"])
+            if s is not None:
+                jr.append({"d": x["d"], "v": round(((1 + s / 100) / (1 + x["v"] / 100) - 1) * 100, 2)})
+        m["juro_real"] = jr
+    if m.get("balanco") and m.get("tga") and m.get("rrp"):
+        liq = []
+        for x in m["balanco"]:                      # WALCL em US$ milhões; TGA e reverse repo em US$ bilhões
+            t, r = ultimo_ate(m["tga"], x["d"]), ultimo_ate(m["rrp"], x["d"])
+            if t is not None and r is not None:
+                liq.append({"d": x["d"], "v": round(x["v"] / 1e6 - t / 1e3 - r / 1e3, 3)})   # US$ trilhões
+        m["liquidez"] = liq
+    m.pop("selic_hist", None); m.pop("tga", None); m.pop("rrp", None)
+    return m
+
 def macro_api():
     m = {}
     for chave, fn in {
         "selic": lambda: sgs(432, 12),
+        "selic_hist": lambda: sgs(432, 96),       # Selic meta diária, 9 anos (o BC aceita até 10 por consulta)
+        "ipca_esp": lambda: focus_ipca12(),       # Focus: IPCA esperado nos próximos 12 meses
+        "dxy": lambda: fred("DTWEXBGS", 2600),    # índice amplo do dólar (Fed), diário
+        "juro_real_eua": lambda: fred("DFII10", 2600),
+        "infl_esp_eua": lambda: fred("T10YIE", 2600),
+        "tga": lambda: fred("WTREGEN", 700),      # conta do Tesouro no Fed, semanal, US$ bilhões
+        "rrp": lambda: fred("RRPONTSYD", 3000),   # reverse repo overnight, diário, US$ bilhões
         "ipca12": lambda: sgs(13522, 24),
         "dolar": lambda: sgs(1, 12),
         "fed": lambda: fred("DFF", 400),
@@ -120,7 +164,7 @@ def macro_api():
         except Exception as e:  # uma fonte fora do ar não derruba a página
             print(f"aviso: {chave} falhou: {e}", file=sys.stderr)
             AVISOS.append(f"{chave}: {e}")
-    return m
+    return derivadas(m)
 
 AVISOS = []
 

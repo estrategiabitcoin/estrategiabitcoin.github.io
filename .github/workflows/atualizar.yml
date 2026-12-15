@@ -26,10 +26,6 @@ jobs:
       - name: Ferramentas (fluxo dos ETFs e dólar da calculadora DCA)
         if: github.event.schedule != '47 */3 * * *'
         run: python scripts/ferramentas.py --pasta ferramentas
-      - name: Sondagem de métricas da Coin Metrics (indicadores novos)
-        if: github.event.schedule != '47 */3 * * *'
-        continue-on-error: true
-        run: python scripts/sondar_coinmetrics.py --saida painel/sondagem_coinmetrics.json
       - name: Brasil (fundos e ETFs de bitcoin na CVM, projetos de lei)
         if: github.event.schedule != '47 */3 * * *'
         continue-on-error: true

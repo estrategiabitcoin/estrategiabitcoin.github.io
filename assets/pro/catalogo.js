@@ -55,6 +55,22 @@
   var pctaa = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 2) + "% ao ano"; };
   var tri2 = function(v){ return v == null || isNaN(v) ? "sem dado" : "US$ " + num(v, 2) + " tri"; };
   var dois = function(v){ return num(v, 2); };
+  var usmi = function(v){ if(v == null || isNaN(v)) return "sem dado"; var a = Math.abs(v), s = v < 0 ? "−" : ""; return a >= 1000 ? s + "US$ " + num(a / 1000, 2) + " bi" : s + "US$ " + num(a, 0) + " mi"; };
+  var usbi2 = function(v){ return v == null || isNaN(v) ? "sem dado" : "US$ " + num(v, 0) + " bi"; };
+  var dias = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 0) + " dias"; };
+  var inteiro = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 0); };
+  var sete = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v * 1e4, 2) + " × 10⁻⁴"; };
+  var hp = function(v){ return v == null || isNaN(v) ? "sem dado" : "US$ " + num(v, 2) + " por PH/s/dia"; };
+  var contratos = function(v){ return v == null || isNaN(v) ? "sem dado" : (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), 0) + " contratos"; };
+  function soma(ls){ return ls[0].map(function(_, i){ var t = 0, ok = false; ls.forEach(function(l){ if(l[i] != null){ t += l[i]; ok = true; } }); return ok ? t : null; }); }
+  /* dias seguidos na mesma zona da Escala de Richter (MVRV < 1, de 1 a 3, 3 ou mais), contados nas datas da série */
+  function tempoZona(d, mv){
+    var out = [], z0 = null, ini = null;
+    d.forEach(function(r, i){ var m = mv[i]; if(m == null){ out.push(null); return; } var z = m < 1 ? 0 : m < 3 ? 1 : 2;
+      if(z !== z0){ z0 = z; ini = Date.parse(String(r[0]).slice(0, 10) + "T00:00:00Z"); }
+      out.push((Date.parse(String(r[0]).slice(0, 10) + "T00:00:00Z") - ini) / 864e5); });
+    return out;
+  }
 
   /* Cada métrica: fonte do dado do EB Pro (on = nó/UTXO, rede = mineração) e, quando existe, "livre" = a mesma métrica
      com o dado público (semanal). Níveis: sem marca = nível 1, aberto a todos (métricas comuns e macro); nivel:2 = com a conta grátis (os insights do EB); pro:true = só no EB Pro. linhas(dados) → [{nome, cor, v, fina}] */
@@ -109,7 +125,28 @@
        texto:"O preço contra a distribuição histórica da sua distância ao preço realizado. Na banda de baixo, o preço esteve mais barato que em 95% dos dias da história; na de cima, mais caro que em 95%. Mostra o quão esticado ou descontado o mercado está."},
       {id:"tmm", fonte:"bv", pro:true, nome:"Média real do mercado e CVDD", log:true, fmt:usd, destaque:1,
        linhas:function(d){ return [{nome:"Preço", cor:C.branco, v:bv(d,"preco"), fina:true}, {nome:"Média real do mercado (True Market Mean)", cor:C.ouro, v:bv(d,"tmm")}, {nome:"Preço realizado", cor:C.azul, v:bv(d,"realizado")}, {nome:"CVDD", cor:C.verde, v:bv(d,"cvdd")}]; },
-       texto:"Três pisos de custo. A média real do mercado é o custo de quem está ativo de fato, sem as moedas paradas há anos. O preço realizado é o custo de todas as moedas. O CVDD marcou o fundo exato dos ciclos passados. Preço abaixo da média real: o mercado ativo está no prejuízo."}
+       texto:"Três pisos de custo. A média real do mercado é o custo de quem está ativo de fato, sem as moedas paradas há anos. O preço realizado é o custo de todas as moedas. O CVDD marcou o fundo exato dos ciclos passados. Preço abaixo da média real: o mercado ativo está no prejuízo."},
+      {id:"mm2a", fonte:"s", nome:"Múltiplo da média de 2 anos", log:true, fmt:usd, destaque:0,
+       linhas:function(d){ var m = sc(d,"mm2a"); return [{nome:"Preço", cor:C.branco, v:sc(d,"preco"), fina:true}, {nome:"Média de 2 anos", cor:C.verde, v:m}, {nome:"Média de 2 anos × 5", cor:C.verm, v:m.map(function(x){ return x == null ? null : x * 5; })}]; },
+       texto:"O preço contra a média dos últimos 2 anos e contra 5 vezes essa média. Abaixo da média de 2 anos, o bitcoin esteve barato para o ciclo; acima de 5 vezes, perto dos topos de 2011, 2013 e 2017."},
+      {id:"golden", fonte:"s", nome:"Golden Ratio Multiplier", log:true, fmt:usd, destaque:0,
+       linhas:function(d){ var m = sc(d,"pi350x2").map(function(x){ return x == null ? null : x / 2; }), f = function(k){ return m.map(function(x){ return x == null ? null : x * k; }); };
+         return [{nome:"Preço", cor:C.branco, v:sc(d,"preco"), fina:true}, {nome:"Média de 350 dias", cor:C.verde, v:m}, {nome:"× 1,6", cor:C.ouro, v:f(1.6)}, {nome:"× 2", cor:"#f97316", v:f(2)}, {nome:"× 3", cor:C.verm, v:f(3)}, {nome:"× 5", cor:C.roxo, v:f(5)}]; },
+       texto:"A média de 350 dias multiplicada pela razão áurea (1,6) e por 2, 3 e 5. A cada ciclo, o topo bateu num múltiplo menor: um sinal de que as altas ficam menos explosivas à medida que o mercado cresce."},
+      {id:"delta", nivel:2, fonte:"s", nome:"Delta price", log:true, fmt:usd, destaque:2,
+       linhas:function(d){ return [{nome:"Preço", cor:C.branco, v:sc(d,"preco"), fina:true}, {nome:"Preço realizado", cor:C.azul, v:sc(d,"realizado")}, {nome:"Delta price", cor:C.verde, v:sc(d,"delta")}]; },
+       texto:"Preço realizado menos o valor de mercado médio de toda a história, por moeda. Marcou a região dos fundos de 2015, 2018 e 2022 com poucos dias de diferença. Cálculo do EB sobre o dado do Bitview."},
+      {id:"mvrv-pct", nivel:2, fonte:"s", nome:"Percentil histórico do MVRV", fmt:function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 0) + "% da história"; }, min:0, max:100,
+       faixas:[[null,10,"rgba(22,163,74,.14)","Mais barato que em 90% da história"],[90,null,"rgba(248,113,113,.14)","Mais caro que em 90%"]],
+       linhas:function(d){ return [{nome:"Percentil do MVRV", cor:C.ouro, v:sc(d,"mvrv_pct")}]; },
+       texto:"Em que ponto da história o MVRV de hoje está: 10% quer dizer que em só 10% dos dias até aquela data ele esteve mais baixo. Tira o efeito de o MVRV de cada ciclo ser menor que o do anterior."},
+      {id:"tempo-zona", nivel:2, fonte:"s", nome:"Tempo na zona da Escala de Richter", fmt:dias, min:0, destaque:0,
+       linhas:function(d){ return [{nome:"Dias seguidos na zona", cor:C.ouro, v:tempoZona(d, sc(d,"mvrv"))}]; },
+       texto:"Há quantos dias o MVRV está na mesma zona da Escala de Richter (acumulação abaixo de 1, intermediária de 1 a 3, euforia de 3 ou mais). Quedas para zero marcam a troca de zona. As fases de acumulação duraram de meses a mais de um ano."},
+      {id:"sharpe", nivel:2, fonte:"s", nome:"Sharpe de 1 ano", fmt:dois, destaque:0,
+       faixas:[[null,0,"rgba(248,113,113,.10)","Retorno negativo no ano"],[2,null,"rgba(22,163,74,.10)","Ano excepcional"]],
+       linhas:function(d){ return [{nome:"Sharpe de 365 dias", cor:C.ouro, v:sc(d,"sharpe")}]; },
+       texto:"Retorno do último ano dividido pela oscilação do último ano, sem descontar o juro. Mostra se o risco foi bem pago: acima de 2, um ano excepcional; abaixo de 0, o bitcoin perdeu dinheiro no período."}
     ]},
     {nome:"Holders e SOPR", itens:[
       {id:"sopr", fonte:"bv", nome:"SOPR (lucro de quem vende)", fmt:quatro,
@@ -133,7 +170,65 @@
        linhas:function(d){ return [{nome:"Curto prazo no lucro", cor:C.verm, v:bv(d,"sth_lucro")}, {nome:"Longo prazo no lucro", cor:C.verde, v:bv(d,"lth_lucro")}, {nome:"Toda a oferta no lucro", cor:C.branco, v:bv(d,"lucro"), fina:true}]; },
        texto:"Que parte das moedas de cada grupo está acima do preço de compra. Curto prazo quase todo no prejuízo costuma marcar o fim das quedas; longo prazo caindo abaixo de 50% só aconteceu nos fundos mais fundos."},
       {id:"urpd", fonte:"urpd", pro:true, nome:"Mapa de custo (URPD)", urpd:true,
-       texto:"Quanto bitcoin foi comprado, pela última vez, em cada faixa de preço de US$ 2.000, separado em curto e longo prazo. Faixas altas são preços onde muita gente comprou: viram suporte quando o preço está acima e resistência quando está abaixo. A linha amarela é o preço de hoje."}
+       texto:"Quanto bitcoin foi comprado, pela última vez, em cada faixa de preço de US$ 2.000, separado em curto e longo prazo. Faixas altas são preços onde muita gente comprou: viram suporte quando o preço está acima e resistência quando está abaixo. A linha amarela é o preço de hoje."},
+      {id:"sth-mvrv", fonte:"bv", pro:true, nome:"MVRV de curto prazo", fmt:dois,
+       faixas:[[null,1,"rgba(22,163,74,.14)","Curto prazo no prejuízo"],[1.5,null,"rgba(248,113,113,.12)","Curto prazo com lucro alto"]],
+       linhas:function(d){ return [{nome:"MVRV de curto prazo", cor:C.verm, v:bv(d,"sth_mvrv")}]; },
+       texto:"O preço dividido pelo custo médio de quem comprou nos últimos 155 dias. Abaixo de 1, os novatos estão no prejuízo e costumam vender com medo; acima de 1,5, estão com lucro alto e tendem a realizar."},
+      {id:"lth-mvrv", fonte:"bv", pro:true, nome:"MVRV de longo prazo", fmt:dois,
+       faixas:[[null,1,"rgba(22,163,74,.14)","Longo prazo no prejuízo"],[3.5,null,"rgba(248,113,113,.12)","Lucro de topo"]],
+       linhas:function(d){ return [{nome:"MVRV de longo prazo", cor:C.verde, v:bv(d,"lth_mvrv")}]; },
+       texto:"O preço dividido pelo custo médio de quem segura há 155 dias ou mais. Abaixo de 1 só aconteceu nos fundos mais fundos; muito acima de 3, os antigos estão sentados num lucro grande e costumam distribuir."},
+      {id:"nupl-coortes", nivel:2, fonte:"bv", nome:"NUPL de curto e de longo prazo", fmt:pct, destaque:1,
+       faixas:[[null,0,"rgba(248,113,113,.10)","No prejuízo"]],
+       linhas:function(d){ var p = function(k){ return bv(d,k).map(function(x){ return x == null ? null : x * 100; }); }; return [{nome:"Curto prazo", cor:C.verm, v:p("sth_nupl")}, {nome:"Longo prazo", cor:C.verde, v:p("lth_nupl")}]; },
+       texto:"O lucro ou prejuízo ainda não realizado de cada grupo, como parte do que ele vale hoje. Curto prazo muito negativo: capitulação dos novatos. Longo prazo acima de 75%: euforia dos antigos."},
+      {id:"rp-idades", fonte:"bv", pro:true, nome:"Preço realizado por faixa de idade", log:true, fmt:usd, destaque:0,
+       linhas:function(d){ return [{nome:"Preço", cor:C.branco, v:bv(d,"preco"), fina:true}, {nome:"1 dia a 1 semana", cor:C.verm, v:bv(d,"rp_1s")}, {nome:"1 semana a 1 mês", cor:"#f97316", v:bv(d,"rp_1m")}, {nome:"6 a 9 meses", cor:C.ouro, v:bv(d,"rp_6m")}, {nome:"1 ano a 18 meses", cor:C.verde, v:bv(d,"rp_1a")}, {nome:"2 a 3 anos", cor:C.azul, v:bv(d,"rp_2a")}, {nome:"5 a 6 anos", cor:C.roxo, v:bv(d,"rp_5a")}]; },
+       texto:"O custo médio de cada geração de compradores, pela idade das moedas. Mostra quem está no lucro e quem está no prejuízo: as faixas acima do preço são grupos que podem vender para sair no zero a zero."},
+      {id:"moedas-antigas", fonte:"bv", nome:"Moedas paradas há 10 anos ou mais", fmt:mibtc, destaque:0,
+       linhas:function(d){ var a = bv(d,"o_10a"), b = bv(d,"o_12a"), c = bv(d,"o_15a"); return [{nome:"10 anos ou mais (total)", cor:C.ouro, v:soma([a, b, c])}, {nome:"Mais de 15 anos", cor:C.roxo, v:c}, {nome:"12 a 15 anos", cor:C.azul, v:b}, {nome:"10 a 12 anos", cor:C.verde, v:a}]; },
+       texto:"Quanto bitcoin não se mexe há 10 anos ou mais, em milhões de BTC. Boa parte provavelmente está perdida para sempre, o que deixa a oferta real menor do que os 21 milhões."},
+      {id:"lucro-prejuizo", nivel:2, fonte:"bv", nome:"Lucro e prejuízo realizados", fmt:usmi, destaque:0,
+       linhas:function(d){ return [{nome:"Lucro realizado no dia", cor:C.verde, v:bv(d,"lucro_real")}, {nome:"Prejuízo realizado no dia", cor:C.verm, v:bv(d,"prej_real")}]; },
+       texto:"Quanto dinheiro, em dólar, quem vendeu no dia ganhou ou perdeu contra o preço que pagou. Picos de prejuízo marcam capitulações; picos de lucro, realização perto de topos. Use a média de 7 dias na barra."},
+      {id:"nrpl", nivel:2, fonte:"bv", nome:"Resultado líquido realizado (NRPL)", fmt:usmi, barras:true,
+       linhas:function(d){ return [{nome:"Lucro menos prejuízo realizado", cor:C.ouro, v:bv(d,"nrpl")}]; },
+       texto:"O lucro realizado menos o prejuízo realizado do dia. Acima de zero, quem vende sai no lucro; longos períodos abaixo de zero acontecem em mercados de baixa."},
+      {id:"lp-razao", fonte:"bv", pro:true, nome:"Razão lucro/prejuízo realizado", fmt:dois, log:true,
+       faixas:[[null,1,"rgba(248,113,113,.10)","Mais prejuízo que lucro"],[1,null,"rgba(22,163,74,.06)","Mais lucro que prejuízo"]],
+       linhas:function(d){ return [{nome:"Lucro ÷ prejuízo", cor:C.ouro, v:bv(d,"lp_razao")}]; },
+       texto:"Quantas vezes o lucro realizado do dia supera o prejuízo realizado. Abaixo de 1 o mercado está entregando moedas com prejuízo; o retorno para cima de 1 costuma confirmar a saída de um fundo."},
+      {id:"asopr", nivel:2, fonte:"bv", nome:"SOPR ajustado (aSOPR)", fmt:quatro,
+       faixas:[[null,1,"rgba(248,113,113,.10)","Vendendo no prejuízo"],[1,null,"rgba(22,163,74,.08)","Vendendo no lucro"]],
+       linhas:function(d){ return [{nome:"aSOPR", cor:C.ouro, v:bv(d,"asopr")}]; },
+       texto:"O SOPR sem as moedas que se mexeram há menos de 1 hora, que são quase todas trocas internas de corretoras. Fica mais limpo para ler se quem vende de verdade está no lucro (acima de 1) ou no prejuízo."},
+      {id:"dormencia", nivel:2, fonte:"bv", nome:"Dormência", fmt:dias, destaque:0,
+       linhas:function(d){ return [{nome:"Dormência do dia", cor:C.ouro, v:bv(d,"dormencia")}]; },
+       texto:"A idade média, em dias, das moedas gastas no dia. Subindo: moedas velhas voltando a circular, holders antigos vendendo. Baixa: o mercado gira só moedas novas e os antigos seguram."},
+      {id:"reserve-risk", fonte:"bv", pro:true, nome:"Reserve Risk", log:true, fmt:sete,
+       faixas:[[null,0.0015,"rgba(22,163,74,.14)","Confiança alta, preço baixo"],[0.02,null,"rgba(248,113,113,.14)","Confiança baixa, preço alto"]],
+       linhas:function(d){ return [{nome:"Reserve Risk", cor:C.ouro, v:bv(d,"reserve_risk")}]; },
+       texto:"O preço contra a convicção dos holders de longo prazo (o quanto eles deixam de vender). Baixo: os antigos seguram mesmo com o preço baixo, historicamente a melhor relação entre risco e retorno. Alto: preço caro e convicção em queda."},
+      {id:"rhodl", fonte:"bv", pro:true, nome:"RHODL Ratio", log:true, fmt:inteiro,
+       linhas:function(d){ return [{nome:"RHODL", cor:C.ouro, v:bv(d,"rhodl")}]; },
+       texto:"O valor realizado das moedas de 1 semana contra o das moedas de 1 a 2 anos. Explode quando o dinheiro novo domina o mercado, o que marcou os topos; cai ao mínimo quando só os antigos ficam."},
+      {id:"termocap", nivel:2, fonte:"bv", nome:"Múltiplo do thermocap", log:true, fmt:dois,
+       linhas:function(d){ var m = bv(d,"cap_mercado"), t = bv(d,"termocap"); return [{nome:"Valor de mercado ÷ thermocap", cor:C.ouro, v:m.map(function(x, i){ return x != null && t[i] ? x / t[i] : null; })}]; },
+       texto:"O valor de mercado dividido por tudo o que já foi pago aos mineradores desde 2009 (o thermocap, hoje perto de US$ 100 bilhões). Mede quanto o mercado paga acima do custo de segurança da rede: perto de topos, mais de 30 vezes."},
+      {id:"nvt", nivel:2, fonte:"bv", nome:"NVT e NVT Signal", fmt:dois, destaque:1,
+       linhas:function(d){ return [{nome:"NVT", cor:C.cinza, v:bv(d,"nvt"), fina:true}, {nome:"NVT Signal", cor:C.ouro, v:bv(d,"nvt_sinal")}]; },
+       texto:"O valor da rede dividido pelo volume que ela transfere, como um preço/lucro do bitcoin. Alto: a rede vale muito para o uso que tem. O NVT Signal usa a média de 90 dias do volume e tira o ruído."},
+      {id:"carteiras", fonte:"bv", pro:true, nome:"Oferta por tamanho de carteira", fmt:pct, pilha:true, min:0, max:100, destaque:0,
+       linhas:function(d){ var ls = [["bal_100k","100 mil BTC ou mais","#6366f1"],["bal_10k","10 mil a 100 mil BTC (baleias)",C.azul],["bal_1k","1 mil a 10 mil BTC (tubarões)","#14b8a6"],["bal_100","100 a 1 mil BTC",C.verde],["bal_10","10 a 100 BTC",C.ouro],["bal_1","1 a 10 BTC","#f97316"]].map(function(x){ return {nome:x[1], cor:x[2], v:bv(d,x[0])}; });
+         ls.push({nome:"Menos de 1 BTC", cor:C.verm, v:d.map(function(_, i){ var t = 0, ok = false; ls.forEach(function(l){ if(l.v[i] != null){ t += l.v[i]; ok = true; } }); return ok ? Math.max(0, 100 - t) : null; })}); return ls; },
+       texto:"Como o bitcoin está dividido entre carteiras pequenas e grandes, pelo saldo de cada endereço. Endereços gigantes costumam ser corretoras e custodiantes de ETF, não pessoas: a fatia deles cresce quando o bitcoin sai da mão do varejo para a custódia."},
+      {id:"baleias", nivel:2, fonte:"bv", nome:"Baleias: endereços com 1.000 BTC ou mais", fmt:inteiro,
+       linhas:function(d){ return [{nome:"Endereços com 1.000 BTC ou mais", cor:C.azul, v:soma([bv(d,"end_1k"), bv(d,"end_10k"), bv(d,"end_100k")])}]; },
+       texto:"Quantos endereços guardam 1.000 bitcoins ou mais. Sobe quando grandes compradores acumulam; muitos desses endereços são de corretoras e de ETFs."},
+      {id:"inteiros", fonte:"bv", nome:"Endereços com 1 BTC ou mais", fmt:mil,
+       linhas:function(d){ return [{nome:"Endereços com 1 BTC ou mais", cor:C.ouro, v:soma([bv(d,"end_1"), bv(d,"end_10"), bv(d,"end_100"), bv(d,"end_1k"), bv(d,"end_10k"), bv(d,"end_100k")])}]; },
+       texto:"Quantos endereços têm pelo menos um bitcoin inteiro. Conta endereços, não pessoas, mas a tendência mostra se o bitcoin está se espalhando ou se concentrando."}
     ]},
     {nome:"Preço", itens:[
       {id:"mm200s", fonte:"rede", nome:"Média de 200 semanas", log:true, fmt:usd, destaque:1,
@@ -186,9 +281,21 @@
        texto:"Quantos endereços têm algum bitcoin. Conta endereços, não pessoas: uma pessoa pode ter muitos, e uma corretora guarda o dinheiro de milhões em poucos. A tendência de longo prazo mostra a rede crescendo."},
       {id:"novos", fonte:"bv", nome:"Endereços novos e transações por dia", fmt:mil,
        linhas:function(d){ return [{nome:"Endereços novos por dia", cor:C.azul, v:bv(d,"novos")}, {nome:"Transações por dia", cor:C.ouro, v:bv(d,"tx")}]; },
-       texto:"Quantos endereços aparecem pela primeira vez e quantas transações a rede confirma a cada dia. Uso subindo junto com o preço confirma a alta; preço subindo com uso caindo pede cuidado."}
+       texto:"Quantos endereços aparecem pela primeira vez e quantas transações a rede confirma a cada dia. Uso subindo junto com o preço confirma a alta; preço subindo com uso caindo pede cuidado."},
+      {id:"receita-min", fonte:"bv", nome:"Receita dos mineradores", fmt:usmi, destaque:0,
+       linhas:function(d){ return [{nome:"Moedas novas + taxas, por dia", cor:C.ouro, v:bv(d,"receita_min")}]; },
+       texto:"Quanto os mineradores recebem por dia, em dólar, somando as moedas novas e as taxas. Cai pela metade a cada halving, se o preço não compensar; é o que paga a segurança da rede."},
+      {id:"taxas-part", fonte:"bv", nome:"Taxas na receita dos mineradores", fmt:pct, min:0,
+       linhas:function(d){ return [{nome:"Parte das taxas", cor:C.azul, v:bv(d,"taxas_part")}]; },
+       texto:"Quanto da receita dos mineradores vem das taxas pagas pelos usuários, e não das moedas novas. Com os halvings, as taxas precisam crescer para manter a rede segura no longo prazo."},
+      {id:"hashprice", fonte:"bv", nome:"Hash price", fmt:hp, log:true,
+       linhas:function(d){ return [{nome:"Receita por PH/s por dia", cor:C.ouro, v:bv(d,"hashprice")}]; },
+       texto:"Quanto um petahash por segundo de mineração rende por dia, em dólar. É a margem do minerador: no mínimo histórico, as máquinas menos eficientes desligam e vem a capitulação."},
+      {id:"taproot", fonte:"bv", nome:"Adoção do Taproot", fmt:pct, min:0, destaque:1,
+       linhas:function(d){ return [{nome:"Bitcoin em endereços Taproot", cor:C.verde, v:bv(d,"p2tr_oferta")}, {nome:"Transações com Taproot (média de 1 mês)", cor:C.ouro, v:bv(d,"p2tr_tx")}]; },
+       texto:"Quanto a rede usa o Taproot, a atualização de 2021 que deixa transações mais privadas e baratas. Mostra a velocidade com que carteiras e corretoras adotam as melhorias do protocolo."}
     ]},
-    {nome:"ETFs dos EUA", itens:[
+    {nome:"ETFs e derivativos", itens:[
       {id:"etf-fluxo", fonte:"etff", nome:"Fluxo diário dos ETFs", fmt:btc, barras:true,
        linhas:function(d){ return [{nome:"Entrada líquida do dia", cor:C.verde, v:col(d,1)}]; },
        texto:"Quanto bitcoin os ETFs à vista dos EUA compraram (verde) ou venderam (vermelho) em cada pregão, somando todos os fundos, desde a estreia em 11/01/2024."},
@@ -197,32 +304,34 @@
        texto:"Quanto bitcoin os ETFs à vista dos EUA guardam somados, pregão a pregão."},
       {id:"etf-custo", fonte:"etf", pro:true, nome:"Custo médio estimado dos ETFs", log:true, fmt:usd, destaque:1,
        linhas:function(d){ return [{nome:"Preço", cor:C.branco, v:col(d,1), fina:true}, {nome:"Custo médio estimado dos ETFs", cor:C.ouro, v:col(d,2)}]; },
-       texto:"O preço médio das moedas que entraram pelos ETFs de bitcoin à vista dos EUA desde 11/01/2024. Cada dia de entrada líquida conta como compra ao preço do dia; cada dia de saída, como venda ao custo médio do momento. Preço abaixo da linha: quem entrou pelos ETFs está, em média, no prejuízo. Estimativa do EB."}
+       texto:"O preço médio das moedas que entraram pelos ETFs de bitcoin à vista dos EUA desde 11/01/2024. Cada dia de entrada líquida conta como compra ao preço do dia; cada dia de saída, como venda ao custo médio do momento. Preço abaixo da linha: quem entrou pelos ETFs está, em média, no prejuízo. Estimativa do EB."},
+      {id:"cot", fonte:"bv", fonteTxt:"CFTC, relatório Commitments of Traders (Traders in Financial Futures), dado público do governo dos EUA", pro:true, nome:"Posição na CME por tipo de participante (COT)", fmt:contratos, destaque:0,
+       faixas:[[null,0,"rgba(248,113,113,.06)","Vendidos"],[0,null,"rgba(22,163,74,.05)","Comprados"]],
+       linhas:function(d){ var n = function(a, b){ var x = bv(d,a), y = bv(d,b); return x.map(function(v, i){ return v != null && y[i] != null ? v - y[i] : null; }); };
+         return [{nome:"Gestoras (comprado − vendido)", cor:C.verde, v:n("cot_am_l","cot_am_s")}, {nome:"Fundos alavancados", cor:C.verm, v:n("cot_lev_l","cot_lev_s")}, {nome:"Bancos e dealers", cor:C.azul, v:n("cot_dealer_l","cot_dealer_s")}]; },
+       texto:"A posição líquida no futuro de bitcoin da CME (contrato de 5 BTC), por tipo de participante, no relatório semanal da CFTC. Fundos alavancados vendidos com gestoras compradas costuma ser arbitragem com ETF, não aposta na queda. Posição de terça, publicada na sexta; aparece no domingo da semana."}
     ]},
     {nome:"Stablecoins", itens:[
-      {id:"st-oferta", fonte:"bv", fonteTxt:"DefiLlama (oferta de stablecoins)", nome:"Stablecoins em dólar: USDT, USDC e o total", fmt:usbi, destaque:2,
-       linhas:function(d){ return [{nome:"USDT", cor:C.verde, v:bv(d,"st_usdt")}, {nome:"USDC", cor:C.azul, v:bv(d,"st_usdc")}, {nome:"Todas em dólar", cor:C.branco, v:bv(d,"st_total")}]; },
-       texto:"Quanto dinheiro existe em dólar digital, em bilhões: é o caixa parado dentro do mercado cripto, pronto para comprar. Oferta crescendo costuma acompanhar altas do bitcoin; encolhendo, dinheiro saindo do mercado."},
+      {id:"st-oferta", fonte:"bv", fonteTxt:"Tether (página de transparência) e Circle (API pública do USDC): números publicados pelos emissores", nome:"Stablecoins em dólar: USDT e USDC", fmt:usbi, destaque:2,
+       linhas:function(d){ return [{nome:"USDT", cor:C.verde, v:bv(d,"st_usdt")}, {nome:"USDC", cor:C.azul, v:bv(d,"st_usdc")}, {nome:"USDT + USDC", cor:C.branco, v:bv(d,"st_total")}]; },
+       texto:"Quanto dinheiro existe em dólar digital, em bilhões: é o caixa parado dentro do mercado cripto, pronto para comprar. Números publicados pelos próprios emissores (Tether e Circle), que juntos são mais de 85% das stablecoins em dólar. A série começa em 15/12/2026, quando o EB trocou de fonte."},
       {id:"usdt-premio", nivel:2, fonte:"bv", fonteTxt:"Binance (USDT/BRL) e PTAX do Banco Central; cálculo do EB", nome:"Prêmio do dólar cripto (USDT no Brasil)", fmt:sinal, destaque:1,
        linhas:function(d){ var p = bv(d,"usdt_premio"); return [{nome:"Prêmio do dia", cor:C.cinza, v:p, fina:true}, {nome:"Média de 7 leituras", cor:C.ouro, v:media(p, 7)}]; },
        texto:"Quanto o brasileiro paga pelo dólar digital (USDT) acima do dólar oficial (PTAX de venda do Banco Central). Prêmio alto: corrida para o dólar por fora do banco, sinal de medo do real ou de procura por cripto. Prêmio negativo: gente vendendo dólar digital para voltar ao real. Indicador próprio do EB."},
-      {id:"ssr", nivel:2, fonte:"bv", fonteTxt:"Bitview (valor de mercado do bitcoin) e DefiLlama (stablecoins); cálculo do EB", nome:"SSR: o poder de compra das stablecoins", fmt:dois,
+      {id:"ssr", nivel:2, fonte:"bv", fonteTxt:"Bitview (valor de mercado do bitcoin), Tether e Circle (stablecoins); cálculo do EB", nome:"SSR: o poder de compra das stablecoins", fmt:dois,
        linhas:function(d){ return [{nome:"SSR", cor:C.ouro, v:bv(d,"ssr")}]; },
-       texto:"Valor de mercado do bitcoin dividido pelo total de stablecoins em dólar. Quanto mais baixo, mais poder de compra as stablecoins têm contra o bitcoin: muita pólvora seca. SSR subindo rápido: o bitcoin subiu mais do que o caixa disponível para sustentar a alta."},
-      {id:"st-real", fonte:"bv", fonteTxt:"DefiLlama (stablecoins de real: BRLA, BRL1, WBRL e outras)", nome:"Stablecoins de real", fmt:rsmi,
-       linhas:function(d){ return [{nome:"Em circulação (R$ milhões)", cor:C.verde, v:bv(d,"st_brl")}]; },
-       texto:"Quanto existe em stablecoins atreladas ao real, em milhões de reais: BRLA, BRL1, WBRL e as outras que a DefiLlama acompanha. Ainda é pouco perto do USDT, mas cresce com o Pix e com a Open BRL da B3 e dos bancos, prevista para o 1º trimestre de 2027."}
+       texto:"Valor de mercado do bitcoin dividido pelo total de stablecoins em dólar. Quanto mais baixo, mais poder de compra as stablecoins têm contra o bitcoin: muita pólvora seca. SSR subindo rápido: o bitcoin subiu mais do que o caixa disponível para sustentar a alta."}
     ]},
     {nome:"Brasil", itens:[
       {id:"premio", nivel:2, fonte:"br", nome:"Prêmio Brasil", fmt:sinal, destaque:1,
        linhas:function(d){ return [{nome:"Prêmio do dia", cor:C.cinza, v:col(d,1), fina:true}, {nome:"Mediana de 30 dias", cor:C.ouro, v:col(d,2)}]; },
-       texto:"Preço do bitcoin no Mercado Bitcoin contra o preço global (Coinbase) convertido pela PTAX do dia. A faixa sombreada é a faixa normal: onde a mediana de 30 dias ficou em 80% dos dias. Acima dela, procura brasileira mais forte que o normal; abaixo, mais fraca. Indicador próprio do EB. No grátis, os últimos 45 dias; no EB Pro, desde 2020."},
+       texto:"Preço do bitcoin no Mercado Bitcoin contra o preço global (Bitview, estimado pela blockchain) convertido pela PTAX do dia. A faixa sombreada é a faixa normal: onde a mediana de 30 dias ficou em 80% dos dias. Acima dela, procura brasileira mais forte que o normal; abaixo, mais fraca. Indicador próprio do EB. No grátis, os últimos 45 dias; no EB Pro, desde 2020."},
       {id:"btc-cdi", nivel:2, fonte:"mensal", semCorte:true, nome:"Bitcoin × CDI, IPCA e dólar", log:true, fmt:b100, destaque:0,
        linhas:function(d){ return [{nome:"Bitcoin em reais", cor:C.ouro, v:col(d,1)}, {nome:"CDI", cor:C.verde, v:col(d,2)}, {nome:"Dólar", cor:C.azul, v:col(d,3)}, {nome:"IPCA", cor:C.verm, v:col(d,4)}]; },
        texto:"Quanto R$ 100 aplicados em agosto de 2015 teriam virado em cada opção, mês a mês: bitcoin em reais, CDI, dólar e a inflação (IPCA) como régua. Escala log: a mesma distância vertical é a mesma variação em %."},
       {id:"btc-brl", fonte:"mensal", nome:"Bitcoin em reais", log:true, fmt:brl,
        linhas:function(d){ return [{nome:"Bitcoin em reais (fim do mês)", cor:C.ouro, v:col(d,5)}]; },
-       texto:"Preço do bitcoin em reais no fim de cada mês: fechamento na Coinbase vezes o dólar de venda do fim do mês."},
+       texto:"Preço do bitcoin em reais no fim de cada mês: fechamento do Bitview vezes o dólar de venda do fim do mês."},
       {id:"fundos-fluxo", nivel:2, fonte:"fundos", nome:"Fundos brasileiros: entrada por semana", fmt:reais, barras:true,
        linhas:function(d){ return [{nome:"Entrada líquida da semana", cor:C.verde, v:col(d,1)}]; },
        texto:"Aplicações menos resgates, por semana, somando os fundos de bitcoin abertos ao público no Brasil (Hashdex, Itaú, BTG, Bradesco, BB e outros). Fundos de cotas e fundos-mestre ficam de fora para o mesmo dinheiro não ser contado duas vezes."},
@@ -233,7 +342,13 @@
        texto:"Cada fundo de bitcoin aberto ao público no Brasil: patrimônio, participação no total, cotistas e quanto entrou ou saiu em 30 e em 90 dias. Mostra quem está captando e quem está perdendo dinheiro. Fundos de cotas e fundos-mestre ficam de fora para o mesmo dinheiro não ser contado duas vezes. Fonte: CVM, Informe Diário."},
       {id:"fundos-pl-fundo", fonte:"fundos2", pro:true, nome:"Fundos brasileiros: patrimônio por fundo", fmt:reais, destaque:0,
        linhas:function(d){ return estado.nomesFundos.map(function(n, k){ return {nome:n, cor:CORES_F[k % CORES_F.length], v:col(d, k + 1)}; }); },
-       texto:"O patrimônio de cada fundo de bitcoin brasileiro, dia a dia. Mostra quem cresce mais rápido e para onde o dinheiro está indo."}
+       texto:"O patrimônio de cada fundo de bitcoin brasileiro, dia a dia. Mostra quem cresce mais rápido e para onde o dinheiro está indo."},
+      {id:"queda-reais", fonte:"reais", nome:"Bitcoin em reais: máxima e queda", log:true, fmt:brl, destaque:0,
+       linhas:function(d){ return [{nome:"Bitcoin em reais", cor:C.ouro, v:col(d,1)}, {nome:"Máxima em reais até o dia", cor:C.cinza, v:col(d,2), fina:true}]; },
+       texto:"O preço do bitcoin em reais todo dia (Bitview × PTAX do Banco Central) e a maior marca em reais até cada data. Por causa do dólar, a máxima em reais muitas vezes vem antes ou depois da máxima em dólar."},
+      {id:"juro-real-br", fonte:"mx:juro_real+ipca_esp", nome:"Juro real brasileiro", fmt:pctaa, destaque:0,
+       linhas:function(d){ return [{nome:"Juro real (Selic ÷ IPCA esperado)", cor:C.ouro, v:col(d,1)}, {nome:"IPCA esperado em 12 meses (Focus)", cor:C.verm, v:col(d,2), fina:true}]; },
+       texto:"A Selic descontada da inflação que o mercado espera para os próximos 12 meses (pesquisa Focus do Banco Central). Juro real alto deixa o CDI muito competitivo e costuma frear o apetite do brasileiro por risco."}
     ]},
     {nome:"Macro", itens:[
       {id:"juros-br", fonte:"mx:selic+ipca12", nome:"Selic e inflação (IPCA 12 meses)", fmt:pctaa, destaque:0,
@@ -250,14 +365,23 @@
        texto:"Quantidade de dinheiro na economia americana (moeda, depósitos e aplicações de curto prazo), em trilhões de dólares. Ciclos de expansão do M2 costumam acompanhar altas do bitcoin."},
       {id:"balanco", fonte:"mx:balanco", nome:"Balanço do Fed", fmt:tri2,
        linhas:function(d){ return [{nome:"Ativos do Fed", cor:C.azul, v:col(d,1).map(function(v){ return v == null ? null : v / 1e6; })}]; },
-       texto:"Tamanho do balanço do banco central dos EUA, em trilhões de dólares. Balanço crescendo (impressão de dinheiro) injeta liquidez; encolhendo, retira."}
+       texto:"Tamanho do balanço do banco central dos EUA, em trilhões de dólares. Balanço crescendo (impressão de dinheiro) injeta liquidez; encolhendo, retira."},
+      {id:"dxy", fonte:"mx:dxy", nome:"Força do dólar no mundo", fmt:dois, destaque:0,
+       linhas:function(d){ return [{nome:"Índice amplo do dólar (Fed)", cor:C.verde, v:col(d,1)}]; },
+       texto:"O dólar contra as moedas dos principais parceiros comerciais dos EUA, no índice do Federal Reserve. Dólar forte aperta a liquidez global e costuma pesar sobre o bitcoin; dólar fraco ajuda."},
+      {id:"juro-real-eua", fonte:"mx:juro_real_eua+infl_esp_eua", nome:"Juro real e inflação esperada nos EUA", fmt:pctaa, destaque:0,
+       linhas:function(d){ return [{nome:"Juro real de 10 anos (TIPS)", cor:C.ouro, v:col(d,1)}, {nome:"Inflação esperada em 10 anos", cor:C.verm, v:col(d,2)}]; },
+       texto:"O retorno do título americano protegido da inflação e a inflação que o mercado embute nos títulos de 10 anos. Juro real subindo é o pior cenário para ativos sem renda, como ouro e bitcoin."},
+      {id:"liquidez", fonte:"mx:liquidez", nome:"Liquidez líquida do Fed", fmt:tri2, destaque:0,
+       linhas:function(d){ return [{nome:"Balanço − conta do Tesouro − reverse repo", cor:C.azul, v:col(d,1)}]; },
+       texto:"O balanço do Fed menos o dinheiro parado na conta do Tesouro e no reverse repo: a parte da liquidez que de fato circula. É uma das medidas que mais acompanharam o bitcoin desde 2020. Cálculo do EB sobre o FRED."}
     ]}
   ];
   var TODAS = [].concat.apply([], GRUPOS.map(function(g){ return g.itens; }));
   var CORES_F = ["#fddd10", "#16a34a", "#60a5fa", "#f87171", "#c084fc", "#f97316", "#14b8a6", "#a3a3a3", "#e879f9", "#84cc16"];
-  var EM_BREVE = ["Derivativos: funding, juros em aberto e liquidações", "Fluxo e saldo de cada ETF (BlackRock, Fidelity e os outros)", "Taxas e uso da rede (transações por dia)"];
+  var EM_BREVE = ["Derivativos das corretoras: funding, juros em aberto e liquidações", "Fluxo e saldo de cada ETF (BlackRock, Fidelity e os outros)", "ETFs de bitcoin da B3 e volume de cripto declarado à Receita"];
   var PERIODOS = [["1 ano",365],["2 anos",730],["4 anos",1461],["Tudo",0]];
-  var estado = {m:TODAS[0], dias:1461, pro:false, conta:false, on:[], rede:[], faixas:[], s:[], scols:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], mx:{}, bv:[], bvcols:[], bvPro:false, urpd:null};
+  var estado = {m:TODAS[0], dias:1461, pro:false, conta:false, on:[], rede:[], faixas:[], s:[], scols:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], reais:[], mx:{}, bv:[], bvcols:[], bvPro:false, urpd:null};
 
   // Séries públicas do site que, no EB Pro, ganham o gráfico com todo o histórico.
   function quantil(v, p){ var s = v.filter(function(x){ return x != null && isFinite(x); }).sort(function(a, b){ return a - b; }); return s.length ? s[Math.floor((s.length - 1) * p)] : null; }
@@ -285,6 +409,7 @@
   }
   /* séries mensais (Bitcoin × CDI/IPCA/dólar, base 100) e macro (Banco Central, IBGE, FRED) */
   function mensais(P, T){
+    if(P && P.reais && P.reais.linhas){ estado.reais = P.reais.linhas; }
     var M = P && P.mensal; if(M && M.linhas){ var c = M.cols, ib = c.indexOf("btc_brl"), icd = c.indexOf("cdi"), id = c.indexOf("dolar"), ii = c.indexOf("ipca");
       var b0 = null, d0 = null, cdi = 100, ip = 100;
       estado.mensal = M.linhas.map(function(r, k){
@@ -296,7 +421,7 @@
     var X = T && T.macro; if(X){
       function junta(chaves){ var por = {}; chaves.forEach(function(k, j){ (X[k] || []).forEach(function(p){ var r = por[p.d] = por[p.d] || [p.d].concat(chaves.map(function(){ return null; })); r[j + 1] = p.v; }); });
         return Object.keys(por).sort().map(function(d){ return por[d]; }); }
-      ["selic+ipca12", "dolar", "fed+us10y", "m2", "balanco"].forEach(function(k){ estado.mx[k] = junta(k.split("+")); });
+      ["selic+ipca12", "dolar", "fed+us10y", "m2", "balanco", "dxy", "juro_real_eua+infl_esp_eua", "liquidez", "juro_real+ipca_esp"].forEach(function(k){ estado.mx[k] = junta(k.split("+")); });
     }
   }
   function extras(E, B){
@@ -325,11 +450,11 @@
     "coinmetrics-community": "Coin Metrics Community (CC BY-NC 4.0)",
     "bitview": "Bitview (bitview.space), CC BY 4.0"
   };
-  var FONTES_PUB = {bv:"Bitview (bitview.space), CC BY 4.0", urpd:"Bitview (bitview.space), CC BY 4.0", s:"Coin Metrics Community (CC BY-NC 4.0), uma leitura por semana", etff:"BGeometrics (fluxo dos ETFs dos EUA)", etfs:"BGeometrics (saldo dos ETFs dos EUA)",
-    mensal:"Coinbase e PTAX, CDI do Banco Central (SGS) e IPCA do IBGE", "mx:selic+ipca12":"Banco Central (SGS 432) e IBGE", "mx:dolar":"Banco Central, PTAX de venda", "mx:fed+us10y":"FRED (Federal Reserve de St. Louis)", "mx:m2":"FRED (M2SL)", "mx:balanco":"FRED (WALCL)", br:"Mercado Bitcoin, Coinbase e PTAX do Banco Central", fundos:"CVM, Informe Diário (licença ODbL)", fundos2:"CVM, Informe Diário (licença ODbL)", ranking:"CVM, Informe Diário (licença ODbL)", etf:"fluxo dos ETFs (BGeometrics) e preço (Coin Metrics); custo estimado pelo EB"};
+  var FONTES_PUB = {bv:"Bitview (bitview.space), CC BY 4.0", urpd:"Bitview (bitview.space), CC BY 4.0", s:"Bitview (bitview.space), CC BY 4.0, uma leitura por semana; cálculo do EB", etff:"BGeometrics (fluxo dos ETFs dos EUA)", etfs:"BGeometrics (saldo dos ETFs dos EUA)",
+    mensal:"Bitview e PTAX, CDI do Banco Central (SGS) e IPCA do IBGE", reais:"Bitview (bitview.space, CC BY 4.0) × PTAX do Banco Central", "mx:juro_real+ipca_esp":"Banco Central: Selic meta (SGS 432) e pesquisa Focus (licença ODbL); cálculo do EB", "mx:dxy":"FRED (DTWEXBGS, Federal Reserve)", "mx:juro_real_eua+infl_esp_eua":"FRED (DFII10 e T10YIE)", "mx:liquidez":"FRED (WALCL, WTREGEN e RRPONTSYD); cálculo do EB", "mx:selic+ipca12":"Banco Central (SGS 432) e IBGE", "mx:dolar":"Banco Central, PTAX de venda", "mx:fed+us10y":"FRED (Federal Reserve de St. Louis)", "mx:m2":"FRED (M2SL)", "mx:balanco":"FRED (WALCL)", br:"Mercado Bitcoin, Bitview e PTAX do Banco Central", fundos:"CVM, Informe Diário (licença ODbL)", fundos2:"CVM, Informe Diário (licença ODbL)", ranking:"CVM, Informe Diário (licença ODbL)", etf:"fluxo dos ETFs (BGeometrics) e preço (Bitview); custo estimado pelo EB"};
   function fonteDe(m){
     if(m && m.fonteTxt) return m.fonteTxt;
-    var fe = fonteEf(m); if(fe === "br") return estado.pro ? "Mercado Bitcoin, Coinbase e PTAX do Banco Central, desde 2020" : "Mercado Bitcoin, Coinbase e PTAX do Banco Central, últimos 45 dias";
+    var fe = fonteEf(m); if(fe === "br") return estado.pro ? "Mercado Bitcoin, Bitview e PTAX do Banco Central, desde 2020" : "Mercado Bitcoin, Bitview e PTAX do Banco Central, últimos 45 dias";
     if(FONTES_PUB[fe]) return FONTES_PUB[fe];
     var f = m.fonte === "rede" ? estado.fonteRede : estado.fonteOn, nome = FONTES[f] || f || "nó próprio do EB";
     if(m.id === "custos" && f === "coinmetrics-community") nome += " e BGeometrics";
