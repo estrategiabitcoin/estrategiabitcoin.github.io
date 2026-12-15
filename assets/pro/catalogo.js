@@ -43,6 +43,8 @@
   function bv(d, nome){ var i = estado.bvcols.indexOf(nome); return i < 0 ? d.map(function(){ return null; }) : col(d, i + 1); }
   var mi = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 2) + " mi"; };
   var mibtc = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 2) + " mi BTC"; };
+  var usbi = function(v){ return v == null || isNaN(v) ? "sem dado" : "US$ " + num(v, v < 10 ? 2 : 1) + " bi"; };
+  var rsmi = function(v){ return v == null || isNaN(v) ? "sem dado" : "R$ " + num(v, v < 10 ? 2 : 0) + " mi"; };
   var quatro = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 3); };
   var POOLS = [["pool_foundry","Foundry USA","#fddd10"],["pool_antpool","AntPool","#f87171"],["pool_f2pool","F2Pool","#60a5fa"],["pool_viabtc","ViaBTC","#16a34a"],["pool_spider","SpiderPool","#c084fc"],["pool_mara","MARA Pool","#f97316"],["pool_luxor","Luxor","#14b8a6"],["pool_secpool","SECPOOL","#e879f9"],["pool_ocean","OCEAN","#84cc16"],["pool_braiins","Braiins","#a3a3a3"]];
   var mil = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v / 1000, 0) + " mil"; };
@@ -197,6 +199,20 @@
        linhas:function(d){ return [{nome:"Preço", cor:C.branco, v:col(d,1), fina:true}, {nome:"Custo médio estimado dos ETFs", cor:C.ouro, v:col(d,2)}]; },
        texto:"O preço médio das moedas que entraram pelos ETFs de bitcoin à vista dos EUA desde 11/01/2024. Cada dia de entrada líquida conta como compra ao preço do dia; cada dia de saída, como venda ao custo médio do momento. Preço abaixo da linha: quem entrou pelos ETFs está, em média, no prejuízo. Estimativa do EB."}
     ]},
+    {nome:"Stablecoins", itens:[
+      {id:"st-oferta", fonte:"bv", fonteTxt:"DefiLlama (oferta de stablecoins)", nome:"Stablecoins em dólar: USDT, USDC e o total", fmt:usbi, destaque:2,
+       linhas:function(d){ return [{nome:"USDT", cor:C.verde, v:bv(d,"st_usdt")}, {nome:"USDC", cor:C.azul, v:bv(d,"st_usdc")}, {nome:"Todas em dólar", cor:C.branco, v:bv(d,"st_total")}]; },
+       texto:"Quanto dinheiro existe em dólar digital, em bilhões: é o caixa parado dentro do mercado cripto, pronto para comprar. Oferta crescendo costuma acompanhar altas do bitcoin; encolhendo, dinheiro saindo do mercado."},
+      {id:"usdt-premio", nivel:2, fonte:"bv", fonteTxt:"Binance (USDT/BRL) e PTAX do Banco Central; cálculo do EB", nome:"Prêmio do dólar cripto (USDT no Brasil)", fmt:sinal, destaque:1,
+       linhas:function(d){ var p = bv(d,"usdt_premio"); return [{nome:"Prêmio do dia", cor:C.cinza, v:p, fina:true}, {nome:"Média de 7 leituras", cor:C.ouro, v:media(p, 7)}]; },
+       texto:"Quanto o brasileiro paga pelo dólar digital (USDT) acima do dólar oficial (PTAX de venda do Banco Central). Prêmio alto: corrida para o dólar por fora do banco, sinal de medo do real ou de procura por cripto. Prêmio negativo: gente vendendo dólar digital para voltar ao real. Indicador próprio do EB."},
+      {id:"ssr", nivel:2, fonte:"bv", fonteTxt:"Bitview (valor de mercado do bitcoin) e DefiLlama (stablecoins); cálculo do EB", nome:"SSR: o poder de compra das stablecoins", fmt:dois,
+       linhas:function(d){ return [{nome:"SSR", cor:C.ouro, v:bv(d,"ssr")}]; },
+       texto:"Valor de mercado do bitcoin dividido pelo total de stablecoins em dólar. Quanto mais baixo, mais poder de compra as stablecoins têm contra o bitcoin: muita pólvora seca. SSR subindo rápido: o bitcoin subiu mais do que o caixa disponível para sustentar a alta."},
+      {id:"st-real", fonte:"bv", fonteTxt:"DefiLlama (stablecoins de real: BRLA, BRL1, WBRL e outras)", nome:"Stablecoins de real", fmt:rsmi,
+       linhas:function(d){ return [{nome:"Em circulação (R$ milhões)", cor:C.verde, v:bv(d,"st_brl")}]; },
+       texto:"Quanto existe em stablecoins atreladas ao real, em milhões de reais: BRLA, BRL1, WBRL e as outras que a DefiLlama acompanha. Ainda é pouco perto do USDT, mas cresce com o Pix e com a Open BRL da B3 e dos bancos, prevista para o 1º trimestre de 2027."}
+    ]},
     {nome:"Brasil", itens:[
       {id:"premio", nivel:2, fonte:"br", nome:"Prêmio Brasil", fmt:sinal, destaque:1,
        linhas:function(d){ return [{nome:"Prêmio do dia", cor:C.cinza, v:col(d,1), fina:true}, {nome:"Mediana de 30 dias", cor:C.ouro, v:col(d,2)}]; },
@@ -312,6 +328,7 @@
   var FONTES_PUB = {bv:"Bitview (bitview.space), CC BY 4.0", urpd:"Bitview (bitview.space), CC BY 4.0", s:"Coin Metrics Community (CC BY-NC 4.0), uma leitura por semana", etff:"BGeometrics (fluxo dos ETFs dos EUA)", etfs:"BGeometrics (saldo dos ETFs dos EUA)",
     mensal:"Coinbase e PTAX, CDI do Banco Central (SGS) e IPCA do IBGE", "mx:selic+ipca12":"Banco Central (SGS 432) e IBGE", "mx:dolar":"Banco Central, PTAX de venda", "mx:fed+us10y":"FRED (Federal Reserve de St. Louis)", "mx:m2":"FRED (M2SL)", "mx:balanco":"FRED (WALCL)", br:"Mercado Bitcoin, Coinbase e PTAX do Banco Central", fundos:"CVM, Informe Diário (licença ODbL)", fundos2:"CVM, Informe Diário (licença ODbL)", ranking:"CVM, Informe Diário (licença ODbL)", etf:"fluxo dos ETFs (BGeometrics) e preço (Coin Metrics); custo estimado pelo EB"};
   function fonteDe(m){
+    if(m && m.fonteTxt) return m.fonteTxt;
     var fe = fonteEf(m); if(fe === "br") return estado.pro ? "Mercado Bitcoin, Coinbase e PTAX do Banco Central, desde 2020" : "Mercado Bitcoin, Coinbase e PTAX do Banco Central, últimos 45 dias";
     if(FONTES_PUB[fe]) return FONTES_PUB[fe];
     var f = m.fonte === "rede" ? estado.fonteRede : estado.fonteOn, nome = FONTES[f] || f || "nó próprio do EB";

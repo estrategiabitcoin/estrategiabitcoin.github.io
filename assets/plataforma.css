@@ -333,3 +333,7 @@ a.pl-card:hover{border-color:var(--linha-forte);background:var(--superficie-2)}
   .pl .st-periodos button{padding:0 9px}
   .pl .st-cal{left:0;right:auto}
 }
+
+/* Nota de contexto no topo de um painel (ex.: stablecoins no Brasil, dado da Receita) */
+.pn-nota{max-width:900px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--linha);border-left:3px solid #fddd10;border-radius:8px;background:var(--superficie);color:var(--texto-suave);font-size:.92rem;line-height:1.5}
+.pn-nota a{color:var(--texto)}

@@ -16,6 +16,8 @@
     rede: {grupo:"On-chain", titulo:"Rede e mineração", desc:"Uso da rede e a saúde dos mineradores: endereços, transações, a receita de quem minera e o poder de processamento.", m:["pools", "hashrate", "puell", "enderecos", "novos", "adocao", "dificuldade"]},
     preco: {grupo:"Mercado", titulo:"Preço e tendência", desc:"A tendência de longo prazo do preço e os sinais clássicos de topo e de fundo de ciclo.", m:["lei", "mm200s", "pi", "queda", "vol"]},
     etfs: {grupo:"Mercado", titulo:"ETFs dos EUA", desc:"Quanto bitcoin os ETFs à vista dos EUA compram ou vendem, quanto guardam e a que preço médio entraram.", m:["etf-fluxo", "etf-saldo", "etf-custo"], extra:{url:"etfs/", texto:"Tabela pregão a pregão e os fundos brasileiros"}},
+    stablecoins: {grupo:"Mercado", titulo:"Stablecoins: o dólar digital", desc:"O dinheiro em dólar digital parado no mercado, o poder de compra dele contra o bitcoin e quanto o brasileiro paga pelo dólar cripto acima do dólar oficial.", m:["st-oferta", "usdt-premio", "ssr", "st-real"],
+      nota:["No Brasil, a stablecoin é o principal uso de cripto: cerca de 80% do volume declarado à Receita Federal, com recorde de R$ 39,7 bilhões em novembro de 2025. O USDT é 88,7% desse volume, o USDC 7,1% e o BRZ 3,4%. ", "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/junho/stablecoins-ja-respondem-por-cerca-de-80-do-volume-declarado-de-criptoativos-no-brasil", "Fonte: Receita Federal"]},
     brasil: {grupo:"Brasil", titulo:"Painel Brasil", desc:"O bitcoin visto daqui: o Prêmio Brasil, quanto rendeu contra o CDI, o preço em reais e o que fazem os fundos de bitcoin brasileiros.", m:["premio", "btc-cdi", "btc-brl", "fundos-fluxo", "fundos-pl", "fundos-ranking", "fundos-pl-fundo"], extra:{url:"brasil/", texto:"Prêmio ao vivo, calculadora de imposto, leis e projetos"}},
     macro: {grupo:"Macro", titulo:"Juros, câmbio e liquidez", desc:"O pano de fundo do dinheiro: Selic e inflação, dólar, juros dos EUA, a quantidade de dinheiro (M2) e o balanço do Fed.", m:["juros-br", "dolar", "m2", "juros-eua", "balanco"]}
   };
@@ -93,6 +95,7 @@
         P.grupo === "On-chain" ? el("span", {}, [" · Dados on-chain: ", el("a", {href:"https://bitview.space/", target:"_blank", rel:"noopener", text:"Bitview (bitview.space)"}), ", ", el("a", {href:"https://creativecommons.org/licenses/by/4.0/deed.pt-br", target:"_blank", rel:"noopener", text:"CC BY 4.0"})]) : null])
     ]);
     box.appendChild(cab);
+    if(P.nota) box.appendChild(el("p", {class:"pn-nota"}, [P.nota[0], el("a", {href:P.nota[1], target:"_blank", rel:"noopener", text:P.nota[2]}), "."]));
     if(plano === "visitante") box.appendChild(el("div", {class:"pn-faixa"}, [el("span", {}, [el("b", {text:"Modo visitante."}), " Você vê as métricas abertas com os últimos 12 meses. Com a conta grátis: os insights do EB, 4 anos de histórico e os textos pagos da newsletter."]), el("a", {class:"st-bt", href:RAIZ + "cadastro/?volta=" + volta(), text:"Criar conta grátis"})]));
     var grade = el("div", {class:"pn-grade"}); box.appendChild(grade);
     var cards = P.m.map(function(mid, i){ return cartao(mid, i === 0); }).filter(Boolean);
