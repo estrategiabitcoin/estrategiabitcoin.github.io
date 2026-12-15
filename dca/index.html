@@ -347,7 +347,7 @@ var EBC=(function(){
   function carregar(id,url){
     var t=document.getElementById(id), b=t?t.textContent.trim():"";
     if (b && b.charAt(0)==="{") return Promise.resolve(JSON.parse(b));
-    return fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
+    return fetch(url+"?h="+Math.floor(Date.now()/36e5)).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
   }
   return {chart:chart,legenda:legenda,br:br,dm:dm,usd:usd,carregar:carregar,ZC:ZC};
 })();
@@ -510,6 +510,6 @@ var EBC=(function(){
   }).catch(function(e){console.error(e);document.getElementById("veredito").textContent="Não foi possível carregar os dados agora. Tente recarregar a página.";});
 })();
 </script>
-<script src="../assets/plataforma.js?v=217f899d" defer data-pagina="dca"></script>
+<script src="../assets/plataforma.js?v=13cae66e" defer data-pagina="dca"></script>
 </body>
 </html>

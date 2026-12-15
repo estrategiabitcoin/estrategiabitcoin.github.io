@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="preconnect" href="https://zufdshtgqfosnxvjyoms.supabase.co" crossorigin>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="../assets/marca/favicon.png">
 <link rel="apple-touch-icon" href="../assets/marca/favicon.png">
@@ -480,7 +481,7 @@ var EBV = (function(){
   function carregar(id,url){
     var t=$id(id), b=t?t.textContent.trim():"";
     if (b && b.charAt(0)==="{") return Promise.resolve(JSON.parse(b));
-    if (!memo[url]) memo[url]=fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
+    if (!memo[url]) memo[url]=fetch(url+"?h="+Math.floor(Date.now()/36e5)).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
     return memo[url];
   }
   var per="tudo", ouvintes=[];  /* cada gráfico tem a sua barra de opções (assets/graficos.js); aqui vai todo o histórico */
@@ -708,7 +709,7 @@ EBV.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(func
         var lin=[["Preço do bitcoin em reais (fechamento)",u.preco*dol],["Custo médio da rede · abaixo dele, zona de acumulação",R*dol],["Começo da zona de euforia (MVRV "+br(c3,0)+")",R*c3*dol]];
         $id("zbr").innerHTML="<table class='mini'>"+lin.map(function(l){return "<tr><td>"+l[0]+"</td><td class='num'>R$ "+br(l[1],0)+"</td></tr>";}).join("")+"</table><p class='mini-n'>Preço realizado de "+dm(S.data_ref)+" (US$ "+br(R,0)+") × dólar "+fonteDol+" (R$ "+br(dol,4)+"). Zona de hoje: <b>"+zona.nome+"</b>.</p>";
       }
-      fetch("../ferramentas/dolar.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(dj){var m=dj.mensal[dj.mensal.length-1];if(!EBV._dolarVivo)zonaReais(m[1],"médio de "+m[0].slice(5)+"/"+m[0].slice(0,4));}).catch(function(){});
+      fetch("../ferramentas/dolar.json?h="+Math.floor(Date.now()/36e5)).then(function(r){return r.json();}).then(function(dj){var m=dj.mensal[dj.mensal.length-1];if(!EBV._dolarVivo)zonaReais(m[1],"médio de "+m[0].slice(5)+"/"+m[0].slice(0,4));}).catch(function(){});
       if(window.EBLive)EBLive.ouvir(function(st){if(st.dolar&&EBV._dolarVivo!==st.dolar){EBV._dolarVivo=st.dolar;zonaReais(st.dolar,"de agora");}});
 
       /* A rede agora: ajuste de dificuldade e Lightning (mempool.space; quando o nó do EBV existir, troca o endereço) */
@@ -723,7 +724,7 @@ EBV.carregar("d-termometro","../termometro/dados.json").then(iniciar).catch(func
       });
 
       /* Leitura congelada */
-      fetch("../painel/zonas_dia.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(Z){
+      fetch("../painel/zonas_dia.json?h="+Math.floor(Date.now()/36e5)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(Z){
         var c=Z.cols,L=Z.linhas.map(function(a){var o={};c.forEach(function(k,i){o[k]=a[i];});return o;}).reverse(),nome={};zs.forEach(function(z){nome[z.id]=z.nome;});
         $id("cong-p").textContent="A zona de cada dia é gravada no próprio dia e nunca mais muda, mesmo que a fonte revise o dado depois. É o registro público do que a Escala dizia em cada data. Gravando desde "+dm(Z.desde)+".";
         $id("tab-cong").innerHTML="<thead><tr><th>Dia</th><th>Zona</th><th>MVRV</th><th>Preço</th><th>Preço realizado</th></tr></thead><tbody>"+L.slice(0,14).map(function(r){return "<tr><td>"+dm(r.d)+"</td><td><span style='color:"+ZC[r.zona]+"'>●</span> "+(nome[r.zona]||r.zona)+"</td><td class='num'>"+br(r.mvrv,3)+"</td><td class='num'>"+usd(r.preco)+"</td><td class='num'>"+usd(r.realizado)+"</td></tr>";}).join("")+"</tbody>";
@@ -834,7 +835,7 @@ var EBLive=(function(){
 </script>
 <script src="../assets/pro/config.js?v=cf94ac13"></script>
 <script src="../assets/pro/cliente.js?v=a41d0fb9" defer data-raiz="../"></script>
-<script src="../assets/plataforma.js?v=217f899d" defer data-pagina="indicadores"></script>
+<script src="../assets/plataforma.js?v=13cae66e" defer data-pagina="indicadores"></script>
 <script src="../assets/painel-richter.js?v=41f63b0b" defer></script>
 </body>
 </html>

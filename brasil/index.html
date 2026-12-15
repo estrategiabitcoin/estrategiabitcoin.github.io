@@ -422,7 +422,7 @@ var EBC=(function(){
   function carregar(id,url){
     var t=document.getElementById(id), b=t?t.textContent.trim():"";
     if (b && b.charAt(0)==="{") return Promise.resolve(JSON.parse(b));
-    return fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
+    return fetch(url+"?h="+Math.floor(Date.now()/36e5)).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
   }
   return {chart:chart,legenda:legenda,br:br,dm:dm,usd:usd,carregar:carregar,ZC:ZC};
 })();
@@ -437,7 +437,7 @@ var EBC=(function(){
     var and=p.andamento?" · "+esc(p.andamento):"";
     return "<li><span class='id'>"+esc(p.sigla)+" "+esc(p.numero)+"/"+esc(p.ano)+"<em>"+esc(p.casa)+"</em></span><p class='em'>"+esc(p.ementa)+"</p><p class='st'>"+st.join(" · ")+and+"</p>"+(p.url?"<a href='"+esc(p.url)+"' target='_blank' rel='noopener'>Ver a tramitação</a>":"")+"</li>";
   }
-  fetch("projetos.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(J){
+  fetch("projetos.json?h="+Math.floor(Date.now()/36e5)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(J){
     /* o mesmo projeto aparece nas duas casas quando muda de casa: fica o registro com o andamento mais recente */
     var porId={};(J.camara||[]).concat(J.senado||[]).forEach(function(p){var k=p.sigla+" "+p.numero+"/"+p.ano,a=porId[k];if(!a||(p.data||"")>(a.data||""))porId[k]=p;});
     var todos=Object.keys(porId).map(function(k){return porId[k];});
@@ -548,7 +548,7 @@ var EBC=(function(){
   }
   EBC.legenda("leg-comp",ATIVOS.map(function(x){return {n:x.n,c:x.c,dash:x.dash};}));
 
-  j("../ferramentas/painel_brasil.json?t="+Date.now()).then(function(D){
+  j("../ferramentas/painel_brasil.json?h="+Math.floor(Date.now()/36e5)).then(function(D){
     DADOS=D;
     var h=D.hoje;
     if(h){el("k-selic").textContent=br(h.selic_meta,2)+"%";el("k-selic-d").textContent="juro real de "+br(h.juro_real,1)+"% ao ano (IPCA de 12 meses: "+br(h.ipca_12m,2)+"%)";}
@@ -589,7 +589,7 @@ var EBC=(function(){
   ["ir-venda","ir-custo"].forEach(function(id){el(id).addEventListener("input",irBr);});el("ir-ex-lucro").addEventListener("input",irEx);irBr();irEx();
 
   /* ---------------- fundos (resumo; o detalhe fica em /etfs/#brasil) ---------------- */
-  j("../ferramentas/brasil.json?t="+Date.now()).then(function(B){
+  j("../ferramentas/brasil.json?h="+Math.floor(Date.now()/36e5)).then(function(B){
     var c=B.diario_cols, D=B.diario.map(function(a){var o={};c.forEach(function(k,i){o[k]=a[i];});return o;});if(!D.length)throw new Error("sem dados");
     var u=D[D.length-1], ini=new Date(u.d+"T12:00:00Z");ini.setUTCDate(ini.getUTCDate()-30);var c30=ini.toISOString().slice(0,10);
     var liq30=D.filter(function(r){return r.d>c30;}).reduce(function(s,r){return s+r.liquido;},0);
@@ -601,6 +601,6 @@ var EBC=(function(){
 })();
 </script>
 
-<script src="../assets/plataforma.js?v=217f899d" defer data-pagina="brasil"></script>
+<script src="../assets/plataforma.js?v=13cae66e" defer data-pagina="brasil"></script>
 </body>
 </html>

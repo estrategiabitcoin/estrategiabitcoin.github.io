@@ -344,7 +344,7 @@
 /* Números ao vivo da home: tudo de arquivos públicos do site */
 (function(){
   "use strict";
-  function j(u){return fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).catch(function(){return null;});}
+  function j(u){return fetch(u+"?h="+Math.floor(Date.now()/36e5)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).catch(function(){return null;});}
   function br(n,d){return Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
   function usd(v){return "US$ "+br(v,0);}
   function dm(d){d=String(d).slice(0,10).split("-");return d[2]+"/"+d[1]+"/"+d[0];}

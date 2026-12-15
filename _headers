@@ -1,0 +1,21 @@
+# Cache do site na Cloudflare Pages (o site é servido pela Cloudflare).
+# JS e CSS levam ?v=<hash> nos links (scripts/versao.py): podem ficar guardados por muito tempo.
+# Os dados (JSON) mudam poucas vezes por dia: 10 minutos no navegador e, depois, o antigo é usado enquanto o novo chega.
+
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/painel/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/ferramentas/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/termometro/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/brasil/*.json
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/relatorio/pdf/*
+  Cache-Control: public, max-age=86400

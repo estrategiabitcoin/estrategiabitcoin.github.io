@@ -319,7 +319,7 @@
       estado.dataFundos = B.fundos.reduce(function(m, f){ return f.data > m ? f.data : m; }, "");
     }
   }
-  function json(u){ return fetch(u + "?t=" + Date.now(), {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(function(){ return null; }); }
+  function json(u){ return fetch(u + "?h=" + Math.floor(Date.now()/36e5)).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(function(){ return null; }); }
   var FONTES = {
     "no-proprio": "nó próprio do EB",
     "coinmetrics-community": "Coin Metrics Community (CC BY-NC 4.0)",
@@ -503,7 +503,16 @@
         EB.rpc("serie_premio").then(function(p){ return {premio:p}; }).catch(function(){ return null; })
       ]).catch(function(){ return null; });
     }).catch(function(){ return null; });
-    var bvp = EB.configurado() ? EB.rpc("serie_bitview").catch(function(){ return null; }) : Promise.resolve(null);
+    /* Bitview: o visitante e a conta grátis leem o arquivo do dia (painel/bitview.json, servido pela Cloudflare, rápido);
+       o EB Pro lê do banco, que tem as séries do nível 3. Se o arquivo faltar ou tiver mais de 36 horas, vai ao banco. */
+    var rpcBv = function(){ return EB.configurado() ? EB.rpc("serie_bitview").catch(function(){ return null; }) : null; };
+    var bvp = (EB.configurado() ? EB.sessao() : Promise.resolve(null)).catch(function(){ return null; }).then(function(s){
+      if(s) return rpcBv();
+      return json(R + "painel/bitview.json").then(function(j){
+        var velho = !j || !j.serie || !j.serie.length || (j.feito_em && Date.now() - Date.parse(j.feito_em) > 36 * 36e5);
+        return velho ? rpcBv() : j;
+      });
+    });
     var urp = pro.then(function(x){ return x && x[0] && x[0].serie && x[0].serie.length ? EB.rpc("urpd").catch(function(){ return null; }) : null; });
     return Promise.all([pub, pro, bvp, urp]).then(function(r){
       var P = r[0], X = r[1] || [], B = r[2];
