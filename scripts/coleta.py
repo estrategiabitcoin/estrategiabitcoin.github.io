@@ -133,10 +133,10 @@ def derivadas(m):
         m["juro_real"] = jr
     if m.get("balanco") and m.get("tga") and m.get("rrp"):
         liq = []
-        for x in m["balanco"]:                      # WALCL em US$ milhões; TGA e reverse repo em US$ bilhões
+        for x in m["balanco"]:                      # WALCL e WTREGEN em US$ milhões; reverse repo (RRPONTSYD) em US$ bilhões
             t, r = ultimo_ate(m["tga"], x["d"]), ultimo_ate(m["rrp"], x["d"])
             if t is not None and r is not None:
-                liq.append({"d": x["d"], "v": round(x["v"] / 1e6 - t / 1e3 - r / 1e3, 3)})   # US$ trilhões
+                liq.append({"d": x["d"], "v": round(x["v"] / 1e6 - t / 1e6 - r / 1e3, 3)})   # US$ trilhões
         m["liquidez"] = liq
     m.pop("selic_hist", None); m.pop("tga", None); m.pop("rrp", None)
     return m
@@ -150,7 +150,7 @@ def macro_api():
         "dxy": lambda: fred("DTWEXBGS", 2600),    # índice amplo do dólar (Fed), diário
         "juro_real_eua": lambda: fred("DFII10", 2600),
         "infl_esp_eua": lambda: fred("T10YIE", 2600),
-        "tga": lambda: fred("WTREGEN", 700),      # conta do Tesouro no Fed, semanal, US$ bilhões
+        "tga": lambda: fred("WTREGEN", 700),      # conta do Tesouro no Fed, semanal, US$ milhões
         "rrp": lambda: fred("RRPONTSYD", 3000),   # reverse repo overnight, diário, US$ bilhões
         "ipca12": lambda: sgs(13522, 24),
         "dolar": lambda: sgs(1, 12),
