@@ -148,7 +148,7 @@ def montar(cm, sth, lth, anterior):
                  "pi111", "pi350x2", "ath", "vol30", "vol365", "adr30", "adr365", "mvrv_osc"],
         "semanal": semanal,
         "diario": diario,
-        "fontes": "Coin Metrics Community (CC BY-NC 4.0): preço, MVRV, capitalização realizada, emissão (Puell), endereços ativos e transações. BGeometrics: custo dos holders de curto e de longo prazo (desde 2022, cerca de 7 dias de atraso).",
+        "fontes": "Bitview (bitview.space), CC BY 4.0: preço, MVRV, capitalização realizada, emissão (Puell), endereços ativos e transações. ",
         "avisos": AVISOS,
     }
 
@@ -167,7 +167,7 @@ if __name__ == "__main__":
         j = cols.index(col)
         return {r[0]: r[j] for r in anterior.get("semanal", []) + anterior.get("diario", []) if r[j] is not None}
     try:
-        cm = coleta.coinmetrics_csv(a.csv) if a.csv else coleta.coinmetrics_api()
+        cm = coleta.coinmetrics_csv(a.csv) if a.csv else coleta.onchain_api()
     except Exception as e:
         print(f"erro: Coin Metrics falhou ({e}); series.json não foi alterado", file=sys.stderr)
         sys.exit(0)
