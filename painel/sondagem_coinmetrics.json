@@ -1,18 +1,18 @@
 {
- "gerado_em": "2026-12-15T00:22+00:00",
+ "gerado_em": "2026-12-15T07:39+00:00",
  "fonte": "Coin Metrics Community API (CC BY-NC 4.0)",
  "metricas": {
   "IssTotUSD": {
    "descricao": "emissão diária em US$ (base do Puell)",
    "ok": true,
-   "data": "2026-12-13",
-   "valor": "25022582.60329779"
+   "data": "2026-12-14",
+   "valor": "20682226.3580799875"
   },
   "IssTotNtv": {
    "descricao": "emissão diária em BTC",
    "ok": true,
-   "data": "2026-12-13",
-   "valor": "525"
+   "data": "2026-12-14",
+   "valor": "453.125"
   },
   "FeeTotUSD": {
    "descricao": "taxas pagas no dia em US$",
@@ -27,14 +27,14 @@
   "AdrActCnt": {
    "descricao": "endereços ativos",
    "ok": true,
-   "data": "2026-12-13",
-   "valor": "567861"
+   "data": "2026-12-14",
+   "valor": "698245"
   },
   "TxCnt": {
    "descricao": "transações por dia",
    "ok": true,
-   "data": "2026-12-13",
-   "valor": "816760"
+   "data": "2026-12-14",
+   "valor": "636812"
   },
   "TxTfrValAdjUSD": {
    "descricao": "valor transferido ajustado em US$ (base do NVT)",
@@ -59,8 +59,8 @@
   "BlkCnt": {
    "descricao": "blocos por dia",
    "ok": true,
-   "data": "2026-12-13",
-   "valor": "168"
+   "data": "2026-12-14",
+   "valor": "145"
   },
   "SplyAdrBal1in100K": {
    "descricao": "endereços com mais de 1/100 mil da oferta",
