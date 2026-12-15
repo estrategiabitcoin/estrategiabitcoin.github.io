@@ -285,7 +285,7 @@ var EBC=(function(){
   function carregar(id,url){
     var t=document.getElementById(id), b=t?t.textContent.trim():"";
     if (b && b.charAt(0)==="{") return Promise.resolve(JSON.parse(b));
-    return fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
+    return fetch(url+"?h="+Math.floor(Date.now()/36e5)).then(function(r){ if(!r.ok) throw new Error(url+": "+r.status); return r.json(); });
   }
   return {chart:chart,legenda:legenda,br:br,dm:dm,usd:usd,carregar:carregar,ZC:ZC};
 })();
@@ -297,7 +297,7 @@ var EBC=(function(){
   function pct(v,d){return (v>0?"+":v<0?"−":"")+br(Math.abs(v),d==null?0:d)+"%";}
   function usd(v){return "US$ "+br(v/1000,1)+" mil";}
   function mil(v){return v>=1e6?br(v/1e6,1)+" mi":v>=1000?br(v/1000,0)+" mil":br(v,0);}
-  fetch("../painel/series.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(S){
+  fetch("../painel/series.json?h="+Math.floor(Date.now()/36e5)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(S){
     var c=S.cols;function obj(a){var o={};c.forEach(function(k,i){o[k]=a[i];});return o;}
     var sem=S.semanal.map(obj),dia=S.diario.map(obj),u=dia[dia.length-1],zs=S.zonas;
     var zona=zs.filter(function(z){return z.id===S.ultimo.zona;})[0]||zs[1];
@@ -342,6 +342,6 @@ var EBC=(function(){
   }).catch(function(e){console.error(e);document.getElementById("guia-lista").innerHTML="<li class='vazio'>Os dados não carregaram agora. Tente recarregar a página.</li>";});
 })();
 </script>
-<script src="../assets/plataforma.js?v=217f899d" defer data-pagina="aprenda"></script>
+<script src="../assets/plataforma.js?v=13cae66e" defer data-pagina="aprenda"></script>
 </body>
 </html>

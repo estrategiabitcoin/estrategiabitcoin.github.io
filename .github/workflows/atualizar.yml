@@ -40,6 +40,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/painel_brasil.py --saida ferramentas/painel_brasil.json
+      - name: Bitview e stablecoins (arquivo do dia para os painéis abrirem rápido)
+        continue-on-error: true
+        run: python scripts/bitview_json.py --saida painel/bitview.json
       - name: Livros e textos do Substack
         run: python scripts/montar_site.py
       - name: Publicar

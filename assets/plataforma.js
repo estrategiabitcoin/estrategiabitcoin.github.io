@@ -3,6 +3,10 @@
    data-lado="proprio": a página põe o próprio menu lateral (Gráficos). data-lado="nenhum": sem menu lateral.
    Barra de cima: seções, busca de métricas e páginas (tecla /), conta. Menu lateral: itens da seção e "Nesta página".
    METRICAS é gerada de assets/pro/catalogo.js (id, nome, grupo, nível: 0 aberto, 2 conta grátis, 3 Pro): mudou o catálogo, atualize aqui. */
+/* Conexões que a página vai usar: abrir antes economiza o aperto de mão (DNS e TLS) */
+(function(){ ["https://zufdshtgqfosnxvjyoms.supabase.co", "https://fonts.gstatic.com"].forEach(function(u){
+  if(document.querySelector('link[rel="preconnect"][href="' + u + '"]')) return;
+  var l = document.createElement("link"); l.rel = "preconnect"; l.href = u; l.crossOrigin = ""; document.head.appendChild(l); }); })();
 (function(){
   "use strict";
   var me = document.currentScript;
