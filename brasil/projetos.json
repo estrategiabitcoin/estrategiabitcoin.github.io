@@ -1,8 +1,7 @@
 {
- "gerado_em": "2026-12-14T23:56+00:00",
+ "gerado_em": "2026-12-15T00:22+00:00",
  "fontes": "Câmara dos Deputados e Senado Federal, dados abertos.",
  "avisos": [
-  "Câmara: <urlopen error timed out>; mantida a lista anterior",
   "Senado: nenhuma matéria lida; mantida a lista anterior"
  ],
  "camara": [
