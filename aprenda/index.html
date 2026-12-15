@@ -329,7 +329,7 @@ var EBC=(function(){
        l:"../graficos/",lt:"Momentum da adoção"}
     ];
     document.getElementById("guia-lista").innerHTML=P.map(function(p,i){return "<li><div class='gq'><span class='gn'>"+(i+1)+"</span><h3>"+p.q+"</h3><span class='gchip' style='--c:"+p.cor+"'>"+p.chip+"</span></div><p>"+p.a+"</p><a href='"+p.l+"'>Ver o gráfico: "+p.lt+"</a></li>";}).join("");
-    document.getElementById("guia-fonte").textContent="Dados de "+dm(u.d)+". Bitview (bitview.space), CC BY 4.0 e BGeometrics (custo de longo prazo, cerca de 7 dias de atraso). Conteúdo educacional; não é recomendação de investimento.";
+    document.getElementById("guia-fonte").textContent="Dados de "+dm(u.d)+". Bitview (bitview.space), CC BY 4.0. Conteúdo educacional; não é recomendação de investimento.";
 
     var r1=sem.filter(function(r){return r.d>="2012-01-01"&&r.adr30;});
     EBC.chart(document.getElementById("a1-g"),r1,{series:[{k:"adr30",n:"Média de 30 dias",c:"#fddd10",w:2,f:mil},{k:"adr365",n:"Média de 1 ano",c:"#a3a3a3",w:2,f:mil}],fy:mil});

@@ -4,7 +4,8 @@ Painel Brasil · Estratégia Bitcoin
 Grava ferramentas/painel_brasil.json, que a página /brasil/ lê.
 
   premio   Prêmio Brasil diário: preço de fechamento do BTC no Mercado Bitcoin (R$)
-           dividido pelo preço global (Coinbase, US$) × dólar PTAX de venda do dia, menos 1, em %.
+           dividido pelo preço global (Bitview, US$) × dólar PTAX de venda do dia, menos 1, em %.
+  reais    preço diário do BTC em reais (Bitview × PTAX) e a máxima histórica em reais até cada dia.
   mensal   para o comparador "Bitcoin × investimentos": fechamento do BTC em US$ e em R$ no
            fim de cada mês e o rendimento mensal de CDI, Selic, poupança e IPCA.
   hoje     Selic meta, IPCA de 12 meses, juro real e a última PTAX.
@@ -14,7 +15,7 @@ Uso:
   python scripts/painel_brasil.py --saida x.json --teste pasta_com_fixtures   (sem internet)
 
 Fontes (gratuitas, sem chave):
-  Coinbase Exchange   /products/BTC-USD/candles  fechamento diário em US$ (00:00 UTC)
+  Bitview             /api/series/price_close    fechamento diário em US$ (00:00 UTC), CC BY 4.0
   Mercado Bitcoin     /api/v4/candles BTC-BRL    fechamento diário em R$ (00:00 UTC)
   Banco Central, SGS  1 (PTAX venda, diária), 3696 (dólar venda, fim de mês), 4391 (CDI no mês),
                       4390 (Selic no mês), 7828 (poupança no mês), 433 (IPCA no mês), 432 (Selic meta)
@@ -27,7 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coleta
 
-INICIO_MENSAL = "2015-08"      # primeiro mês inteiro com preço diário da Coinbase
+INICIO_MENSAL = "2015-08"      # mesmo início de antes (série original começava em 20/07/2015)
 INICIO_PREMIO = "2020-01-01"
 AVISOS = []
 TESTE = None                   # pasta de fixtures (modo teste)
@@ -48,25 +49,19 @@ def fechados(d):
 
 
 # ---------------------------------------------------------------- preços
-def coinbase_diario(desde="2015-07-20"):
-    """{data: fechamento em US$}. A API devolve no máximo 300 velas por pedido."""
+def global_diario(desde="2015-07-20"):
+    """{data: fechamento em US$}. Preço do Bitview (bitview.space), CC BY 4.0, uso comercial com crédito:
+    desde 2015 estimado pela própria blockchain, sem ler corretora. Índice day1: 0 = 2009-01-01."""
     if TESTE:
-        arr = fixture("coinbase.json")
-        return fechados({iso(c[0]): float(c[4]) for c in arr})
-    out = {}
-    ini = datetime.strptime(desde, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    hoje = datetime.now(timezone.utc)
-    while ini < hoje:
-        fim = min(ini + timedelta(days=299), hoje)
-        url = ("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400"
-               f"&start={ini:%Y-%m-%dT00:00:00Z}&end={fim:%Y-%m-%dT00:00:00Z}")
-        for c in coleta.get(url):          # [tempo, mínima, máxima, abertura, fechamento, volume]
-            out[iso(c[0])] = float(c[4])
-        ini = fim + timedelta(days=1)
-        time.sleep(0.4)                    # a API pública limita pedidos por segundo
+        arr = fixture("bitview_preco.json")
+    else:
+        ini = (date.fromisoformat(desde) - date(2009, 1, 1)).days
+        arr = coleta.get(coleta.BV + f"price_close/day1?start={ini}")
+    base = date(2009, 1, 1) + timedelta(days=int(arr["start"]))
+    out = {(base + timedelta(days=k)).isoformat(): float(v) for k, v in enumerate(arr["data"]) if v}
     out = fechados(out)
-    if len(out) < 1000:
-        raise ValueError(f"poucos dias da Coinbase ({len(out)})")
+    if len(out) < (50 if TESTE else 1000):
+        raise ValueError(f"poucos dias do Bitview ({len(out)})")
     return out
 
 
@@ -192,7 +187,25 @@ def parte_mensal(cb, ptax):
     ult = fech[max(fech)][0]
     return {"cols": ["m", "btc_usd", "dolar", "btc_brl", "cdi", "selic", "poupanca", "ipca"],
             "linhas": linhas, "ultimo_preco": ult,
-            "nota": "BTC: último fechamento diário do mês na Coinbase × dólar de venda do fim do mês (no mês corrente, a última PTAX). CDI, Selic e poupança: rendimento no mês; no mês corrente, parcial. IPCA: variação no mês, publicada pelo IBGE no mês seguinte."}
+            "nota": "BTC: último fechamento diário do mês (Bitview, estimado pela blockchain) × dólar de venda do fim do mês (no mês corrente, a última PTAX). CDI, Selic e poupança: rendimento no mês; no mês corrente, parcial. IPCA: variação no mês, publicada pelo IBGE no mês seguinte."}
+
+
+def parte_reais(cb, ptax):
+    """Bitcoin em reais todo dia (fechamento do Bitview × última PTAX até o dia) e a máxima em reais até ali."""
+    pt = dict(ptax); datas_pt = sorted(pt)
+    linhas, j, ult, topo = [], 0, None, 0.0
+    for d in sorted(cb):
+        while j < len(datas_pt) and datas_pt[j] <= d:
+            ult = pt[datas_pt[j]]; j += 1
+        if ult is None:
+            continue
+        v = cb[d] * ult
+        topo = max(topo, v)
+        linhas.append([d, round(v), round(topo)])
+    if len(linhas) < (20 if TESTE else 1000):
+        raise ValueError(f"série em reais curta ({len(linhas)})")
+    return {"cols": ["d", "btc_brl", "max_brl"], "linhas": linhas,
+            "nota": "Fechamento diário do Bitview (00:00 UTC) × PTAX de venda do dia (ou a última publicada). Máxima contada desde dez/2016."}
 
 
 def parte_hoje(ptax):
@@ -236,13 +249,14 @@ def main():
             AVISOS.append(f"{nome}: {e}; mantida a versão anterior")
             return velho.get(nome)
 
-    cb = tentar("_coinbase", coinbase_diario) or {}
+    cb = tentar("_global", global_diario) or {}
     mb = tentar("_mb", mercado_bitcoin_diario) or {}
-    ptax = tentar("_ptax", lambda: sgs(1, "2019-12-01")) or []
+    ptax = tentar("_ptax", lambda: sgs(1, "2016-12-01")) or []
     out["hoje"] = tentar("hoje", lambda: parte_hoje(ptax))
     out["premio"] = premio_publico(tentar("premio", lambda: parte_premio(cb, mb, ptax)))
     out["mensal"] = tentar("mensal", lambda: parte_mensal(cb, ptax))
-    out["fontes"] = ("Coinbase Exchange (BTC-USD diário), Mercado Bitcoin (BTC-BRL diário) e Banco Central do "
+    out["reais"] = tentar("reais", lambda: parte_reais(cb, ptax))
+    out["fontes"] = ("Bitview (bitview.space, CC BY 4.0: BTC-USD diário estimado pela blockchain), Mercado Bitcoin (BTC-BRL diário) e Banco Central do "
                      "Brasil, SGS: PTAX (1), dólar fim de mês (3696), CDI (4391), Selic (4390), poupança (7828), "
                      "IPCA (433) e Selic meta (432).")
     out["avisos"] = [f"{agora[:10]}: {x}" for x in AVISOS]

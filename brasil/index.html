@@ -246,7 +246,7 @@ img{max-width:100%;display:block}
     <p class="frase-sub" id="c-frase-sub"></p>
     <div class="tab-wrap"><table id="tab-comp"></table></div>
     <div class="g-card"><h3>Como cada um cresceu</h3><p id="c-g-p">Valor acumulado mês a mês, em reais.</p><div class="fig" id="g-comp"></div><div class="p-leg" id="leg-comp"></div></div>
-    <p class="p-fonte">Sem impostos nem taxas. Bitcoin: fechamento do último dia do mês na Coinbase convertido pelo dólar de venda do fim do mês (Banco Central). CDI, Selic e poupança: rendimento de cada mês, composto. Dólar: cotação de venda do fim do mês. IPCA: variação mensal do IBGE, publicada no mês seguinte. Resultado passado não garante resultado futuro.</p>
+    <p class="p-fonte">Sem impostos nem taxas. Bitcoin: fechamento do último dia do mês pelo Bitview (preço estimado pela própria blockchain) convertido pelo dólar de venda do fim do mês (Banco Central). CDI, Selic e poupança: rendimento de cada mês, composto. Dólar: cotação de venda do fim do mês. IPCA: variação mensal do IBGE, publicada no mês seguinte. Resultado passado não garante resultado futuro.</p>
   </div>
 </section>
 
@@ -347,9 +347,9 @@ img{max-width:100%;display:block}
       <div>
         <h3>Fontes</h3>
         <ul class="fontes">
-          <li>Coinbase Exchange: preço global do bitcoin em dólar (BTC-USD), ao vivo e fechamento diário.</li>
+          <li><a href="https://bitview.space/" target="_blank" rel="noopener">Bitview (bitview.space)</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>: preço global do bitcoin em dólar, estimado pela própria blockchain, ao vivo e fechamento diário.</li>
           <li>Mercado Bitcoin, Binance (par em reais) e Foxbit: preço em reais, pelas APIs públicas de cada corretora.</li>
-          <li>AwesomeAPI: dólar comercial ao vivo.</li>
+          <li><a href="https://olinda.bcb.gov.br/" target="_blank" rel="noopener">Banco Central, PTAX</a>: dólar ao vivo (último boletim do dia).</li>
           <li><a href="https://www3.bcb.gov.br/sgspub/" target="_blank" rel="noopener">Banco Central, SGS</a>: PTAX (1), dólar de fim de mês (3696), CDI (4391), Selic (4390), poupança (7828), IPCA (433) e Selic meta (432).</li>
           <li><a href="https://dados.cvm.gov.br/" target="_blank" rel="noopener">CVM, Dados Abertos</a> (licença ODbL): fundos e ETFs de bitcoin.</li>
           <li>Câmara dos Deputados e Senado Federal, dados abertos: projetos de lei.</li>
@@ -458,8 +458,8 @@ var EBC=(function(){
 <script>if(window.EBG&&window.LightweightCharts)EBC.chart=EBG.chart;</script>
 <script>
 /* Painel Brasil do Estratégia Bitcoin.
-   Ao vivo (a cada 30 s, pausa com a aba escondida): preço global na Coinbase (BTC-USD), dólar comercial
-   na AwesomeAPI (média entre compra e venda) e o preço em reais no Mercado Bitcoin, na Binance (par em reais)
+   Ao vivo (a cada 30 s, pausa com a aba escondida): preço global no Bitview (estimado pela blockchain, CC BY 4.0), dólar
+   pela PTAX do Banco Central (último boletim do dia) e o preço em reais no Mercado Bitcoin, na Binance (par em reais)
    e na Foxbit. Histórico e comparador: ferramentas/painel_brasil.json, gravado todo dia pelo robô. */
 (function(){
   var br=EBC.br, dm=EBC.dm;
@@ -481,8 +481,10 @@ var EBC=(function(){
   ];
   var vivo={usd:null,dolar:null,brl:{},hora:null}, timer=null, DADOS=null;
   function rodada(){
-    var pedidos=[j("https://api.coinbase.com/v2/prices/BTC-USD/spot").then(function(x){var v=+x.data.amount;if(v>1000)vivo.usd=v;}),
-      j("https://economia.awesomeapi.com.br/json/last/USD-BRL").then(function(x){var b=+x.USDBRL.bid,a=+x.USDBRL.ask;if(b>1)vivo.dolar=a>1?(a+b)/2:b;})];
+    var hoje=new Date(),f=function(d){return ("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+"-"+d.getFullYear();};
+    var ptax="https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='USD'&@dataInicial='"+f(new Date(hoje.getTime()-7*864e5))+"'&@dataFinalCotacao='"+f(hoje)+"'&$format=json";
+    var pedidos=[j("https://bitview.space/api/v1/prices").then(function(x){var v=+x.USD;if(v>1000)vivo.usd=v;}),
+      j(encodeURI(ptax)).then(function(x){var a=(x&&x.value)||[],u=a[a.length-1];if(u&&+u.cotacaoVenda>1)vivo.dolar=+u.cotacaoVenda;})];
     CORRETORAS.forEach(function(c){pedidos.push(j(c.u).then(function(x){var v=c.p(x);if(v>1000)vivo.brl[c.n]=v;}));});
     Promise.allSettled(pedidos).then(function(){vivo.hora=new Date();pintarVivo();});
   }
@@ -493,7 +495,7 @@ var EBC=(function(){
     if(glob)linhas.push("<tr class='ref'><td>Preço global convertido</td><td class='num'>"+reais(glob,0)+"</td><td>US$ "+br(vivo.usd,0)+" × R$ "+br(vivo.dolar,4)+"</td></tr>");
     if(linhas.length)el("tab-premio").querySelector("tbody").innerHTML=linhas.join("");
     var h=vivo.hora?vivo.hora.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"";
-    el("premio-ref").textContent="Ao vivo, atualizado às "+h+". Preço global: Coinbase (BTC-USD). Dólar: comercial, média entre compra e venda (AwesomeAPI). Corretoras: preço da última negociação de cada uma.";
+    el("premio-ref").textContent="Ao vivo, atualizado às "+h+". Preço global: Bitview (bitview.space), estimado pela blockchain. Dólar: PTAX de venda, último boletim do Banco Central. Corretoras: preço da última negociação de cada uma.";
     var mb=vivo.brl["Mercado Bitcoin"]||vivo.brl[Object.keys(vivo.brl)[0]];
     if(mb){el("k-brl").textContent=reais(mb,0);el("k-brl-d").textContent=(vivo.brl["Mercado Bitcoin"]?"Mercado Bitcoin":"corretora brasileira")+", às "+h;}
     else if(glob){el("k-brl").textContent=reais(glob,0);el("k-brl-d").textContent="preço global convertido, às "+h;}

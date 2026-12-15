@@ -78,7 +78,7 @@
     box.appendChild(el("p", {class:"suave pequeno", text:"Mesma regra de rebalanceamento, mudando só o peso. A linha marcada é a que você escolheu."}));
     box.appendChild(el("div", {class:"tab-wrap"}, [tabPesos]));
     box.appendChild(el("h2", {class:"fp-h2", text:"Ano a ano"})); box.appendChild(el("div", {class:"tab-wrap"}, [tabAnos]));
-    box.appendChild(el("p", {class:"fp-nota", text:"Como a conta é feita: bitcoin pelo preço em reais no fim de cada mês (Coinbase × dólar do Banco Central); a parte em renda fixa rende o CDI do mês (Banco Central, série 4391). Rebalancear é voltar ao peso escolhido no fim do período. Sem imposto, taxas, IOF e custódia. O mês de " + mesNome(ult.m) + " ainda está em andamento. Volatilidade e índice de Sharpe calculados com retornos mensais, anualizados; o Sharpe usa o CDI como taxa livre de risco. Resultado passado não garante resultado futuro; conteúdo educativo, não é recomendação de investimento."}));
+    box.appendChild(el("p", {class:"fp-nota", text:"Como a conta é feita: bitcoin pelo preço em reais no fim de cada mês (Bitview × dólar do Banco Central); a parte em renda fixa rende o CDI do mês (Banco Central, série 4391). Rebalancear é voltar ao peso escolhido no fim do período. Sem imposto, taxas, IOF e custódia. O mês de " + mesNome(ult.m) + " ainda está em andamento. Volatilidade e índice de Sharpe calculados com retornos mensais, anualizados; o Sharpe usa o CDI como taxa livre de risco. Resultado passado não garante resultado futuro; conteúdo educativo, não é recomendação de investimento."}));
 
     function linhaPeso(p, i0, cada, valor, marcado){
       var S = simular(L, i0, p / 100, cada, valor), M = metricas(S, L, i0);
