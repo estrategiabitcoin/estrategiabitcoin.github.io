@@ -107,6 +107,10 @@ img{max-width:100%;display:block}
 .status{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
 .st-vigor{background:#14361f;color:#86efac}
 .st-caiu{background:#3a1717;color:#fca5a5}
+.st-prox{background:#3a3112;color:#fde68a}
+.st-tram{background:#172554;color:#93c5fd}
+.st-prop{background:#26272c;color:#a1a3ab}
+.nota-st{font-size:.92rem;color:var(--texto-suave,#a1a3ab);margin:14px 0 0}
 .linha-tempo a{color:var(--amarelo-ouro);font-size:.9rem;font-weight:600}
 .tabela a,.p-fonte a{color:inherit}
 .tabela{width:100%;border-collapse:collapse;font-size:.95rem}
@@ -195,7 +199,7 @@ img{max-width:100%;display:block}
 <link rel="stylesheet" href="../assets/plataforma.css?v=55dd2a9a">
 </head>
 <body class="pl">
-<nav class="subnav" aria-label="Nesta página"><div class="wrap"><a href="#premio">Prêmio Brasil</a><a href="#comparador">Bitcoin × investimentos</a><a href="#imposto">Imposto</a><a href="#fundos">Fundos de bitcoin</a><a href="#linha">Leis</a><a href="#projetos">Projetos no Congresso</a></div></nav>
+<nav class="subnav" aria-label="Nesta página"><div class="wrap"><a href="#premio">Prêmio Brasil</a><a href="#comparador">Bitcoin × investimentos</a><a href="#imposto">Imposto</a><a href="#fundos">Fundos de bitcoin</a><a href="#linha">Leis</a><a href="#stablecoins">Stablecoins</a><a href="#projetos">Projetos no Congresso</a></div></nav>
 <main id="topo">
 <section class="hero" aria-labelledby="t-hero">
   <div class="wrap">
@@ -316,6 +320,43 @@ img{max-width:100%;display:block}
         <p>Cria a Declaração de Criptoativos, entregue todo mês pelo e-CAC no padrão internacional da OCDE, no lugar da regra de 2019 (IN 1.888). Muda o que é informado à Receita, não o imposto.</p>
         <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/manual-orientacao-leiaute-criptoativos/manual-de-orientacao-do-leiaute-da-decripto-v1.pdf" target="_blank" rel="noopener">Manual da DeCripto (Receita Federal)</a></li>
     </ol>
+  </div>
+</section>
+
+<section class="sec" id="stablecoins" aria-labelledby="t-stable">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="rotulo">Stablecoins · o dólar digital</p><h2 class="disp" id="t-stable">As regras para USDT, USDC e companhia</h2>
+      <p>O que o Banco Central e a Receita já decidiram sobre stablecoins, o que ficou só no papel e o projeto de lei que ainda tramita. As normas de transferência valem para qualquer cripto, stablecoins inclusive.</p></div></div>
+    <ol class="linha-tempo">
+      <li><p class="quando">10/11/2025</p>
+        <h3>Resolução BCB 521: stablecoin vira operação de câmbio <span class="status st-vigor">Em vigor desde 02/02/2026</span></h3>
+        <p>Compra, venda e troca de stablecoins, pagamentos e transferências internacionais com cripto passam a seguir as regras de câmbio e a ser informados ao Banco Central. Transferência internacional com cripto para quem não é instituição autorizada a operar câmbio fica limitada a US$ 500 mil. Parte das regras de câmbio começou em 04/05/2026. Entrar no câmbio não cria imposto por si só.</p>
+        <a href="https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&amp;numero=521" target="_blank" rel="noopener">Resolução 521 (Banco Central)</a></li>
+      <li><p class="quando">Fevereiro de 2026</p>
+        <h3>IOF de 3,5% sobre cripto e stablecoins <span class="status st-prop">Ficou na minuta</span></h3>
+        <p>A Receita preparou uma minuta de decreto com IOF de 3,5% na compra de criptoativos e stablecoins e nas transferências ao exterior, com isenção para pessoa física até R$ 10 mil por mês. Associações do setor contestaram, e o decreto não foi publicado até dezembro de 2026. Hoje não há IOF sobre stablecoins.</p></li>
+      <li><p class="quando">30/04/2026</p>
+        <h3>Resolução BCB 561: remessas do eFX sem cripto <span class="status st-vigor">Em vigor desde 01/10/2026</span></h3>
+        <p>As empresas de pagamento internacional (eFX) só podem liquidar remessas por operação de câmbio ou conta em reais de não residente, sem usar ativos virtuais. Não proíbe ninguém de comprar, guardar ou transferir stablecoins: muda só o trilho das remessas dessas empresas.</p>
+        <a href="https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&amp;numero=561" target="_blank" rel="noopener">Resolução 561 (Banco Central)</a></li>
+      <li><p class="quando">07/08/2026</p>
+        <h3>Resolução BCB 584: espera de até 24 horas para mandar cripto para fora <span class="status st-prox">Começa em 01/01/2027</span></h3>
+        <p>Transferência acima de US$ 10 mil (numa operação ou somando o dia do cliente) para corretora no exterior ou para carteira de autocustódia pode ficar retida por até 24 horas para análise de fraude. A corretora pode liberar antes se não achar problema, registrando a decisão.</p>
+        <a href="https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&amp;numero=584" target="_blank" rel="noopener">Resolução 584 (Banco Central)</a></li>
+      <li><p class="quando">30/09/2026</p>
+        <h3>Resolução BCB 591: autocustódia acima de US$ 10 mil vai ao Coaf <span class="status st-vigor">Em vigor desde 01/10/2026</span></h3>
+        <p>Transferências de cripto para ou de carteiras de autocustódia a partir do equivalente a US$ 10 mil passam a ser comunicadas ao Coaf. As operações de outubro a dezembro de 2026 são comunicadas no primeiro dia útil de janeiro de 2027. Guardar na própria carteira continua permitido. Substituiu a Resolução 588, de uma semana antes.</p>
+        <a href="https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&amp;numero=591" target="_blank" rel="noopener">Resolução 591 (Banco Central)</a></li>
+      <li><p class="quando">06/11/2026</p>
+        <h3>Solução de Consulta Cosit 218: sem IOF na troca de stablecoins <span class="status st-vigor">Vale desde 06/11/2026</span></h3>
+        <p>Para a Receita, comprar, vender ou trocar stablecoins, sozinho, não é operação de câmbio e não gera IOF. O IOF só aparece quando a operação passa por um câmbio de verdade, com entrega de real e de moeda estrangeira. O ganho na venda continua no Imposto de Renda, como qualquer cripto.</p>
+        <a href="https://normas.receita.fazenda.gov.br/sijut2consulta/consulta.action" target="_blank" rel="noopener">Busca de normas da Receita (Sijut)</a></li>
+      <li><p class="quando">Desde 2024</p>
+        <h3>PL 4.308/2024: o marco legal das stablecoins <span class="status st-tram">Em tramitação na Câmara</span></h3>
+        <p>Aprovado na Comissão de Ciência e Tecnologia em 17/12/2025, com lastro integral, proibição das stablecoins algorítmicas e venda das emitidas lá fora só por prestadora autorizada no Brasil. Está na Comissão de Desenvolvimento Econômico desde 09/02/2026, com o relator Jadyel Alencar. Uma minuta de substitutivo de 10/12/2026, enviada ao setor e ainda não protocolada, põe as atreladas a moeda estrangeira, como USDT e USDC, sob a lei de câmbio. Depois ainda passa pelas comissões de Finanças e de Justiça e vai ao Senado.</p>
+        <a href="https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2467716" target="_blank" rel="noopener">Tramitação (Câmara dos Deputados)</a></li>
+    </ol>
+    <p class="nota-st">Outros projetos sobre stablecoins aparecem sozinhos na lista de projetos em tramitação logo abaixo. Esta seção é revista a cada 15 dias; última revisão em 16/12/2026. Não é recomendação jurídica nem de investimento.</p>
   </div>
 </section>
 
