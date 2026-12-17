@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-16T19:55+00:00",
+ "gerado_em": "2026-12-17T16:33+00:00",
  "fontes": "Câmara dos Deputados e Senado Federal, dados abertos.",
  "avisos": [],
  "camara": [
@@ -665,6 +665,23 @@
    "casa": "Senado",
    "direto": true,
    "sigla": "PL",
+   "numero": "6346",
+   "ano": "2026",
+   "ementa": "Altera a Lei nº 14.478, de 21 de dezembro de 2022, para estabelecer condições para a cooperação técnica com entidades privadas no apoio à autorização e à supervisão de prestadoras de serviços de ativos virtuais.",
+   "apresentacao": "2026-12-16",
+   "situacao": "Aguardando despacho",
+   "andamento": null,
+   "despacho": null,
+   "orgao": null,
+   "data": "2026-12-16",
+   "tramitando": true,
+   "id": 9161880,
+   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/177090"
+  },
+  {
+   "casa": "Senado",
+   "direto": true,
+   "sigla": "PL",
    "numero": "3807",
    "ano": "2025",
    "ementa": "Confere o título de Capital Nacional do Bitcoin ao Município de Rolante, no Estado do Rio Grande do Sul.",
@@ -835,23 +852,6 @@
    "casa": "Senado",
    "direto": true,
    "sigla": "PL",
-   "numero": "2681",
-   "ano": "2022",
-   "ementa": "Dispõe sobre emissão, intermediação, custódia, liquidação de ativos virtuais pelas prestadoras de serviços de ativos virtuais e dá outras providências.",
-   "apresentacao": "2022-10-26",
-   "situacao": "Aguardando audiência pública",
-   "andamento": null,
-   "despacho": null,
-   "orgao": null,
-   "data": "2025-03-19",
-   "tramitando": true,
-   "id": 8312415,
-   "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/154976"
-  },
-  {
-   "casa": "Senado",
-   "direto": true,
-   "sigla": "PL",
    "numero": "3706",
    "ano": "2021",
    "ementa": "Acrescenta os arts. 24-A e 24-B na Lei nº 7.492, de 16 de junho de 1986, para tipificar a constituição de pirâmide financeira e a intermediação ou a negociação de criptoativos com o objetivo de praticar crimes.",
@@ -884,8 +884,8 @@
   }
  ],
  "teste_senado": [
-  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PL&tramitando=S -> 5363 itens; exemplo: {\"autoria\": \"Câmara dos Deputados\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 135090, \"dataApresentacao\": \"2018-12-12\", \"dataSituacaoAtual\": \"2021-03-22\", \"ementa\": \"Concede anistia aos militares do Estado do Espírito Santo, aos militares do Estado do Ceará e aos militares, policiais civis e agentes penitenciários do Estado de Minas Gerais por atuação em movimentos reivindicatórios ocorridos de 1º de janeiro de 2011 a 7 de maio de 2018.\", \"enteIdentificador\": \"SF\", \"id\": 7704346, \"identificacao\": \"PL 395/2019\", \"objetivo\": \"Revisora\", \"situacaoAtual\": \"AGUARDANDO DESIGNAÇÃO DO RELATOR\", \"ti",
-  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PLP&tramitando=S -> 348 itens; exemplo: {\"autoria\": \"Senador Alvaro Dias (PODEMOS/PR)\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 135131, \"dataApresentacao\": \"2019-02-05\", \"dataSituacaoAtual\": \"2023-07-07\", \"ementa\": \"Exclui os espetáculos circenses da incidência do Imposto Sobre Serviços de Qualquer Natureza.\", \"enteIdentificador\": \"SF\", \"id\": 7714049, \"identificacao\": \"PLP 17/2019\", \"objetivo\": \"Iniciadora\", \"situacaoAtual\": \"PRONTO PARA DELIBERAÇÃO DO PLENÁRIO\", \"tipoConteudo\": \"Norma Geral\", \"tipoDocumento\": \"Projeto de Lei Complementar\", \"tramitando\": \"Sim\", \"urlDocumento\": \"https://legis.senado.gov.br/sdleg-getter/dadosaber",
+  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PL&tramitando=S -> 5353 itens; exemplo: {\"autoria\": \"Câmara dos Deputados\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 135090, \"dataApresentacao\": \"2018-12-12\", \"dataSituacaoAtual\": \"2021-03-22\", \"ementa\": \"Concede anistia aos militares do Estado do Espírito Santo, aos militares do Estado do Ceará e aos militares, policiais civis e agentes penitenciários do Estado de Minas Gerais por atuação em movimentos reivindicatórios ocorridos de 1º de janeiro de 2011 a 7 de maio de 2018.\", \"enteIdentificador\": \"SF\", \"id\": 7704346, \"identificacao\": \"PL 395/2019\", \"objetivo\": \"Revisora\", \"situacaoAtual\": \"AGUARDANDO DESIGNAÇÃO DO RELATOR\", \"ti",
+  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PLP&tramitando=S -> 345 itens; exemplo: {\"autoria\": \"Senador Alvaro Dias (PODEMOS/PR)\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 135131, \"dataApresentacao\": \"2019-02-05\", \"dataSituacaoAtual\": \"2023-07-07\", \"ementa\": \"Exclui os espetáculos circenses da incidência do Imposto Sobre Serviços de Qualquer Natureza.\", \"enteIdentificador\": \"SF\", \"id\": 7714049, \"identificacao\": \"PLP 17/2019\", \"objetivo\": \"Iniciadora\", \"situacaoAtual\": \"PRONTO PARA DELIBERAÇÃO DO PLENÁRIO\", \"tipoConteudo\": \"Norma Geral\", \"tipoDocumento\": \"Projeto de Lei Complementar\", \"tramitando\": \"Sim\", \"urlDocumento\": \"https://legis.senado.gov.br/sdleg-getter/dadosaber",
   "detalhe 8154585 -> chaves: ['ano', 'casaidentificadora', 'codigomateria', 'comissaompv', 'conteudo.ementa', 'conteudo.id', 'conteudo.idtipo', 'conteudo.siglatipo', 'conteudo.tipo', 'conteudo.tiponormaindicada', 'datainicioefetivo', 'datasituacaoatual', 'descricaosigla', 'documento.casaleitura', 'documento.dataapresentacao', 'documento.dataleitura', 'documento.id', 'documento.indexacao', 'documento.resumoautoria', 'documento.siglatipo', 'documento.tipo', 'documento.url', 'id', 'identificacao', 'identificacaoprocessoinicial', 'idprocessocasainicial', 'numero', 'objetivo', 'sigla', 'siglacasainiciadora', 'siglaenteidentificador', 'siglasituacaoatual', 'situacaoatual', 'tramitando']"
  ]
 }
