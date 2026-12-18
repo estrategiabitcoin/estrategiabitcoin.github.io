@@ -1,0 +1,25 @@
+{
+  "nome": "zona-20261217",
+  "formato": "q",
+  "slides": [
+    {
+      "tipo": "regua",
+      "escala": "mvrv",
+      "valor": 0.88,
+      "numero": "0,88",
+      "texto": "Escala de Richter em 16/12/2026: zona de *Acumulação*. O preço de mercado está abaixo do preço realizado, o custo médio da rede."
+    },
+    {
+      "tipo": "regua",
+      "escala": "termometro",
+      "valor": 1.71,
+      "numero": "+1,71",
+      "texto": "Nota do Termômetro do Bitcoin em 16/12/2026, a média de 7 indicadores de ciclo. Preço muito descontado frente à história."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "A Escala de Richter é atualizada todo dia, grátis.",
+      "texto": "Link na bio. Conteúdo educativo, não é recomendação de investimento."
+    }
+  ]
+}

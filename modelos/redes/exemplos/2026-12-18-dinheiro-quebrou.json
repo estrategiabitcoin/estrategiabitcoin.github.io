@@ -1,0 +1,24 @@
+{
+  "nome": "eb-dinheiro-quebrou",
+  "formato": "q",
+  "imagem": "https://substackcdn.com/image/fetch/f_jpg,q_90/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6e00fa08-e198-4284-8edb-2873599cdace_1168x784.jpeg",
+  "slides": [
+    {"tipo": "capa", "titulo": "Por que o padrão-ouro perdeu para o telégrafo?"},
+    {"tipo": "numero", "numero": "16 horas",
+     "texto": "Foi o tempo da saudação de 98 palavras da rainha Vitória pelo cabo do Atlântico, em 1858. De navio, eram cerca de dez dias.",
+     "fonte": "IEEE Spectrum e History.com"},
+    {"tipo": "texto", "titulo": "Todo pagamento tem dois relógios: transação e liquidação.",
+     "texto": "Enquanto andavam juntos, o ouro funcionava. Quando a transação ganhou a velocidade do telégrafo, o ouro ficou para trás."},
+    {"tipo": "texto", "titulo": "O comerciante parou de mandar metal e passou a mandar mensagens.",
+     "texto": "O ouro ficou no cofre. O que viajava era o registro de quem deve a quem, e quem liquidava passou a ser o banco."},
+    {"tipo": "lista", "titulo": "Como o ouro saiu das mãos das pessoas",
+     "itens": [["1913", "Nasce o Federal Reserve"], ["1933", "Entrega obrigatória do ouro nos EUA"],
+               ["1944", "Só governos trocam dólar por ouro"], ["1971", "Nixon fecha a janela do ouro"]]},
+    {"tipo": "texto", "titulo": "O fiduciário venceu por ser *rápido e obrigatório*.",
+     "texto": "Rápido porque vive no livro-razão dos bancos. Obrigatório porque o Estado define com que moeda se pagam impostos e contratos."},
+    {"tipo": "texto", "titulo": "Em 2009 surgiu um dinheiro escasso que liquida na velocidade da rede.",
+     "texto": "Ativo ao portador, emissão fixa no protocolo e meta de um bloco a cada 10 minutos. Em novembro de 2026, a média ficou perto de 9."},
+    {"tipo": "cta", "titulo": "Quem controla a liquidação controla a moeda.",
+     "texto": "O texto completo está na newsletter. Link na bio."}
+  ]
+}
