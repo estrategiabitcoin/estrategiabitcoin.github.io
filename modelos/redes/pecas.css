@@ -1,0 +1,64 @@
+/* Estratégia Bitcoin, peças de redes sociais. Regras em DESIGN.md, nesta pasta.
+   Tudo aqui vem dos tokens do site (assets/eb.css). Não acrescente tamanho, cor ou espaço
+   que não esteja nesta lista: se faltar um, mude a regra no DESIGN.md primeiro. */
+
+@font-face{font-family:"Inter";font-weight:400;src:url("FONTES/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;src:url("FONTES/inter-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:800;src:url("FONTES/inter-tight-latin-800-normal.woff2") format("woff2")}
+
+:root{
+  /* Cor: dois níveis de texto, um destaque. Cores de zona só em dado. */
+  --fundo:#0d0e10; --linha:#26272c; --texto:#f4f4f5; --suave:#a1a3ab; --amarelo:#fddd10;
+  /* Tipo: três tamanhos por peça. O número grande substitui o título, nunca soma com ele. */
+  --t1:76px; --t2:42px; --t3:30px; --num:220px;
+  /* Espaço: só valores desta escala. */
+  --e1:8px; --e2:16px; --e3:24px; --e4:32px; --e5:48px; --e6:64px; --e7:96px;
+  --m:var(--e7); --marca:48px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+
+.peca{position:relative;width:1080px;overflow:hidden;background:var(--fundo);color:var(--texto);font-family:"Inter",sans-serif}
+.q{height:1080px;--topo:120px;--base:var(--e7);--img:560px}   /* feed quadrado, card, LinkedIn */
+.r{height:1350px;--topo:144px;--base:var(--e7);--img:760px}   /* feed 4:5, se um dia o formato mudar */
+.v{height:1920px;--topo:336px;--base:416px;--img:1000px}      /* Reels, TikTok, Shorts: fora das barras do app */
+
+/* Área de texto: altura fixa. O gerador recusa a peça se o texto não couber. */
+.miolo{position:absolute;left:var(--m);right:var(--m);top:var(--topo);bottom:calc(var(--base) + var(--marca) + var(--e5))}
+.tipo-capa .miolo{top:calc(var(--img) + var(--e6))}
+.v .miolo{display:flex;flex-direction:column;justify-content:center}  /* no vertical, o texto fica no meio da área livre */
+.tipo-capa .imagem{position:absolute;left:0;top:0;width:1080px;height:var(--img);object-fit:cover;object-position:50% 40%;display:block}
+
+.rodape{position:absolute;left:var(--m);bottom:var(--base);height:var(--marca);display:flex;align-items:center;gap:var(--e2);font-size:var(--t3);color:var(--suave)}
+.rodape img{width:var(--marca);height:var(--marca);display:block}
+
+.t1{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:var(--t1);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+.t2{font-size:var(--t2);line-height:1.36;color:var(--suave);text-wrap:pretty}
+.num{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:var(--num);line-height:.92;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fonte{font-size:var(--t3);line-height:1.3;color:var(--suave);margin-top:var(--e5)}
+.t1+.t2{margin-top:var(--e4)}
+.num+.t2,.regua+.t2{margin-top:var(--e5)}
+
+/* A frase-chave: sublinhado amarelo do brand kit. Uma por peça, no máximo. */
+.u{text-decoration:underline;text-decoration-color:var(--amarelo);text-decoration-thickness:6px;text-underline-offset:12px;text-decoration-skip-ink:none}
+
+/* Lista: a marca à esquerda é um dado (ano, valor), nunca 01, 02, 03. */
+.lista{display:grid;grid-template-columns:auto 1fr;column-gap:var(--e4);row-gap:var(--e3);margin-top:var(--e5)}
+.lista dt,.lista dd{font-size:var(--t2);line-height:1.36}
+.lista dt{font-weight:600;color:var(--texto);font-variant-numeric:tabular-nums}
+.lista dd{color:var(--suave)}
+
+/* Régua: o gráfico explica a faixa, então o texto não repete. Posições calculadas no gerador. */
+.regua{position:relative;margin-top:var(--e6);height:136px}
+.regua .faixa{position:absolute;top:24px;height:16px}
+.regua .faixa:first-child{border-radius:8px 0 0 8px}
+.regua .faixa.fim{border-radius:0 8px 8px 0}
+.regua .marcador{position:absolute;top:0;width:8px;height:64px;margin-left:-4px;border-radius:4px;background:var(--texto);box-shadow:0 0 0 4px var(--fundo)}
+.regua .rot{position:absolute;top:88px;font-size:var(--t3);line-height:1.3;color:var(--suave);white-space:nowrap}
+
+/* Camadas do vídeo: o fundo fica parado, o texto entra quando o slide muda. */
+body.so-fundo .miolo{visibility:hidden}
+body.so-texto .peca{background:transparent}
+body.so-texto .imagem,body.so-texto .rodape{visibility:hidden}
