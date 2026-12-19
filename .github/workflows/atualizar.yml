@@ -36,7 +36,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/painel_brasil.py --saida ferramentas/painel_brasil.json
-      - name: Macro do mundo (FRED: inflação, PIB, BCE, curva de juros, petróleo e euro)
+      - name: Macro do mundo (FRED e BCE - inflação, PIB, curva de juros, petróleo e euro)
         if: github.event.schedule != '47 */3 * * *'
         continue-on-error: true
         timeout-minutes: 10
