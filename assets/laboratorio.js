@@ -9,7 +9,7 @@
   function num(v, c){ return v == null || isNaN(v) ? "sem dado" : Number(v).toLocaleString("pt-BR", {minimumFractionDigits:c, maximumFractionDigits:c}); }
   function pct(v){ return v == null ? "sem dado" : (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), 1) + "%"; }
   function dt(s){ var p = String(s).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
-  function vez(v){ return num(v, 2) + "×"; }
+  function vez(v){ return num(v, 3) + "×"; }
   function selo(v){ return el("span", {class:"lab-selo " + (v === "aprovada" ? "ok" : "nao"), text:v === "aprovada" ? "Aprovada" : "Reprovada"}); }
   function linhaJan(nome, m, b){
     return el("tr", {}, [el("td", {text:nome}), el("td", {class:"num", text:m ? num(m.sharpe, 2) : "—"}), el("td", {class:"num suave", text:b ? num(b.sharpe, 2) : "—"}),
@@ -113,12 +113,23 @@
     var sec2 = el("section", {class:"lab-sec"}, [el("h2", {text:"Regras de aporte mensal"}), el("p", {class:"lab-p suave", text:"Todas aportam o mesmo valor por mês que o DCA simples: o que a regra deixa de comprar num mês fica guardado (sem juros) para os meses em que ela manda comprar mais."})]);
     acs.forEach(function(x){ sec2.appendChild(cartaoAcum(x)); }); box.appendChild(sec2);
 
+    if(R.variacoes && R.variacoes.length){
+      var VV = R.variacoes, sec4 = el("section", {class:"lab-sec", id:"variacoes"}, [el("h2", {text:"Variações da Escala de Richter"}),
+        el("p", {class:"lab-p", text:"Criadas em " + dt(R.variacoes_feito_em) + ", depois do primeiro teste, para atacar os pontos fracos da regra original: segurar o aporte só na euforia, usar a sobra guardada quando o MVRV cai abaixo de um limite e fazer a conta em reais com o caixa rendendo CDI. Passaram pelo mesmo motor e pelo mesmo filtro, sem afrouxar nada."}),
+        el("p", {class:"lab-p suave", text:"Como nasceram depois de vermos os resultados, o teste guardado já não é surpresa para elas. A prova honesta é o que acontecer daqui para frente: elas serão acompanhadas a cada trimestre. " + (R.fonte_brl || "")})]);
+      sec4.appendChild(tabela(["Regra", "Conta", "Ajuste", "Montagem", "Validação", "Teste", "Janelas de 4 anos que bateram o DCA", "Pior janela", "Veredito"], VV.map(function(x){
+        return el("tr", {}, [el("td", {}, [el("a", {href:"#" + x.id, text:x.nome.replace(" (em reais, caixa no CDI)", "")})]), el("td", {class:"suave", text:x.moeda === "brl" ? "R$, caixa no CDI" : "US$, caixa sem juros"}),
+          el("td", {class:"suave", text:x.escolhido}), el("td", {class:"num", text:vez(x.montagem)}), el("td", {class:"num", text:vez(x.validacao)}), el("td", {class:"num", text:vez(x.teste)}),
+          el("td", {class:"num", text:num(x.janelas.vitorias, 0) + "%"}), el("td", {class:"num", text:vez(x.janelas.pior)}), el("td", {}, [selo(x.veredito)])]); })));
+      VV.forEach(function(x){ sec4.appendChild(cartaoAcum(x)); });
+      box.appendChild(sec4);
+    }
     var A = R.acerto_escala;
     var sec3 = el("section", {class:"lab-sec", id:"escala"}, [el("h2", {text:"Acerto histórico da Escala de Richter"}),
       el("p", {class:"lab-p", text:"O que aconteceu com o preço 1 ano depois de cada semana, separado pela zona da Escala naquela semana. De " + dt(A.desde) + " a " + dt(A.ate) + ". Os cortes da Escala (MVRV 1 e 3) são os do método, não foram ajustados a estes dados."}),
       tabela(["Zona naquela semana", "Semanas", "Retorno em 1 ano (mediana)", "Semanas com ganho em 1 ano", "Pior", "Melhor"], A.zonas.map(function(z){
         return el("tr", {}, [el("td", {text:z.zona}), el("td", {class:"num", text:String(z.semanas)}), el("td", {class:"num", text:pct(z.mediana)}), el("td", {class:"num", text:num(z.positivo, 0) + "%"}), el("td", {class:"num", text:pct(z.pior)}), el("td", {class:"num", text:pct(z.melhor)})]); })),
-      el("p", {class:"lab-p suave", text:"Como regra de aporte com o mesmo dinheiro, a Escala não bateu o DCA simples com folga (veja a Regra da Escala de Richter acima). Ela funciona melhor como leitura do ciclo, para saber onde estamos, do que como regra mecânica de aporte."})]);
+      el("p", {class:"lab-p suave", text:"Como regra de aporte com o mesmo dinheiro, a Escala não bateu o DCA simples com folga. A variação que segura o aporte só na euforia quase nunca perdeu do DCA (na pior janela de 4 anos, 0,998×), mas ganhou pouco (mediana de +1,6%), porque a euforia é rara: só 5% dos dias desde 2015, e nenhum no ciclo 2024–25. A Escala funciona melhor como leitura do ciclo, para saber onde estamos, do que como fórmula de aporte."})]);
     box.appendChild(sec3);
     box.appendChild(el("p", {class:"lab-p suave", text:"Refeito a cada trimestre com os dados novos. Quer testar uma regra sua? Use a Calculadora DCA, que agora traz a ficha de desempenho de cada simulação."}));
     if(location.hash){ var alvo = document.getElementById(location.hash.slice(1)); if(alvo && alvo.tagName === "DETAILS"){ alvo.open = true; setTimeout(function(){ alvo.scrollIntoView({block:"start"}); }, 80); } }
