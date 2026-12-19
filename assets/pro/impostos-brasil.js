@@ -37,7 +37,7 @@
 
     box.appendChild(el("p", {class:"rotulo", text:"EB Pro · impostos do Brasil"}));
     box.appendChild(el("h1", {class:"disp", text:"Quanto o Estado leva, ano a ano"}));
-    box.appendChild(el("p", {class:"suave", style:"max-width:76ch", text:"O tamanho da conta que o brasileiro paga: a arrecadação federal desde 2000, em reais de cada ano e corrigida pela inflação, quantos dias do ano se trabalha só para pagar tributos e de onde sai cada real. Dados oficiais da Receita Federal e o estudo anual do IBPT. É o pano de fundo de por que guardar valor fora do alcance da inflação e da tributação importa."}));
+    box.appendChild(el("p", {class:"suave", style:"max-width:76ch", text:"O tamanho da conta que o brasileiro paga: a arrecadação federal desde " + L[0].a + " (início da série da Receita), em reais de cada ano e corrigida pela inflação, quantos dias do ano se trabalha só para pagar tributos e de onde sai cada real. Dados oficiais da Receita Federal e o estudo anual do IBPT. É o pano de fundo de por que guardar valor fora do alcance da inflação e da tributação importa."}));
 
     var k = el("div", {class:"fp-kpis"});
     [["Arrecadação federal " + ult.a, tri(ult.n), pct(ult.vr) + " acima da inflação, recorde da série", ""],
@@ -108,6 +108,19 @@
     ordemG.forEach(function(g){ gg.appendChild(el("div", {class:"cartao", style:"border-top:4px solid " + G[g][2]}, [
       el("p", {class:"rotulo", text:G[g][0]}), el("div", {class:"numero"}, [el("b", {text:bi(somaG[g])}), el("span", {text:br(somaG[g] / T.total * 100, 1) + "% do total · " + G[g][1]})])])); });
     s4.appendChild(gg);
+    var H = D.por_grupo_historico;
+    if(H){
+      var hc = H.cols, ordemH = ordemG.filter(function(g){ return hc.indexOf(g) > 0; }), h0 = H.linhas[0], hU = H.linhas[H.linhas.length - 1];
+      var parte = function(l, g){ var t = 0; for(var j = 1; j < l.length; j++) t += l[j]; return l[hc.indexOf(g)] / t * 100; };
+      s4.appendChild(el("h3", {text:"Cada grupo desde " + h0[0] + ", corrigido pela inflação"}));
+      s4.appendChild(el("p", {class:"suave pequeno", style:"max-width:76ch", text:"Em reais de hoje (IPCA). Renda e lucro passou de " + br(parte(h0, "renda"), 0) + "% da arrecadação em " + h0[0] + " para " + br(parte(hU, "renda"), 0) + "% em " + hU[0] + "; consumo e produção foi de " + br(parte(h0, "consumo"), 0) + "% para " + br(parte(hU, "consumo"), 0) + "%."}));
+      var g4 = el("div", {class:"grafico", style:"height:340px"}); s4.appendChild(g4);
+      var fBi = function(v){ return "R$ " + br(v, 1) + " bi"; };
+      window.EBG.chart(g4, H.linhas.map(function(l){ var o = {d:l[0] + "-07-01"}; hc.forEach(function(c, j){ if(j) o[c] = l[j] / 1e3; }); return o; }),
+        {series:ordemH.map(function(g){ return {k:g, n:G[g][0], c:G[g][2], w:2, f:fBi}; }), fy:function(v){ return br(v, 0) + " bi"; }, rotulo:ano, fmtData:eixoAno, fmtEixo:eixoAno, titulo:"Arrecadação federal por grupo, corrigida pela inflação", fonte:"Receita Federal"});
+      s4.appendChild(el("ul", {class:"legenda"}, ordemH.map(function(g){ return el("li", {}, [el("i", {style:"background:" + G[g][2]}), G[g][0]]); })));
+      s4.appendChild(el("p", {class:"fp-nota", text:H.nota}));
+    }
     s4.appendChild(el("h3", {text:"Tributo a tributo"}));
     var maior = T.itens.reduce(function(m, x){ return Math.max(m, x.v); }, 0), lista = el("div", {style:"max-width:900px"});
     T.itens.slice().sort(function(a, b){ return b.v - a.v; }).forEach(function(x){
