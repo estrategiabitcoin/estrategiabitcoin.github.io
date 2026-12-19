@@ -234,7 +234,9 @@
     var v = CAT.valor(m.id); valor.textContent = bloq ? "" : v.texto; valor.hidden = bloq;
     quando.textContent = bloq ? "" : (v.data ? "Último dado: " + dataLonga(v.data) + " · " : "") + "Fonte: " + CAT.fonteDe(m);
     /* crédito pedido pela licença CC BY 4.0 do Bitview: nome, link do site e da licença */
-    if(!bloq && /Bitview/.test(CAT.fonteDe(m))){ quando.textContent = (v.data ? "Último dado: " + dataLonga(v.data) + " · " : "") + "Fonte: ";
+    if(!bloq && /Bitview/.test(CAT.fonteDe(m))){ var fTxt = CAT.fonteDe(m), soBv = /^Bitview \(bitview\.space\), CC BY 4\.0$/.test(fTxt);
+      /* fonte composta (ex.: CFTC + Bitview): mantém o texto inteiro e põe os links do Bitview depois */
+      quando.textContent = (v.data ? "Último dado: " + dataLonga(v.data) + " · " : "") + "Fonte: " + (soBv ? "" : fTxt + " · ");
       quando.appendChild(el("a", {href:"https://bitview.space/", target:"_blank", rel:"noopener", text:"Bitview (bitview.space)"})); quando.appendChild(document.createTextNode(", ")); quando.appendChild(el("a", {href:"https://creativecommons.org/licenses/by/4.0/deed.pt-br", target:"_blank", rel:"noopener", text:"CC BY 4.0"})); }
     fig.classList.remove("st-bloq");
     marcarPeriodo();
