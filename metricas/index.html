@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="../assets/tema.js?v=7c2ecbf5"></script>
+<script src="../assets/tema.js?v=173bef1b"></script>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="../assets/marca/favicon.png">
 <link rel="apple-touch-icon" href="../assets/marca/favicon.png">
@@ -100,6 +100,7 @@ img{max-width:100%;display:block}
 .met .n{font-family:var(--display);font-weight:800;font-size:1.15rem;grid-column:1}
 .met .m{color:var(--texto-suave);font-size:.92rem;grid-column:1}
 .met .a{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid #4cbf7a;color:#86d39b;color:light-dark(#2e8747, #86d39b);white-space:nowrap}
+.met .a.cta{border-color:#d4a72c;color:#e8c35a;color:light-dark(#8a6a00, #e8c35a)}
 .met .a.pro{border-color:#a78bfa;color:#c4b5fd;color:light-dark(#7a58ff, #c4b5fd)}
 .met dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0;padding:0 18px 18px;font-size:.92rem}
 .met dt{color:var(--texto-suave);font-weight:600}
@@ -116,13 +117,13 @@ img{max-width:100%;display:block}
 <section class="hero" aria-labelledby="t-hero"><div class="wrap">
   <p class="pl-trilha">Academia · Catálogo de métricas</p>
   <h1 class="disp" id="t-hero">Catálogo de métricas</h1>
-  <p class="hero-sub">Todos os números do Estratégia Bitcoin numa página: o que mede, a conta, como ler, de onde vem o dado, quando atualiza e se é grátis ou do EB Pro. Clique num indicador para abrir a ficha.</p>
+  <p class="hero-sub">Todas as métricas do Estratégia Bitcoin numa página, nas mesmas pastas de Gráficos: o que mede, como ler, de onde vem o dado, quando atualiza e se é aberta, da conta grátis ou do EB Pro. Clique numa métrica para abrir a ficha.</p>
 </div></section>
 <section class="sec" aria-label="Lista de métricas"><div class="wrap">
-  <div class="filtros"><input type="search" id="busca" placeholder="Buscar: MVRV, halving, dólar…" aria-label="Buscar métrica"><div class="chips" id="chips" role="group" aria-label="Filtrar por grupo"></div></div>
+  <div class="filtros"><input type="search" id="busca" placeholder="Buscar: MVRV, halving, dólar…" aria-label="Buscar métrica"><div class="chips" id="chips" role="group" aria-label="Filtrar por seção"></div></div>
   <p class="conta" id="conta"></p>
   <ul class="met" id="lista"></ul>
-  <p class="p-fonte">Licenças: o dado on-chain vem do Bitview (bitview.space), em CC BY 4.0, que permite uso comercial com crédito; o EB Pro usa a mesma fonte, dia a dia. Os dados abertos da CVM são ODbL. Conteúdo educacional; não é recomendação de investimento.</p>
+  <p class="p-fonte">Licenças: o dado on-chain vem do Bitview (bitview.space), em CC BY 4.0, que permite uso comercial com crédito; o EB Pro usa a mesma fonte, dia a dia. A macro vem do FRED (Federal Reserve Bank of St. Louis) e do Banco Central Europeu; o futuro da CME, da CFTC; o Brasil, do Banco Central, do IBGE e da CVM (dados abertos em ODbL). This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. Conteúdo educacional; não é recomendação de investimento.</p>
 </div></section>
 </main>
 <script>
@@ -212,25 +213,67 @@ var METRICAS=[
 ["Aportes","Calculadora DCA guiada pelo MVRV","Quanto teria rendido comprar todo mês ou toda semana, aumentando o aporte quando o MVRV está baixo.","Multiplicadores por faixa do MVRV, editáveis, comparados com o aporte fixo. Opcional: vender uma parte na euforia (MVRV de 3 ou mais) e recomprar com o caixa na acumulação, com a lista de swing trades e de todas as operações. Compara também com o mesmo dinheiro do DCA simples (o que a regra não compra fica em reserva).","Mostra a regra no passado. Resultado passado não garante resultado futuro, e as vendas não contam o imposto.","Bitview Community e Banco Central","Todo dia às 7h17","../dca/","Grátis"]
 ];
 
-(function(){
+/* A lista acima tem as fichas escritas à mão (a conta e como ler). A página junta a elas todas as métricas do
+   catálogo de Gráficos (assets/pro/catalogo.js): pasta, nível de acesso e as que ainda não têm ficha escrita.
+   Métrica nova em Gráficos aparece aqui sozinha; ficha à mão só para quem quiser a conta detalhada. */
+document.addEventListener("DOMContentLoaded", function(){
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  var GR=["Todos"];METRICAS.forEach(function(m){if(GR.indexOf(m[0])<0)GR.push(m[0]);});
-  var grupo="Todos",q="";
+  function norm(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  var CAT=window.EBCAT, SEC=CAT?CAT.SECOES:["Modelos EB","Brasil","Mercado","On-chain"];
+  var ANTIGO={"Ciclo":"On-chain","Preço":"Mercado","Rede":"On-chain","ETFs":"Mercado","Brasil":"Brasil","Macro":"Mercado","Holders":"On-chain","Derivativos":"Mercado"};
+  var ROT={0:"Aberta",2:"Conta grátis",3:"EB Pro"};
+  var ACESSO={0:"Aberta: sem cadastro, os últimos 12 meses; com a conta grátis, 4 anos; no EB Pro, o histórico inteiro, dia a dia.",
+              2:"Conta grátis (só o e-mail): 4 anos de histórico. No EB Pro, o histórico inteiro, dia a dia.",
+              3:"Só no EB Pro, com o histórico inteiro, dia a dia."};
+  function nivel(c){return c.pro?3:c.nivel===2?2:0;}
+  function fonte(c){
+    if(c.fonteTxt)return c.fonteTxt;
+    var P=(CAT&&CAT.FONTES_PUB)||{}, k=c.bvd?"bvd":c.fonte;
+    if(P[k])return P[k];
+    return /^(on|rede|s|bv|vir)$/.test(c.fonte||"")?"Bitview (bitview.space), CC BY 4.0; cálculo do EB":"Citada no gráfico";
+  }
+  /* fichas que apontam para uma página e não para Gráficos: a métrica do catálogo que elas descrevem */
+  var ALIAS={"Custo de curto e de longo prazo (STH e LTH)":"custos","Múltiplo de Mayer":"mayer","Fluxo dos ETFs dos EUA":"etf-fluxo",
+    "Custo médio estimado dos ETFs":"etf-custo","Prêmio Brasil":"premio","Bitcoin × investimentos brasileiros":"btc-cdi",
+    "Fundos de bitcoin no Brasil":"fundos-fluxo","Selic, IPCA e dólar":"juros-br","Juros dos EUA":"juros-eua","M2 dos EUA":"m2","Balanço do Fed":"balanco"};
+  var ordem={}, n=0, L=[], vistos={};
+  if(CAT)CAT.GRUPOS.forEach(function(g){g.itens.forEach(function(c){ordem[c.id]=n++;});});
+  METRICAS.forEach(function(m,k){
+    var id=(m[7].match(/[?&]m=([\w-]+)/)||[])[1]||ALIAS[m[1]], c=id&&CAT&&CAT.porId(id);
+    if(c&&vistos[id])return;   /* duas fichas da mesma métrica: fica a primeira */
+    if(c)vistos[id]=1;
+    var sec=c?c.secao:(ANTIGO[m[0]]||"On-chain");
+    L.push({sec:sec,pasta:c?c.pasta:m[0],nome:m[1],mede:m[2],conta:m[3],ler:m[4],fonte:m[5],atualiza:m[6],url:m[7],
+            nivel:c?nivel(c):(/Pro/.test(m[8])?3:0),acesso:c?ACESSO[nivel(c)]:m[8],ord:c?ordem[id]:1e6+k,extra:!c});
+  });
+  if(CAT)CAT.GRUPOS.forEach(function(g){g.itens.forEach(function(c){
+    if(vistos[c.id])return;
+    var mx=/^mx:/.test(c.fonte||"");
+    L.push({sec:g.secao,pasta:g.nome,nome:c.nome,mede:c.texto||"",conta:"",ler:"",fonte:fonte(c),
+            atualiza:c.bvd?"Todo dia; a série vem do Bitview quando o gráfico abre":mx?"Todo dia às 7h17 (a série sai mensal, trimestral, semanal ou diária)":"Todo dia às 7h17",
+            url:"../graficos/?m="+c.id,nivel:nivel(c),acesso:ACESSO[nivel(c)],ord:ordem[c.id]});
+  });});
+  L.sort(function(a,b){return (SEC.indexOf(a.sec)-SEC.indexOf(b.sec))||(a.ord-b.ord);});
+  var GR=["Todas"].concat(SEC.filter(function(x){return L.some(function(m){return m.sec===x;});}));
+  var grupo="Todas",q="";
   var chips=document.getElementById("chips");
-  chips.innerHTML=GR.map(function(g){return "<button type='button' data-g='"+g+"' aria-pressed='"+(g===grupo)+"'>"+g+"</button>";}).join("");
+  chips.innerHTML=GR.map(function(g){return "<button type='button' data-g='"+esc(g)+"' aria-pressed='"+(g===grupo)+"'>"+esc(g)+"</button>";}).join("");
   chips.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;grupo=b.dataset.g;chips.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b);});pintar();});
-  document.getElementById("busca").addEventListener("input",function(e){q=e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");pintar();});
-  function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  document.getElementById("busca").addEventListener("input",function(e){q=norm(e.target.value);pintar();});
+  function linha(t,v){return v?"<dt>"+t+"</dt><dd>"+esc(v)+"</dd>":"";}
   function pintar(){
-    var L=METRICAS.filter(function(m){return (grupo==="Todos"||m[0]===grupo)&&(!q||norm(m.join(" ")).indexOf(q)>=0);});
-    document.getElementById("conta").textContent=L.length+(L.length===1?" métrica":" métricas")+(grupo!=="Todos"?" em "+grupo:"")+".";
-    document.getElementById("lista").innerHTML=L.map(function(m){var pro=/Pro/.test(m[8]);
-      return "<li><details><summary><span class='g'>"+esc(m[0])+"</span><span class='n'>"+esc(m[1])+"</span><span class='m'>"+esc(m[2])+"</span><span class='a"+(pro?" pro":"")+"'>"+(pro?"Grátis + Pro":"Grátis")+"</span></summary><dl>"+
-        "<dt>A conta</dt><dd>"+esc(m[3])+"</dd><dt>Como ler</dt><dd>"+esc(m[4])+"</dd><dt>Fonte</dt><dd>"+esc(m[5])+"</dd><dt>Atualiza</dt><dd>"+esc(m[6])+"</dd><dt>Acesso</dt><dd>"+esc(m[8])+"</dd><dt>Onde ver</dt><dd><a href='"+m[7]+"'>Abrir o gráfico</a></dd></dl></details></li>";}).join("")||"<li class='vazio'>Nenhuma métrica com esse termo.</li>";
+    var V=L.filter(function(m){return (grupo==="Todas"||m.sec===grupo)&&(!q||norm([m.sec,m.pasta,m.nome,m.mede,m.conta,m.ler,m.fonte].join(" ")).indexOf(q)>=0);});
+    var nx=V.filter(function(m){return m.extra;}).length, nm=V.length-nx;
+    document.getElementById("conta").textContent=nm+(nm===1?" métrica de Gráficos":" métricas de Gráficos")+(grupo!=="Todas"?" em "+grupo:"")+
+      (nx?(nx===1?" e 1 leitura ou ferramenta de outra página":" e "+nx+" leituras e ferramentas de outras páginas"):"")+".";
+    document.getElementById("lista").innerHTML=V.map(function(m){
+      return "<li><details><summary><span class='g'>"+esc(m.sec+" · "+m.pasta)+"</span><span class='n'>"+esc(m.nome)+"</span><span class='m'>"+esc(m.mede)+"</span><span class='a"+(m.nivel===3?" pro":m.nivel===2?" cta":"")+"'>"+ROT[m.nivel]+"</span></summary><dl>"+
+        linha("A conta",m.conta)+linha("Como ler",m.ler)+linha("Fonte",m.fonte)+linha("Atualiza",m.atualiza)+linha("Acesso",m.acesso)+"<dt>Onde ver</dt><dd><a href='"+m.url+"'>Abrir o gráfico</a></dd></dl></details></li>";}).join("")||"<li class='vazio'>Nenhuma métrica com esse nome.</li>";
   }
   pintar();
-})();
+});
 </script>
-<script src="../assets/plataforma.js?v=689bd0ef" defer data-pagina="metricas"></script>
+<script src="../assets/pro/catalogo.js?v=45c57783" defer></script>
+<script src="../assets/plataforma.js?v=e241a372" defer data-pagina="metricas"></script>
 </body>
 </html>

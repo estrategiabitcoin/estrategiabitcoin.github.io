@@ -13,6 +13,8 @@ concurrency: atualizar
 jobs:
   atualizar:
     runs-on: ubuntu-latest
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # chave grátis da API do FRED; sem ela, o robô usa o CSV
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

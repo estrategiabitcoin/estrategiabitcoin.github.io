@@ -520,20 +520,6 @@
   },
   "fonte": "IBPT (Instituto Brasileiro de Planejamento e Tributação), estudo anual de dias trabalhados para pagar tributos, maio/2026"
  },
- "impostometro": {
-  "nota": "Estimativa da Associação Comercial de São Paulo: União, estados e municípios somados (impostos, taxas, contribuições e multas).",
-  "linhas": [
-   [
-    2024,
-    3600000
-   ],
-   [
-    2025,
-    3980000
-   ]
-  ],
-  "url": "https://impostometro.com.br/"
- },
  "por_grupo_historico": {
   "unidade": "R$ milhões a preços de jan/2026 (IPCA)",
   "cols": [
@@ -828,5 +814,15 @@
   ],
   "nota": "Renda e lucro = IR + CSLL; folha = receita previdenciária (INSS); consumo = Cofins + PIS/Pasep + IPI; importação e crédito = II + IOF; outros = demais receitas da Receita Federal (CPMF de 1997 a 2007, previdência do servidor, ITR, Cide e outras).",
   "fonte": "Receita Federal, Análise da Arrecadação das Receitas Federais, jan/2026, Tabela III-A"
+ },
+ "carga_tributaria": {
+  "ano": 2025,
+  "unidade": "% do PIB",
+  "governo_geral": 32.4,
+  "governo_central": 21.6,
+  "estados": 8.38,
+  "municipios": 2.43,
+  "fonte": "Tesouro Nacional, Boletim de Estimativa da Carga Tributária Bruta do Governo Geral 2025",
+  "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/54334_1699660/Boletim_CTB_2025.pdf"
  }
 }
