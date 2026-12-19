@@ -11,10 +11,10 @@
   if(!box) return;
 
   function br(v, d){ return Number(v).toLocaleString("pt-BR", {minimumFractionDigits:d || 0, maximumFractionDigits:d || 0}); }
-  /* valores em R$ milhões */
-  function tri(mi, d){ return "R$ " + br(mi / 1e6, d == null ? 2 : d) + " tri"; }
-  function bi(mi){ return "R$ " + br(mi / 1e3, 1) + " bi"; }
-  function grande(mi){ return mi >= 1e6 ? tri(mi) : bi(mi); }
+  /* valores do JSON em R$ milhões; na tela, o número inteiro em reais (pedido do fundador em 19/12/2026: nada de "tri" ou "bi") */
+  function reais(v){ return "R$ " + br(Math.round(v)); }
+  function cheio(mi){ return reais(mi * 1e6); }
+  var tri = cheio, bi = cheio, grande = cheio;
   function pct(v, d){ return v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + br(Math.abs(v), d == null ? 1 : d) + "%"; }
   function dataBR(iso){ var M = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"]; return +iso.slice(8, 10) + " de " + M[+iso.slice(5, 7) - 1]; }
   function ano(r){ return r.d.slice(0, 4); }
@@ -39,13 +39,13 @@
     box.appendChild(el("h1", {class:"disp", text:"Quanto o Estado leva, ano a ano"}));
     box.appendChild(el("p", {class:"suave", style:"max-width:76ch", text:"O tamanho da conta que o brasileiro paga: a arrecadação federal desde " + L[0].a + " (início da série da Receita), em reais de cada ano e corrigida pela inflação, quantos dias do ano se trabalha só para pagar tributos e de onde sai cada real. Dados oficiais da Receita Federal e o estudo anual do IBPT. É o pano de fundo de por que guardar valor fora do alcance da inflação e da tributação importa."}));
 
-    var k = el("div", {class:"fp-kpis"});
+    var k = el("div", {class:"fp-kpis", style:"grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"});
     [["Arrecadação federal " + ult.a, tri(ult.n), pct(ult.vr) + " acima da inflação, recorde da série", ""],
      ["Em " + P.ano + ", até " + P.ate, tri(P.nominal), pct(P.var_real) + " real sobre o mesmo período de " + (P.ano - 1), "pos"],
      ["Dias de trabalho para o imposto", at.dias + " dias", br(at.pct_renda, 1) + "% da renda; livre só em " + dataBR(at.liberdade), "neg"],
-     ["Impostômetro " + imUlt[0], tri(imUlt[1], 2), "União, estados e municípios somados", ""],
+     ["Impostômetro " + imUlt[0], tri(imUlt[1]), "União, estados e municípios somados", ""],
      ["Em 10 anos, corrigido pela inflação", pct((ult.r / dez.r - 1) * 100, 0), dez.a + " a " + ult.a + ": " + tri(dez.r) + " para " + tri(ult.r) + " (reais de hoje)", "neg"]
-    ].forEach(function(x){ k.appendChild(el("div", {}, [el("p", {class:"rotulo", text:x[0]}), el("div", {class:"v " + x[3], text:x[1]}), el("p", {class:"d", text:x[2]})])); });
+    ].forEach(function(x){ k.appendChild(el("div", {}, [el("p", {class:"rotulo", text:x[0]}), el("div", {class:"v " + x[3], style:/^R\$/.test(x[1]) ? "font-size:1.2rem;overflow-wrap:anywhere" : null, text:x[1]}), el("p", {class:"d", text:x[2]})])); });
     box.appendChild(k);
 
     /* 1. Evolução anual da arrecadação federal */
@@ -55,10 +55,10 @@
     s1.appendChild(el("ul", {class:"legenda"}, [el("li", {}, [el("i", {style:"background:#fddd10"}), "Corrigida pela inflação (reais de " + A.real_base.replace(" (IPCA)", "") + ")"]), el("li", {}, [el("i", {style:"background:#60a5fa"}), "Em reais de cada ano"])]));
     s1.appendChild(el("h3", {text:"Variação real de cada ano"}));
     var g2 = el("div", {class:"grafico", style:"height:220px"}); s1.appendChild(g2);
-    var rows = L.map(function(x){ return {d:x.a + "-07-01", n:x.n / 1e6, r:x.r / 1e6, vr:x.vr}; });
-    var fTri = function(v){ return "R$ " + br(v, 2) + " tri"; };
+    var rows = L.map(function(x){ return {d:x.a + "-07-01", n:x.n * 1e6, r:x.r * 1e6, vr:x.vr}; });
+    var fTri = reais;
     window.EBG.chart(g1, rows, {grupo:"arrec", series:[{k:"r", n:"Corrigida (IPCA)", c:"#fddd10", w:2.4, f:fTri}, {k:"n", n:"Em reais de cada ano", c:"#60a5fa", w:2, f:fTri}],
-      fy:function(v){ return br(v, 1) + " tri"; }, rotulo:ano, fmtData:eixoAno, fmtEixo:eixoAno, titulo:"Arrecadação federal por ano", fonte:"Receita Federal"});
+      fy:function(v){ return br(Math.round(v)); }, rotulo:ano, fmtData:eixoAno, fmtEixo:eixoAno, titulo:"Arrecadação federal por ano", fonte:"Receita Federal"});
     window.EBG.chart(g2, rows.slice(1), {grupo:"arrec", bars:true, series:[{k:"vr", n:"Variação real", c:"#4cbf7a", f:function(v){ return pct(v); }}],
       fy:function(v){ return br(v, 0) + "%"; }, rotulo:ano, fmtData:eixoAno, fmtEixo:eixoAno, titulo:"Variação real da arrecadação federal", fonte:"Receita Federal"});
     fonte(s1, A.fonte + ". Inclui as receitas administradas por outros órgãos (royalties, dividendos de estatais)", A.fonte_url);
@@ -115,9 +115,9 @@
       s4.appendChild(el("h3", {text:"Cada grupo desde " + h0[0] + ", corrigido pela inflação"}));
       s4.appendChild(el("p", {class:"suave pequeno", style:"max-width:76ch", text:"Em reais de hoje (IPCA). Renda e lucro passou de " + br(parte(h0, "renda"), 0) + "% da arrecadação em " + h0[0] + " para " + br(parte(hU, "renda"), 0) + "% em " + hU[0] + "; consumo e produção foi de " + br(parte(h0, "consumo"), 0) + "% para " + br(parte(hU, "consumo"), 0) + "%."}));
       var g4 = el("div", {class:"grafico", style:"height:340px"}); s4.appendChild(g4);
-      var fBi = function(v){ return "R$ " + br(v, 1) + " bi"; };
-      window.EBG.chart(g4, H.linhas.map(function(l){ var o = {d:l[0] + "-07-01"}; hc.forEach(function(c, j){ if(j) o[c] = l[j] / 1e3; }); return o; }),
-        {series:ordemH.map(function(g){ return {k:g, n:G[g][0], c:G[g][2], w:2, f:fBi}; }), fy:function(v){ return br(v, 0) + " bi"; }, rotulo:ano, fmtData:eixoAno, fmtEixo:eixoAno, titulo:"Arrecadação federal por grupo, corrigida pela inflação", fonte:"Receita Federal"});
+      var fBi = reais;
+      window.EBG.chart(g4, H.linhas.map(function(l){ var o = {d:l[0] + "-07-01"}; hc.forEach(function(c, j){ if(j) o[c] = l[j] * 1e6; }); return o; }),
+        {series:ordemH.map(function(g){ return {k:g, n:G[g][0], c:G[g][2], w:2, f:fBi}; }), fy:function(v){ return br(Math.round(v)); }, rotulo:ano, fmtData:eixoAno, fmtEixo:eixoAno, titulo:"Arrecadação federal por grupo, corrigida pela inflação", fonte:"Receita Federal"});
       s4.appendChild(el("ul", {class:"legenda"}, ordemH.map(function(g){ return el("li", {}, [el("i", {style:"background:" + G[g][2]}), G[g][0]]); })));
       s4.appendChild(el("p", {class:"fp-nota", text:H.nota}));
     }
@@ -135,7 +135,7 @@
 
     /* Impostômetro */
     var s5 = secao("impostometro", "Impostômetro · ACSP", "E somando estados e municípios",
-      "A arrecadação federal é só uma parte. O Impostômetro da Associação Comercial de São Paulo soma União, estados (ICMS, IPVA) e municípios (ISS, IPTU): " + IM.linhas.map(function(x){ return tri(x[1], 2) + " em " + x[0]; }).join(" e ") + ".");
+      "A arrecadação federal é só uma parte. O Impostômetro da Associação Comercial de São Paulo soma União, estados (ICMS, IPVA) e municípios (ISS, IPTU): " + IM.linhas.map(function(x){ return tri(x[1]) + " em " + x[0]; }).join(" e ") + ".");
     s5.appendChild(el("a", {class:"btn btn-contorno", href:IM.url, target:"_blank", rel:"noopener", text:"Ver o Impostômetro ao vivo"}));
     fonte(s5, IM.nota);
 

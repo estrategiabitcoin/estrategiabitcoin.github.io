@@ -37,38 +37,21 @@
     }).catch(function(){ alvo.innerHTML = ""; EB.aviso(alvo, "Não foi possível carregar o painel agora. Tente de novo em instantes.", "erro"); });
   }
 
+  /* Alertas do Pro: desde 19/12/2026 chegam no canal privado do Telegram (um canal para todos os membros Pro).
+     O convite vem do banco (canal_alertas, só Pro). E-mail e WhatsApp entram depois; as preferências deles voltam junto. */
   function preferencias(p){
-    var a = p.alertas || {};
-    var opcoes = [["email", "Alertas por e-mail"], ["whatsapp", "Alertas no WhatsApp"], ["pre_alerta", "Pré-alertas (preço a 5% de um nível, só WhatsApp)"], ["boletim", "Boletim das 7h (só WhatsApp)"]];
-    var caixas = {}, msg = el("p", {class:"pequeno suave", role:"status"});
-    var f = el("form", {class:"form"}, opcoes.map(function(o){
-      var c = el("input", {type:"checkbox", name:o[0]}); c.checked = a[o[0]] !== false; caixas[o[0]] = c;
-      c.addEventListener("change", salvar);
-      return el("label", {class:"check"}, [c, el("span", {text:o[1]})]);
-    }).concat([msg]));
-    function salvar(){
-      var v = {}; Object.keys(caixas).forEach(function(k){ v[k] = caixas[k].checked; });
-      msg.textContent = "Salvando…";
-      EB.rpc("atualizar_perfil", {p_nome:p.nome, p_consent_eb:!!p.consent_eb, p_alertas:v})
-        .then(function(){ msg.textContent = "Salvo."; }).catch(function(){ msg.textContent = "Não foi possível salvar. Tente de novo."; });
-    }
-    var numero = ((window.EB_CONFIG || {}).WHATSAPP_NUMERO || "").replace(/\D/g, "");
-    var wa;
-    if(p.whatsapp_ligado) wa = el("p", {class:"pequeno"}, ["WhatsApp ligado no número com final " + (p.whatsapp_final || "") + ". Para desligar, mande PARAR para o número do EB."]);
-    else if(!numero) wa = el("p", {class:"pequeno suave", text:"Os alertas no WhatsApp entram em breve."});
-    else {
-      wa = el("button", {class:"btn", type:"button", style:"margin-top:8px", text:"Ligar o WhatsApp"});
-      wa.addEventListener("click", function(){
-        wa.disabled = true;
-        var janela = window.open("", "_blank");   // abre já no clique, para o navegador não bloquear
-        EB.rpc("gerar_vinculo_whatsapp").then(function(r){
-          var u = "https://wa.me/" + numero + "?text=" + encodeURIComponent("ATIVAR " + r.codigo);
-          if(janela) janela.location.href = u; else location.href = u;
-          wa.textContent = "Envie a mensagem que abriu no WhatsApp";
-        }).catch(function(){ if(janela) janela.close(); wa.disabled = false; wa.textContent = "Tentar de novo"; });
-      });
-    }
-    return el("div", {class:"cartao"}, [el("p", {class:"rotulo", text:"Seus alertas"}), f, wa]);
+    var corpo = el("div", {}, [el("p", {class:"suave pequeno", text:"Carregando…"})]);
+    EB.rpc("canal_alertas").then(function(c){
+      corpo.innerHTML = "";
+      if(c && c.liberado && c.link){
+        corpo.appendChild(el("p", {text:"Os alertas do Pro chegam no canal privado do Telegram" + (c.canal ? " \u201c" + c.canal + "\u201d" : "") + ": mudança de zona da Escala, cruzamento do custo dos holders de curto e de longo prazo, pré-alerta a 5% de um nível e o boletim das 7h."}));
+        corpo.appendChild(el("a", {class:"btn", href:c.link, target:"_blank", rel:"noopener", style:"margin-top:8px", text:"Entrar no canal de alertas"}));
+        corpo.appendChild(el("p", {class:"pequeno suave", style:"margin-top:10px", text:"O convite é seu: não repasse. Para parar de receber, é só sair do canal."}));
+      } else {
+        corpo.appendChild(el("p", {class:"suave", text:"Os alertas no Telegram estão sendo ligados. O convite do canal aparece aqui assim que ele estiver no ar."}));
+      }
+    }).catch(function(){ corpo.innerHTML = ""; corpo.appendChild(el("p", {class:"suave", text:"Os alertas no Telegram estão sendo ligados. O convite do canal aparece aqui assim que ele estiver no ar."})); });
+    return el("div", {class:"cartao"}, [el("p", {class:"rotulo", text:"Seus alertas"}), corpo]);
   }
 
   function conteudos(lista){
@@ -203,7 +186,7 @@
     ].map(function(f){ return el("a", {class:"cartao", href:EB.raiz + f[0], style:"text-decoration:none;color:inherit;display:block"}, [el("b", {text:f[1]}), el("p", {class:"suave pequeno", style:"margin:6px 0 0", text:f[2]})]); })));
     box.appendChild(el("h2", {class:"disp", text:"Textos do Pro"}));
     box.appendChild(conteudos(area.conteudos || []));
-    box.appendChild(el("h2", {class:"disp", text:"Preferências"}));
+    box.appendChild(el("h2", {class:"disp", text:"Alertas"}));
     box.appendChild(preferencias(p));
     if(p.papel === "admin") box.appendChild(el("div", {class:"aviso-box", style:"margin-top:32px"}, [
       el("b", {text:"Área do fundador: "}), el("a", {class:"link", href:EB.raiz + "membros/admin/", text:"liberar e revogar acessos ao Pro"})]));

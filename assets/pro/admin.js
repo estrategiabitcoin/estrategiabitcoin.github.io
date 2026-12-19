@@ -29,7 +29,8 @@
     }).catch(function(){ EB.aviso(conversas, "Não foi possível carregar os pedidos de conversa.", "erro"); });
   }
 
-  /* Contas grátis (/cadastro/): o benefício "textos pagos da newsletter" é dado à mão no Substack, como cortesia.
+  /* Contas grátis (/cadastro/): desde 19/12/2026 o benefício é um texto pago por mês no site (/texto-do-mes/), sem cortesia no Substack.
+     O CSV serve para incluir as contas como assinantes grátis da newsletter.
      O CSV traz só os e-mails novos desde a última exportação neste navegador (ou todos, no outro botão). */
   var contas = el("div");
   function csv(linhas){ return "email\n" + linhas.map(function(c){ return String(c.email).replace(/[\r\n,;"]/g, ""); }).join("\n") + "\n"; }
@@ -42,7 +43,7 @@
       var ult = ""; try{ ult = localStorage.getItem("eb-admin-substack") || ""; }catch(e){}
       var novas = cs.filter(function(c){ return !ult || c.criado_em > ult; });
       contas.appendChild(el("h2", {class:"disp", text:"Contas grátis (" + cs.length + ")"}));
-      contas.appendChild(el("p", {class:"suave pequeno", text:"Quem cria a conta grátis ganha os textos pagos da newsletter. No Substack: Subscribers, Add subscribers, envie o CSV e escolha dar a assinatura paga de cortesia (complimentary). Faça uma vez por semana; a página promete em até 2 dias úteis."}));
+      contas.appendChild(el("p", {class:"suave pequeno", text:"Quem cria a conta grátis lê um texto pago por mês no site (/texto-do-mes/); não precisa dar cortesia no Substack. O CSV serve para incluir quem aceitou receber novidades como assinante grátis da newsletter (Substack: Subscribers, Add subscribers, sem cortesia)."}));
       var b1 = el("button", {class:"btn", type:"button", text:"Baixar CSV das novas (" + novas.length + ")"});
       var b2 = el("button", {class:"btn btn-contorno", type:"button", style:"margin-left:8px", text:"Baixar CSV de todas"});
       b1.disabled = !novas.length;
