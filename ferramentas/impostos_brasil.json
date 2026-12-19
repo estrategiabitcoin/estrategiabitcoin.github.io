@@ -1,0 +1,832 @@
+{
+ "atualizado": "2026-12-19",
+ "arrecadacao_anual": {
+  "unidade": "R$ milhões",
+  "cols": [
+   "ano",
+   "nominal",
+   "real"
+  ],
+  "real_base": "jan/2026 (IPCA)",
+  "linhas": [
+   [
+    1995,
+    119143,
+    774881
+   ],
+   [
+    1996,
+    138782,
+    779345
+   ],
+   [
+    1997,
+    160647,
+    844140
+   ],
+   [
+    1998,
+    183285,
+    934062
+   ],
+   [
+    1999,
+    204020,
+    990017
+   ],
+   [
+    2000,
+    234257,
+    1062329
+   ],
+   [
+    2001,
+    263269,
+    1117767
+   ],
+   [
+    2002,
+    317129,
+    1240642
+   ],
+   [
+    2003,
+    356007,
+    1215565
+   ],
+   [
+    2004,
+    418779,
+    1340372
+   ],
+   [
+    2005,
+    474649,
+    1422014
+   ],
+   [
+    2006,
+    535354,
+    1539989
+   ],
+   [
+    2007,
+    617966,
+    1714447
+   ],
+   [
+    2008,
+    701746,
+    1843028
+   ],
+   [
+    2009,
+    716802,
+    1794002
+   ],
+   [
+    2010,
+    826519,
+    1969415
+   ],
+   [
+    2011,
+    969892,
+    2168376
+   ],
+   [
+    2012,
+    1029260,
+    2183651
+   ],
+   [
+    2013,
+    1138830,
+    2273840
+   ],
+   [
+    2014,
+    1187950,
+    2232122
+   ],
+   [
+    2015,
+    1221546,
+    2106622
+   ],
+   [
+    2016,
+    1289904,
+    2043966
+   ],
+   [
+    2017,
+    1342408,
+    2056112
+   ],
+   [
+    2018,
+    1457114,
+    2153592
+   ],
+   [
+    2019,
+    1537079,
+    2189998
+   ],
+   [
+    2020,
+    1479390,
+    2038743
+   ],
+   [
+    2021,
+    1878816,
+    2392667
+   ],
+   [
+    2022,
+    2218484,
+    2588420
+   ],
+   [
+    2023,
+    2318120,
+    2585430
+   ],
+   [
+    2024,
+    2652702,
+    2834205
+   ],
+   [
+    2025,
+    2886875,
+    2937757
+   ]
+  ],
+  "fonte": "Receita Federal, Análise da Arrecadação das Receitas Federais, jan/2026, Tabelas III e III-A (total geral, ano civil; a série começa em 1995)",
+  "fonte_url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal"
+ },
+ "parcial": {
+  "ano": 2026,
+  "ate": "outubro",
+  "nominal": 2645441,
+  "nominal_ano_anterior": 2367398,
+  "var_real": 7.0,
+  "fonte": "Receita Federal, Análise da Arrecadação das Receitas Federais, out/2026"
+ },
+ "por_tributo": {
+  "ano": 2025,
+  "unidade": "R$ milhões",
+  "total": 2886875,
+  "administradas_rfb": 2763262,
+  "fonte": "Receita Federal, Análise da Arrecadação das Receitas Federais, jan/2026, Tabela III (coluna 2025)",
+  "itens": [
+   {
+    "n": "Receita previdenciária (INSS)",
+    "v": 727846,
+    "g": "folha"
+   },
+   {
+    "n": "Cofins",
+    "v": 451749,
+    "g": "consumo"
+   },
+   {
+    "n": "IRPJ (imposto de renda das empresas)",
+    "v": 337188,
+    "g": "renda"
+   },
+   {
+    "n": "IR retido na fonte: salários",
+    "v": 231891,
+    "g": "renda"
+   },
+   {
+    "n": "CSLL (contribuição sobre o lucro)",
+    "v": 184663,
+    "g": "renda"
+   },
+   {
+    "n": "IR retido na fonte: aplicações e capital",
+    "v": 160692,
+    "g": "renda"
+   },
+   {
+    "n": "Receitas de outros órgãos (royalties, dividendos de estatais e outras)",
+    "v": 123612,
+    "g": "fora"
+   },
+   {
+    "n": "PIS/Pasep",
+    "v": 122169,
+    "g": "consumo"
+   },
+   {
+    "n": "Imposto de importação",
+    "v": 90814,
+    "g": "externo"
+   },
+   {
+    "n": "IPI",
+    "v": 86688,
+    "g": "consumo"
+   },
+   {
+    "n": "IOF",
+    "v": 85413,
+    "g": "externo"
+   },
+   {
+    "n": "IR retido na fonte: residentes no exterior",
+    "v": 85032,
+    "g": "renda"
+   },
+   {
+    "n": "IRPF (declaração da pessoa física)",
+    "v": 77247,
+    "g": "renda"
+   },
+   {
+    "n": "Outras receitas administradas pela Receita",
+    "v": 47887,
+    "g": "outros"
+   },
+   {
+    "n": "Previdência do servidor público (CPSS)",
+    "v": 43083,
+    "g": "folha"
+   },
+   {
+    "n": "IR retido na fonte: outros rendimentos",
+    "v": 23517,
+    "g": "renda"
+   },
+   {
+    "n": "ITR (imposto territorial rural)",
+    "v": 4149,
+    "g": "outros"
+   },
+   {
+    "n": "Cide-Combustíveis",
+    "v": 3232,
+    "g": "consumo"
+   }
+  ],
+  "grupos": {
+   "renda": [
+    "Renda e lucro",
+    "IR de pessoas e empresas e CSLL",
+    "#fddd10"
+   ],
+   "folha": [
+    "Folha de pagamento",
+    "INSS e previdência do servidor",
+    "#60a5fa"
+   ],
+   "consumo": [
+    "Consumo e produção",
+    "Cofins, PIS, IPI e Cide",
+    "#f97316"
+   ],
+   "externo": [
+    "Importação e crédito",
+    "Imposto de importação e IOF",
+    "#a78bfa"
+   ],
+   "fora": [
+    "Fora da Receita",
+    "Royalties, dividendos e outras",
+    "#94a3b8"
+   ],
+   "outros": [
+    "Outros",
+    "ITR e demais",
+    "#4ade80"
+   ]
+  }
+ },
+ "dias_trabalhados": {
+  "cols": [
+   "ano",
+   "dias"
+  ],
+  "linhas": [
+   [
+    1986,
+    82
+   ],
+   [
+    1987,
+    74
+   ],
+   [
+    1988,
+    73
+   ],
+   [
+    1989,
+    81
+   ],
+   [
+    1990,
+    109
+   ],
+   [
+    1991,
+    90
+   ],
+   [
+    1992,
+    93
+   ],
+   [
+    1993,
+    92
+   ],
+   [
+    1994,
+    104
+   ],
+   [
+    1995,
+    106
+   ],
+   [
+    1996,
+    100
+   ],
+   [
+    1997,
+    100
+   ],
+   [
+    1998,
+    107
+   ],
+   [
+    1999,
+    115
+   ],
+   [
+    2000,
+    121
+   ],
+   [
+    2001,
+    130
+   ],
+   [
+    2002,
+    133
+   ],
+   [
+    2003,
+    135
+   ],
+   [
+    2004,
+    138
+   ],
+   [
+    2005,
+    140
+   ],
+   [
+    2006,
+    145
+   ],
+   [
+    2007,
+    146
+   ],
+   [
+    2008,
+    148
+   ],
+   [
+    2009,
+    147
+   ],
+   [
+    2010,
+    148
+   ],
+   [
+    2011,
+    149
+   ],
+   [
+    2012,
+    150
+   ],
+   [
+    2013,
+    150
+   ],
+   [
+    2014,
+    151
+   ],
+   [
+    2015,
+    151
+   ],
+   [
+    2016,
+    153
+   ],
+   [
+    2017,
+    153
+   ],
+   [
+    2018,
+    153
+   ],
+   [
+    2019,
+    153
+   ],
+   [
+    2020,
+    151
+   ],
+   [
+    2021,
+    149
+   ],
+   [
+    2022,
+    149
+   ],
+   [
+    2023,
+    147
+   ],
+   [
+    2024,
+    149
+   ],
+   [
+    2025,
+    149
+   ],
+   [
+    2026,
+    150
+   ]
+  ],
+  "ano_atual": {
+   "ano": 2026,
+   "dias": 150,
+   "pct_renda": 41.1,
+   "liberdade": "2026-05-30",
+   "por_tipo": [
+    [
+     "Consumo",
+     22.88,
+     84
+    ],
+    [
+     "Renda",
+     15.16,
+     55
+    ],
+    [
+     "Patrimônio",
+     3.06,
+     11
+    ]
+   ],
+   "por_faixa": [
+    [
+     "Até R$ 3 mil por mês",
+     39.18,
+     143
+    ],
+    [
+     "De R$ 3 mil a R$ 10 mil",
+     43.01,
+     157
+    ],
+    [
+     "Acima de R$ 10 mil",
+     41.1,
+     150
+    ]
+   ]
+  },
+  "fonte": "IBPT (Instituto Brasileiro de Planejamento e Tributação), estudo anual de dias trabalhados para pagar tributos, maio/2026"
+ },
+ "impostometro": {
+  "nota": "Estimativa da Associação Comercial de São Paulo: União, estados e municípios somados (impostos, taxas, contribuições e multas).",
+  "linhas": [
+   [
+    2024,
+    3600000
+   ],
+   [
+    2025,
+    3980000
+   ]
+  ],
+  "url": "https://impostometro.com.br/"
+ },
+ "por_grupo_historico": {
+  "unidade": "R$ milhões a preços de jan/2026 (IPCA)",
+  "cols": [
+   "ano",
+   "renda",
+   "folha",
+   "consumo",
+   "externo",
+   "fora",
+   "outros"
+  ],
+  "linhas": [
+   [
+    1995,
+    227209,
+    227246,
+    228184,
+    52780,
+    33512,
+    5950
+   ],
+   [
+    1996,
+    226789,
+    244806,
+    229090,
+    39722,
+    33406,
+    5532
+   ],
+   [
+    1997,
+    232435,
+    252030,
+    228883,
+    46868,
+    43106,
+    40818
+   ],
+   [
+    1998,
+    272849,
+    255496,
+    217068,
+    51384,
+    90913,
+    46352
+   ],
+   [
+    1999,
+    286147,
+    254541,
+    283796,
+    62213,
+    58822,
+    44498
+   ],
+   [
+    2000,
+    296913,
+    265779,
+    307712,
+    52641,
+    60801,
+    78483
+   ],
+   [
+    2001,
+    314381,
+    285904,
+    325544,
+    53845,
+    49808,
+    88285
+   ],
+   [
+    2002,
+    386615,
+    296762,
+    327018,
+    46894,
+    57589,
+    125764
+   ],
+   [
+    2003,
+    369015,
+    295646,
+    322468,
+    42816,
+    62855,
+    122765
+   ],
+   [
+    2004,
+    387702,
+    323523,
+    383037,
+    46144,
+    70539,
+    129427
+   ],
+   [
+    2005,
+    449013,
+    346917,
+    404737,
+    45495,
+    52104,
+    123748
+   ],
+   [
+    2006,
+    473132,
+    382816,
+    412382,
+    48356,
+    58653,
+    164650
+   ],
+   [
+    2007,
+    540610,
+    426569,
+    453938,
+    55737,
+    49045,
+    188548
+   ],
+   [
+    2008,
+    619694,
+    473476,
+    503882,
+    98583,
+    66949,
+    80444
+   ],
+   [
+    2009,
+    590937,
+    502239,
+    451359,
+    88455,
+    66555,
+    94457
+   ],
+   [
+    2010,
+    605998,
+    556153,
+    524519,
+    113679,
+    63974,
+    105092
+   ],
+   [
+    2011,
+    689415,
+    606376,
+    551906,
+    130768,
+    69369,
+    120542
+   ],
+   [
+    2012,
+    683279,
+    640524,
+    565463,
+    131293,
+    79042,
+    84050
+   ],
+   [
+    2013,
+    701296,
+    662244,
+    574811,
+    133000,
+    76390,
+    126099
+   ],
+   [
+    2014,
+    696245,
+    671537,
+    558416,
+    125155,
+    77580,
+    103189
+   ],
+   [
+    2015,
+    662828,
+    627273,
+    525488,
+    127088,
+    52384,
+    111561
+   ],
+   [
+    2016,
+    685734,
+    605348,
+    481365,
+    103284,
+    38680,
+    129555
+   ],
+   [
+    2017,
+    657531,
+    615700,
+    498958,
+    102729,
+    56635,
+    124559
+   ],
+   [
+    2018,
+    694625,
+    616079,
+    534190,
+    113793,
+    85964,
+    108941
+   ],
+   [
+    2019,
+    744480,
+    618140,
+    535450,
+    119498,
+    87066,
+    85364
+   ],
+   [
+    2020,
+    728939,
+    573853,
+    480627,
+    93177,
+    73243,
+    88904
+   ],
+   [
+    2021,
+    875704,
+    611349,
+    561705,
+    140813,
+    110554,
+    92542
+   ],
+   [
+    2022,
+    1021707,
+    647884,
+    542473,
+    137528,
+    154731,
+    84097
+   ],
+   [
+    2023,
+    1008378,
+    680256,
+    546613,
+    128760,
+    126919,
+    94504
+   ],
+   [
+    2024,
+    1076543,
+    716580,
+    652672,
+    155046,
+    137420,
+    95944
+   ],
+   [
+    2025,
+    1120745,
+    740005,
+    672046,
+    179181,
+    125883,
+    99897
+   ]
+  ],
+  "nota": "Renda e lucro = IR + CSLL; folha = receita previdenciária (INSS); consumo = Cofins + PIS/Pasep + IPI; importação e crédito = II + IOF; outros = demais receitas da Receita Federal (CPMF de 1997 a 2007, previdência do servidor, ITR, Cide e outras).",
+  "fonte": "Receita Federal, Análise da Arrecadação das Receitas Federais, jan/2026, Tabela III-A"
+ }
+}
