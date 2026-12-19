@@ -19,7 +19,7 @@
     {id:"indicadores", nome:"Visão geral", url:"indicadores/", ico:"casa"},
     {grupo:"On-chain", ico:"cubo", itens:[{id:"p-ciclo", nome:"Ciclo e Escala de Richter", url:"paineis/#ciclo"}, {id:"p-lucro", nome:"Lucro, prejuízo e holders", url:"paineis/#lucro"}, {id:"p-holders", nome:"Holders e SOPR", url:"paineis/#holders"}, {id:"p-rede", nome:"Rede e mineração", url:"paineis/#rede"}]},
     {grupo:"Mercado", ico:"linha", itens:[{id:"p-preco", nome:"Preço e tendência", url:"paineis/#preco"}, {id:"p-etfs", nome:"ETFs dos EUA", url:"paineis/#etfs"}, {id:"etfs", nome:"ETFs: pregão a pregão", url:"etfs/"}, {id:"p-stable", nome:"Stablecoins", url:"paineis/#stablecoins"}]},
-    {grupo:"Brasil", ico:"bandeira", itens:[{id:"p-brasil", nome:"Painel Brasil", url:"paineis/#brasil"}, {id:"brasil", nome:"Prêmio ao vivo, imposto e leis", url:"brasil/"}]},
+    {grupo:"Brasil", ico:"bandeira", itens:[{id:"p-brasil", nome:"Painel Brasil", url:"paineis/#brasil"}, {id:"brasil", nome:"Prêmio ao vivo, imposto e leis", url:"brasil/"}, {id:"impostos-brasil", nome:"Impostos do Brasil", url:"membros/impostos-brasil/", pro:1}]},
     {grupo:"Macro", ico:"globo", itens:[{id:"p-macro", nome:"Juros, câmbio e liquidez", url:"paineis/#macro"}]},
     {grupo:"Ferramentas", ico:"chave", itens:[{id:"dca", nome:"Calculadora DCA", url:"dca/"}, {id:"alocacao", nome:"Simulador de alocação", url:"membros/alocacao/", pro:1}, {id:"imposto", nome:"Imposto sobre bitcoin", url:"membros/imposto/", pro:1}, {id:"carta", nome:"Carta do mês", url:"membros/carta/", pro:1}]},
     {grupo:"Explorar", ico:"lupa", itens:[{id:"graficos", nome:"Todas as métricas", url:"graficos/"}, {id:"metricas", nome:"Catálogo de métricas", url:"metricas/"}, {id:"aprenda", nome:"Aprenda on-chain", url:"aprenda/"}]},
