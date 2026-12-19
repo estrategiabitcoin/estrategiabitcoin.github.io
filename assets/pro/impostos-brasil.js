@@ -1,9 +1,9 @@
 /* EB Pro · /membros/impostos-brasil/: impostos do Brasil, no estilo do Impostômetro.
-   Quatro blocos: evolução anual da arrecadação federal (nominal e corrigida pelo IPCA), arrecadação total da Receita
+   No topo, o contador ao vivo (estimativa do EB, conta mais abaixo em aoVivo). Depois, quatro blocos: evolução anual da arrecadação federal (nominal e corrigida pelo IPCA), arrecadação total da Receita
    Federal ano a ano (tabela), dias trabalhados para pagar impostos (IBPT) e arrecadação por categoria (tributo a tributo).
    Dado: ferramentas/impostos_brasil.json, montado à mão a partir dos relatórios mensais da Receita Federal e do estudo do IBPT.
    Atualizar: total do ano e tributos no relatório de janeiro (sai em fevereiro); dias trabalhados no fim de maio; o parcial do
-   ano a cada relatório mensal. */
+   ano a cada relatório mensal; a carga tributária do Tesouro (União, estados e municípios) quando sair o boletim anual (abril). */
 (function(){
   "use strict";
   var EB = window.EB, el = EB.el;
@@ -29,21 +29,66 @@
   }
   function fonte(s, txt, url){ s.appendChild(el("p", {class:"fp-nota"}, ["Fonte: " + txt + ". ", url ? el("a", {class:"link", href:url, target:"_blank", rel:"noopener", text:"Ver a fonte"}) : null])); }
 
+  /* Contador ao vivo, como o do Impostômetro, mas com a conta do EB a partir de dado oficial:
+     1. União: o acumulado do ano no último relatório da Receita (P.nominal, até o fim do mês P.ate) e, dali até 31/12,
+        a velocidade que leva ao total do ano projetado (o mesmo peso que esses meses tiveram no ano anterior).
+        Ano novo sem relatório ainda: o total projetado do ano passado, crescido no mesmo ritmo, dividido pelo ano.
+     2. Brasil inteiro (União, estados e municípios): a parte da Receita que é tributo (administrada pela RFB) vezes
+        a carga tributária do governo geral sobre a do governo central, do boletim do Tesouro.
+     É estimativa: o número exato do ano só sai nos relatórios oficiais. */
+  var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  function inicioAno(a){ return Date.UTC(a, 0, 1, 3); }            /* 00h de 1º de janeiro em Brasília */
+  function aoVivo(D, L, P, T, CT){
+    var porAno = {}; L.forEach(function(x){ porAno[x.a] = x.n; });
+    var agora = Date.now(), Y = new Date(agora - 3 * 36e5).getUTCFullYear();
+    var anoAnt = porAno[P.ano - 1], proj = anoAnt ? P.nominal * anoAnt / P.nominal_ano_anterior : P.nominal * 12 / (MESES.indexOf(P.ate) + 1);
+    var base, t0, vel;                                                 /* R$ milhões e milissegundos */
+    if(P.ano === Y){
+      var m = MESES.indexOf(P.ate);
+      t0 = Date.UTC(P.ano, m + 1, 1, 3); base = P.nominal;
+      vel = (proj - P.nominal) / (inicioAno(Y + 1) - t0);
+    } else {
+      var cresc = P.nominal / P.nominal_ano_anterior, projY = proj * Math.pow(cresc, Y - P.ano);
+      t0 = inicioAno(Y); base = 0; vel = projY / (inicioAno(Y + 1) - t0);
+    }
+    var tributo = T.administradas_rfb / T.total, fator = CT.governo_geral / CT.governo_central;
+    function uniao(t){ return (base + vel * (t - t0)) * 1e6; }
+    function brasil(t){ return uniao(t) * tributo * fator; }
+
+    var caixa = el("div", {class:"eb-vivo"});
+    var vB = el("div", {class:"eb-vivo-n"}), vU = el("div", {class:"eb-vivo-n eb-vivo-n2"}), vS = el("p", {class:"eb-vivo-s"});
+    caixa.appendChild(el("p", {class:"rotulo"}, [el("span", {class:"eb-vivo-ponto"}), "Ao vivo · impostos pagos em " + Y]));
+    caixa.appendChild(el("p", {class:"eb-vivo-t", text:"Brasil inteiro: União, estados e municípios"}));
+    caixa.appendChild(vB);
+    caixa.appendChild(el("p", {class:"eb-vivo-t", text:"Só a União (arrecadação federal)"}));
+    caixa.appendChild(vU);
+    caixa.appendChild(vS);
+    caixa.appendChild(el("p", {class:"fp-nota", text:"Estimativa do Estratégia Bitcoin, não é número oficial. União: o acumulado de " + P.ano + " até " + P.ate + " na Receita Federal (" + reais(P.nominal * 1e6) + ") e, daí em diante, a velocidade que leva ao total do ano projetado pelo peso desses meses em " + (P.ano - 1) + ". Brasil inteiro: a parte da arrecadação federal que é tributo vezes a carga tributária de União, estados e municípios (" + br(CT.governo_geral, 2) + "% do PIB) sobre a da União (" + br(CT.governo_central, 2) + "%), do boletim de " + CT.ano + " do Tesouro Nacional."}));
+    box.appendChild(caixa);
+    var segundo = vel * 1e6 * tributo * fator * 1000;
+    vS.textContent = "Cerca de " + reais(segundo) + " por segundo no Brasil inteiro, " + reais(segundo * 86400) + " por dia.";
+    function pinta(){ var t = Date.now(); vB.textContent = reais(brasil(t)); vU.textContent = reais(uniao(t)); }
+    pinta();
+    var reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setInterval(pinta, reduz ? 1000 : 120);
+  }
+
   function montar(D){
     var A = D.arrecadacao_anual, L = A.linhas.map(function(l){ return {a:l[0], n:l[1], r:l[2]}; });
     L.forEach(function(x, i){ x.vr = i ? (x.r / L[i - 1].r - 1) * 100 : null; x.vn = i ? (x.n / L[i - 1].n - 1) * 100 : null; });
-    var ult = L[L.length - 1], dez = L[L.length - 11], P = D.parcial, DT = D.dias_trabalhados, at = DT.ano_atual, T = D.por_tributo, IM = D.impostometro;
-    var imUlt = IM.linhas[IM.linhas.length - 1];
+    var ult = L[L.length - 1], dez = L[L.length - 11], P = D.parcial, DT = D.dias_trabalhados, at = DT.ano_atual, T = D.por_tributo, CT = D.carga_tributaria;
 
     box.appendChild(el("p", {class:"rotulo", text:"EB Pro · impostos do Brasil"}));
     box.appendChild(el("h1", {class:"disp", text:"Quanto o Estado leva, ano a ano"}));
     box.appendChild(el("p", {class:"suave", style:"max-width:76ch", text:"O tamanho da conta que o brasileiro paga: a arrecadação federal desde " + L[0].a + " (início da série da Receita), em reais de cada ano e corrigida pela inflação, quantos dias do ano se trabalha só para pagar tributos e de onde sai cada real. Dados oficiais da Receita Federal e o estudo anual do IBPT. É o pano de fundo de por que guardar valor fora do alcance da inflação e da tributação importa."}));
 
+    aoVivo(D, L, P, T, CT);
+
     var k = el("div", {class:"fp-kpis", style:"grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"});
     [["Arrecadação federal " + ult.a, tri(ult.n), pct(ult.vr) + " acima da inflação, recorde da série", ""],
      ["Em " + P.ano + ", até " + P.ate, tri(P.nominal), pct(P.var_real) + " real sobre o mesmo período de " + (P.ano - 1), "pos"],
      ["Dias de trabalho para o imposto", at.dias + " dias", br(at.pct_renda, 1) + "% da renda; livre só em " + dataBR(at.liberdade), "neg"],
-     ["Impostômetro " + imUlt[0], tri(imUlt[1]), "União, estados e municípios somados", ""],
+     ["Carga tributária " + CT.ano, br(CT.governo_geral, 1) + "% do PIB", "União " + br(CT.governo_central, 1) + "%, estados " + br(CT.estados, 1) + "% e municípios " + br(CT.municipios, 1) + "% (Tesouro Nacional)", "neg"],
      ["Em 10 anos, corrigido pela inflação", pct((ult.r / dez.r - 1) * 100, 0), dez.a + " a " + ult.a + ": " + tri(dez.r) + " para " + tri(ult.r) + " (reais de hoje)", "neg"]
     ].forEach(function(x){ k.appendChild(el("div", {}, [el("p", {class:"rotulo", text:x[0]}), el("div", {class:"v " + x[3], style:/^R\$/.test(x[1]) ? "font-size:1.2rem;overflow-wrap:anywhere" : null, text:x[1]}), el("p", {class:"d", text:x[2]})])); });
     box.appendChild(k);
@@ -132,12 +177,6 @@
     var ir = T.itens.filter(function(x){ return /^IR/.test(x.n); }).reduce(function(s, x){ return s + x.v; }, 0);
     s4.appendChild(el("p", {class:"suave pequeno", style:"margin-top:12px", text:"Somado, o imposto de renda (empresas, retido na fonte e declaração) deu " + bi(ir) + ", " + br(ir / T.total * 100, 1) + "% de tudo. As receitas administradas pela Receita Federal foram " + tri(T.administradas_rfb) + "; o resto vem de outros órgãos."}));
     fonte(s4, T.fonte, A.fonte_url);
-
-    /* Impostômetro */
-    var s5 = secao("impostometro", "Impostômetro · ACSP", "E somando estados e municípios",
-      "A arrecadação federal é só uma parte. O Impostômetro da Associação Comercial de São Paulo soma União, estados (ICMS, IPVA) e municípios (ISS, IPTU): " + IM.linhas.map(function(x){ return tri(x[1]) + " em " + x[0]; }).join(" e ") + ".");
-    s5.appendChild(el("a", {class:"btn btn-contorno", href:IM.url, target:"_blank", rel:"noopener", text:"Ver o Impostômetro ao vivo"}));
-    fonte(s5, IM.nota);
 
     box.appendChild(el("p", {class:"fp-nota", style:"margin-top:36px", text:"Dados atualizados em " + D.atualizado.split("-").reverse().join("/") + ". Conteúdo educativo, não é recomendação de investimento nem consultoria tributária."}));
   }

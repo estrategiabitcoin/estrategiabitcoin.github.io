@@ -213,3 +213,13 @@ body.st-preso{overflow:hidden}
 }
 [hidden]{display:none!important}
 .pg-st .top .wrap{max-width:none;padding:0 24px}
+/* Impostos do Brasil: contador ao vivo (estimativa do EB), no estilo do Impostômetro */
+.eb-vivo{margin:22px 0 8px;padding:22px 24px;border-radius:14px;background:var(--superficie);border:1px solid var(--linha)}
+.eb-vivo .rotulo{display:flex;align-items:center;gap:8px}
+.eb-vivo-ponto{width:8px;height:8px;border-radius:50%;background:#e5534b;animation:ebPulso 1.6s infinite}
+@keyframes ebPulso{0%,100%{opacity:1}50%{opacity:.35}}
+.eb-vivo-t{margin:16px 0 2px;color:var(--texto-suave);font-size:.9rem;font-weight:600}
+.eb-vivo-n{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,5vw,3.1rem);font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.1;color:light-dark(#b42318,#f87171);overflow-wrap:anywhere}
+.eb-vivo-n2{font-size:clamp(1.25rem,3.6vw,2.1rem);color:var(--texto)}
+.eb-vivo-s{margin-top:14px;color:var(--texto-suave);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.eb-vivo-ponto{animation:none}}
