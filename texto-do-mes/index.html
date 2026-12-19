@@ -111,7 +111,7 @@
     }
     box.appendChild(corpo);
     box.appendChild(el("div",{class:"fim"},[
-      "Este é o texto pago de "+MES[m]+", aberto para a conta grátis. Os outros textos pagos ficam com os assinantes da newsletter e, quando abrir, com o EB Essencial.",
+      "Este é o texto pago de "+MES[m]+", aberto para a conta grátis. Os outros textos pagos ficam com os assinantes da newsletter e com o EB Essencial.",
       el("div",{class:"bts"},[el("a",{class:"bt bt-2",href:T.url,target:"_blank",rel:"noopener",text:"Comentar na newsletter"}),el("a",{class:"bt bt-2",href:"../planos/",text:"Ver os planos"})])]));
   }).catch(function(){box.innerHTML="";box.appendChild(el("p",{class:"rot amarelo",text:"Texto pago do mês"}));box.appendChild(el("h1",{text:"Não foi possível abrir o texto agora."}));box.appendChild(el("p",{class:"sub",text:"Recarregue a página em instantes."}));});
 })();
