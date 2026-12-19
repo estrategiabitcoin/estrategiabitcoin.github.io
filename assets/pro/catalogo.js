@@ -62,6 +62,10 @@
   var sete = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v * 1e4, 2) + " × 10⁻⁴"; };
   var hp = function(v){ return v == null || isNaN(v) ? "sem dado" : "US$ " + num(v, 2) + " por PH/s/dia"; };
   var contratos = function(v){ return v == null || isNaN(v) ? "sem dado" : (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), 0) + " contratos"; };
+  var COT_FONTE = "CFTC, relatório Commitments of Traders (Traders in Financial Futures), dado público do governo dos EUA";
+  var pct2 = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 2) + "%"; };
+  /* série do COT da CME convertida de contratos (5 BTC cada) para BTC */
+  function cme(d, k){ return bv(d, k).map(function(v){ return v == null ? null : v * 5; }); }
   function soma(ls){ return ls[0].map(function(_, i){ var t = 0, ok = false; ls.forEach(function(l){ if(l[i] != null){ t += l[i]; ok = true; } }); return ok ? t : null; }); }
   /* dias seguidos na mesma zona da Escala de Richter (MVRV < 1, de 1 a 3, 3 ou mais), contados nas datas da série */
   function tempoZona(d, mv){
@@ -305,11 +309,27 @@
       {id:"etf-custo", fonte:"etf", pro:true, nome:"Custo médio estimado dos ETFs", log:true, fmt:usd, destaque:1,
        linhas:function(d){ return [{nome:"Preço", cor:C.branco, v:col(d,1), fina:true}, {nome:"Custo médio estimado dos ETFs", cor:C.ouro, v:col(d,2)}]; },
        texto:"O preço médio das moedas que entraram pelos ETFs de bitcoin à vista dos EUA desde 11/01/2024. Cada dia de entrada líquida conta como compra ao preço do dia; cada dia de saída, como venda ao custo médio do momento. Preço abaixo da linha: quem entrou pelos ETFs está, em média, no prejuízo. Estimativa do EB."},
-      {id:"cot", fonte:"bv", fonteTxt:"CFTC, relatório Commitments of Traders (Traders in Financial Futures), dado público do governo dos EUA", pro:true, nome:"Posição na CME por tipo de participante (COT)", fmt:contratos, destaque:0,
+      {id:"cot", fonte:"bv", fonteTxt:COT_FONTE, nome:"Posição na CME por tipo de participante (COT)", fmt:contratos, destaque:0,
        faixas:[[null,0,"rgba(248,113,113,.06)","Vendidos"],[0,null,"rgba(22,163,74,.05)","Comprados"]],
        linhas:function(d){ var n = function(a, b){ var x = bv(d,a), y = bv(d,b); return x.map(function(v, i){ return v != null && y[i] != null ? v - y[i] : null; }); };
          return [{nome:"Gestoras (comprado − vendido)", cor:C.verde, v:n("cot_am_l","cot_am_s")}, {nome:"Fundos alavancados", cor:C.verm, v:n("cot_lev_l","cot_lev_s")}, {nome:"Bancos e dealers", cor:C.azul, v:n("cot_dealer_l","cot_dealer_s")}]; },
-       texto:"A posição líquida no futuro de bitcoin da CME (contrato de 5 BTC), por tipo de participante, no relatório semanal da CFTC. Fundos alavancados vendidos com gestoras compradas costuma ser arbitragem com ETF, não aposta na queda. Posição de terça, publicada na sexta; aparece no domingo da semana."}
+       texto:"A posição líquida no futuro de bitcoin da CME (contrato de 5 BTC), por tipo de participante, no relatório semanal da CFTC. Fundos alavancados vendidos com gestoras compradas costuma ser arbitragem com ETF, não aposta na queda. Posição de terça, publicada na sexta; aparece no domingo da semana."},
+      {id:"cme-oi", fonte:"bv", fonteTxt:COT_FONTE, nome:"Open interest no futuro da CME", fmt:btc0, area:true,
+       linhas:function(d){ return [{nome:"Contratos em aberto, em BTC", cor:C.ouro, v:cme(d,"cot_oi")}]; },
+       texto:"Quanto bitcoin está travado em contratos futuros da CME, a bolsa de Chicago onde operam gestoras, fundos e bancos dos EUA. Cada contrato vale 5 BTC. Sobe quando as instituições abrem posição (comprada ou vendida) e cai quando desmontam. Relatório semanal da CFTC: posição de terça, publicada na sexta; aparece no domingo da semana."},
+      {id:"cme-alav", fonte:"bv", fonteTxt:COT_FONTE + "; valor de mercado pelo Bitview; cálculo do EB", nome:"Alavancagem institucional: CME sobre o valor de mercado", fmt:pct2,
+       linhas:function(d){ var oi = cme(d,"cot_oi"), p = bv(d,"preco"), cap = bv(d,"cap_mercado");
+         return [{nome:"Open interest da CME ÷ valor de mercado", cor:C.ouro, v:oi.map(function(v, i){ return v != null && p[i] && cap[i] ? v * p[i] / (cap[i] * 1e9) * 100 : null; })}]; },
+       texto:"O valor dos contratos futuros em aberto na CME dividido pelo valor de mercado de todo o bitcoin. Mede quanta alavancagem institucional existe em relação ao tamanho do mercado: perto das máximas, o mercado fica mais sensível a desmontes forçados. Cálculo do EB com o relatório semanal da CFTC e o preço do Bitview."},
+      {id:"cme-fundos", fonte:"bv", fonteTxt:COT_FONTE, nome:"Fundos vendidos e gestoras compradas na CME (basis trade)", fmt:btc0, destaque:0,
+       linhas:function(d){ return [{nome:"Fundos alavancados vendidos", cor:C.verm, v:cme(d,"cot_lev_s")}, {nome:"Gestoras compradas", cor:C.verde, v:cme(d,"cot_am_l")}]; },
+       texto:"Em BTC, quanto os fundos alavancados (hedge funds) estão vendidos e quanto as gestoras estão compradas no futuro da CME. Grande parte da venda dos fundos é arbitragem: compram ETF à vista e vendem o futuro para ganhar a diferença de preço (o basis), sem apostar na queda. Quando essa diferença some, eles desmontam as duas pontas, e saem ETF e contrato juntos."},
+      {id:"cme-quem", fonte:"bv", fonteTxt:COT_FONTE, nome:"Quem está comprado no futuro da CME", fmt:pct, pilha:true, min:0, max:100, destaque:0,
+       linhas:function(d){ var oi = bv(d,"cot_oi"), f = function(k){ var x = bv(d,k); return x.map(function(v, i){ return v != null && oi[i] ? v / oi[i] * 100 : null; }); };
+         var g = f("cot_am_l"), a = f("cot_lev_l"), b = f("cot_dealer_l");
+         return [{nome:"Gestoras", cor:C.verde, v:g}, {nome:"Fundos alavancados", cor:C.verm, v:a}, {nome:"Bancos e dealers", cor:C.azul, v:b},
+                 {nome:"Outros e pequenos", cor:C.cinza, v:g.map(function(v, i){ return v != null && a[i] != null && b[i] != null ? Math.max(0, 100 - v - a[i] - b[i]) : null; })}]; },
+       texto:"Divisão do lado comprado dos contratos da CME entre gestoras, fundos alavancados, bancos e o resto do mercado (outros grandes e posições pequenas). Gestoras ganhando espaço indicam dinheiro institucional de longo prazo; fundos alavancados crescendo, mais aposta de curto prazo."}
     ]},
     {nome:"Stablecoins", itens:[
       {id:"st-oferta", fonte:"bv", fonteTxt:"Tether (página de transparência) e Circle (API pública do USDC): números publicados pelos emissores", nome:"Stablecoins em dólar: USDT e USDC", fmt:usbi, destaque:2,
@@ -498,7 +518,9 @@
     if(m.urpd){ var u = estado.urpd || {}; return {texto:u.preco ? "Preço US$ " + Math.round(u.preco).toLocaleString("pt-BR") : "sem dado", data:u.dia || null}; }
     if(m.ondas){ var v = 0; (ult[7] || []).forEach(function(x, k){ if(k >= 6) v += Number(x); }); return {texto:pct(v) + " parado há 1 ano ou mais", data:ult[0]}; }
     var ls = linhasDe(m, d), l = ls[m.destaque != null ? m.destaque : ls.length - 1];
-    return {texto:m.fmt(ultimo(l)), data:ult[0]};
+    /* data do último valor de verdade (séries semanais, como o COT, ficam vazias nos dias do meio) */
+    var k = l.v.length - 1; while(k >= 0 && (l.v[k] == null || !isFinite(l.v[k]))) k--;
+    return {texto:m.fmt(k >= 0 ? l.v[k] : null), data:k >= 0 && d[k] ? d[k][0] : ult[0]};
   }
   function eixo(m){
     return function(v){
@@ -506,6 +528,7 @@
       if(m.fmt === ehs) return num(v, v < 10 ? 2 : 0);
       if(m.fmt === tri) return num(v / 1e12, 1) + " T";
       if(m.fmt === pct) return num(v, 0) + "%";
+      if(m.fmt === pct2) return num(v, Math.abs(v) < 1 ? 2 : 1) + "%";
       if(m.fmt === sinal) return (v > 0 ? "+" : "") + num(v, Math.abs(v) < 10 ? 1 : 0) + "%";
       if(m.fmt === reais) return reais(v).replace("R$ ", "");
       if(m.fmt === mil) return num(v / 1000, 0) + " mil";
