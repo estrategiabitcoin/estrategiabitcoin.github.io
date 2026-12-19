@@ -253,7 +253,44 @@
       {id:"vol", fonte:"on", nome:"Volatilidade", fmt:function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 0) + "% ao ano"; }, min:0, destaque:0,
        linhas:function(d){ var p = col(d,1); return [{nome:"30 dias", cor:C.branco, v:volat(p, 30)}, {nome:"1 ano", cor:C.ouro, v:volat(p, 365)}]; },
        livre:function(d){ return [{nome:"30 dias", cor:C.branco, v:sc(d,"vol30")}, {nome:"1 ano", cor:C.ouro, v:sc(d,"vol365")}]; },
-       texto:"Quanto o preço oscila, em % ao ano: em 30 dias (o momento) e em 1 ano (a tendência). A volatilidade do bitcoin cai a cada ciclo; picos de curto prazo costumam vir em capitulações e em topos."}
+       texto:"Quanto o preço oscila, em % ao ano: em 30 dias (o momento) e em 1 ano (a tendência). A volatilidade do bitcoin cai a cada ciclo; picos de curto prazo costumam vir em capitulações e em topos."},
+      {id:"velas", fonte:"bv", nome:"Velas semanais do preço", log:true, fmt:usd, destaque:0,
+       linhas:function(d){ return [{nome:"Semana (abertura, máxima, mínima e fechamento)", cor:C.ouro, v:bv(d,"vela_c"), velas:{o:bv(d,"vela_o"), h:bv(d,"vela_h"), l:bv(d,"vela_l")}}]; },
+       texto:"Cada vela é uma semana, de segunda a domingo: o corpo vai da abertura ao fechamento (verde se fechou acima, vermelho se fechou abaixo) e o pavio mostra a máxima e a mínima. Só semanas já fechadas."},
+      {id:"rsi", fonte:"bv", nome:"RSI semanal", fmt:dois, min:0, max:100,
+       faixas:[[null,30,"rgba(22,163,74,.14)","Abaixo de 30: sobrevendido"],[70,null,"rgba(248,113,113,.14)","Acima de 70: sobrecomprado"]],
+       linhas:function(d){ return [{nome:"RSI de 14 semanas", cor:C.ouro, v:bv(d,"ta_rsi")}]; },
+       texto:"Índice de força relativa de 14 semanas (método de Wilder): compara o tamanho das altas com o das quedas. Acima de 70, o preço subiu rápido demais para o ritmo recente; abaixo de 30, caiu rápido demais. No bitcoin, o RSI semanal abaixo de 30 apareceu perto dos fundos de ciclo."},
+      {id:"macd", fonte:"bv", nome:"MACD semanal", fmt:sinal, zero:true, destaque:0,
+       linhas:function(d){ return [{nome:"MACD (média de 12 − média de 26 semanas)", cor:C.ouro, v:bv(d,"ta_macd")}, {nome:"Sinal (média de 9 semanas do MACD)", cor:C.branco, v:bv(d,"ta_macd_sinal"), fina:true}]; },
+       texto:"Diferença entre as médias exponenciais de 12 e 26 semanas, em % do preço para comparar ciclos. MACD acima do sinal: a tendência ganha força; abaixo, perde."},
+      {id:"bollinger", fonte:"bv", nome:"Bandas de Bollinger (20 semanas)", log:true, fmt:usd, destaque:0,
+       linhas:function(d){ return [{nome:"Preço", cor:C.branco, v:bv(d,"preco"), fina:true}, {nome:"Banda de cima (+2 desvios)", cor:C.verm, v:bv(d,"ta_bb_sup")}, {nome:"Banda de baixo (−2 desvios)", cor:C.verde, v:bv(d,"ta_bb_inf")}]; },
+       texto:"Média de 20 semanas com uma faixa de 2 desvios-padrão para cima e para baixo. Fora da faixa, o preço está esticado para o momento. As bandas se abrem nos movimentos fortes e se fecham nas calmarias."},
+      {id:"bollinger-largura", fonte:"bv", nome:"Aperto das bandas de Bollinger", fmt:pct, min:0,
+       linhas:function(d){ return [{nome:"Largura das bandas (% da média)", cor:C.ouro, v:bv(d,"ta_bb_larg")}]; },
+       texto:"Distância entre as bandas de Bollinger de 20 semanas, em % da média. Bandas muito apertadas mostram volatilidade baixa, que no bitcoin costuma anteceder um movimento forte (para cima ou para baixo)."},
+      {id:"medias-21-55", fonte:"bv", nome:"Cruzamento das médias de 21 e 55 semanas", log:true, fmt:usd, destaque:0,
+       linhas:function(d){ return [{nome:"Preço", cor:C.branco, v:bv(d,"preco"), fina:true}, {nome:"Média exponencial de 21 semanas", cor:C.ouro, v:bv(d,"ta_ema21")}, {nome:"Média exponencial de 55 semanas", cor:C.azul, v:bv(d,"ta_ema55")}]; },
+       marcas:function(rows){ var out = [], ant = null; rows.forEach(function(r, i){ if(r.a1 == null || r.a2 == null) return; var s = r.a1 > r.a2; if(ant !== null && s !== ant) out.push({i:i, k:"a1", c:s ? "#16a34a" : "#f87171", f:s ? "^" : "v", r:6}); ant = s; }); return out; },
+       texto:"Médias exponenciais de 21 e 55 semanas, as mais usadas para o ciclo do bitcoin. As setas marcam os cruzamentos: a de 21 cruzando para cima costuma confirmar uma alta de ciclo; para baixo, um mercado de baixa. Os cruzamentos chegam atrasados de propósito: confirmam, não antecipam."},
+      {id:"z200", fonte:"bv", nome:"Z-score do preço (200 dias)", fmt:dois, zero:true,
+       faixas:[[null,-2,"rgba(22,163,74,.14)","2 desvios abaixo da média"],[2,null,"rgba(248,113,113,.14)","2 desvios acima da média"]],
+       linhas:function(d){ return [{nome:"Desvios em relação à média de 200 dias", cor:C.ouro, v:bv(d,"ta_z200")}]; },
+       texto:"Quantos desvios-padrão o preço está acima ou abaixo da sua média de 200 dias. Mostra quando o preço se afastou demais do normal recente."},
+      {id:"mayer", fonte:"bv", nome:"Múltiplo de Mayer", fmt:dois,
+       faixas:[[null,0.8,"rgba(22,163,74,.14)","Abaixo de 0,8"],[2.4,null,"rgba(248,113,113,.14)","Acima de 2,4"]],
+       linhas:function(d){ return [{nome:"Preço ÷ média de 200 dias", cor:C.ouro, v:bv(d,"ta_mayer")}]; },
+       texto:"O preço dividido pela média dos últimos 200 dias, criado por Trace Mayer. Abaixo de 0,8, o bitcoin esteve historicamente barato para a tendência; acima de 2,4, esticado. É o mesmo cálculo de vários sites, aqui com o preço do Bitview."},
+      {id:"tendencia", nivel:2, fonte:"bv", nome:"Força da tendência", fmt:dois, min:-20, max:20, zero:true,
+       faixas:[[null,0,"rgba(248,113,113,.08)","Tendência de baixa"],[0,null,"rgba(22,163,74,.08)","Tendência de alta"]],
+       linhas:function(d){ return [{nome:"Força (−20 a +20)", cor:C.ouro, v:bv(d,"ta_tend")}]; },
+       texto:"Nota de −20 a +20 para a tendência, no método de Robert Carver (pysystemtrade): três cruzamentos de médias (16/64, 32/128 e 64/256 dias) divididos pela volatilidade do momento, para uma alta calma pesar mais que uma alta nervosa. +10 é uma tendência de alta normal; +20, muito forte."},
+      {id:"viradas", fonte:"vir", nome:"Pontos de virada da tendência", log:true, fmt:usd, destaque:1,
+       linhas:function(d){ return [{nome:"Preço (semanal)", cor:C.branco, v:col(d,1), fina:true}, {nome:"Tendência por trechos", cor:C.ouro, v:col(d,2)}]; },
+       marcas:function(rows){ var vs = {}; (estado.virMeta.viradas || []).forEach(function(x){ vs[x] = 1; }); var out = []; rows.forEach(function(r, i){ if(vs[r.d]) out.push({i:i, k:"a1", c:"#fddd10", r:6}); }); return out; },
+       valorTxt:function(){ var t = (estado.virMeta.trechos || []).slice(-1)[0]; return t ? "Trecho atual: " + (t.ao_ano > 0 ? "+" : t.ao_ano < 0 ? "−" : "") + num(Math.abs(t.ao_ano), 1) + "% ao ano" : "sem dado"; },
+       texto:"Datas em que a tendência do bitcoin mudou de ritmo, achadas pelo algoritmo de segmentação do ruptures no preço semanal (cada trecho é uma reta no gráfico em escala log). As bolinhas marcam as viradas. É uma leitura do passado: a última virada só se confirma semanas depois e pode mudar com dados novos."}
     ]},
     {nome:"Rede e mineração", itens:[
       {id:"adocao", nivel:2, fonte:"s", nome:"Momentum da adoção", fmt:mil, destaque:0,
@@ -401,7 +438,7 @@
   var CORES_F = ["#fddd10", "#16a34a", "#60a5fa", "#f87171", "#c084fc", "#f97316", "#14b8a6", "#a3a3a3", "#e879f9", "#84cc16"];
   var EM_BREVE = ["Derivativos das corretoras: funding, juros em aberto e liquidações", "Fluxo e saldo de cada ETF (BlackRock, Fidelity e os outros)", "ETFs de bitcoin da B3 e volume de cripto declarado à Receita"];
   var PERIODOS = [["1 ano",365],["2 anos",730],["4 anos",1461],["Tudo",0]];
-  var estado = {m:TODAS[0], dias:1461, pro:false, conta:false, on:[], rede:[], faixas:[], s:[], scols:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], reais:[], mx:{}, bv:[], bvcols:[], bvPro:false, urpd:null};
+  var estado = {m:TODAS[0], dias:1461, pro:false, conta:false, on:[], rede:[], faixas:[], s:[], scols:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], reais:[], mx:{}, bv:[], bvcols:[], bvPro:false, urpd:null, vir:[], virMeta:{}};
 
   // Séries públicas do site que, no EB Pro, ganham o gráfico com todo o histórico.
   function quantil(v, p){ var s = v.filter(function(x){ return x != null && isFinite(x); }).sort(function(a, b){ return a - b; }); return s.length ? s[Math.floor((s.length - 1) * p)] : null; }
@@ -470,7 +507,7 @@
     "coinmetrics-community": "Coin Metrics Community (CC BY-NC 4.0)",
     "bitview": "Bitview (bitview.space), CC BY 4.0"
   };
-  var FONTES_PUB = {bv:"Bitview (bitview.space), CC BY 4.0", urpd:"Bitview (bitview.space), CC BY 4.0", s:"Bitview (bitview.space), CC BY 4.0, uma leitura por semana; cálculo do EB", etff:"BGeometrics (fluxo dos ETFs dos EUA)", etfs:"BGeometrics (saldo dos ETFs dos EUA)",
+  var FONTES_PUB = {vir:"preço semanal do Bitview; viradas calculadas pelo EB com o ruptures", bv:"Bitview (bitview.space), CC BY 4.0", urpd:"Bitview (bitview.space), CC BY 4.0", s:"Bitview (bitview.space), CC BY 4.0, uma leitura por semana; cálculo do EB", etff:"BGeometrics (fluxo dos ETFs dos EUA)", etfs:"BGeometrics (saldo dos ETFs dos EUA)",
     mensal:"Bitview e PTAX, CDI do Banco Central (SGS) e IPCA do IBGE", reais:"Bitview (bitview.space, CC BY 4.0) × PTAX do Banco Central", "mx:juro_real+ipca_esp":"Banco Central: Selic meta (SGS 432) e pesquisa Focus (licença ODbL); cálculo do EB", "mx:dxy":"FRED (DTWEXBGS, Federal Reserve)", "mx:juro_real_eua+infl_esp_eua":"FRED (DFII10 e T10YIE)", "mx:liquidez":"FRED (WALCL, WTREGEN e RRPONTSYD); cálculo do EB", "mx:selic+ipca12":"Banco Central (SGS 432) e IBGE", "mx:dolar":"Banco Central, PTAX de venda", "mx:fed+us10y":"FRED (Federal Reserve de St. Louis)", "mx:m2":"FRED (M2SL)", "mx:balanco":"FRED (WALCL)", br:"Mercado Bitcoin, Bitview e PTAX do Banco Central", fundos:"CVM, Informe Diário (licença ODbL)", fundos2:"CVM, Informe Diário (licença ODbL)", ranking:"CVM, Informe Diário (licença ODbL)", etf:"fluxo dos ETFs (BGeometrics) e preço (Bitview); custo estimado pelo EB"};
   function fonteDe(m){
     if(m && m.fonteTxt) return m.fonteTxt;
@@ -512,6 +549,7 @@
   function ultimo(l){ for(var i = l.v.length - 1; i >= 0; i--) if(l.v[i] != null && isFinite(l.v[i])) return l.v[i]; return null; }
   function valor(id){
     var m = porId(id); if(bloqueada(m)) return {texto:"EB Pro", data:null};
+    if(m && m.valorTxt && temDado(m)){ var dv = dadosDe(m); return {texto:m.valorTxt(), data:dv.length ? dv[dv.length - 1][0] : null}; }
     var d = m ? dadosDe(m) : [], ult = d[d.length - 1];
     if(!ult) return {texto:"sem dado", data:null};
     if(m.tabela) return {texto:d.length + " fundos", data:estado.dataFundos || null};
@@ -563,8 +601,8 @@
       }
     } else {
       linhasDe(m, d).forEach(function(l, j){
-        d.forEach(function(r, i){ linha(r[0])["a" + j] = l.v[i]; });
-        series.push({k:"a" + j, n:l.nome, c:l.cor, w:l.fina ? 1.2 : 2, f:m.fmt, fy:eixo(m)});
+        d.forEach(function(r, i){ var row = linha(r[0]); row["a" + j] = l.v[i]; if(l.velas){ row["a" + j + "_o"] = l.velas.o[i]; row["a" + j + "_h"] = l.velas.h[i]; row["a" + j + "_l"] = l.velas.l[i]; } });
+        series.push({k:"a" + j, n:l.nome, c:l.cor, w:l.fina ? 1.2 : 2, f:m.fmt, fy:eixo(m), velas:!!l.velas});
         leg.push({nome:l.nome, cor:l.cor});
       });
     }
@@ -585,7 +623,8 @@
     if(op.dias){ var corte = new Date(new Date(datas[datas.length - 1] + "T00:00:00Z").getTime() - op.dias * 864e5).toISOString().slice(0, 10); rows = rows.filter(function(r){ return r.d >= corte; }); }
     var faixas = cmp || m.ondas || m.pilha ? null : (m.faixas || []).map(function(f){ return {de:f[0] == null ? -1e9 : f[0], ate:f[1] == null ? 1e15 : f[1], cor:f[2]}; });
     (m.faixas || []).forEach(function(f){ if(!cmp) leg.push({nome:f[3], cor:f[2], bloco:true}); });
-    var o = {roda:!!op.roda, bars:!!(m.barras && !cmp), series:series, log:!!m.log, logEsq:!!(cmp && cmp.log), faixas:faixas, fy:eixo(m)};
+    var o = {roda:!!op.roda, bars:!!(m.barras && !cmp), series:series, log:!!m.log, logEsq:!!(cmp && cmp.log), faixas:faixas, fy:eixo(m), zero:!!m.zero};
+    if(m.marcas && !cmp) o.marcas = m.marcas(rows);
     if(m.ondas || m.pilha){ o.min = 0; o.max = 100; o.fy = function(v){ return num(v, 0) + "%"; }; }
     else if(!cmp){ if(m.min != null) o.min = m.min; if(m.max != null) o.max = m.max; }
     return {m:m, cmp:cmp, rows:rows, opcoes:o, legenda:leg, cortado:cortado};
@@ -642,7 +681,7 @@
   /* Carrega o público sempre; o dado do EB Pro só quando há sessão de assinante (sem sessão, nada é pedido ao servidor). */
   function carregar(){
     var R = EB.raiz;
-    var pub = Promise.all([json(R + "painel/series.json"), json(R + "ferramentas/painel_brasil.json"), json(R + "ferramentas/brasil.json"), json(R + "ferramentas/etf.json"), json(R + "termometro/dados.json")]);
+    var pub = Promise.all([json(R + "painel/series.json"), json(R + "ferramentas/painel_brasil.json"), json(R + "ferramentas/brasil.json"), json(R + "ferramentas/etf.json"), json(R + "termometro/dados.json"), json(R + "painel/viradas.json")]);
     var pro = (EB.configurado() ? EB.sessao() : Promise.resolve(null)).then(function(s){
       if(!s) return null;
       return Promise.all([
@@ -667,6 +706,7 @@
       if(B && B.serie && B.chaves){ estado.bv = B.serie; estado.bvcols = B.chaves; estado.bvPro = !!B.pro; }
       estado.urpd = r[3] || null;
       publicas(P[0], X[2] || P[1], P[2]); extras(P[3], P[2]); mensais(P[1], P[4]);
+      if(P[5] && P[5].serie){ estado.vir = P[5].serie; estado.virMeta = {viradas:P[5].viradas || [], trechos:P[5].trechos || [], metodo:P[5].metodo}; }
       var on = X[0], rede = X[1];
       estado.on = (on && on.serie) || []; estado.faixas = (on && on.faixas) || []; estado.rede = (rede && rede.serie) || [];
       estado.fonteOn = on && on.fonte; estado.fonteRede = rede && rede.fonte;

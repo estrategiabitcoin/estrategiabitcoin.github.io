@@ -5,7 +5,7 @@
    EBG.chart(caixa, linhas, opcoes)
      linhas: [{d:"AAAA-MM-DD", chave: valor, ...}] em ordem de data
      opcoes:
-       series: [{k, n, c, w, dash, f}]   linhas (ou barras com bars:true)
+       series: [{k, n, c, w, dash, f, velas}]   linhas (ou barras com bars:true); velas:true usa k_o, k_h, k_l e k (fechamento)
        bars: true                         histograma da 1ª série (verde acima de 0, vermelho abaixo)
        log: true                          começa em escala log (o botão Log troca)
        zonas: [...]                       fundo pelas zonas da Escala de Richter (usa r.mvrv)
@@ -150,6 +150,10 @@
       var comum={priceLineVisible:false,lastValueVisible:i<3||s.escala==="left",autoscaleInfoProvider:s.escala==="left"?undefined:auto};
       if(s.escala==="left")comum.priceScaleId="left";
       if(s.fy)comum.priceFormat={type:"custom",formatter:s.fy,minMove:1e-9};
+      if(s.velas&&LW.CandlestickSeries){var dv=[];R.forEach(function(r){var cl=r[s.k],op=r[s.k+"_o"],hi=r[s.k+"_h"],lo=r[s.k+"_l"];
+          if([cl,op,hi,lo].some(function(x){return x==null||!isFinite(x);}))return;dv.push({time:dia(r.d),open:op,high:hi,low:lo,close:cl});});
+        var sv=c.addSeries(LW.CandlestickSeries,Object.assign(comum,{upColor:"#16a34a",downColor:"#f87171",borderVisible:false,wickUpColor:"#16a34a",wickDownColor:"#f87171"}));
+        sv.setData(dv);series.push(sv);return;}
       var est=i===0&&!o.bars&&!s.area&&s.escala!=="left"?o.estilo:null;
       if(est==="colunas")dados.forEach(function(d){d.color=hexA(s.c,.85);});
       var se=(o.bars&&i===0)||est==="colunas"?c.addSeries(LW.HistogramSeries,Object.assign(comum,{base:0,color:hexA(s.c,.85)}))
