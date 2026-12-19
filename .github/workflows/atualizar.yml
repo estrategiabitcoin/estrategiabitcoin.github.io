@@ -39,7 +39,7 @@ jobs:
       - name: Macro do mundo (FRED e BCE - inflação, PIB, curva de juros, petróleo e euro)
         if: github.event.schedule != '47 */3 * * *'
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 20
         run: python scripts/macro_mais.py --saida painel/macro.json
       - name: Bitview e stablecoins (arquivo do dia para os painéis abrirem rápido)
         continue-on-error: true

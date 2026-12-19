@@ -15,7 +15,7 @@ Séries diárias viram semanais (o último valor de cada semana) para o arquivo 
 
 Uso: python scripts/macro_mais.py --saida painel/macro.json
 """
-import argparse, json, sys
+import argparse, json, sys, time
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -48,7 +48,16 @@ def em_12_meses(pontos):
 
 
 def serie(cod, n=6000):
-    return [p for p in coleta.fred(cod, n) if p["d"] >= INICIO or cod in ("CPIAUCSL", "CPILFESL")]
+    """Série do FRED. O FRED recusa (403) pedidos em sequência rápida: pausa antes e tenta de novo com espera maior."""
+    time.sleep(4)
+    for espera in (20, 60, 120, None):
+        try:
+            return [p for p in coleta.fred(cod, n) if p["d"] >= INICIO or cod in ("CPIAUCSL", "CPILFESL")]
+        except Exception as e:
+            if espera is None:
+                raise
+            print(f"aviso: {cod} recusado ({e}); nova tentativa em {espera}s", file=sys.stderr)
+            time.sleep(espera)
 
 
 def main():
@@ -70,12 +79,18 @@ def main():
         "petroleo": lambda: semanal(serie("DCOILWTICO")),
         "euro": lambda: semanal(serie("DEXUSEU")),
     }
+    try:
+        antes = json.load(open(a.saida)).get("series", {})
+    except Exception:
+        antes = {}
     for chave, fn in tarefas.items():
         try:
             s[chave] = fn()
-        except Exception as e:  # uma série fora do ar não derruba o arquivo
+        except Exception as e:  # uma série fora do ar não derruba o arquivo: fica a da véspera
             print(f"aviso: {chave} falhou: {e}", file=sys.stderr)
             avisos.append(f"{chave}: {e}")
+            if antes.get(chave):
+                s[chave] = antes[chave]
     # se tudo falhou, mantém o arquivo anterior
     if not any(s.values()):
         print("aviso: nenhuma série veio; arquivo mantido", file=sys.stderr)
