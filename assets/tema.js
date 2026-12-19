@@ -168,9 +168,14 @@
     ".eb-tema .eb-meia{fill:currentColor;stroke:none}" +
     ".eb-tema.so-icone button{padding:0;width:30px}" +
     ".eb-tema-caixa{margin-top:auto;padding:16px 6px 2px;display:flex;flex-direction:column;gap:7px}" +
+    /* no menu lateral da Plataforma fica preso embaixo, à vista mesmo com a lista longa */
+    ".pl-lado .eb-tema-caixa{position:sticky;bottom:0;z-index:3;margin:auto -10px -20px;padding:10px 16px 14px;background:light-dark(#f2f3f5,#0f1012);border-top:1px solid light-dark(#e3e5e9,#26272c)}" +
     ".eb-tema-caixa>span{font:500 .64rem/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#6d727e,#6e717a);padding:0 4px}" +
     ".eb-tema-caixa .eb-tema{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}" +
     ".top .eb-tema,.cab .eb-tema{margin-left:12px}" +
+    "@media (min-width:961px) and (max-width:1120px){.cab .wrap{gap:14px}.cab .wrap>nav a{padding:8px 8px}}" +
+    ".top .logo b{white-space:nowrap}" +
+    "@media (min-width:861px) and (max-width:1100px){.top .wrap{gap:18px}.top .nav{gap:16px}}" +
     "@media (max-width:860px){.top .eb-tema{margin-left:auto}.top .eb-tema~.menu-eb{margin-left:8px}}" +
     "@media (max-width:420px){.top .eb-tema,.cab .eb-tema{margin-left:6px}.top .eb-tema{margin-left:auto}.eb-tema.so-icone button{width:26px;min-width:26px}}" +
     /* SVG desenhados com cor fixa (gráficos das páginas e o URPD) */

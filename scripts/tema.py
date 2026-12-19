@@ -192,6 +192,7 @@ class Conversor:
     def __init__(self, variaveis):
         self.vars = variaveis   # nome -> cor escura literal
         self.n = 0
+        self.claro_escuro = False
 
     def tipo_bloco(self, decls):
         tipo = "normal"
@@ -218,20 +219,26 @@ class Conversor:
     def bloco(self, sel, corpo):
         s = sel.strip()
         # some com o color-scheme escuro fixo (o tema manda); as seções .light continuam claras
-        if not re.search(r'(^|[\s,>+~(])\.light\b', s) or ".pl .light" in s:
+        if (not re.search(r'(^|[\s,>+~(])\.light\b', s) or ".pl .light" in s) and "data-theme" not in s:
             corpo = re.sub(r'\s*color-scheme\s*:\s*dark\s*(;|(?=}|$))', '', corpo)
         if re.search(r'(^|[\s,>+~(])\.light\b', s) and ".pl .light" not in s:
-            return corpo
+            if not self.claro_escuro:
+                return corpo
+            corpo = re.sub(r'\s*color-scheme\s*:\s*light\s*(;|(?=}|$))', '', corpo)
         if re.search(r'carta-folha|\.figura|(^|[\s,>])img\b|^@|^from$|^to$|^\d+%$', s):
             return corpo
         decls = [(m.group(1).lower(), m.group(3)) for m in DECL.finditer(corpo)]
         tipo = self.tipo_bloco(decls)
+        # rodar de novo: propriedade que já ganhou light-dark() neste bloco fica como está (a primeira é a reserva)
+        feitas = {p for p, v in decls if "light-dark(" in v}
 
         def troca(m):
             prop, sep, val, imp, esp = m.group(1), m.group(2), m.group(3), m.group(4) or "", m.group(5)
             pl = prop.lower()
             p = papel_de(pl)
-            if not p or "light-dark(" in val or (pl.startswith("--") and VAR_FIXA.match(pl)):
+            if pl in ("--claro", "--claro-sup") and self.claro_escuro:
+                p = "fundo"
+            if not p or "light-dark(" in val or pl in feitas or (pl.startswith("--") and VAR_FIXA.match(pl) and not (self.claro_escuro and re.match(r'^--(claro|tinta)', pl))):
                 return m.group(0)
             novo = val
             if COR.search(val):
@@ -267,6 +274,9 @@ class Conversor:
 
     def css(self, css, cabeca=True):
         """Reescreve um CSS inteiro. Pula @media print e @keyframes."""
+        # página que pinta as seções .light de escuro (redefine --claro com cor escura): aí elas seguem o tema
+        m = re.search(r'--claro\s*:\s*(#[0-9a-fA-F]{3,8})', css)
+        self.claro_escuro = bool(m and hls(*ler(m.group(1))[:3])[1] < 0.35)
         protegido = []
         for m in re.finditer(r'@(media\s+print|keyframes|-webkit-keyframes)[^{]*\{', css):
             i, prof = m.end(), 1

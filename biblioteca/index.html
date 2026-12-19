@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="../assets/tema.js?v=07b8bb96"></script>
+<script src="../assets/tema.js?v=b7367939"></script>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="../assets/marca/favicon.png">
 <link rel="apple-touch-icon" href="../assets/marca/favicon.png">
@@ -27,11 +27,11 @@
   --texto:light-dark(#131416, #f4f4f5);
   --texto-suave:light-dark(#53565f, #a1a3ab);
   --linha:light-dark(#e3e5e9, #26272c);
-  --tinta:#f4f4f5;
-  --claro:#121316;
-  --claro-sup:#17181b;
-  --claro-suave:#a1a3ab;
-  --claro-linha:#26272c;
+  --tinta:light-dark(#131416, #f4f4f5);
+  --claro:light-dark(#f2f3f5, #121316);
+  --claro-sup:light-dark(#ffffff, #17181b);
+  --claro-suave:light-dark(#53565f, #a1a3ab);
+  --claro-linha:light-dark(#e3e5e9, #26272c);
   --verde-bandeira:#27934b;
   --verde-destaque:#16a34a;
   --verde-claro:#15803d;
@@ -58,7 +58,7 @@ img{max-width:100%;display:block}
 .u{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-color:light-dark(#887600, var(--amarelo-ouro));text-decoration-thickness:.09em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 .ar{display:inline-block;margin-left:.35em;transition:transform .2s ease}
 a:hover .ar{transform:translate(2px,-2px)}
-.light{background:var(--claro);color:var(--tinta);color-scheme:light}
+.light{background:var(--claro);color:var(--tinta);}
 
 /* Disco azul com ₿ (brand kit, elemento 2) */
 .disc{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:9999px;background:var(--azul-anil);color:#fff;font-family:Georgia,serif;font-weight:700;font-size:.95rem;line-height:1;box-shadow:0 0 0 2px #fff}
@@ -70,7 +70,7 @@ a:hover .ar{transform:translate(2px,-2px)}
 .btn-line{border-color:rgba(255,255,255,.45);border-color:light-dark(rgba(15,23,42,0.405), rgba(255,255,255,.45));color:#fff;color:light-dark(#131416, #fff)}
 .btn-line:hover{border-color:#fff;border-color:light-dark(#858b93, #fff);background:rgba(255,255,255,.06);background:light-dark(rgba(15,23,42,0.054), rgba(255,255,255,.06))}
 .light .btn-line{border-color:var(--tinta);color:var(--tinta)}
-.light .btn-line:hover{background:rgba(23,23,23,.05)}
+.light .btn-line:hover{background:rgba(23,23,23,.05);background:light-dark(rgba(15,23,42,0.023), rgba(23,23,23,.05))}
 .btn-sm{min-height:42px;padding:0 16px;font-size:.8rem}
 
 /* Cabeçalho */
