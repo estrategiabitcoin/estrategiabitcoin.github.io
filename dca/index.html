@@ -492,19 +492,22 @@ var EBC=(function(){
       /* Ficha de desempenho: retorno de cada período sem o aporte novo (cota, como num fundo) */
       var ppa=st.freq==="m"?12:52;
       function ficha(kv,kc){var cota=[100],rets=[],anoR={},pico=100,dd=[0],ddMin=0;
-        for(var i=1;i<serie.length;i++){var V0=serie[i-1][kv],V1=serie[i][kv];if(!(V0>0)){cota.push(cota[i-1]);dd.push(dd[i-1]);continue;}var r=(V1-kc(i))/V0-1;rets.push(r);var c=cota[i-1]*(1+r);cota.push(c);pico=Math.max(pico,c);var d=(c/pico-1)*100;dd.push(d);ddMin=Math.min(ddMin,d);
+        for(var i=1;i<serie.length;i++){var V0=serie[i-1][kv],V1=serie[i][kv];if(!(V0>0)||i<=ppa){cota.push(cota[i-1]);dd.push(dd[i-1]);continue;}var r=(V1-kc(i))/V0-1;rets.push(r);var c=cota[i-1]*(1+r);cota.push(c);pico=Math.max(pico,c);var d=(c/pico-1)*100;dd.push(d);ddMin=Math.min(ddMin,d);
           var y=serie[i].d.slice(0,4);anoR[y]=(anoR[y]||1)*(1+r);}
         var m=rets.reduce(function(a,b){return a+b;},0)/Math.max(1,rets.length),sd=Math.sqrt(rets.reduce(function(a,b){return a+(b-m)*(b-m);},0)/Math.max(1,rets.length-1));
         var neg=rets.filter(function(x){return x<0;}),dn=Math.sqrt(neg.reduce(function(a,b){return a+b*b;},0)/Math.max(1,neg.length));
         var pior=null,piorA=null;Object.keys(anoR).forEach(function(y){var v=(anoR[y]-1)*100;if(pior==null||v<pior){pior=v;piorA=y;}});
-        return {dd:dd,queda:ddMin,vol:sd*Math.sqrt(ppa)*100,sharpe:sd?m/sd*Math.sqrt(ppa):0,sortino:dn?m/dn*Math.sqrt(ppa):0,pos:rets.filter(function(x){return x>0;}).length/Math.max(1,rets.length)*100,pior:pior,piorA:piorA,anual:(Math.pow(cota[cota.length-1]/100,ppa/Math.max(1,rets.length))-1)*100};}
+        var fl=serie.map(function(r,i){return kc(i);}),Vf=serie[serie.length-1][kv],N=serie.length-1;
+        function vpl(x){var s=Vf;for(var t=0;t<=N;t++)s-=fl[t]*Math.pow(1+x,N-t);return s;}
+        var lo=-0.99,hi=1,tir=null;if(vpl(lo)*vpl(hi)<0){for(var it=0;it<200;it++){var md=(lo+hi)/2;if(vpl(lo)*vpl(md)<=0)hi=md;else lo=md;}tir=(Math.pow(1+(lo+hi)/2,ppa)-1)*100;}
+        return {tir:tir,dd:dd,queda:ddMin,vol:sd*Math.sqrt(ppa)*100,sharpe:sd?m/sd*Math.sqrt(ppa):0,sortino:dn?m/dn*Math.sqrt(ppa):0,pos:rets.filter(function(x){return x>0;}).length/Math.max(1,rets.length)*100,pior:pior,piorA:piorA,anual:(Math.pow(cota[cota.length-1]/100,ppa/Math.max(1,rets.length))-1)*100};}
       var FA=ficha("va",function(){return st.valor;}),FC=ficha("vc",function(){return st.valor;});
       function sp(v,d){return (v>=0?"+":"−")+br(Math.abs(v),d==null?1:d)+"%";}
-      var LIN=[["Retorno da cota ao ano",function(F){return sp(F.anual);}],["Volatilidade ao ano",function(F){return br(F.vol,0)+"%";}],["Sharpe (retorno por unidade de risco)",function(F){return br(F.sharpe,2);}],
+      var LIN=[["Retorno ao ano sobre o dinheiro aportado (TIR)",function(F){return F.tir==null?"sem dado":sp(F.tir);}],["Volatilidade ao ano",function(F){return br(F.vol,0)+"%";}],["Sharpe (retorno por unidade de risco)",function(F){return br(F.sharpe,2);}],
         ["Sortino (só conta o risco de queda)",function(F){return br(F.sortino,2);}],["Queda máxima da cota",function(F){return sp(F.queda,0);}],["Pior ano",function(F){return F.pior==null?"sem dado":sp(F.pior,0)+" ("+F.piorA+")";}],
         ["Períodos com ganho",function(F){return br(F.pos,0)+"%";}]];
       document.getElementById("ficha").innerHTML="<thead><tr><th></th><th>DCA simples</th><th>Richter, mesmo dinheiro</th></tr></thead><tbody>"+LIN.map(function(l){return "<tr><td>"+l[0]+"</td><td>"+l[1](FA)+"</td><td>"+l[1](FC)+"</td></tr>";}).join("")+"</tbody>";
-      document.getElementById("ficha-p").textContent="Retorno de cada "+(st.freq==="m"?"mês":"semana")+" sem contar o aporte novo, como a cota de um fundo, com o mesmo dinheiro nas duas colunas (a regra do Richter com aportes variáveis não entra porque usa dinheiro que o DCA não teria). Caixa parado não rende juros e as vendas não pagam imposto na conta.";
+      document.getElementById("ficha-p").textContent="Retorno de cada "+(st.freq==="m"?"mês":"semana")+" sem contar o aporte novo, como a cota de um fundo, a partir do 2º ano (antes disso a carteira é pequena e um único período distorce a conta). A TIR é o retorno ao ano de todo o dinheiro aportado. As duas colunas usam o mesmo dinheiro; caixa parado não rende juros e as vendas não pagam imposto na conta. Lembre: o resultado muda bastante com a data de início.";
       var ddRows=serie.map(function(r,i){return {d:r.d,a:FA.dd[i],c:FC.dd[i]};});
       EBC.chart(document.getElementById("g-dd"),ddRows,{series:[{k:"c",n:"Richter, mesmo dinheiro",c:"#4cbf7a",w:1.6,f:function(v){return sp(v,1);}},{k:"a",n:"DCA simples",c:"#ffffff",w:1.4,f:function(v){return sp(v,1);}}],max:0,fy:function(v){return br(v,0)+"%";}});
       EBC.legenda("leg-dd",[{n:"Richter, mesmo dinheiro",c:"#4cbf7a"},{n:"DCA simples",c:"#ffffff"}]);
