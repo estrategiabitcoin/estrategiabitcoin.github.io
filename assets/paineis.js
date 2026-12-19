@@ -96,7 +96,7 @@
     ]);
     box.appendChild(cab);
     if(P.nota) box.appendChild(el("p", {class:"pn-nota"}, [P.nota[0], el("a", {href:P.nota[1], target:"_blank", rel:"noopener", text:P.nota[2]}), "."]));
-    if(plano === "visitante") box.appendChild(el("div", {class:"pn-faixa"}, [el("span", {}, [el("b", {text:"Modo visitante."}), " Você vê as métricas abertas com os últimos 12 meses. Com a conta grátis: os insights do EB, 4 anos de histórico e os textos pagos da newsletter."]), el("a", {class:"st-bt", href:RAIZ + "cadastro/?volta=" + volta(), text:"Criar conta grátis"})]));
+    if(plano === "visitante") box.appendChild(el("div", {class:"pn-faixa"}, [el("span", {}, [el("b", {text:"Modo visitante."}), " Você vê as métricas abertas com os últimos 12 meses. Com a conta grátis: os insights do EB, 4 anos de histórico e um texto pago da newsletter por mês."]), el("a", {class:"st-bt", href:RAIZ + "cadastro/?volta=" + volta(), text:"Criar conta grátis"})]));
     var grade = el("div", {class:"pn-grade"}); box.appendChild(grade);
     var cards = P.m.map(function(mid, i){ return cartao(mid, i === 0); }).filter(Boolean);
     cards.forEach(function(c){ grade.appendChild(c); });

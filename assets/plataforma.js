@@ -109,7 +109,7 @@
   lado.appendChild(el("nav", {class:"pl-mob-links", "aria-label":"Atalhos"}, [el("a", {href:RAIZ + "planos/", text:"Planos"}), el("a", {href:RAIZ + "#pesquisa", text:"Pesquisa"}), el("a", {href:RAIZ, text:"Site"})]));
   if(plano !== "pro"){
     lado.appendChild(el("div", {class:"pl-promo"}, plano === "visitante" ? [el("span", {class:"pl-tier gratis", text:"Grátis"}), el("b", {text:"Crie sua conta grátis"}),
-      el("p", {text:"Os insights do EB (Prêmio Brasil, Bitcoin × CDI, fundos brasileiros e mais), 4 anos de histórico e os textos pagos da newsletter."}),
+      el("p", {text:"Os insights do EB (Prêmio Brasil, Bitcoin × CDI, fundos brasileiros e mais), 4 anos de histórico e um texto pago da newsletter por mês."}),
       el("a", {href:RAIZ + "cadastro/?volta=" + encodeURIComponent(location.pathname + location.search + location.hash), text:"Criar conta grátis"})]
       : [el("span", {class:"pl-tier pro", text:"EB Pro"}), el("b", {text:"Tudo, desde 2010, e a estratégia"}),
       el("p", {text:"Níveis da Escala de Richter e alertas, histórico dia a dia desde 2010, comparar, ferramentas, pesquisa e o analista."}),

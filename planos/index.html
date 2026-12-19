@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="../assets/marca/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planos · Estratégia Bitcoin</title>
-<meta name="description" content="Os planos da plataforma Estratégia Bitcoin: visitante, conta grátis e EB Pro, lado a lado.">
+<meta name="description" content="Os planos da plataforma Estratégia Bitcoin: visitante, conta grátis, EB Essencial (em breve) e EB Pro, lado a lado.">
 <meta name="theme-color" content="#0d0e10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,11 @@
 .pl-h{padding:64px 0 24px;text-align:center}
 .pl-h h1{font-size:clamp(2.1rem,4.4vw,3.2rem);margin-top:14px}
 .pl-h p.l{color:var(--texto-suave);font-size:1.08rem;margin:14px auto 0;max-width:36em}
-.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.planos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.plano .tier.breve{background:#1c2733;color:#93c5fd}
+.lista-e{margin-top:auto}.lista-e input{width:100%;height:44px;padding:0 12px;font:inherit;font-size:.92rem;color:var(--texto);background:#0f1012;border:1px solid var(--linha-forte);border-radius:9px;margin-bottom:8px}
+.lista-e input:focus{outline:2px solid var(--amarelo);outline-offset:0;border-color:transparent}
+.lista-e .erro{color:#f87171;font-size:.82rem;min-height:1em;margin:0 0 6px}.lista-e .ok{color:#86d39b;font-size:.9rem}
 .plano{display:flex;flex-direction:column;background:var(--superficie);border:1px solid var(--linha);border-radius:16px;padding:26px}
 .plano.dest{border-color:#4a4212;background:radial-gradient(500px 220px at 100% 0%,rgba(253,221,16,.10),transparent 60%),var(--superficie)}
 .plano .tier,.plano > .rot{align-self:flex-start}
@@ -32,7 +36,7 @@
 .cmp{margin-top:72px}
 .cmp h2{font-family:var(--display);font-size:1.6rem;margin-bottom:16px}
 .cmp-w{overflow-x:auto;border:1px solid var(--linha);border-radius:12px}
-.cmp table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+.cmp table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:760px}
 .cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
 .cmp thead th{font:500 .7rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--texto-fraco);background:var(--fundo-2)}
 .cmp tbody th{font-weight:500;color:var(--texto);width:40%}
@@ -40,7 +44,8 @@
 .cmp .s{color:#86d39b;font-weight:600}.cmp .n{color:var(--texto-fraco)}
 .cmp td:last-child{color:var(--texto)}
 .nota{margin-top:18px;font-size:.84rem;color:var(--texto-fraco)}
-@media (max-width:900px){.planos{grid-template-columns:minmax(0,1fr)}.pl-h{padding-top:40px}}
+@media (max-width:1100px){.planos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.planos{grid-template-columns:minmax(0,1fr)}.pl-h{padding-top:40px}}
 </style>
 </head>
 <body>
@@ -59,8 +64,8 @@
 <main>
   <section class="pl-h"><div class="wrap">
     <p class="rot amarelo">Planos</p>
-    <h1 class="tit">Três camadas. Suba quando precisar <span class="u">da estratégia e do analista.</span></h1>
-    <p class="l">A primeira camada é aberta para quem chega: a leitura do dia, as métricas comuns e a macro. A conta grátis abre a segunda: os insights do EB e os textos pagos da newsletter. O EB Pro abre tudo: o histórico, a estratégia e o analista.</p>
+    <h1 class="tit">Comece grátis. Suba quando precisar <span class="u">da estratégia e do analista.</span></h1>
+    <p class="l">A primeira camada é aberta para quem chega: a leitura do dia, as métricas comuns e a macro. A conta grátis abre a segunda: os insights do EB e um texto pago da newsletter por mês. O Essencial, que abre em breve, traz todos os textos pagos e o alerta da Escala. O EB Pro abre tudo: o histórico, a estratégia e o analista.</p>
   </div></section>
   <section><div class="wrap">
     <div class="planos">
@@ -68,16 +73,19 @@
         <ul><li>Leitura do dia: Zona Richter, Termômetro e macro</li><li>Métricas abertas, com os últimos 12 meses</li><li>Textos grátis da newsletter e a Biblioteca</li><li>Calculadora DCA e Academia</li></ul>
         <a class="bt bt-2" href="../paineis/#ciclo">Abrir a plataforma</a></div>
       <div class="plano"><span class="tier gratis">Grátis</span><h2>Conta grátis</h2><div class="p">R$ 0 <small>com o seu e-mail</small></div><p class="d">Para acompanhar o ciclo com a leitura do EB.</p>
-        <ul><li>Os insights do EB: Prêmio Brasil, Bitcoin × CDI, fundos brasileiros e mais</li><li>Os textos pagos da newsletter, de cortesia</li><li>4 anos de histórico e o detalhe do Termômetro e da Escala</li><li>Relatório Bitcoin em 2027</li></ul>
+        <ul><li>Os insights do EB: Prêmio Brasil, Bitcoin × CDI, fundos brasileiros e mais</li><li>Um texto pago da newsletter por mês, inteiro, escolhido pelo EB</li><li>4 anos de histórico e o detalhe do Termômetro e da Escala</li><li>Relatório Bitcoin em 2027</li></ul>
         <a class="bt bt-1" href="../cadastro/">Criar conta grátis</a></div>
+      <div class="plano"><span class="tier breve">Em breve</span><h2>EB Essencial</h2><div class="p">R$ 29,90 <small>por mês</small></div><p class="d">Para o investidor pessoa física que quer a pesquisa inteira e o aviso quando a zona muda. Ou R$ 297 por ano.</p>
+        <ul><li>Tudo da conta grátis</li><li>Todos os textos pagos da newsletter</li><li>Painel Richter com 1 ano de histórico</li><li>Alerta quando a zona da Escala muda</li><li>Simulador de alocação e calculadora de imposto</li><li>Clube de leitura do mês, com a Biblioteca</li></ul>
+        <form class="lista-e" id="lista-essencial" novalidate><input type="email" id="le-email" autocomplete="email" inputmode="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required><p class="erro" id="le-erro" role="alert"></p><button class="bt bt-2" type="submit" id="le-bt" style="width:100%">Avise-me quando abrir</button></form></div>
       <div class="plano dest"><span class="tier pro">EB Pro</span><h2>Plataforma, pesquisa e analista</h2><div class="p">R$ 10 mil <small>por ano</small></div><p class="d">Para gestoras, family offices, assessorias, empresas e investidores com patrimônio relevante.</p>
-        <ul><li>Painel Richter: os níveis da Escala, a distância do preço e os alertas</li><li>Todas as métricas, desde 2010, dia a dia; comparar, tabela e painel pessoal</li><li>Alertas na hora em que a zona muda</li><li>Alocação, imposto e a carta do mês com a sua marca</li><li>Relatório mensal, carta semanal e o analista</li></ul>
+        <ul><li>Painel Richter: os níveis da Escala, a distância do preço e os alertas</li><li>Todas as métricas, desde 2010, dia a dia; comparar, tabela e painel pessoal</li><li>Alertas no Telegram na hora em que o preço cruza um nível da Escala</li><li>Alocação, imposto e a carta do mês com a sua marca</li><li>Relatório mensal, carta semanal e o analista</li></ul>
         <a class="bt bt-1" href="../pro/#conversa">Pedir uma conversa</a></div>
     </div>
     <div class="cmp">
       <h2>Lado a lado</h2>
-      <div class="cmp-w"><table><thead><tr><th>O que você tem</th><th>Visitante</th><th>Conta grátis</th><th>EB Pro</th></tr></thead><tbody><tr><th scope='row'>Textos grátis da newsletter e a Biblioteca</th><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Leitura do dia: Zona Richter, nota do Termômetro, preço e macro</th><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Métricas abertas: MVRV, preço realizado, NUPL, Puell, Pi Cycle, média de 200 semanas, ETFs, Selic, dólar, M2</th><td>Últimos 12 meses</td><td>Últimos 4 anos</td><td>Desde 2010, dia a dia</td></tr><tr><th scope='row'>Insights do EB: Prêmio Brasil, Bitcoin × CDI, fundos brasileiros, oscilador do MVRV, lei de potência, momentum da adoção</th><td>Borrado</td><td>Últimos 4 anos</td><td>Desde 2010, dia a dia</td></tr><tr><th scope='row'>Detalhe do Termômetro (7 indicadores) e a Escala de Richter desde 2012</th><td>Borrado</td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Textos pagos da newsletter</th><td><span class="n">Não</span></td><td>Sim, de cortesia</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Painel Richter: níveis de curto e longo prazo, distância do preço e alertas</th><td>Borrado</td><td>Borrado</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>MVRV Z-Score, oferta em lucro, ondas HODL, hashrate e dificuldade</th><td>Borrado</td><td>Borrado</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Custo médio dos ETFs e fundos brasileiros fundo a fundo</th><td>Borrado</td><td>Borrado</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Comparar duas métricas, tabela dia a dia e painel pessoal</th><td><span class="n">Não</span></td><td><span class="n">Não</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Calculadora DCA e Academia</th><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Simulador de alocação, imposto e carta do mês com a sua marca</th><td><span class="n">Não</span></td><td><span class="n">Não</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Relatório mensal, carta semanal e o analista</th><td><span class="n">Não</span></td><td><span class="n">Não</span></td><td><span class="s">Sim</span></td></tr></tbody></table></div>
-      <p class="nota">Conteúdo educativo e informativo. Não é recomendação de investimento. O mesmo preço para todos os clientes do EB Pro.</p>
+      <div class="cmp-w"><table><thead><tr><th>O que você tem</th><th>Visitante</th><th>Conta grátis</th><th>Essencial <small>(em breve)</small></th><th>EB Pro</th></tr></thead><tbody><tr><th scope='row'>Textos grátis da newsletter e a Biblioteca</th><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Leitura do dia: Zona Richter, nota do Termômetro, preço e macro</th><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Métricas abertas: MVRV, preço realizado, NUPL, Puell, Pi Cycle, média de 200 semanas, ETFs, Selic, dólar, M2</th><td>Últimos 12 meses</td><td>Últimos 4 anos</td><td>Últimos 4 anos</td><td>Desde 2010, dia a dia</td></tr><tr><th scope='row'>Insights do EB: Prêmio Brasil, Bitcoin × CDI, fundos brasileiros, oscilador do MVRV, lei de potência, momentum da adoção</th><td>Borrado</td><td>Últimos 4 anos</td><td>Últimos 4 anos</td><td>Desde 2010, dia a dia</td></tr><tr><th scope='row'>Detalhe do Termômetro (7 indicadores) e a Escala de Richter desde 2012</th><td>Borrado</td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Textos pagos da newsletter</th><td><span class="n">Não</span></td><td>1 por mês</td><td>Todos</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Painel Richter: níveis de curto e longo prazo, distância do preço e alertas</th><td>Borrado</td><td>Borrado</td><td>1 ano de histórico e alerta de zona</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>MVRV Z-Score, oferta em lucro, ondas HODL, hashrate e dificuldade</th><td>Borrado</td><td>Borrado</td><td>Borrado</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Custo médio dos ETFs e fundos brasileiros fundo a fundo</th><td>Borrado</td><td>Borrado</td><td>Borrado</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Comparar duas métricas, tabela dia a dia e painel pessoal</th><td><span class="n">Não</span></td><td><span class="n">Não</span></td><td><span class="n">Não</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Calculadora DCA e Academia</th><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Simulador de alocação, imposto e carta do mês com a sua marca</th><td><span class="n">Não</span></td><td><span class="n">Não</span></td><td>Alocação e imposto</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Relatório mensal, carta semanal e o analista</th><td><span class="n">Não</span></td><td><span class="n">Não</span></td><td><span class="n">Não</span></td><td><span class="s">Sim</span></td></tr></tbody></table></div>
+      <p class="nota">Conteúdo educativo e informativo. Não é recomendação de investimento. O mesmo preço para todos os clientes do EB Pro. O Essencial ainda não está à venda: quem entra na lista recebe um e-mail quando abrir.</p>
     </div>
   </div></section>
 </main>
@@ -93,6 +101,26 @@
     <div class="rod-base"><span>© 2026 Estratégia Bitcoin.</span><span>Links da Amazon na biblioteca são de indicação.</span></div>
   </div>
 </footer>
+<script src="../assets/pro/config.js?v=cf94ac13"></script>
+<script src="../assets/pro/cliente.js?v=a41d0fb9" data-raiz="../"></script>
+<script>
+/* Lista de espera do EB Essencial (origem "essencial"). Repetir o e-mail não duplica. */
+(function(){
+  "use strict";
+  var f=document.getElementById("lista-essencial");if(!f)return;
+  var e=document.getElementById("le-email"),err=document.getElementById("le-erro"),bt=document.getElementById("le-bt"),q=new URLSearchParams(location.search);
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var em=e.value.trim().toLowerCase();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent="Confira o e-mail.";e.focus();return;}
+    if(!window.EB||!EB.configurado()){err.textContent="Não foi possível enviar agora. Tente de novo.";return;}
+    bt.disabled=true;bt.textContent="Enviando";err.textContent="";
+    EB.rpc("entrar_lista_espera",{p_email:em,p_nome:null,p_origem:"essencial",p_utm_source:q.get("utm_source"),p_utm_medium:q.get("utm_medium"),p_utm_campaign:q.get("utm_campaign")})
+      .then(function(){try{EB.track("lista_essencial",{});}catch(x){}f.innerHTML='<p class="ok">Pronto. Avisamos no seu e-mail quando o Essencial abrir.</p>';})
+      .catch(function(){bt.disabled=false;bt.textContent="Avise-me quando abrir";err.textContent="Não foi possível enviar agora. Tente de novo.";});
+  });
+})();
+</script>
 <script>
 /* Menu do celular e "Entrar" que vira "Minha conta" quando há sessão */
 (function(){

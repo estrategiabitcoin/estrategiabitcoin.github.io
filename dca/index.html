@@ -362,7 +362,7 @@ var EBC=(function(){
     {id:"f2",nome:"Intermediária baixa",faixa:"MVRV de 1 a 2",ate:2,cor:"#8fb0ee"},
     {id:"f3",nome:"Intermediária alta",faixa:"MVRV de 2 a 3",ate:3,cor:"#a3a3a3"},
     {id:"f4",nome:"Euforia",faixa:"MVRV de 3 ou mais",ate:99,cor:"#e5534b"}];
-  var PRESETS={simples:[1,1,1,1],moderado:[1.5,1,0.75,0.25],padrao:[2,1,0.5,0],agressivo:[3,1.25,0.25,0],swing:[3,1.25,0.25,0]};
+  var PRESETS={simples:[1,1,1,1],moderado:[1.5,1,0.75,0.25],padrao:[2,1,1,0],agressivo:[3,1.25,0.25,0],swing:[3,1.25,0.25,0]};
   var VENDA_PRESET={swing:10};var RECOMPRA=0.25;
   var MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   function faixaDe(m){for(var i=0;i<FAIXAS.length;i++)if(m<FAIXAS[i].ate)return i;return 3;}
@@ -533,6 +533,6 @@ var EBC=(function(){
   }).catch(function(e){console.error(e);document.getElementById("veredito").textContent="Não foi possível carregar os dados agora. Tente recarregar a página.";});
 })();
 </script>
-<script src="../assets/plataforma.js?v=ade4d5fa" defer data-pagina="dca"></script>
+<script src="../assets/plataforma.js?v=3f713ec4" defer data-pagina="dca"></script>
 </body>
 </html>
