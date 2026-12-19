@@ -21,7 +21,7 @@
     {grupo:"Mercado", ico:"linha", itens:[{id:"p-preco", nome:"Preço e tendência", url:"paineis/#preco"}, {id:"p-etfs", nome:"ETFs dos EUA", url:"paineis/#etfs"}, {id:"etfs", nome:"ETFs: pregão a pregão", url:"etfs/"}, {id:"p-stable", nome:"Stablecoins", url:"paineis/#stablecoins"}]},
     {grupo:"Brasil", ico:"bandeira", itens:[{id:"p-brasil", nome:"Painel Brasil", url:"paineis/#brasil"}, {id:"brasil", nome:"Prêmio ao vivo, imposto e leis", url:"brasil/"}, {id:"impostos-brasil", nome:"Impostos do Brasil", url:"membros/impostos-brasil/", pro:1}]},
     {grupo:"Macro", ico:"globo", itens:[{id:"p-macro", nome:"Juros, câmbio e liquidez", url:"paineis/#macro"}]},
-    {grupo:"Ferramentas", ico:"chave", itens:[{id:"dca", nome:"Calculadora DCA", url:"dca/"}, {id:"laboratorio", nome:"Laboratório de estratégias", url:"laboratorio/"}, {id:"alocacao", nome:"Simulador de alocação", url:"membros/alocacao/", pro:1}, {id:"imposto", nome:"Imposto sobre bitcoin", url:"membros/imposto/", pro:1}, {id:"carta", nome:"Carta do mês", url:"membros/carta/", pro:1}]},
+    {grupo:"Ferramentas", ico:"chave", itens:[{id:"dca", nome:"Calculadora DCA", url:"dca/"}, {id:"alocacao", nome:"Simulador de alocação", url:"membros/alocacao/", pro:1}, {id:"imposto", nome:"Imposto sobre bitcoin", url:"membros/imposto/", pro:1}, {id:"carta", nome:"Carta do mês", url:"membros/carta/", pro:1}]},
     {grupo:"Explorar", ico:"lupa", itens:[{id:"graficos", nome:"Todas as métricas", url:"graficos/"}, {id:"metricas", nome:"Catálogo de métricas", url:"metricas/"}, {id:"aprenda", nome:"Aprenda on-chain", url:"aprenda/"}]},
     {id:"painel", nome:"Minha conta", url:"membros/", ico:"estrela", pro:1}
   ];

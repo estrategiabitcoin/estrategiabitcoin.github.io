@@ -74,7 +74,7 @@
     box.innerHTML = "";
     var J = R.regras.janelas;
     box.appendChild(el("div", {class:"pl-cab pn-topo"}, [
-      el("p", {class:"pl-trilha", text:"Ferramentas · Laboratório"}),
+      el("p", {class:"pl-trilha", text:"Metodologia · Laboratório"}),
       el("h1", {class:"pl-h1", text:"Laboratório de estratégias"}),
       el("p", {class:"pl-desc", text:"Regras conhecidas de análise técnica, de tendência, de regime e as nossas regras de aporte, todas passando pelo mesmo teste rígido. A maioria reprova, e aqui você vê o motivo de cada reprovação."}),
       el("p", {class:"pl-meta"}, ["Testado em " + dt(R.feito_em) + " · Dados: ", el("a", {href:"https://bitview.space/", target:"_blank", rel:"noopener", text:"Bitview (bitview.space)"}), ", ", el("a", {href:"https://creativecommons.org/licenses/by/4.0/deed.pt-br", target:"_blank", rel:"noopener", text:"CC BY 4.0"}), " · Gráficos: TradingView"])]));
