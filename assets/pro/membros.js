@@ -181,7 +181,7 @@
       ["graficos/", "Gráficos", "Todas as métricas com busca, comparar duas no mesmo gráfico e o histórico dia a dia."],
       ["membros/alocacao/", "Simulador de alocação", "Quanto da carteira em bitcoin, com rebalanceamento, contra o CDI, em reais."],
       ["membros/imposto/", "Imposto sobre bitcoin", "DARF do mês, imposto do exterior e o que vai na declaração."],
-      ["membros/impostos-brasil/", "Impostos do Brasil", "Arrecadação federal ano a ano, dias trabalhados para pagar impostos e cada tributo, no estilo do Impostômetro."],
+      ["membros/impostos-brasil/", "Impostos do Brasil", "Os impostos pagos no ano, ao vivo, a arrecadação federal ano a ano, os dias trabalhados para pagar impostos e cada tributo."],
       ["membros/carta/", "Carta do mês", "O resumo do mês para o seu cliente, com a marca da sua empresa."]
     ].map(function(f){ return el("a", {class:"cartao", href:EB.raiz + f[0], style:"text-decoration:none;color:inherit;display:block"}, [el("b", {text:f[1]}), el("p", {class:"suave pequeno", style:"margin:6px 0 0", text:f[2]})]); })));
     box.appendChild(el("h2", {class:"disp", text:"Textos do Pro"}));
