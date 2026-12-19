@@ -8,7 +8,7 @@ Uso:
   python coleta.py --csv btc.csv        # usa um CSV da Coin Metrics já baixado
   python coleta.py --fng fng.json --macro macro.json   # arquivos extras já baixados
 
-Fontes (todas gratuitas, sem chave, com uso comercial permitido):
+Fontes (todas gratuitas, com uso comercial permitido; o FRED usa a chave da API em FRED_API_KEY quando existir):
   Bitview (bitview.space)     preço, MVRV, valor de mercado, oferta, hashrate (CC BY 4.0, com crédito)
   alternative.me              Fear & Greed (uso comercial com crédito junto ao dado)
   Banco Central (SGS, Focus)  Selic meta (432), IPCA 12 meses (13522), dólar PTAX (1), IPCA esperado em 12 meses (Focus)
@@ -16,7 +16,7 @@ Fontes (todas gratuitas, sem chave, com uso comercial permitido):
                               juro real (DFII10), inflação implícita (T10YIE), conta do Tesouro (WTREGEN), reverse repo (RRPONTSYD)
 Se o Bitview falhar, o script para e o dados.json anterior fica no ar (sem reserva de fonte não comercial).
 """
-import argparse, csv, json, math, statistics, sys, urllib.request
+import argparse, csv, json, math, os, statistics, sys, urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 UA = {"User-Agent": "Mozilla/5.0 (termometro-estrategia-bitcoin)", "Accept": "application/json, text/csv, */*"}
@@ -98,6 +98,18 @@ def sgs(serie, n=24):
              "v": float(x["valor"])} for x in j]
 
 def fred(serie, n=400):
+    """Série do FRED. Com a chave da API (segredo FRED_API_KEY no GitHub), usa a API oficial, como pedem os termos do
+    FRED para programas; sem chave, ou se a API falhar, o CSV do gráfico (que o FRED às vezes recusa com 403)."""
+    chave = os.environ.get("FRED_API_KEY", "").strip()
+    if chave:
+        try:
+            j = get("https://api.stlouisfed.org/fred/series/observations"
+                    f"?series_id={serie}&api_key={chave}&file_type=json&sort_order=desc&limit={min(int(n * 1.2) + 50, 100000)}")
+            obs = [o for o in reversed(j.get("observations", [])) if o.get("value") not in (".", "", None)]
+            if obs:
+                return [{"d": o["date"], "v": float(o["value"])} for o in obs][-n:]
+        except Exception as e:  # a mensagem do urllib não traz o endereço, então a chave não aparece no log
+            print(f"aviso: API do FRED falhou em {serie} ({e}); tentando o CSV", file=sys.stderr)
     txt = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}", as_json=False)
     rows = list(csv.reader(txt.splitlines()))[1:]
     out = [{"d": r[0], "v": float(r[1])} for r in rows if r[1] not in (".", "")]

@@ -1,7 +1,8 @@
 /* Tema claro, automático ou escuro (como no SkyNeo). Vem no <head> de toda página, logo depois da linha que aplica
    o tema salvo (sem piscar). O CSS do site usa light-dark(claro, escuro) (scripts/tema.py), então trocar o tema é
    só trocar data-theme no <html>. Este arquivo cuida do resto:
-   1. os botões Claro, Auto e Escuro (no menu lateral da Plataforma e no cabeçalho das outras páginas);
+   1. o controle discreto "Tema: Automático", como no Glassnode: abre Claro, Automático e Escuro (última linha do menu
+      lateral da Plataforma e rodapé das outras páginas; fora da barra de cima);
    2. as cores dos gráficos (Lightweight Charts não lê CSS): no claro, linha branca vira quase preta, grade e texto
       escurecem, amarelo e verde claro ficam mais fortes; ao trocar de tema os gráficos abertos mudam na hora;
    3. as cores fixas dos gráficos em SVG (grade, eixos, linha branca), por CSS.
@@ -159,25 +160,22 @@
   var css = document.createElement("style");
   css.id = "eb-tema-css";
   css.textContent =
-    ".eb-tema{display:inline-grid;grid-template-columns:repeat(3,auto);gap:2px;padding:2px;border-radius:8px;background:light-dark(#e6e8ec,#1e1f23);border:1px solid light-dark(#dcdfe4,#26272c);flex:none}" +
-    ".eb-tema button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:28px;min-width:30px;padding:0 9px;border:0;border-radius:6px;background:transparent;color:light-dark(#5b5f68,#a1a3ab);font:700 12px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}" +
-    ".eb-tema button:hover{color:light-dark(#111318,#fff)}" +
-    ".eb-tema button[aria-pressed=true]{background:light-dark(#fff,#2c2e35);color:light-dark(#111318,#fff);box-shadow:0 1px 2px light-dark(rgba(15,23,42,.14),rgba(0,0,0,.45))}" +
-    ".eb-tema button:focus-visible{outline:2px solid #16a34a;outline-offset:1px}" +
+    /* controle discreto, como no Glassnode: uma linha pequena "Tema: Automático" que abre um menu com as 3 opções */
+    ".eb-tema{position:relative;display:inline-block;flex:none}" +
+    ".eb-tema-bt{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 6px;margin:0 -6px;border:0;border-radius:6px;background:transparent;color:light-dark(#6d727e,#6e717a);font:500 12px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}" +
+    ".eb-tema-bt:hover,.eb-tema-bt[aria-expanded=true]{color:light-dark(#111318,#f4f4f5);background:light-dark(rgba(15,23,42,.05),rgba(255,255,255,.05))}" +
+    ".eb-tema-bt:focus-visible,.eb-tema-menu button:focus-visible{outline:2px solid #16a34a;outline-offset:1px}" +
     ".eb-tema svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}" +
     ".eb-tema .eb-meia{fill:currentColor;stroke:none}" +
-    ".eb-tema.so-icone button{padding:0;width:30px}" +
-    ".eb-tema-caixa{margin-top:auto;padding:16px 6px 2px;display:flex;flex-direction:column;gap:7px}" +
-    /* no menu lateral da Plataforma fica preso embaixo, à vista mesmo com a lista longa */
-    ".pl-lado .eb-tema-caixa{position:sticky;bottom:-20px;z-index:3;margin:auto -10px -20px;padding:10px 16px 14px;background:light-dark(#f2f3f5,#0f1012);border-top:1px solid light-dark(#e3e5e9,#26272c)}" +
-    ".eb-tema-caixa>span{font:500 .64rem/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#6d727e,#6e717a);padding:0 4px}" +
-    ".eb-tema-caixa .eb-tema{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}" +
-    ".top .eb-tema,.cab .eb-tema{margin-left:12px}" +
-    "@media (min-width:961px) and (max-width:1120px){.cab .wrap{gap:14px}.cab .wrap>nav a{padding:8px 8px}}" +
-    ".top .logo b{white-space:nowrap}" +
-    "@media (min-width:861px) and (max-width:1100px){.top .wrap{gap:18px}.top .nav{gap:16px}}" +
-    "@media (max-width:860px){.top .eb-tema{margin-left:auto}.top .eb-tema~.menu-eb{margin-left:8px}}" +
-    "@media (max-width:420px){.top .eb-tema,.cab .eb-tema{margin-left:6px}.top .eb-tema{margin-left:auto}.eb-tema.so-icone button{width:26px;min-width:26px}}" +
+    ".eb-tema-menu{position:absolute;left:0;bottom:calc(100% + 6px);z-index:80;min-width:176px;display:flex;flex-direction:column;padding:4px;border-radius:8px;background:light-dark(#fff,#17181b);border:1px solid light-dark(#dcdfe4,#2c2d33);box-shadow:0 10px 28px light-dark(rgba(15,23,42,.14),rgba(0,0,0,.5))}" +
+    ".eb-tema-menu[hidden]{display:none}" +
+    ".eb-tema-menu button{display:flex;align-items:center;gap:8px;padding:8px 10px;border:0;border-radius:6px;background:none;color:light-dark(#2a2d33,#d4d4d8);font:500 13px/1.2 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}" +
+    ".eb-tema-menu button:hover{background:light-dark(#f2f3f5,#26272c);color:light-dark(#111318,#fff)}" +
+    ".eb-tema-menu button[aria-checked=true]{color:light-dark(#111318,#fff);font-weight:700}" +
+    ".eb-tema-menu button[aria-checked=true]::after{content:'';margin-left:auto;width:6px;height:6px;border-radius:50%;background:#16a34a}" +
+    /* Plataforma: última linha do menu lateral; resto do site: no rodapé */
+    ".pl-lado .eb-tema{display:block;position:sticky;bottom:-20px;z-index:3;margin:auto -10px -20px;padding:6px 16px 10px;background:light-dark(#f2f3f5,#0f1012);border-top:1px solid light-dark(#e3e5e9,#26272c)}" +
+    ".eb-tema-rod{margin-top:14px}" +
     /* SVG desenhados com cor fixa (gráficos das páginas e o URPD) */
     "svg [stroke='#2b2b2b' i]{stroke:light-dark(#e1e3e7,#2b2b2b)}" +
     "svg [stroke='#555' i],svg [stroke='#555555' i]{stroke:light-dark(#a9acb3,#555)}" +
@@ -190,43 +188,56 @@
     "svg text[fill='#fddd10' i]{fill:light-dark(#8a7600,#fddd10)}";
   (document.head || R).appendChild(css);
 
-  /* ===== Botões ===== */
+  /* ===== Controle: "Tema: Automático" que abre Claro, Automático e Escuro ===== */
   var ICO = {
     light:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',
     auto:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="eb-meia" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>',
     dark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/></svg>'
   };
-  var NOME = {light:"Claro", auto:"Auto", dark:"Escuro"};
-  var DICA = {light:"Tema claro", auto:"Tema automático: segue o aparelho", dark:"Tema escuro"};
-  var grupos = [];
-  function botoes(soIcone){
-    var g = document.createElement("div");
-    g.className = "eb-tema" + (soIcone ? " so-icone" : "");
-    g.setAttribute("role", "group"); g.setAttribute("aria-label", "Tema do site");
+  var NOME = {light:"Claro", auto:"Automático", dark:"Escuro"};
+  var controles = [];
+  function controle(){
+    var c = document.createElement("div"), bt = document.createElement("button"), menu = document.createElement("div");
+    c.className = "eb-tema";
+    bt.type = "button"; bt.className = "eb-tema-bt"; bt.setAttribute("aria-haspopup", "menu"); bt.setAttribute("aria-expanded", "false");
+    menu.className = "eb-tema-menu"; menu.setAttribute("role", "menu"); menu.setAttribute("aria-label", "Tema do site"); menu.hidden = true;
     ["light", "auto", "dark"].forEach(function(v){
       var b = document.createElement("button");
-      b.type = "button"; b.dataset.th = v; b.title = DICA[v]; b.setAttribute("aria-label", DICA[v]);
-      b.innerHTML = ICO[v] + (soIcone ? "" : "<span>" + NOME[v] + "</span>");
-      b.addEventListener("click", function(){ tema(v); });
-      g.appendChild(b);
+      b.type = "button"; b.dataset.th = v; b.setAttribute("role", "menuitemradio");
+      b.innerHTML = ICO[v] + "<span>" + NOME[v] + (v === "auto" ? " (do aparelho)" : "") + "</span>";
+      b.addEventListener("click", function(){ tema(v); fecha(); bt.focus(); });
+      menu.appendChild(b);
     });
-    grupos.push(g); marcar();
-    return g;
+    function fecha(){ menu.hidden = true; bt.setAttribute("aria-expanded", "false"); }
+    bt.addEventListener("click", function(e){ e.stopPropagation(); var abre = menu.hidden; menu.hidden = !abre; bt.setAttribute("aria-expanded", String(abre)); if(abre){ var at = menu.querySelector("[aria-checked=true]"); if(at) at.focus(); } });
+    document.addEventListener("click", function(e){ if(!menu.hidden && !c.contains(e.target)) fecha(); });
+    c.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && !menu.hidden){ fecha(); bt.focus(); }
+      if((e.key === "ArrowDown" || e.key === "ArrowUp") && !menu.hidden){ e.preventDefault(); var bs = [].slice.call(menu.children), k = bs.indexOf(document.activeElement); bs[(k + (e.key === "ArrowDown" ? 1 : bs.length - 1)) % bs.length].focus(); }
+    });
+    c.appendChild(menu); c.appendChild(bt);
+    controles.push({bt:bt, menu:menu}); marcar();
+    return c;
   }
-  function marcar(){ var v = salvo(); grupos.forEach(function(g){ [].forEach.call(g.children, function(b){ b.setAttribute("aria-pressed", String(b.dataset.th === v)); }); }); }
+  function marcar(){
+    var v = salvo();
+    controles.forEach(function(x){
+      x.bt.innerHTML = ICO[v] + "<span>Tema: " + NOME[v] + "</span>";
+      x.bt.setAttribute("aria-label", "Tema do site: " + NOME[v] + ". Trocar");
+      [].forEach.call(x.menu.children, function(b){ b.setAttribute("aria-checked", String(b.dataset.th === v)); });
+    });
+  }
   function por(){
     if(document.querySelector(".eb-tema")) return;
     var lado = document.querySelector(".pl-lado");
-    if(lado){ var cx = document.createElement("div"); cx.className = "eb-tema-caixa"; var sp = document.createElement("span"); sp.textContent = "Tema"; cx.appendChild(sp); cx.appendChild(botoes(false)); lado.appendChild(cx); return; }
-    var dir = document.querySelector("header.cab .dir");
-    if(dir){ dir.insertBefore(botoes(true), dir.firstChild); return; }
-    var top = document.querySelector("header.top .wrap");
-    if(top){ var antes = top.querySelector(".btn-pro, .menu-eb"); if(antes) top.insertBefore(botoes(true), antes); else top.appendChild(botoes(true)); }
+    if(lado){ lado.appendChild(controle()); return; }
+    var rod = document.querySelector("footer .wrap") || document.querySelector("footer");
+    if(rod){ var d = document.createElement("div"); d.className = "eb-tema-rod"; d.appendChild(controle()); rod.appendChild(d); }
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ por(); corMeta(claro()); });
   else { por(); corMeta(claro()); }
   /* a Plataforma monta o menu lateral depois: tenta de novo quando ele aparecer */
   window.addEventListener("load", por);
 
-  window.EBTEMA = {claro:claro, tema:tema, atual:salvo, cor:function(c){ return claro() ? paraClaro(c) : c; }, ao:function(f){ ouvintes.push(f); }, botoes:botoes};
+  window.EBTEMA = {claro:claro, tema:tema, atual:salvo, cor:function(c){ return claro() ? paraClaro(c) : c; }, ao:function(f){ ouvintes.push(f); }, controle:controle};
 })();
