@@ -39,6 +39,12 @@ jobs:
       - name: Bitview e stablecoins (arquivo do dia para os painéis abrirem rápido)
         continue-on-error: true
         run: python scripts/bitview_json.py --saida painel/bitview.json
+      - name: Pontos de virada da tendência (ruptures, a partir do preço semanal)
+        if: github.event.schedule != '47 */3 * * *'
+        continue-on-error: true
+        run: |
+          pip install --quiet ruptures==1.1.10 numpy
+          python scripts/viradas.py --entrada painel/bitview.json --saida painel/viradas.json
       - name: Livros e textos do Substack
         run: python scripts/montar_site.py
       - name: Publicar
