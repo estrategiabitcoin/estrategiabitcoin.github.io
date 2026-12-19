@@ -9,6 +9,7 @@
 Roda no GitHub Actions (.github/workflows/atualizar.yml). Se o Substack
 não responder, a lista de textos fica como estava.
 """
+import time
 import html
 import json
 import re
@@ -59,6 +60,29 @@ def baixar(url, timeout=30):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
+
+
+# O Substack às vezes responde 403 aos servidores do GitHub. Plano B: a ponte do próprio site na Cloudflare
+# (functions/api/substack.js), que busca o mesmo feed pela rede da Cloudflare.
+PONTE = "https://estrategiabitcoin.com.br/api/substack?r="
+
+
+def baixar_substack(recurso):
+    """recurso: "feed" ou "sitemap". Tenta direto no Substack (2 vezes) e, se falhar, pela ponte (3 vezes)."""
+    caminho = {"feed": "/feed", "sitemap": "/sitemap.xml"}[recurso]
+    erros = []
+    for nome, url, vezes in (("Substack", SUBSTACK + caminho, 2), ("ponte do site", PONTE + recurso, 3)):
+        for tentativa in range(1, vezes + 1):
+            try:
+                dado = baixar(url, timeout=45)
+                if nome != "Substack" or tentativa > 1:
+                    print(f"{recurso} do Substack lido pela {nome}" if nome != "Substack" else f"{recurso} do Substack lido na 2ª tentativa")
+                return dado
+            except Exception as ex:
+                erros.append(f"{nome}: {ex}")
+                if tentativa < vezes:
+                    time.sleep(10)
+    raise RuntimeError("; ".join(erros))
 
 
 def trocar_bloco(h, nome, novo):
@@ -195,7 +219,7 @@ def rotulo(slug, desc, cfg):
 
 
 def bloco_posts(cfg):
-    xml = baixar(SUBSTACK + "/feed")
+    xml = baixar_substack("feed")
     canal = ET.fromstring(xml).find("channel")
     itens = []
     ocultar = set(cfg.get("ocultar", []))
@@ -226,7 +250,7 @@ def bloco_posts(cfg):
 
 
 def total_textos():
-    xml = baixar(SUBSTACK + "/sitemap.xml").decode("utf-8", "replace")
+    xml = baixar_substack("sitemap").decode("utf-8", "replace")
     return len(set(re.findall(r"<loc>[^<]*/p/[^<]+</loc>", xml)))
 
 
