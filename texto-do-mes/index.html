@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/tema.js?v=07b8bb96"></script>
 <link rel="preconnect" href="https://zufdshtgqfosnxvjyoms.supabase.co" crossorigin>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="../assets/marca/favicon.png">
@@ -13,19 +15,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=fa559739">
-<style>
+<link rel="stylesheet" href="../assets/site.css?v=a7452b5c">
+<style>:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
 .tm{padding:56px 0 88px}
 .tm .wrap{max-width:760px}
 .tm h1{font-size:clamp(1.9rem,3.8vw,2.7rem);margin-top:12px;line-height:1.15}
-.tm .sub{color:#c9cbd1;font-size:1.1rem;margin-top:14px}
+.tm .sub{color:#c9cbd1;color:light-dark(#2e3036, #c9cbd1);font-size:1.1rem;margin-top:14px}
 .tm .meta{color:var(--texto-fraco);font:500 .78rem/1.4 var(--mono);letter-spacing:.04em;margin-top:16px}
-.corpo{margin-top:34px;font-size:1.06rem;line-height:1.72;color:#dfe1e6}
+.corpo{margin-top:34px;font-size:1.06rem;line-height:1.72;color:#dfe1e6;color:light-dark(#1a1b1f, #dfe1e6)}
 .corpo p{margin:0 0 1.05em}.corpo h2{font-family:var(--display);font-size:1.42rem;margin:1.8em 0 .6em;color:var(--texto)}
 .corpo ul,.corpo ol{margin:0 0 1.1em;padding-left:1.3em}.corpo li p{margin:0 0 .4em}
 .corpo figure{margin:1.6em 0}.corpo img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
 .corpo figcaption{color:var(--texto-fraco);font-size:.86rem;margin-top:8px;line-height:1.5}
-.corpo a{color:var(--amarelo)}.corpo strong{color:var(--texto)}
+.corpo a{color:var(--amarelo);color:light-dark(#887600, var(--amarelo))}.corpo strong{color:var(--texto)}
 .corpo blockquote{border-left:3px solid var(--amarelo);padding-left:14px;color:var(--texto-suave)}
 .trava{position:relative;max-height:340px;overflow:hidden}
 .trava::after{content:"";position:absolute;inset:auto 0 0 0;height:220px;background:linear-gradient(transparent,var(--fundo))}

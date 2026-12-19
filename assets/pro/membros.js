@@ -144,8 +144,8 @@
     function adicionar(){
       var sel = el("select", {"aria-label":"Gráfico para adicionar"}), per = el("select", {"aria-label":"Período"});
       CAT.GRUPOS.forEach(function(g){
-        var og = el("optgroup", {label:g.nome});
-        g.itens.filter(CAT.temDado).forEach(function(m){ og.appendChild(el("option", {value:m.id, text:m.nome})); });
+        var og = el("optgroup", {label:(g.secao ? g.secao + " · " : "") + g.nome});
+        g.itens.filter(function(m){ return !CAT.bloqueada(m) && (CAT.temDado(m) || m.bvd); }).forEach(function(m){ og.appendChild(el("option", {value:m.id, text:m.nome})); });
         if(og.children.length) sel.appendChild(og);
       });
       [[1461,"4 anos"],[730,"2 anos"],[365,"1 ano"],[0,"Tudo"]].forEach(function(p){ per.appendChild(el("option", {value:String(p[0]), text:p[1]})); });
@@ -161,7 +161,7 @@
     }
     Promise.all([CAT.carregar(), EB.rpc("meu_painel")]).then(function(r){
       itens = Array.isArray(r[1]) ? r[1] : CAT.PADRAO.map(function(x){ return {id:x.id, cmp:null, dias:x.dias}; });
-      itens = itens.filter(function(it){ return CAT.temDado(CAT.porId(it.id)); });
+      itens = itens.filter(function(it){ var m = CAT.porId(it.id); return m && (CAT.temDado(m) || m.bvd); });
       alvo.innerHTML = "";
       alvo.appendChild(el("p", {class:"suave", style:"max-width:70ch", text:"Os gráficos que você escolheu, sempre atualizados. Arraste e dê zoom em cada um; ordene, tire e adicione gráficos como quiser. Para comparar dois indicadores, monte na página de Gráficos e clique em “Fixar no meu painel”."}));
       alvo.appendChild(grade); alvo.appendChild(adicionar());

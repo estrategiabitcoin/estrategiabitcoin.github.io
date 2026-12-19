@@ -249,16 +249,17 @@
     return document.title.split("·")[0].trim();
   }
   function baixar(box,c,o){
+    var TC=window.EBTEMA?EBTEMA.cor:function(x){return x;},CL=!!(window.EBTEMA&&EBTEMA.claro());
     var shot=c.takeScreenshot(),r=shot.width/Math.max(1,box.clientWidth),pad=Math.round(18*r),top=Math.round(56*r),pe=Math.round(40*r);
     var cv=document.createElement("canvas");cv.width=shot.width+pad*2;cv.height=shot.height+top+pe;var g=cv.getContext("2d");
-    g.fillStyle="#0d0e10";g.fillRect(0,0,cv.width,cv.height);
-    g.fillStyle="#f4f4f5";g.font="800 "+Math.round(19*r)+"px 'Inter Tight', Inter, sans-serif";g.fillText(tituloDe(box,o),pad,Math.round(32*r));
+    g.fillStyle=CL?"#f5f6f8":"#0d0e10";g.fillRect(0,0,cv.width,cv.height);
+    g.fillStyle=TC("#f4f4f5");g.font="800 "+Math.round(19*r)+"px 'Inter Tight', Inter, sans-serif";g.fillText(tituloDe(box,o),pad,Math.round(32*r));
     var rg=c.timeScale().getVisibleRange();
-    if(rg){g.fillStyle="#a1a3ab";g.font="500 "+Math.round(12*r)+"px Inter, sans-serif";g.fillText(dm(iso(rg.from))+" a "+dm(iso(rg.to)),pad,Math.round(49*r));}
+    if(rg){g.fillStyle=TC("#a1a3ab");g.font="500 "+Math.round(12*r)+"px Inter, sans-serif";g.fillText(dm(iso(rg.from))+" a "+dm(iso(rg.to)),pad,Math.round(49*r));}
     g.drawImage(shot,pad,top);
     g.fillStyle="#fddd10";g.fillRect(pad,cv.height-pe+Math.round(11*r),Math.round(5*r),Math.round(16*r));
-    g.fillStyle="#f4f4f5";g.font="700 "+Math.round(12*r)+"px Inter, sans-serif";g.fillText("Estratégia Bitcoin · estrategiabitcoin.com.br",pad+Math.round(12*r),cv.height-Math.round(15*r));
-    g.fillStyle="#6f7178";g.font="500 "+Math.round(10*r)+"px Inter, sans-serif";g.textAlign="right";
+    g.fillStyle=TC("#f4f4f5");g.font="700 "+Math.round(12*r)+"px Inter, sans-serif";g.fillText("Estratégia Bitcoin · estrategiabitcoin.com.br",pad+Math.round(12*r),cv.height-Math.round(15*r));
+    g.fillStyle=TC("#6f7178");g.font="500 "+Math.round(10*r)+"px Inter, sans-serif";g.textAlign="right";
     g.fillText((o.fonte?"Fonte: "+o.fonte+" · ":"")+"Gráfico: TradingView",cv.width-pad,cv.height-Math.round(15*r));
     cv.toBlob(function(b){if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);
       a.download="estrategia-bitcoin-"+tituloDe(box,o).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)+".png";
@@ -307,21 +308,21 @@
   /* Estilo dos botões e da dica (uma vez por página) */
   var css=document.createElement("style");
   css.textContent=".g-tools{position:absolute;top:8px;left:8px;z-index:3;display:flex;gap:6px}"+
-    ".g-tools button{font:600 .72rem/1 'IBM Plex Mono',monospace;letter-spacing:.04em;min-height:26px;min-width:30px;padding:0 9px;border-radius:6px;border:1px solid #3a3a3a;background:rgba(13,13,13,.85);color:#a3a3a3;cursor:pointer}"+
-    ".g-tools button:hover{color:#fff;border-color:#666}.g-tools button[aria-pressed=true]{color:#171717;background:#fddd10;border-color:#fddd10}"+
-    ".g-dica{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:rgba(13,13,13,.9);border:1px solid #3a3a3a;border-radius:8px;padding:8px 12px;font-size:.8rem;color:#ddd;pointer-events:none;opacity:0;transition:opacity .2s}"+
-    ".g-dica.on{opacity:1}.g-ativo{outline:1px solid #555}"+
+    ".g-tools button{font:600 .72rem/1 'IBM Plex Mono',monospace;letter-spacing:.04em;min-height:26px;min-width:30px;padding:0 9px;border-radius:6px;border:1px solid #3a3a3a;border:1px solid light-dark(#cdd0d6, #3a3a3a);background:rgba(13,13,13,.85);background:light-dark(rgba(255,255,255,0.85), rgba(13,13,13,.85));color:#a3a3a3;color:light-dark(#565962, #a3a3a3);cursor:pointer}"+
+    ".g-tools button:hover{color:#fff;color:light-dark(#131416, #fff);border-color:#666;border-color:light-dark(#9a9da5, #666)}.g-tools button[aria-pressed=true]{color:#171717;background:#fddd10;border-color:#fddd10}"+
+    ".g-dica{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:rgba(13,13,13,.9);background:light-dark(rgba(255,255,255,0.9), rgba(13,13,13,.9));border:1px solid #3a3a3a;border:1px solid light-dark(#cdd0d6, #3a3a3a);border-radius:8px;padding:8px 12px;font-size:.8rem;color:#ddd;color:light-dark(#1f2125, #ddd);pointer-events:none;opacity:0;transition:opacity .2s}"+
+    ".g-dica.on{opacity:1}.g-ativo{outline:1px solid #555;outline:1px solid light-dark(#a9acb3, #555)}"+
     ".g-barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin:0 0 6px}"+
     ".g-esq,.g-dir{display:flex;flex-wrap:wrap;gap:5px;align-items:center}"+
-    ".g-sel,.g-chip{font:600 .72rem/1 'IBM Plex Mono',monospace;color:#d4d4d8;background:#1b1c20;border:1px solid #2c2d33;border-radius:6px;height:26px;cursor:pointer}"+
+    ".g-sel,.g-chip{font:600 .72rem/1 'IBM Plex Mono',monospace;color:#d4d4d8;color:light-dark(#26282c, #d4d4d8);background:#1b1c20;background:light-dark(#eef0f3, #1b1c20);border:1px solid #2c2d33;border:1px solid light-dark(#dcdfe4, #2c2d33);border-radius:6px;height:26px;cursor:pointer}"+
     ".g-sel{-webkit-appearance:none;appearance:none;padding:0 20px 0 8px;background-image:linear-gradient(45deg,transparent 50%,#8a8c94 50%),linear-gradient(135deg,#8a8c94 50%,transparent 50%);background-position:calc(100% - 11px) 11px,calc(100% - 7px) 11px;background-size:4px 4px;background-repeat:no-repeat}"+
-    ".g-chip{padding:0 9px;min-width:30px}.g-sel:hover,.g-chip:hover{border-color:#4a4b52;color:#fff}"+
-    ".g-per{display:inline-flex;align-items:center;gap:5px;color:#8a8c94}"+
+    ".g-chip{padding:0 9px;min-width:30px}.g-sel:hover,.g-chip:hover{border-color:#4a4b52;border-color:light-dark(#b9bcc3, #4a4b52);color:#fff;color:light-dark(#131416, #fff)}"+
+    ".g-per{display:inline-flex;align-items:center;gap:5px;color:#8a8c94;color:light-dark(#646873, #8a8c94)}"+
     ".g-maisbox{position:relative}.g-mais{font-size:1rem;padding:0;width:28px}"+
-    ".g-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:200px;display:flex;flex-direction:column;background:#17181b;border:1px solid #2c2d33;border-radius:8px;padding:4px;box-shadow:0 10px 28px rgba(0,0,0,.5)}"+
+    ".g-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:200px;display:flex;flex-direction:column;background:#17181b;background:light-dark(#ffffff, #17181b);border:1px solid #2c2d33;border:1px solid light-dark(#dcdfe4, #2c2d33);border-radius:8px;padding:4px;box-shadow:0 10px 28px rgba(0,0,0,.5);box-shadow:0 10px 28px light-dark(rgba(15,23,42,0.175), rgba(0,0,0,.5))}"+
     ".g-menu[hidden]{display:none}"+
-    ".g-menu a,.g-menu button{font:500 .84rem/1.2 Inter,system-ui,sans-serif;color:#e4e4e7;background:none;border:0;text-align:left;padding:8px 10px;border-radius:6px;text-decoration:none;cursor:pointer}"+
-    ".g-menu a:hover,.g-menu button:hover{background:#26272c;color:#fff}";
+    ".g-menu a,.g-menu button{font:500 .84rem/1.2 Inter,system-ui,sans-serif;color:#e4e4e7;color:light-dark(#17191c, #e4e4e7);background:none;border:0;text-align:left;padding:8px 10px;border-radius:6px;text-decoration:none;cursor:pointer}"+
+    ".g-menu a:hover,.g-menu button:hover{background:#26272c;background:light-dark(#e3e5e9, #26272c);color:#fff;color:light-dark(#131416, #fff)}";
   document.head.appendChild(css);
 
   window.EBG={chart:chart,br:br,usd:usd,dm:dm};

@@ -64,6 +64,18 @@
   var contratos = function(v){ return v == null || isNaN(v) ? "sem dado" : (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), 0) + " contratos"; };
   var COT_FONTE = "CFTC, relatório Commitments of Traders (Traders in Financial Futures), dado público do governo dos EUA";
   var pct2 = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 2) + "%"; };
+  /* formatos das métricas lidas direto do Bitview */
+  function escala(v, u){ var a = Math.abs(v), s = v < 0 ? "−" : ""; return s + (a >= 1e12 ? num(a / 1e12, 2) + " tri" : a >= 1e9 ? num(a / 1e9, 1) + " bi" : a >= 1e6 ? num(a / 1e6, 1) + " mi" : a >= 1e4 ? num(a / 1e3, 0) + " mil" : num(a, a < 10 ? 2 : 0)) + u; }
+  var usdg = function(v){ return v == null || isNaN(v) ? "sem dado" : (v < 0 ? "−" : "") + "US$ " + escala(Math.abs(v), ""); };
+  var qtd = function(v){ return v == null || isNaN(v) ? "sem dado" : escala(v, ""); };
+  var btcq = function(v){ return v == null || isNaN(v) ? "sem dado" : (Math.abs(v) >= 100 ? num(v, 0) : Math.abs(v) >= 1 ? num(v, 2) : num(v, 4)) + " BTC"; };
+  var btcm = function(v){ return v == null || isNaN(v) ? "sem dado" : escala(v, " BTC"); };
+  var usd2 = function(v){ return v == null || isNaN(v) ? "sem dado" : "US$ " + num(v, 2); };
+  var sats = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 0) + " sats"; };
+  var minutos = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 1) + " min"; };
+  var mb = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 2) + " MB"; };
+  var mivb = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 0) + " mi vB"; };
+  var eur = function(v){ return v == null || isNaN(v) ? "sem dado" : "€ " + num(v, 2) + " tri"; };
   /* série do COT da CME convertida de contratos (5 BTC cada) para BTC */
   function cme(d, k){ return bv(d, k).map(function(v){ return v == null ? null : v * 5; }); }
   function soma(ls){ return ls[0].map(function(_, i){ var t = 0, ok = false; ls.forEach(function(l){ if(l[i] != null){ t += l[i]; ok = true; } }); return ok ? t : null; }); }
@@ -434,11 +446,136 @@
        texto:"O balanço do Fed menos o dinheiro parado na conta do Tesouro e no reverse repo: a parte da liquidez que de fato circula. É uma das medidas que mais acompanharam o bitcoin desde 2020. Cálculo do EB sobre o FRED."}
     ]}
   ];
+  /* ===== Métricas lidas direto do Bitview (bitview.space/api, CC BY 4.0), sem passar pelo banco do EB =====
+     bvd: [[série ou lista de séries para somar, nome da linha, cor, linha fina, multiplicador, série que divide], ...]
+     Os dados vêm na hora em que o gráfico abre (EBCAT.quando), em lotes que respeitam o limite de peso da API. */
+  function BVM(o){
+    o.fonte = "bvd";
+    o.linhas = function(d){
+      return o.bvd.map(function(s, j){ var k = s[4] || 1; return {nome:s[1], cor:s[2], fina:!!s[3], v:col(d, j + 1).map(function(v){ return v == null || !isFinite(v) ? null : v * k; })}; });
+    };
+    return o;
+  }
+  var MAIS = [
+    BVM({id:"maxima", nome:"Máxima histórica", fmt:usd, log:true, bvd:[["price_close","Preço",C.branco,1], ["price_ath","Máxima histórica",C.ouro]], texto:"O preço de fechamento de cada dia e a maior marca já alcançada até aquela data. A distância entre as duas linhas mostra quanto falta para um novo recorde."}),
+    BVM({id:"dias-maxima", nome:"Dias desde a máxima histórica", fmt:dias, bvd:[["days_since_price_ath","Dias desde o último recorde",C.ouro]], texto:"Quantos dias se passaram desde o último recorde de preço. Nos mercados de baixa passados, essa contagem chegou a passar de 1.000 dias."}),
+    BVM({id:"retornos", nome:"Retorno em 1, 3 e 12 meses", fmt:sinal, zero:true, bvd:[["price_return_1m","1 mês",C.branco,1], ["price_return_3m","3 meses",C.azul], ["price_return_1y","12 meses",C.ouro]], texto:"Quanto o preço mudou nos últimos 1, 3 e 12 meses, dia a dia. Ajuda a ver se o movimento está ganhando ou perdendo força."}),
+    BVM({id:"retornos-longos", nome:"Retorno em 2 e 4 anos", fmt:sinal, zero:true, bvd:[["price_return_2y","2 anos",C.azul], ["price_return_4y","4 anos",C.ouro]], texto:"O retorno acumulado em janelas de 2 e 4 anos. A janela de 4 anos cobre um ciclo inteiro entre halvings: é o retorno de quem atravessou a alta e a baixa."}),
+    BVM({id:"faixa-ano", nome:"Faixa de preço de 12 meses", fmt:usd, log:true, bvd:[["price_close","Preço",C.branco,1], ["price_max_1y","Máxima de 12 meses",C.verde], ["price_min_1y","Mínima de 12 meses",C.verm]], texto:"O preço entre a máxima e a mínima dos últimos 12 meses. Mostra em que ponto da faixa do último ano o mercado está."}),
+    BVM({id:"leis-potencia", nome:"Leis de potência e pisos", fmt:usd, log:true, bvd:[["price_close","Preço",C.branco,1], ["burger_power_law","Lei de potência (Burger)",C.ouro], ["burger_power_law_floor","Piso de Burger",C.verde], ["mooij_power_law_floor","Piso de Mooij",C.azul], ["sminston_power_law_floor","Piso de Sminston",C.roxo], ["rainbow_lowest_band","Faixa mais baixa do arco-íris",C.verm]], texto:"Modelos públicos que ligam o preço ao tempo desde a criação do bitcoin, em escala log. As linhas de piso foram ajustadas aos fundos dos ciclos passados. Cálculo do Bitview."}),
+    BVM({id:"s2f-preco", nome:"Modelo stock-to-flow", fmt:usd, log:true, bvd:[["price_close","Preço",C.branco,1], ["stock_to_flow_price","Preço do modelo stock-to-flow",C.ouro]], texto:"O preço previsto pelo modelo stock-to-flow (PlanB, 2019), que liga o preço à escassez: o estoque dividido pela produção do ano. Desde 2021 o preço ficou muito abaixo do modelo; fica aqui como referência histórica."}),
+    BVM({id:"medias-moveis", nome:"Médias móveis de 50 e 200 dias e de 1 ano", fmt:usd, log:true, bvd:[["price_close","Preço",C.branco,1], ["price_sma_50d","Média de 50 dias",C.azul], ["price_sma_200d","Média de 200 dias",C.ouro], ["price_sma_1y","Média de 1 ano",C.verde]], texto:"As médias móveis mais usadas. Preço acima da média de 200 dias é a definição clássica de tendência de alta."}),
+    BVM({id:"valor-mercado", nome:"Valor de mercado e capitalização realizada", fmt:usdg, log:true, bvd:[["market_cap","Valor de mercado",C.ouro], ["realized_cap","Capitalização realizada",C.azul]], texto:"O valor de todo o bitcoin ao preço do dia e quanto ele custou de fato, cada moeda pelo preço em que se moveu pela última vez. A razão entre os dois é o MVRV."}),
+    BVM({id:"end-envio", nome:"Endereços enviando e recebendo", fmt:qtd, bvd:[["sending_address_count_sum_24h","Enviando",C.verm], ["receiving_address_count_sum_24h","Recebendo",C.verde]], texto:"Quantos endereços mandaram e quantos receberam bitcoin em cada dia."}),
+    BVM({id:"end-reativados", nivel:2, nome:"Endereços reativados", fmt:qtd, bvd:[["reactivated_address_count_sum_24h","Endereços reativados por dia",C.ouro]], texto:"Endereços que estavam vazios e voltaram a receber bitcoin. Mostram gente antiga voltando a usar a rede."}),
+    BVM({id:"end-total", nome:"Endereços já usados, com saldo e vazios", fmt:qtd, log:true, bvd:[["total_address_count","Todos os já usados",C.azul], ["funded_address_count","Com saldo",C.ouro], ["empty_address_count","Vazios",C.cinza,1]], texto:"Todos os endereços que já apareceram na blockchain, divididos entre os que ainda têm saldo e os que ficaram vazios. Endereço não é pessoa: uma corretora guarda o dinheiro de milhões em poucos."}),
+    BVM({id:"end-faixas", nivel:2, nome:"Endereços por faixa de saldo", fmt:qtd, log:true, bvd:[["balance_1_to_10_btc_address_count","1 a 10 BTC",C.verde], ["balance_10_to_100_btc_address_count","10 a 100 BTC",C.azul], ["balance_100_to_1k_btc_address_count","100 a 1.000 BTC",C.ouro], ["balance_1k_to_10k_btc_address_count","1.000 a 10.000 BTC",C.verm], [["balance_10k_to_100k_btc_address_count", "balance_over_100k_btc_address_count"],"10.000 BTC ou mais",C.roxo]], texto:"Quantos endereços existem em cada faixa de saldo, de 1 BTC às maiores baleias. Os endereços gigantes costumam ser de corretoras e custodiantes, não de pessoas."}),
+    BVM({id:"end-saldo-medio", nome:"Saldo médio por endereço", fmt:btcq, bvd:[["address_balance_avg","Saldo médio",C.ouro]], texto:"O bitcoin em circulação dividido pelos endereços com saldo. Cai quando o bitcoin se espalha por mais endereços."}),
+    BVM({id:"cap-realizada", nome:"Capitalização realizada", fmt:usdg, log:true, bvd:[["realized_cap","Capitalização realizada",C.ouro]], texto:"Quanto o bitcoin em circulação custou de fato: cada moeda pelo preço em que se moveu pela última vez. Sobe quando entra dinheiro novo na rede."}),
+    BVM({id:"realizado-mediano", nome:"Preço realizado médio e mediano", fmt:usd, log:true, bvd:[["price_close","Preço",C.branco,1], ["realized_price","Preço realizado (média)",C.ouro], ["median_realized_price","Preço realizado mediano",C.azul]], texto:"A média e a mediana do preço em que cada bitcoin se moveu pela última vez. A mediana divide a oferta ao meio: metade das moedas custou menos que ela."}),
+    BVM({id:"preco-investido", nivel:2, nome:"Custo médio ponderado pelo dinheiro", fmt:usd, log:true, bvd:[["price_close","Preço",C.branco,1], ["realized_price","Preço realizado",C.ouro], ["capitalized_price","Custo ponderado pelo dinheiro",C.verde]], texto:"O preço realizado dá o mesmo peso a cada moeda; o custo ponderado pelo dinheiro dá mais peso às moedas que custaram mais dólares. Quando ele fica acima do preço realizado, as compras caras pesam mais na conta de quem segura."}),
+    BVM({id:"mvrv-6m", nivel:2, nome:"MVRV das moedas jovens e antigas", fmt:dois, log:true, bvd:[["age_under_6m_mvrv","Menos de 6 meses",C.verm], ["age_over_6m_mvrv","6 meses ou mais",C.verde]], texto:"O MVRV separado entre as moedas que se moveram nos últimos 6 meses e as paradas há mais tempo. As jovens reagem rápido ao preço; as antigas mostram o lucro de quem segura."}),
+    BVM({id:"precos-modelo", pro:true, nome:"Preço equilibrado, transferido e terminal", fmt:usd, log:true, bvd:[["price_close","Preço",C.branco,1], ["terminal_price","Preço terminal",C.verm], ["transferred_price","Preço transferido",C.ouro], ["balanced_price","Preço equilibrado",C.verde]], texto:"Modelos clássicos de preço feitos a partir dos dias-moeda destruídos. Na leitura usual, o preço equilibrado marca a região de fundo e o terminal, a de topo."}),
+    BVM({id:"percentis-custo", pro:true, nome:"Percentis do custo da oferta", fmt:usd, log:true, bvd:[["price_close","Preço",C.branco,1], ["cost_basis_by_coin_p10","10% das moedas custaram menos que",C.verde], ["cost_basis_by_coin_median","Metade das moedas custou menos que",C.ouro], ["cost_basis_by_coin_p90","90% das moedas custaram menos que",C.verm]], texto:"Em que preços as moedas se moveram pela última vez. Abaixo da linha de 10% está a parte mais barata da oferta; acima da de 90%, a mais cara. Preço perto da linha de 90% quer dizer quase todo mundo no lucro."}),
+    BVM({id:"densidade", pro:true, nome:"Oferta perto do preço", fmt:pct, min:0, bvd:[["supply_density","Oferta que custou até 5% acima ou abaixo do preço",C.ouro]], texto:"A parte da oferta que se moveu pela última vez a até 5% do preço de hoje. Quando é alta, muita gente está perto do zero a zero e o preço tende a encontrar suporte ou resistência ali."}),
+    BVM({id:"oferta-lucro-btc", nome:"Bitcoin no lucro e no prejuízo", fmt:mibtc, bvd:[["supply_in_profit","No lucro",C.verde,0,1e-06], ["supply_in_loss","No prejuízo",C.verm,0,1e-06]], texto:"Quantos bitcoins estão no lucro e no prejuízo, comparando o preço de hoje com o preço em que cada moeda se moveu pela última vez."}),
+    BVM({id:"capital-lucro", nivel:2, nome:"Capital investido no lucro", fmt:pct, min:0, max:100, bvd:[["capital_in_profit_share","Capital no lucro",C.verde]], texto:"A parte do dinheiro investido, pelo preço de compra, que está no lucro. Difere da oferta em lucro porque pesa cada moeda pelo que ela custou."}),
+    BVM({id:"faixas-lucro", pro:true, nome:"Oferta por faixa de lucro e prejuízo", fmt:pct, pilha:true, bvd:[[["loss_50_to_60_percent_supply_share", "loss_60_to_70_percent_supply_share", "loss_70_to_80_percent_supply_share", "loss_80_to_90_percent_supply_share", "loss_90_to_100_percent_supply_share"],"Prejuízo acima de 50%",C.verm], [["loss_0_to_10_percent_supply_share", "loss_10_to_20_percent_supply_share", "loss_20_to_30_percent_supply_share", "loss_30_to_40_percent_supply_share", "loss_40_to_50_percent_supply_share"],"Prejuízo de até 50%","#f97316"], [["profit_0_to_10_percent_supply_share", "profit_10_to_20_percent_supply_share", "profit_20_to_30_percent_supply_share", "profit_30_to_40_percent_supply_share", "profit_40_to_50_percent_supply_share", "profit_50_to_60_percent_supply_share", "profit_60_to_70_percent_supply_share", "profit_70_to_80_percent_supply_share", "profit_80_to_90_percent_supply_share", "profit_90_to_100_percent_supply_share"],"Lucro de até 100%",C.ouro], [["profit_100_to_200_percent_supply_share", "profit_200_to_300_percent_supply_share"],"Lucro de 100% a 300%",C.verde], [["profit_300_to_500_percent_supply_share", "profit_500_to_1000_percent_supply_share", "profit_over_1000_percent_supply_share"],"Lucro acima de 300%",C.azul]], texto:"Toda a oferta dividida pelo lucro ou prejuízo de cada moeda, de quem perde mais da metade a quem já multiplicou o dinheiro por 4 ou mais."}),
+    BVM({id:"lucro-nao-realizado", nome:"Lucro e prejuízo não realizados", fmt:usdg, bvd:[["unrealized_profit","Lucro no papel",C.verde], ["unrealized_loss","Prejuízo no papel",C.verm]], texto:"O ganho e a perda no papel de quem segura bitcoin, em dólares, pelo preço em que cada moeda se moveu pela última vez."}),
+    BVM({id:"volume-lucro", nivel:2, nome:"Bitcoin gasto no lucro e no prejuízo", fmt:btcm, bvd:[["transfer_volume_in_profit_sum_24h","Gasto no lucro",C.verde], ["transfer_volume_in_loss_sum_24h","Gasto no prejuízo",C.verm]], texto:"Quantos bitcoins foram gastos por dia acima e abaixo do preço de compra. Gasto no prejuízo em alta mostra gente desistindo."}),
+    BVM({id:"resultado-coortes", pro:true, nome:"Resultado realizado do longo e do curto prazo", fmt:usdg, zero:true, bvd:[["lth_net_realized_pnl_sum_24h","Longo prazo",C.verde], ["sth_net_realized_pnl_sum_24h","Curto prazo",C.verm]], texto:"O lucro menos o prejuízo realizados por dia por quem segura há 150 dias ou mais (longo prazo) e há menos de 150 dias (curto prazo)."}),
+    BVM({id:"razao-coortes", pro:true, nome:"Razão lucro/prejuízo do longo e do curto prazo", fmt:dois, log:true, bvd:[["lth_realized_profit_to_loss_1w","Longo prazo",C.verde], ["sth_realized_profit_to_loss_1w","Curto prazo",C.verm]], texto:"Quantos dólares de lucro cada grupo realizou para cada dólar de prejuízo, na média de 1 semana. Abaixo de 1, o prejuízo domina."}),
+    BVM({id:"risco-coortes", pro:true, nome:"Risco de venda do longo e do curto prazo", fmt:pct2, bvd:[["lth_sell_side_risk_ratio_1w","Longo prazo",C.verde,0,100], ["sth_sell_side_risk_ratio_1w","Curto prazo",C.verm,0,100]], texto:"O lucro e o prejuízo realizados por cada grupo, somados, como parte da capitalização realizada (média de 1 semana). Valores altos mostram gente vendendo longe do preço de compra."}),
+    BVM({id:"volume-coortes", nivel:2, nome:"Bitcoin gasto pelo longo e pelo curto prazo", fmt:btcm, log:true, bvd:[["lth_transfer_volume_sum_24h","Longo prazo",C.verde], ["sth_transfer_volume_sum_24h","Curto prazo",C.verm]], texto:"Quantos bitcoins cada grupo gastou por dia. Gasto alto de quem segura há muito tempo costuma aparecer perto dos topos."}),
+    BVM({id:"cdd-coortes", nivel:2, nome:"Dias-moeda destruídos por grupo", fmt:qtd, log:true, bvd:[["lth_coindays_destroyed_sum_24h","Longo prazo",C.verde], ["sth_coindays_destroyed_sum_24h","Curto prazo",C.verm]], texto:"Os dias-moeda destruídos por dia em cada grupo: uma moeda parada há muito tempo pesa mais quando se move."}),
+    BVM({id:"dormencia-coortes", nivel:2, nome:"Dormência do longo e do curto prazo", fmt:dias, log:true, bvd:[["lth_dormancy_24h","Longo prazo",C.verde], ["sth_dormancy_24h","Curto prazo",C.verm]], texto:"Quanto tempo, em média, as moedas gastas por cada grupo tinham ficado paradas."}),
+    BVM({id:"oferta-jovem-antiga", nivel:2, nome:"Oferta jovem e antiga (6 meses)", fmt:mibtc, bvd:[["age_under_6m_supply","Menos de 6 meses",C.verm,0,1e-06], ["age_over_6m_supply","6 meses ou mais",C.verde,0,1e-06]], texto:"A oferta dividida entre moedas que se moveram nos últimos 6 meses e as paradas há mais tempo. A parte jovem cresce nas altas, quando quem segura há tempo vende para quem chega."}),
+    BVM({id:"aviv", nivel:2, nome:"AVIV (MVRV dos ativos)", fmt:dois, log:true, bvd:[["aviv","AVIV",C.ouro]], texto:"O preço dividido pela média real do mercado: um MVRV que deixa de fora as moedas paradas há anos. Fica acima de 1 nas altas e abaixo nas baixas profundas."}),
+    BVM({id:"exaustao", nivel:2, nome:"Exaustão do vendedor", fmt:quatro, min:0, bvd:[["seller_exhaustion","Constante de exaustão do vendedor",C.ouro]], texto:"A parte da oferta no lucro vezes a volatilidade de 30 dias. Valores muito baixos marcaram capitulações: pouca gente no lucro e preço parado."}),
+    BVM({id:"risco-venda", nivel:2, nome:"Risco de venda", fmt:pct2, log:true, bvd:[["sell_side_risk_ratio_1w","Risco de venda (média de 1 semana)",C.ouro,0,100]], texto:"O lucro e o prejuízo realizados, somados, como parte da capitalização realizada. Baixo quer dizer que o mercado gasta perto do preço de compra, o que costuma anteceder movimentos fortes."}),
+    BVM({id:"velocidade", nome:"Velocidade", fmt:dois, bvd:[["velocity_btc","Velocidade",C.azul]], texto:"Quantas vezes a oferta inteira trocou de mãos no último ano. Queda na velocidade mostra o bitcoin sendo guardado."}),
+    BVM({id:"s2f", nome:"Estoque sobre produção (stock-to-flow)", fmt:dois, log:true, bvd:[["stock_to_flow","Estoque sobre produção",C.ouro]], texto:"O bitcoin já minerado dividido pelo minerado no último ano. Dobra a cada halving: é a medida de escassez usada pelo modelo stock-to-flow."}),
+    BVM({id:"circulante", nome:"Oferta em circulação", fmt:mibtc, bvd:[["circulating_supply","Bitcoin minerado",C.ouro,0,1e-06]], texto:"Quantos bitcoins já foram minerados, em milhões, rumo ao limite de 21 milhões."}),
+    BVM({id:"inflacao-btc", nome:"Inflação do bitcoin", fmt:pctaa, log:true, bvd:[["inflation_rate","Inflação anual",C.ouro]], texto:"Quanto a oferta cresce em um ano com a mineração. Cai pela metade a cada halving e hoje está abaixo do crescimento da oferta de ouro."}),
+    BVM({id:"queimado", nome:"Bitcoin provadamente perdido", fmt:btcq, bvd:[["burned_cumulative","Bitcoin que nunca poderá ser gasto",C.verm]], texto:"Bitcoin enviado para saídas que ninguém consegue gastar, como o prêmio do bloco gênese e as saídas de dados (OP_RETURN) com valor."}),
+    BVM({id:"patoshi", nivel:2, nome:"Moedas do padrão Patoshi (Satoshi)", fmt:mibtc, bvd:[["patoshi_supply","Bitcoin do padrão Patoshi parado",C.ouro,0,1e-06]], texto:"Estimativa dos bitcoins minerados por Satoshi Nakamoto em 2009 e 2010 (o padrão Patoshi) que seguem parados. Qualquer movimento aqui seria notícia no mundo todo."}),
+    BVM({id:"quantica", nivel:2, nome:"Oferta exposta à computação quântica", fmt:pct, min:0, bvd:[["exposed_address_supply_share","Oferta com a chave pública exposta",C.verm]], texto:"A parte da oferta em endereços cuja chave pública já aparece na blockchain. Essa parte ficaria exposta a um computador quântico capaz de quebrar a criptografia de hoje."}),
+    BVM({id:"pagamentos", nome:"Pagamentos por dia", fmt:qtd, bvd:[["payment_count_sum_24h","Pagamentos por dia",C.ouro]], texto:"Pagamentos estimados a partir das saídas das transações, por dia. Mede o uso melhor que o número de transações, porque uma transação pode pagar várias pessoas."}),
+    BVM({id:"volume-transf", nome:"Volume transferido na rede", fmt:usdg, log:true, bvd:[["transfer_volume_sum_24h_usd","Volume transferido por dia",C.ouro]], texto:"O valor em dólares de todo o bitcoin que se moveu na rede por dia, sem descontar o troco que volta para a própria carteira."}),
+    BVM({id:"tx-vbytes", nome:"Espaço usado pelas transações", fmt:mivb, bvd:[["tx_vsize_sum_24h","Espaço por dia",C.azul,0,1e-06]], texto:"O espaço total, em milhões de bytes virtuais, que as transações ocuparam nos blocos de cada dia."}),
+    BVM({id:"taxas-total", nome:"Taxas pagas por dia", fmt:usdg, log:true, bvd:[["fees_sum_24h_usd","Taxas por dia",C.ouro]], texto:"Quanto os usuários pagaram de taxa aos mineradores por dia, em dólares."}),
+    BVM({id:"taxa-media", nome:"Taxa média por transação", fmt:usd2, log:true, bvd:[["fees_avg_24h_usd","Taxa média",C.ouro]], texto:"O valor médio, em dólares, da taxa de cada transação do dia."}),
+    BVM({id:"inscricoes", nome:"Transações com inscrições", fmt:qtd, bvd:[["inscription_tx_count_sum_24h","Transações com inscrição por dia",C.ouro]], texto:"Transações que carregam inscrições Ordinals (imagens, textos e tokens gravados na blockchain), por dia."}),
+    BVM({id:"inscricoes-parte", nome:"Parte das transações com inscrições", fmt:pct, min:0, bvd:[["inscription_tx_share_24h","Parte das transações do dia",C.ouro]], texto:"A parte das transações do dia que carrega inscrições Ordinals."}),
+    BVM({id:"runes", nome:"Operações de Runes", fmt:qtd, bvd:[["op_return_runes_output_count_sum_24h","Saídas de Runes por dia",C.ouro]], texto:"Operações do protocolo Runes, de tokens no bitcoin, por dia. O protocolo começou no halving de 2024."}),
+    BVM({id:"hash-value", nome:"Ganho por hashrate em satoshis", fmt:sats, log:true, bvd:[["hash_value","Satoshis por PH/s ao dia",C.ouro]], texto:"O que cada petahash por segundo rende ao minerador em um dia, em satoshis: o hash price medido em bitcoin."}),
+    BVM({id:"hashrate-queda", nome:"Hashrate abaixo do recorde", fmt:pct, bvd:[["hashrate_drawdown","Distância do recorde",C.verm]], texto:"Quanto o hashrate está abaixo do seu recorde. Quedas grandes mostram mineradores desligando máquinas."}),
+    BVM({id:"blocos-dia", nome:"Blocos por dia", fmt:inteiro, bvd:[["block_count_sum_24h","Blocos por dia",C.ouro]], texto:"Quantos blocos foram minerados no dia. O alvo é 144, um a cada 10 minutos; acima disso, o hashrate está crescendo mais rápido que o ajuste de dificuldade."}),
+    BVM({id:"intervalo", nome:"Tempo entre blocos", fmt:minutos, bvd:[["block_interval_avg_24h","Intervalo médio no dia",C.ouro,0,0.016666667]], texto:"O tempo médio entre um bloco e o seguinte no dia, em minutos. O alvo da rede é 10 minutos."}),
+    BVM({id:"tamanho-bloco", nome:"Tamanho médio do bloco", fmt:mb, bvd:[["block_size_avg_24h","Tamanho médio",C.azul,0,1e-06]], texto:"O tamanho médio dos blocos do dia, em megabytes, contando os dados de testemunha (SegWit)."}),
+    BVM({id:"concentracao", nivel:2, nome:"Blocos dos 3 maiores pools", fmt:pct, min:0, max:100, bvd:[["top_3_pools_block_count","3 maiores pools do dia",C.verm,0,100,"block_count_sum_24h"]], texto:"A parte dos blocos do dia minerada pelos 3 maiores pools. Concentração alta é um risco para a neutralidade da rede."}),
+    BVM({id:"utxos", nome:"UTXOs existentes", fmt:mi, bvd:[["utxo_count","UTXOs (milhões)",C.ouro,0,1e-06]], texto:"Quantas saídas não gastas, as “moedas” da blockchain, existem. Cresce com mais usuários e com o uso da rede para inscrições."}),
+    BVM({id:"utxos-gastos", nome:"UTXOs gastos por dia", fmt:qtd, bvd:[["spent_utxo_count_sum_24h","UTXOs gastos por dia",C.verm]], texto:"Quantas saídas não gastas foram consumidas por transações em cada dia."}),
+    BVM({id:"gini", nivel:2, nome:"Concentração dos UTXOs (Gini)", fmt:quatro, bvd:[["utxo_amount_gini","Gini dos valores dos UTXOs",C.ouro]], texto:"O coeficiente de Gini dos valores dos UTXOs: 0 se todas as saídas valessem o mesmo, perto de 1 se poucas concentrassem tudo. Mede saídas, não pessoas."}),
+    BVM({id:"precos-cointime", pro:true, nome:"Preços do Cointime", fmt:usd, log:true, bvd:[["price_close","Preço",C.branco,1], ["true_market_mean","Média real do mercado",C.ouro], ["active_price","Preço ativo",C.verde], ["vaulted_price","Preço guardado",C.azul], ["cointime_price","Preço cointime",C.roxo]], texto:"Os preços de referência da economia Cointime (ARK e Glassnode, 2023), que separam as moedas ativas das guardadas pelo tempo parado. O preço ativo e a média real do mercado acompanharam suportes e resistências nos ciclos recentes."}),
+    BVM({id:"mvrv-cointime", pro:true, nome:"MVRV ativo, guardado e cointime", fmt:dois, log:true, bvd:[["active_mvrv","MVRV ativo",C.verde], ["vaulted_mvrv","MVRV guardado",C.azul], ["cointime_mvrv","MVRV cointime",C.roxo]], texto:"O preço dividido por cada preço de referência do Cointime. Mostra o lucro no papel de quem está ativo e de quem só guarda."}),
+    BVM({id:"oferta-ativa", nivel:2, nome:"Oferta ativa e guardada", fmt:mibtc, bvd:[["active_supply","Oferta ativa",C.verm,0,1e-06], ["vaulted_supply","Oferta guardada",C.verde,0,1e-06]], texto:"A oferta dividida pela vivacidade: a parte ativa, que circula, e a parte guardada, que fica parada."}),
+    BVM({id:"investidor-produtor", nivel:2, nome:"Peso dos investidores e dos mineradores", fmt:pct, min:0, max:100, bvd:[["investorness","Investidores",C.ouro], ["producerness","Mineradores",C.azul]], texto:"Que parte da capitalização realizada vem dos investidores e que parte vem do que os mineradores receberam. Com o tempo, os investidores dominam."}),
+    BVM({id:"inflacao-cointime", nivel:2, nome:"Inflação ajustada pela vivacidade", fmt:pctaa, log:true, bvd:[["cointime_adjusted_inflation_rate","Inflação ajustada",C.ouro], ["inflation_rate","Inflação nominal",C.cinza,1]], texto:"A inflação do bitcoin corrigida pela parte da oferta que circula: quanto da emissão nova pesa sobre as moedas ativas."}),
+    BVM({id:"caps-cointime", pro:true, nome:"Capitalizações do Cointime", fmt:usdg, log:true, bvd:[["investor_cap","Capitalização dos investidores",C.ouro], ["thermo_cap","Pago aos mineradores (thermocap)",C.azul], ["realized_cap","Capitalização realizada",C.verde]], texto:"A capitalização realizada dividida entre o que os investidores puseram e o que os mineradores receberam em moedas novas."}),
+    /* Macro e mercado tradicional (FRED, dado público do governo dos EUA e do BCE), arquivo painel/macro.json */
+    {id:"inflacao-eua", fonte:"mx:cpi+nucleo_cpi", nome:"Inflação nos EUA (CPI e núcleo)", fmt:pctaa, destaque:1,
+     linhas:function(d){ return [{nome:"CPI em 12 meses", cor:C.verm, v:col(d,1)}, {nome:"Núcleo do CPI em 12 meses (sem alimentos e energia)", cor:C.ouro, v:col(d,2)}]; },
+     texto:"A inflação ao consumidor nos EUA em 12 meses, cheia e sem alimentos e energia (núcleo). Inflação teimosa segura o Fed com juro alto, o que costuma pesar sobre os ativos de risco."},
+    {id:"pib-eua", fonte:"mx:pib_eua", nome:"Crescimento do PIB dos EUA", fmt:pctaa, barras:true, zero:true,
+     linhas:function(d){ return [{nome:"PIB real, variação anualizada do trimestre", cor:C.verde, v:col(d,1)}]; },
+     texto:"O crescimento real da economia americana em cada trimestre, em taxa anualizada (BEA). Dois trimestres negativos seguidos são a definição popular de recessão."},
+    {id:"divida-eua", fonte:"mx:divida_pib", nome:"Dívida dos EUA sobre o PIB", fmt:pct,
+     linhas:function(d){ return [{nome:"Dívida federal sobre o PIB", cor:C.verm, v:col(d,1)}]; },
+     texto:"A dívida do governo federal americano em proporção do PIB. Dívida crescendo é um dos argumentos para ativos escassos como ouro e bitcoin."},
+    {id:"bce", fonte:"mx:bce_balanco", nome:"Balanço do Banco Central Europeu", fmt:eur,
+     linhas:function(d){ return [{nome:"Ativos do BCE", cor:C.azul, v:col(d,1).map(function(v){ return v == null ? null : v / 1e6; })}]; },
+     texto:"O tamanho do balanço do BCE, em trilhões de euros. Junto com o do Fed, mostra se os grandes bancos centrais estão pondo ou tirando dinheiro do sistema."},
+    {id:"juros-bce", fonte:"mx:bce_juro+fed_s", nome:"Juro do BCE e do Fed", fmt:pctaa, destaque:0,
+     linhas:function(d){ return [{nome:"Juro do BCE (depósito)", cor:C.azul, v:col(d,1)}, {nome:"Juro do Fed", cor:C.ouro, v:col(d,2)}]; },
+     texto:"O juro de depósito do Banco Central Europeu e o juro do Fed, semana a semana. Cortes de juro nos dois lados costumam soltar liquidez no mundo."},
+    {id:"curva-eua", fonte:"mx:us2y+us10y_s+curva", nome:"Curva de juros dos EUA", fmt:pctaa, zero:true, destaque:2,
+     linhas:function(d){ return [{nome:"Título de 2 anos", cor:C.azul, v:col(d,1)}, {nome:"Título de 10 anos", cor:C.ouro, v:col(d,2)}, {nome:"Diferença 10 anos − 2 anos", cor:C.verm, v:col(d,3)}]; },
+     texto:"Os juros dos títulos de 2 e 10 anos do governo americano e a diferença entre eles. Curva invertida (diferença abaixo de zero) costuma ser lida como sinal de recessão à frente."},
+    {id:"petroleo", fonte:"mx:petroleo", nome:"Petróleo WTI", fmt:usd2,
+     linhas:function(d){ return [{nome:"Barril de petróleo WTI", cor:C.ouro, v:col(d,1)}]; },
+     texto:"O preço do barril de petróleo WTI (EIA). Petróleo caro pressiona a inflação e, por tabela, os juros."},
+    {id:"euro", fonte:"mx:euro", nome:"Euro contra o dólar", fmt:dois,
+     linhas:function(d){ return [{nome:"Dólares por euro", cor:C.azul, v:col(d,1)}]; },
+     texto:"Quantos dólares vale um euro. Dólar mais fraco contra o euro costuma andar junto com mais liquidez no mundo."}
+  ];
+  /* Onde cada métrica fica no menu, como no Glassnode Studio: [seção, pasta, subpasta] */
+  var LUGAR = {"mvrv": ["Modelos EB", "Escala de Richter", null], "custos": ["Modelos EB", "Escala de Richter", null], "tempo-zona": ["Modelos EB", "Escala de Richter", null], "mvrv-pct": ["Modelos EB", "Escala de Richter", null], "osc": ["Modelos EB", "Leituras do EB", null], "tendencia": ["Modelos EB", "Leituras do EB", null], "viradas": ["Modelos EB", "Leituras do EB", null], "sharpe": ["Modelos EB", "Leituras do EB", null], "premio": ["Brasil", "Brasil", null], "btc-brl": ["Brasil", "Brasil", null], "queda-reais": ["Brasil", "Brasil", null], "btc-cdi": ["Brasil", "Brasil", null], "juros-br": ["Brasil", "Brasil", null], "juro-real-br": ["Brasil", "Brasil", null], "dolar": ["Brasil", "Brasil", null], "fundos-fluxo": ["Brasil", "Fundos brasileiros", null], "fundos-pl": ["Brasil", "Fundos brasileiros", null], "fundos-ranking": ["Brasil", "Fundos brasileiros", null], "fundos-pl-fundo": ["Brasil", "Fundos brasileiros", null], "velas": ["Mercado", "À vista", "Preço"], "queda": ["Mercado", "À vista", "Preço"], "mm200s": ["Mercado", "À vista", "Modelos de preço"], "pi": ["Mercado", "À vista", "Modelos de preço"], "lei": ["Mercado", "À vista", "Modelos de preço"], "mayer": ["Mercado", "À vista", "Modelos de preço"], "mm2a": ["Mercado", "À vista", "Modelos de preço"], "golden": ["Mercado", "À vista", "Modelos de preço"], "vol": ["Mercado", "À vista", "Volatilidade"], "rsi": ["Mercado", "À vista", "Técnica"], "macd": ["Mercado", "À vista", "Técnica"], "bollinger": ["Mercado", "À vista", "Técnica"], "bollinger-largura": ["Mercado", "À vista", "Técnica"], "medias-21-55": ["Mercado", "À vista", "Técnica"], "z200": ["Mercado", "À vista", "Técnica"], "cot": ["Mercado", "Futuros da CME", null], "cme-oi": ["Mercado", "Futuros da CME", null], "cme-alav": ["Mercado", "Futuros da CME", null], "cme-fundos": ["Mercado", "Futuros da CME", null], "cme-quem": ["Mercado", "Futuros da CME", null], "etf-fluxo": ["Mercado", "ETFs dos EUA", null], "etf-saldo": ["Mercado", "ETFs dos EUA", null], "etf-custo": ["Mercado", "ETFs dos EUA", null], "st-oferta": ["Mercado", "Stablecoins", null], "ssr": ["Mercado", "Stablecoins", null], "usdt-premio": ["Mercado", "Stablecoins", null], "juros-eua": ["Mercado", "Macro", null], "m2": ["Mercado", "Macro", null], "balanco": ["Mercado", "Macro", null], "liquidez": ["Mercado", "Macro", null], "juro-real-eua": ["Mercado", "Macro", null], "inflacao-eua": ["Mercado", "Macro", null], "pib-eua": ["Mercado", "Macro", null], "divida-eua": ["Mercado", "Macro", null], "bce": ["Mercado", "Macro", null], "juros-bce": ["Mercado", "Macro", null], "dxy": ["Mercado", "Mercado tradicional", null], "curva-eua": ["Mercado", "Mercado tradicional", null], "petroleo": ["Mercado", "Mercado tradicional", null], "euro": ["Mercado", "Mercado tradicional", null], "atividade": ["On-chain", "Endereços", null], "adocao": ["On-chain", "Endereços", null], "enderecos": ["On-chain", "Endereços", null], "novos": ["On-chain", "Endereços", null], "inteiros": ["On-chain", "Endereços", null], "baleias": ["On-chain", "Endereços", null], "realizado": ["On-chain", "Custo e valuation", "Preço realizado"], "rcv": ["On-chain", "Custo e valuation", "Preço realizado"], "rp-idades": ["On-chain", "Custo e valuation", "Preço realizado"], "bandas": ["On-chain", "Custo e valuation", "Preço realizado"], "zscore": ["On-chain", "Custo e valuation", "MVRV"], "sth-mvrv": ["On-chain", "Custo e valuation", "MVRV"], "lth-mvrv": ["On-chain", "Custo e valuation", "MVRV"], "delta": ["On-chain", "Custo e valuation", "Modelos on-chain"], "tmm": ["On-chain", "Custo e valuation", "Modelos on-chain"], "urpd": ["On-chain", "Custo e valuation", "Distribuição do custo"], "lucro": ["On-chain", "Lucro e prejuízo", "Oferta em lucro"], "nupl": ["On-chain", "Lucro e prejuízo", "Não realizado"], "lucro-prejuizo": ["On-chain", "Lucro e prejuízo", "Realizado"], "nrpl": ["On-chain", "Lucro e prejuízo", "Realizado"], "lp-razao": ["On-chain", "Lucro e prejuízo", "Realizado"], "sopr": ["On-chain", "Lucro e prejuízo", "SOPR"], "asopr": ["On-chain", "Lucro e prejuízo", "SOPR"], "oferta-coortes": ["On-chain", "Longo e curto prazo", null], "sopr-coortes": ["On-chain", "Longo e curto prazo", null], "nupl-coortes": ["On-chain", "Longo e curto prazo", null], "lucro-coortes": ["On-chain", "Longo e curto prazo", null], "ondas": ["On-chain", "Idade das moedas", null], "moedas-antigas": ["On-chain", "Idade das moedas", null], "cdd": ["On-chain", "Idade das moedas", null], "dormencia": ["On-chain", "Idade das moedas", null], "vida": ["On-chain", "Idade das moedas", null], "puell": ["On-chain", "Indicadores", null], "rhodl": ["On-chain", "Indicadores", null], "reserve-risk": ["On-chain", "Indicadores", null], "termocap": ["On-chain", "Indicadores", null], "nvt": ["On-chain", "Indicadores", null], "carteiras": ["On-chain", "Oferta", null], "taproot": ["On-chain", "Transações", null], "taxas-part": ["On-chain", "Taxas", null], "hashrate": ["On-chain", "Mineração", null], "dificuldade": ["On-chain", "Mineração", null], "pools": ["On-chain", "Mineração", null], "receita-min": ["On-chain", "Mineração", null], "hashprice": ["On-chain", "Mineração", null], "maxima": ["Mercado", "À vista", "Preço"], "dias-maxima": ["Mercado", "À vista", "Preço"], "retornos": ["Mercado", "À vista", "Desempenho"], "retornos-longos": ["Mercado", "À vista", "Desempenho"], "faixa-ano": ["Mercado", "À vista", "Desempenho"], "leis-potencia": ["Mercado", "À vista", "Modelos de preço"], "s2f-preco": ["Mercado", "À vista", "Modelos de preço"], "medias-moveis": ["Mercado", "À vista", "Modelos de preço"], "valor-mercado": ["Mercado", "À vista", "Valor de mercado"], "end-envio": ["On-chain", "Endereços", null], "end-reativados": ["On-chain", "Endereços", null], "end-total": ["On-chain", "Endereços", null], "end-faixas": ["On-chain", "Endereços", null], "end-saldo-medio": ["On-chain", "Endereços", null], "cap-realizada": ["On-chain", "Custo e valuation", "Preço realizado"], "realizado-mediano": ["On-chain", "Custo e valuation", "Preço realizado"], "preco-investido": ["On-chain", "Custo e valuation", "Preço realizado"], "mvrv-6m": ["On-chain", "Custo e valuation", "MVRV"], "precos-modelo": ["On-chain", "Custo e valuation", "Modelos on-chain"], "percentis-custo": ["On-chain", "Custo e valuation", "Distribuição do custo"], "densidade": ["On-chain", "Custo e valuation", "Distribuição do custo"], "oferta-lucro-btc": ["On-chain", "Lucro e prejuízo", "Oferta em lucro"], "capital-lucro": ["On-chain", "Lucro e prejuízo", "Oferta em lucro"], "faixas-lucro": ["On-chain", "Lucro e prejuízo", "Oferta em lucro"], "lucro-nao-realizado": ["On-chain", "Lucro e prejuízo", "Não realizado"], "volume-lucro": ["On-chain", "Lucro e prejuízo", "Realizado"], "resultado-coortes": ["On-chain", "Longo e curto prazo", null], "razao-coortes": ["On-chain", "Longo e curto prazo", null], "risco-coortes": ["On-chain", "Longo e curto prazo", null], "volume-coortes": ["On-chain", "Longo e curto prazo", null], "cdd-coortes": ["On-chain", "Longo e curto prazo", null], "dormencia-coortes": ["On-chain", "Longo e curto prazo", null], "oferta-jovem-antiga": ["On-chain", "Longo e curto prazo", null], "aviv": ["On-chain", "Indicadores", null], "exaustao": ["On-chain", "Indicadores", null], "risco-venda": ["On-chain", "Indicadores", null], "velocidade": ["On-chain", "Indicadores", null], "s2f": ["On-chain", "Indicadores", null], "circulante": ["On-chain", "Oferta", null], "inflacao-btc": ["On-chain", "Oferta", null], "queimado": ["On-chain", "Oferta", null], "patoshi": ["On-chain", "Oferta", null], "quantica": ["On-chain", "Oferta", null], "pagamentos": ["On-chain", "Transações", null], "volume-transf": ["On-chain", "Transações", null], "tx-vbytes": ["On-chain", "Transações", null], "taxas-total": ["On-chain", "Taxas", null], "taxa-media": ["On-chain", "Taxas", null], "inscricoes": ["On-chain", "Inscrições e Runes", null], "inscricoes-parte": ["On-chain", "Inscrições e Runes", null], "runes": ["On-chain", "Inscrições e Runes", null], "hash-value": ["On-chain", "Mineração", null], "hashrate-queda": ["On-chain", "Mineração", null], "blocos-dia": ["On-chain", "Mineração", null], "intervalo": ["On-chain", "Mineração", null], "tamanho-bloco": ["On-chain", "Mineração", null], "concentracao": ["On-chain", "Mineração", null], "utxos": ["On-chain", "UTXOs", null], "utxos-gastos": ["On-chain", "UTXOs", null], "gini": ["On-chain", "UTXOs", null], "precos-cointime": ["On-chain", "Cointime", null], "mvrv-cointime": ["On-chain", "Cointime", null], "oferta-ativa": ["On-chain", "Cointime", null], "investidor-produtor": ["On-chain", "Cointime", null], "inflacao-cointime": ["On-chain", "Cointime", null], "caps-cointime": ["On-chain", "Cointime", null]};
+  /* Ordem das pastas no menu (seção › pasta), como a coluna da esquerda do Glassnode Studio */
+  var PASTAS = [["Modelos EB","Escala de Richter"],["Modelos EB","Leituras do EB"],["Brasil","Brasil"],["Brasil","Fundos brasileiros"],
+    ["Mercado","À vista"],["Mercado","Futuros da CME"],["Mercado","ETFs dos EUA"],["Mercado","Stablecoins"],["Mercado","Macro"],["Mercado","Mercado tradicional"],
+    ["On-chain","Endereços"],["On-chain","Custo e valuation"],["On-chain","Lucro e prejuízo"],["On-chain","Longo e curto prazo"],["On-chain","Idade das moedas"],["On-chain","Indicadores"],
+    ["On-chain","Oferta"],["On-chain","Transações"],["On-chain","Taxas"],["On-chain","Inscrições e Runes"],["On-chain","Mineração"],["On-chain","UTXOs"],["On-chain","Cointime"]];
+  var SUBS = ["Preço","Desempenho","Modelos de preço","Valor de mercado","Volatilidade","Técnica","Preço realizado","MVRV","Modelos on-chain","Distribuição do custo","Oferta em lucro","Não realizado","Realizado","SOPR"];
+  (function(){
+    var todas = [].concat.apply([], GRUPOS.map(function(g){ return g.itens; })).concat(MAIS);
+    var novos = PASTAS.map(function(p){ return {secao:p[0], nome:p[1], itens:[]}; });
+    todas.forEach(function(m){
+      var l = LUGAR[m.id] || ["On-chain", "Indicadores", null];
+      m.secao = l[0]; m.pasta = l[1]; m.sub = l[2] || null;
+      var g = novos.filter(function(x){ return x.secao === l[0] && x.nome === l[1]; })[0];
+      if(!g){ g = {secao:l[0], nome:l[1], itens:[]}; novos.push(g); }
+      g.itens.push(m);
+    });
+    novos.forEach(function(g){ g.itens.sort(function(a, b){ var sa = a.sub ? SUBS.indexOf(a.sub) : -1, sb = b.sub ? SUBS.indexOf(b.sub) : -1; return sa - sb; }); });
+    GRUPOS = novos.filter(function(g){ return g.itens.length; });
+  })();
+  var SECOES = ["Modelos EB", "Brasil", "Mercado", "On-chain"];
   var TODAS = [].concat.apply([], GRUPOS.map(function(g){ return g.itens; }));
   var CORES_F = ["#fddd10", "#16a34a", "#60a5fa", "#f87171", "#c084fc", "#f97316", "#14b8a6", "#a3a3a3", "#e879f9", "#84cc16"];
-  var EM_BREVE = ["Derivativos das corretoras: funding, juros em aberto e liquidações", "Fluxo e saldo de cada ETF (BlackRock, Fidelity e os outros)", "ETFs de bitcoin da B3 e volume de cripto declarado à Receita"];
+  var EM_BREVE = ["Derivativos das corretoras: funding, juros em aberto, liquidações e opções", "Corretoras, entidades e baleias rotuladas (dependem de rótulos pagos)", "Fluxo e saldo de cada ETF (BlackRock, Fidelity e os outros)", "Mempool e Lightning com histórico", "ETFs de bitcoin da B3 e volume de cripto declarado à Receita"];
   var PERIODOS = [["1 ano",365],["2 anos",730],["4 anos",1461],["Tudo",0]];
-  var estado = {m:TODAS[0], dias:1461, pro:false, conta:false, on:[], rede:[], faixas:[], s:[], scols:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], reais:[], mx:{}, bv:[], bvcols:[], bvPro:false, urpd:null, vir:[], virMeta:{}};
+  var estado = {m:TODAS[0], dias:1461, pro:false, conta:false, on:[], rede:[], faixas:[], s:[], scols:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], reais:[], mx:{}, bv:[], bvcols:[], bvPro:false, urpd:null, vir:[], virMeta:{}, bvd:{}, bvdErro:{}};
 
   // Séries públicas do site que, no EB Pro, ganham o gráfico com todo o histórico.
   function quantil(v, p){ var s = v.filter(function(x){ return x != null && isFinite(x); }).sort(function(a, b){ return a - b; }); return s.length ? s[Math.floor((s.length - 1) * p)] : null; }
@@ -465,7 +602,7 @@
     return w.map(function(w){ return /^(BB|BTG|QR|BTC|XP)$/i.test(w) ? w.toUpperCase() : w.charAt(0) + w.slice(1).toLowerCase(); }).join(" ");
   }
   /* séries mensais (Bitcoin × CDI/IPCA/dólar, base 100) e macro (Banco Central, IBGE, FRED) */
-  function mensais(P, T){
+  function mensais(P, T, M2){
     if(P && P.reais && P.reais.linhas){ estado.reais = P.reais.linhas; }
     var M = P && P.mensal; if(M && M.linhas){ var c = M.cols, ib = c.indexOf("btc_brl"), icd = c.indexOf("cdi"), id = c.indexOf("dolar"), ii = c.indexOf("ipca");
       var b0 = null, d0 = null, cdi = 100, ip = 100;
@@ -479,6 +616,12 @@
       function junta(chaves){ var por = {}; chaves.forEach(function(k, j){ (X[k] || []).forEach(function(p){ var r = por[p.d] = por[p.d] || [p.d].concat(chaves.map(function(){ return null; })); r[j + 1] = p.v; }); });
         return Object.keys(por).sort().map(function(d){ return por[d]; }); }
       ["selic+ipca12", "dolar", "fed+us10y", "m2", "balanco", "dxy", "juro_real_eua+infl_esp_eua", "liquidez", "juro_real+ipca_esp"].forEach(function(k){ estado.mx[k] = junta(k.split("+")); });
+    }
+    /* painel/macro.json (scripts/macro_mais.py): {series:{chave:[[data, valor], ...]}} */
+    var Y = M2 && M2.series; if(Y){
+      function junta2(chaves){ var por = {}; chaves.forEach(function(k, j){ (Y[k] || []).forEach(function(p){ var r = por[p[0]] = por[p[0]] || [p[0]].concat(chaves.map(function(){ return null; })); r[j + 1] = p[1]; }); });
+        return Object.keys(por).sort().map(function(d){ return por[d]; }); }
+      ["cpi+nucleo_cpi", "pib_eua", "divida_pib", "bce_balanco", "bce_juro+fed_s", "us2y+us10y_s+curva", "petroleo", "euro"].forEach(function(k){ estado.mx[k] = junta2(k.split("+")); });
     }
   }
   function extras(E, B){
@@ -507,7 +650,7 @@
     "coinmetrics-community": "Coin Metrics Community (CC BY-NC 4.0)",
     "bitview": "Bitview (bitview.space), CC BY 4.0"
   };
-  var FONTES_PUB = {vir:"preço semanal do Bitview; viradas calculadas pelo EB com o ruptures", bv:"Bitview (bitview.space), CC BY 4.0", urpd:"Bitview (bitview.space), CC BY 4.0", s:"Bitview (bitview.space), CC BY 4.0, uma leitura por semana; cálculo do EB", etff:"BGeometrics (fluxo dos ETFs dos EUA)", etfs:"BGeometrics (saldo dos ETFs dos EUA)",
+  var FONTES_PUB = {bvd:"Bitview (bitview.space), CC BY 4.0", "mx:cpi+nucleo_cpi":"FRED (CPIAUCSL e CPILFESL, Bureau of Labor Statistics); variação em 12 meses calculada pelo EB", "mx:pib_eua":"FRED (A191RL1Q225SBEA, Bureau of Economic Analysis)", "mx:divida_pib":"FRED (GFDEGDQ188S, Tesouro dos EUA e Fed de St. Louis)", "mx:bce_balanco":"FRED (ECBASSETSW, Banco Central Europeu)", "mx:bce_juro+fed_s":"FRED (ECBDFR, Banco Central Europeu; DFF, Federal Reserve)", "mx:us2y+us10y_s+curva":"FRED (DGS2, DGS10 e T10Y2Y, Federal Reserve)", "mx:petroleo":"FRED (DCOILWTICO, U.S. Energy Information Administration)", "mx:euro":"FRED (DEXUSEU, Federal Reserve)", vir:"preço semanal do Bitview; viradas calculadas pelo EB com o ruptures", bv:"Bitview (bitview.space), CC BY 4.0", urpd:"Bitview (bitview.space), CC BY 4.0", s:"Bitview (bitview.space), CC BY 4.0, uma leitura por semana; cálculo do EB", etff:"BGeometrics (fluxo dos ETFs dos EUA)", etfs:"BGeometrics (saldo dos ETFs dos EUA)",
     mensal:"Bitview e PTAX, CDI do Banco Central (SGS) e IPCA do IBGE", reais:"Bitview (bitview.space, CC BY 4.0) × PTAX do Banco Central", "mx:juro_real+ipca_esp":"Banco Central: Selic meta (SGS 432) e pesquisa Focus (licença ODbL); cálculo do EB", "mx:dxy":"FRED (DTWEXBGS, Federal Reserve)", "mx:juro_real_eua+infl_esp_eua":"FRED (DFII10 e T10YIE)", "mx:liquidez":"FRED (WALCL, WTREGEN e RRPONTSYD); cálculo do EB", "mx:selic+ipca12":"Banco Central (SGS 432) e IBGE", "mx:dolar":"Banco Central, PTAX de venda", "mx:fed+us10y":"FRED (Federal Reserve de St. Louis)", "mx:m2":"FRED (M2SL)", "mx:balanco":"FRED (WALCL)", br:"Mercado Bitcoin, Bitview e PTAX do Banco Central", fundos:"CVM, Informe Diário (licença ODbL)", fundos2:"CVM, Informe Diário (licença ODbL)", ranking:"CVM, Informe Diário (licença ODbL)", etf:"fluxo dos ETFs (BGeometrics) e preço (Bitview); custo estimado pelo EB"};
   function fonteDe(m){
     if(m && m.fonteTxt) return m.fonteTxt;
@@ -522,6 +665,7 @@
   /* Fonte de cada métrica: o dado do EB Pro (diário) quando veio; senão o Bitview; senão a série pública semanal. */
   function fonteEf(m){
     if(!m) return "";
+    if(m.bvd) return "bvd";
     if(m.fonte === "bv") return "bv";
     if(estado[m.fonte] && estado[m.fonte].length) return m.fonte;
     if(m.bv && estado.bv.length) return "bv";
@@ -530,13 +674,13 @@
   }
   function usaLivre(m){ return fonteEf(m) === "s"; }
   function linhasDe(m, d){ var f = fonteEf(m); return f === m.fonte ? m.linhas(d) : f === "bv" ? m.bv(d) : m.livre(d); }
-  function dadosDe(m){ var f = fonteEf(m); if(f === "urpd") return (estado.urpd && estado.urpd.faixas) || []; return f.slice(0, 3) === "mx:" ? (estado.mx[f.slice(3)] || []) : (estado[f] || []); }
+  function dadosDe(m){ var f = fonteEf(m); if(f === "bvd") return estado.bvd[m.id] || []; if(f === "urpd") return (estado.urpd && estado.urpd.faixas) || []; return f.slice(0, 3) === "mx:" ? (estado.mx[f.slice(3)] || []) : (estado[f] || []); }
   function ehPro(m){ return !!(m && m.pro); }
   function ehConta(m){ return !!(m && m.nivel === 2); }
   /* "pro" = precisa do EB Pro; "conta" = precisa da conta grátis; null = aberta */
   function trava(m){ if(ehPro(m) && !estado.pro) return "pro"; if(ehConta(m) && !estado.conta) return "conta"; return null; }
   function bloqueada(m){ return !!trava(m); }
-  function disponivel(m){ return bloqueada(m) || temDado(m); }
+  function disponivel(m){ return bloqueada(m) || temDado(m) || !!(m && m.bvd && !estado.bvdErro[m.id]); }
   function porId(id){ return TODAS.filter(function(m){ return m.id === id; })[0] || null; }
   function temDado(m){
     if(!m) return false;
@@ -575,6 +719,8 @@
       if(m.fmt === b100) return v >= 1000 ? num(v / 1000, 0) + " mil" : num(v, 0);
       if(m.fmt === pctaa) return num(v, 1) + "%";
       if(m.fmt === tri2) return num(v, 1);
+      if(m.fmt === usdg || m.fmt === qtd || m.fmt === btcm) return escala(v, "");
+      if(m.fmt === sinal && Math.abs(v) >= 1000) return (v > 0 ? "+" : "") + num(v / 1000, 0) + " mil%";
       return num(v, Math.abs(v) < 10 ? 2 : 0);
     };
   }
@@ -660,6 +806,16 @@
   }
   function grafico(caixa, id, op){
     var m0 = porId(id);
+    if(caixa && caixa.setAttribute) caixa.setAttribute("data-ebm", id);
+    if(m0 && m0.bvd && !estado.bvd[m0.id]){
+      if(caixa._eb){ try{ caixa._eb.remove(); }catch(e){} caixa._eb = null; }
+      if(caixa._ebBar){ try{ caixa._ebBar.remove(); }catch(e){} caixa._ebBar = null; }
+      caixa.classList.remove("grafico-tab");
+      caixa.innerHTML = "<p class='suave' style='padding:16px'>Carregando o gráfico do Bitview...</p>";
+      var p = quando(id);
+      if(!op || op.auto !== false) p.then(function(){ if(caixa.getAttribute("data-ebm") === id) grafico(caixa, id, op); }).catch(function(){ if(caixa.getAttribute("data-ebm") === id) caixa.innerHTML = "<p class='suave' style='padding:16px'>Não deu para carregar este gráfico agora. Tente de novo em alguns minutos.</p>"; });
+      return {m:m0, carregando:true, legenda:[], rows:[], opcoes:{series:[]}};
+    }
     if(m0 && m0.tabela){ caixa.classList.add("grafico-tab"); tabelaFundos(caixa); return {m:m0, tabela:true, legenda:[], rows:[], opcoes:{series:[]}}; }
     if(m0 && m0.urpd){ caixa.classList.remove("grafico-tab"); desenhaUrpd(caixa); return {m:m0, tabela:true, legenda:[{nome:"Curto prazo", cor:C.verm, bloco:true}, {nome:"Longo prazo", cor:C.verde, bloco:true}, {nome:"Preço de hoje", cor:C.ouro}], rows:[], opcoes:{series:[]}}; }
     caixa.classList.remove("grafico-tab");
@@ -678,10 +834,47 @@
     }
     return g;
   }
+  /* ===== Bitview direto: baixa as séries de uma métrica na hora em que ela abre =====
+     A API aceita até ~320 mil de "peso" por pedido (8 por ponto): as séries vão em lotes. Visitante: 13 meses; conta grátis: 4 anos; EB Pro: tudo. */
+  var BVD_URL = "https://bitview.space/api/series/bulk", DIA0 = Date.UTC(2009, 0, 1), bvdProm = {};
+  function bvdIds(m){ var ids = []; m.bvd.forEach(function(s){ (Array.isArray(s[0]) ? s[0] : [s[0]]).concat(s[5] ? [s[5]] : []).forEach(function(x){ if(ids.indexOf(x) < 0) ids.push(x); }); }); return ids; }
+  function quando(id){
+    var m = porId(id); if(!m || !m.bvd) return Promise.resolve(m);
+    if(estado.bvd[m.id]) return Promise.resolve(m);
+    var jan = estado.pro ? 0 : estado.conta ? 1461 + 45 : 365 + 45, chave = m.id + ":" + jan;
+    if(bvdProm[chave]) return bvdProm[chave];
+    var ids = bvdIds(m), pontos = jan || 7000, porLote = Math.max(1, Math.floor(36000 / pontos)), lotes = [];
+    for(var i = 0; i < ids.length; i += porLote) lotes.push(ids.slice(i, i + porLote));
+    bvdProm[chave] = Promise.all(lotes.map(function(l){
+      return fetch(BVD_URL + "?series=" + l.join(",") + "&index=day1&start=" + (jan ? -jan : 0)).then(function(r){ if(!r.ok) throw new Error("Bitview " + r.status); return r.json(); });
+    })).then(function(res){
+      var por = {}, k = 0, ini = Infinity, fim = -Infinity;
+      res.forEach(function(lote){ lote.forEach(function(sd){ var nome = ids[k++]; por[nome] = sd; ini = Math.min(ini, sd.start); fim = Math.max(fim, sd.end); }); });
+      function val(nome, ix){ var sd = por[nome]; if(!sd) return null; var v = sd.data[ix - sd.start]; return v == null || !isFinite(v) ? null : Number(v); }
+      var precoZero = m.log, rows = [];
+      for(var ix = ini; ix < fim; ix++){
+        var row = [new Date(DIA0 + ix * 864e5).toISOString().slice(0, 10)], algum = false;
+        m.bvd.forEach(function(s){
+          var lista = Array.isArray(s[0]) ? s[0] : [s[0]], t = 0, ok = false;
+          lista.forEach(function(n){ var v = val(n, ix); if(v != null){ t += v; ok = true; } });
+          var v = ok ? t : null;
+          if(v != null && s[5]){ var den = val(s[5], ix); v = den ? v / den : null; }
+          if(v != null && precoZero && v <= 0) v = null;
+          if(v != null) algum = true;
+          row.push(v);
+        });
+        if(algum) rows.push(row);
+      }
+      estado.bvd[m.id] = rows;
+      return m;
+    }).catch(function(e){ delete bvdProm[chave]; estado.bvdErro[m.id] = true; throw e; });
+    return bvdProm[chave];
+  }
+
   /* Carrega o público sempre; o dado do EB Pro só quando há sessão de assinante (sem sessão, nada é pedido ao servidor). */
   function carregar(){
     var R = EB.raiz;
-    var pub = Promise.all([json(R + "painel/series.json"), json(R + "ferramentas/painel_brasil.json"), json(R + "ferramentas/brasil.json"), json(R + "ferramentas/etf.json"), json(R + "termometro/dados.json"), json(R + "painel/viradas.json")]);
+    var pub = Promise.all([json(R + "painel/series.json"), json(R + "ferramentas/painel_brasil.json"), json(R + "ferramentas/brasil.json"), json(R + "ferramentas/etf.json"), json(R + "termometro/dados.json"), json(R + "painel/viradas.json"), json(R + "painel/macro.json")]);
     var pro = (EB.configurado() ? EB.sessao() : Promise.resolve(null)).then(function(s){
       if(!s) return null;
       return Promise.all([
@@ -705,7 +898,7 @@
       var P = r[0], X = r[1] || [], B = r[2];
       if(B && B.serie && B.chaves){ estado.bv = B.serie; estado.bvcols = B.chaves; estado.bvPro = !!B.pro; }
       estado.urpd = r[3] || null;
-      publicas(P[0], X[2] || P[1], P[2]); extras(P[3], P[2]); mensais(P[1], P[4]);
+      publicas(P[0], X[2] || P[1], P[2]); extras(P[3], P[2]); mensais(P[1], P[4], P[6]);
       if(P[5] && P[5].serie){ estado.vir = P[5].serie; estado.virMeta = {viradas:P[5].viradas || [], trechos:P[5].trechos || [], metodo:P[5].metodo}; }
       var on = X[0], rede = X[1];
       estado.on = (on && on.serie) || []; estado.faixas = (on && on.faixas) || []; estado.rede = (rede && rede.serie) || [];
@@ -718,6 +911,6 @@
   /* Painel que o membro vê antes de montar o dele */
   var PADRAO = [{id:"realizado", dias:1461}, {id:"custos", dias:730}, {id:"mvrv", dias:0}, {id:"premio", dias:730}];
 
-  window.EBCAT = {GRUPOS:GRUPOS, TODAS:TODAS, EM_BREVE:EM_BREVE, PERIODOS:PERIODOS, PADRAO:PADRAO, ONDAS_COR:ONDAS_COR, estado:estado,
+  window.EBCAT = {GRUPOS:GRUPOS, SECOES:SECOES, quando:quando, TODAS:TODAS, EM_BREVE:EM_BREVE, PERIODOS:PERIODOS, PADRAO:PADRAO, ONDAS_COR:ONDAS_COR, estado:estado,
     carregar:carregar, porId:porId, temDado:temDado, dadosDe:dadosDe, ehPro:ehPro, ehConta:ehConta, trava:trava, bloqueada:bloqueada, disponivel:disponivel, usaLivre:usaLivre, valor:valor, montar:montar, grafico:grafico, fonteDe:fonteDe, FONTES_PUB:FONTES_PUB};
 })();
