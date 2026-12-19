@@ -59,24 +59,17 @@
     <p>O download começou. Se não começou, use o botão abaixo. Guarde o PDF: os oito sinais do relatório são os mesmos que mostramos nos indicadores ao longo do ano.</p>
     <div class="acoes"><a class="btn btn-grande" id="baixar" href="../relatorio/pdf/estrategia-bitcoin-outlook-2027.pdf" download>Baixar o PDF</a></div>
 
-    <section class="passo pro" id="passo-pro" aria-labelledby="t-pro">
-      <p class="num-passo">Para quem decide com mais dinheiro</p>
-      <h2 id="t-pro">Conheça o EB Pro.</h2>
-      <p class="suave">Os sinais do relatório mudam toda semana. O EB Pro avisa quando mudam, para você não precisar ficar olhando o gráfico:</p>
+    <section class="passo pro" id="passo-essencial" aria-labelledby="t-ess">
+      <p class="num-passo">Para ir além do relatório</p>
+      <h2 id="t-ess">Leia a pesquisa inteira.</h2>
+      <p class="suave">Os oito sinais do relatório mudam ao longo do ano. O EB Essencial libera todos os textos pagos da newsletter, em que eles são lidos:</p>
       <ul>
-        <li>alerta na hora quando a Zona Richter muda e quando o preço cruza o custo de quem chegou agora ou de quem guarda há anos;</li>
-        <li>o Painel Richter completo, com a distância até cada nível e o histórico;</li>
-        <li>os textos de análise de quarta e sexta inteiros.</li>
+        <li>todos os textos pagos, inteiros, no seu e-mail;</li>
+        <li>o arquivo dos textos pagos já publicados;</li>
+        <li>a partir de março, o Painel Richter com 1 ano de histórico e o alerta quando a zona muda.</li>
       </ul>
-      <p class="suave pequeno">Plataforma, pesquisa mensal e acesso ao analista, num contrato anual de R$ 10 mil.</p>
-      <div class="acoes"><a class="btn btn-contorno" href="../pro/?utm_source=site&amp;utm_medium=obrigado&amp;utm_campaign=outlook-2027">Conhecer o EB Pro</a></div>
-    </section>
-
-    <section class="passo" id="passo-zap" hidden aria-labelledby="t-zap">
-      <p class="num-passo">Alertas</p>
-      <h2 id="t-zap">Receba os alertas no WhatsApp</h2>
-      <p class="suave">Entre no canal e seja avisado quando a Zona Richter mudar.</p>
-      <div class="acoes"><a class="btn btn-contorno" id="zap" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a></div>
+      <p class="suave pequeno">R$ 1.200 por ano. Para gestoras e investidores com patrimônio relevante, há o <a href="../pro/?utm_source=site&amp;utm_medium=obrigado&amp;utm_campaign=outlook-2027">EB Pro</a>.</p>
+      <div class="acoes"><a class="btn" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=obrigado&amp;utm_campaign=essencial" target="_blank" rel="noopener">Assinar o Essencial</a></div>
     </section>
 
     <section class="passo" aria-labelledby="t-news">
@@ -104,10 +97,6 @@ document.addEventListener("DOMContentLoaded", function(){
     try{ history.replaceState(null, "", location.pathname); }catch(e){}
   }
   var cfg = window.EB_CONFIG || {};
-  if(cfg.WHATSAPP_NUMERO){
-    document.getElementById("zap").href = "https://wa.me/" + cfg.WHATSAPP_NUMERO;
-    document.getElementById("passo-zap").hidden = false;
-  }
   var EB = window.EB;
   if(EB && EB.configurado && EB.configurado()){
     EB.rpc("planos").then(function(ps){
