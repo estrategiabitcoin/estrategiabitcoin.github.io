@@ -68,19 +68,19 @@ PONTE = "https://estrategiabitcoin.com.br/api/substack?r="
 
 
 def baixar_substack(recurso):
-    """recurso: "feed" ou "sitemap". Tenta direto no Substack e, se falhar, pela ponte; duas vezes cada."""
+    """recurso: "feed" ou "sitemap". Tenta direto no Substack (2 vezes) e, se falhar, pela ponte (3 vezes)."""
     caminho = {"feed": "/feed", "sitemap": "/sitemap.xml"}[recurso]
     erros = []
-    for nome, url in (("Substack", SUBSTACK + caminho), ("ponte do site", PONTE + recurso)):
-        for tentativa in (1, 2):
+    for nome, url, vezes in (("Substack", SUBSTACK + caminho, 2), ("ponte do site", PONTE + recurso, 3)):
+        for tentativa in range(1, vezes + 1):
             try:
-                dado = baixar(url)
+                dado = baixar(url, timeout=45)
                 if nome != "Substack" or tentativa > 1:
                     print(f"{recurso} do Substack lido pela {nome}" if nome != "Substack" else f"{recurso} do Substack lido na 2ª tentativa")
                 return dado
             except Exception as ex:
                 erros.append(f"{nome}: {ex}")
-                if tentativa == 1:
+                if tentativa < vezes:
                     time.sleep(10)
     raise RuntimeError("; ".join(erros))
 
