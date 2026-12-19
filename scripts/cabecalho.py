@@ -3,20 +3,20 @@
 import re, sys
 CSS = """<style id="cab-eb">
 /* Cabeçalho único do site: mesmos valores de assets/eb.css (brand kit). Não editar página por página. */
-.top{position:sticky;top:0;z-index:30;background:rgba(13,14,16,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #26272c}
+.top{position:sticky;top:0;z-index:30;background:rgba(13,14,16,.9);background:light-dark(rgba(255,255,255,0.9), rgba(13,14,16,.9));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #26272c;border-bottom:1px solid light-dark(#e3e5e9, #26272c)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:68px;min-height:0;max-width:1180px;margin:0 auto;padding:0 24px}
-.top .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.top .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;color:light-dark(#131416, #fff)}
 .top .logo img{width:40px;height:auto;border-radius:2px}
 .top .logo b{font-family:"Inter Tight","SF Pro Display",system-ui,sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
 .top .nav{display:flex;gap:26px;margin-left:auto;font-size:.92rem}
-.top .nav a{font-weight:600;font-size:.92rem;text-decoration:none;color:#a3a3a3}
-.top .nav a:hover,.top .nav a[aria-current]{color:#fff}
-.top .btn-pro{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-family:Inter,"SF Pro Text",system-ui,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid rgba(255,255,255,.45);color:#fff;white-space:nowrap}
-.top .btn-pro:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-.top .menu-eb{display:none;margin-left:auto;width:44px;height:44px;place-items:center;background:transparent;border:1px solid #333;border-radius:8px;color:#fff;cursor:pointer}
-.top .menu-mob{display:block;margin:0;border-top:1px solid #26272c;padding:8px 24px 16px;background:#0d0e10}
+.top .nav a{font-weight:600;font-size:.92rem;text-decoration:none;color:#a3a3a3;color:light-dark(#565962, #a3a3a3)}
+.top .nav a:hover,.top .nav a[aria-current]{color:#fff;color:light-dark(#131416, #fff)}
+.top .btn-pro{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-family:Inter,"SF Pro Text",system-ui,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid rgba(255,255,255,.45);border:1.5px solid light-dark(rgba(15,23,42,0.405), rgba(255,255,255,.45));color:#fff;color:light-dark(#131416, #fff);white-space:nowrap}
+.top .btn-pro:hover{border-color:#fff;border-color:light-dark(#858b93, #fff);background:rgba(255,255,255,.06);background:light-dark(rgba(15,23,42,0.054), rgba(255,255,255,.06))}
+.top .menu-eb{display:none;margin-left:auto;width:44px;height:44px;place-items:center;background:transparent;border:1px solid #333;border:1px solid light-dark(#d6d9de, #333);border-radius:8px;color:#fff;color:light-dark(#131416, #fff);cursor:pointer}
+.top .menu-mob{display:block;margin:0;border-top:1px solid #26272c;border-top:1px solid light-dark(#e3e5e9, #26272c);padding:8px 24px 16px;background:#0d0e10;background:light-dark(#f5f6f8, #0d0e10)}
 .top .menu-mob[hidden]{display:none}
-.top .menu-mob a{display:block;padding:12px 0;border-bottom:1px solid #333;text-decoration:none;font-weight:600;color:#fff}
+.top .menu-mob a{display:block;padding:12px 0;border-bottom:1px solid #333;border-bottom:1px solid light-dark(#d6d9de, #333);text-decoration:none;font-weight:600;color:#fff;color:light-dark(#131416, #fff)}
 .top .menu-mob a:last-child{border-bottom:0}
 @media (max-width:860px){.top .nav,.top .btn-pro{display:none}.top .menu-eb{display:grid}}
 </style>"""

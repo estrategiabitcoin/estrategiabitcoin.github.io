@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/tema.js?v=7c2ecbf5"></script>
 <link rel="preconnect" href="https://zufdshtgqfosnxvjyoms.supabase.co" crossorigin>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="../assets/marca/favicon.png">
@@ -12,25 +14,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=fa559739">
-<style>
-.cad{padding:64px 0 88px;background:radial-gradient(900px 420px at 80% -10%,rgba(33,66,139,.28),transparent 60%)}
+<link rel="stylesheet" href="../assets/site.css?v=a7452b5c">
+<style>:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+.cad{padding:64px 0 88px;background:radial-gradient(900px 420px at 80% -10%,rgba(33,66,139,.28),transparent 60%);background:radial-gradient(900px 420px at 80% -10%,light-dark(rgba(33,66,139,0.42), rgba(33,66,139,.28)),transparent 60%)}
 .cad-g{display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:start}
 .cad h1{font-size:clamp(2.1rem,4.2vw,3.1rem);margin-top:14px}
-.cad .l{color:#c9cbd1;font-size:1.08rem;margin-top:16px;max-width:30em}
+.cad .l{color:#c9cbd1;color:light-dark(#2e3036, #c9cbd1);font-size:1.08rem;margin-top:16px;max-width:30em}
 .cad ul{list-style:none;padding:0;margin:26px 0 0}
 .cad li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha)}
-.cad li i{flex:none;width:22px;height:22px;border-radius:6px;background:rgba(22,163,74,.14);display:grid;place-items:center;color:#86d39b;font-style:normal;font:600 .8rem/1 var(--mono)}
-.cad li b{display:block;font-size:.98rem}.cad li span{font-size:.9rem;color:var(--texto-suave)}.cad li span a,.form-c .sub a{color:var(--amarelo)}
+.cad li i{flex:none;width:22px;height:22px;border-radius:6px;background:rgba(22,163,74,.14);background:light-dark(rgba(22,163,74,0.21), rgba(22,163,74,.14));display:grid;place-items:center;color:#86d39b;color:light-dark(#2e8747, #86d39b);font-style:normal;font:600 .8rem/1 var(--mono)}
+.cad li b{display:block;font-size:.98rem}.cad li span{font-size:.9rem;color:var(--texto-suave)}.cad li span a,.form-c .sub a{color:var(--amarelo);color:light-dark(#887600, var(--amarelo))}
 .form-c{background:var(--superficie);border:1px solid var(--linha);border-top:3px solid var(--amarelo);border-radius:14px;padding:26px}
 .form-c h2{font-family:var(--display);font-size:1.3rem;margin-bottom:4px}
 .form-c .sub{color:var(--texto-suave);font-size:.9rem;margin-bottom:16px}
 .campo{margin-bottom:14px}.campo label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px}
-.campo input,.campo select{width:100%;height:46px;padding:0 12px;font:inherit;font-size:.95rem;color:var(--texto);background:#0f1012;border:1px solid var(--linha-forte);border-radius:9px}
+.campo input,.campo select{width:100%;height:46px;padding:0 12px;font:inherit;font-size:.95rem;color:var(--texto);background:#0f1012;background:light-dark(#f2f3f5, #0f1012);border:1px solid var(--linha-forte);border-radius:9px}
 .campo input:focus,.campo select:focus{outline:2px solid var(--amarelo);outline-offset:0;border-color:transparent}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--texto-suave);margin:6px 0 14px}
-.chk input{margin-top:3px;width:17px;height:17px;accent-color:#fddd10;flex:none}
-.erro{color:#f87171;font-size:.88rem;min-height:1.3em;margin:0 0 8px}
+.chk input{margin-top:3px;width:17px;height:17px;accent-color:#fddd10;accent-color:light-dark(#887600, #fddd10);flex:none}
+.erro{color:#f87171;color:light-dark(#f91414, #f87171);font-size:.88rem;min-height:1.3em;margin:0 0 8px}
 .form-c .bt{width:100%}
 .mini{font-size:.8rem;color:var(--texto-fraco);margin-top:12px}.mini a{color:var(--texto-suave)}
 .ok{display:none}.ok.on{display:block}

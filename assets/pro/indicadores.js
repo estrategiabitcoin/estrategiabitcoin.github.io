@@ -73,40 +73,65 @@
   navBox.appendChild(navGraf); navBox.appendChild(jan);
   var nota = el("div", {class:"st-nota"}), dica = el("p", {class:"st-dica", text:"Arraste para mover. Zoom com a roda do mouse ou com dois dedos. Duplo clique no eixo de valores volta ao normal."});
 
+  /* Menu de métricas como a coluna da esquerda do Glassnode Studio: seção › pasta (abre e fecha) › subpasta › métrica.
+     As pastas fechadas ficam guardadas no navegador (eb-pastas); a pasta da métrica aberta abre sozinha. */
+  var pastasAbertas = {}; try{ pastasAbertas = JSON.parse(localStorage.getItem("eb-pastas") || "{}"); }catch(e){}
+  function guardarPastas(){ try{ localStorage.setItem("eb-pastas", JSON.stringify(pastasAbertas)); }catch(e){} }
+  function chavePasta(g){ return g.secao + "›" + g.nome; }
+  function abrirPasta(pasta, on){
+    var bt = pasta.querySelector(".st-pasta-bt"), corpo = pasta.querySelector(".st-pasta-corpo");
+    bt.setAttribute("aria-expanded", String(on)); corpo.hidden = !on;
+  }
   function montarLista(){
     lista.innerHTML = "";
-    CAT.GRUPOS.forEach(function(g){
-      var com = g.itens.filter(CAT.disponivel);
-      if(!com.length) return;
-      var sec = el("div", {class:"st-grupo"}, [el("p", {class:"pl-gnome", text:g.nome})]);
-      com.forEach(function(m){
-        var b = el("button", {type:"button", class:"st-item", "data-id":m.id, "data-busca":sem(m.nome + " " + g.nome + " " + m.id)}, [el("span", {text:m.nome}), CAT.ehPro(m) || CAT.ehConta(m) ? tier(m) : null]);
-        b.addEventListener("click", function(){ estado.id = m.id; if(estado.cmp === m.id) estado.cmp = ""; estado.linhasTab = 30; desenhar(); if(window.EBPL && innerWidth <= 980) window.EBPL.fechar(); window.scrollTo(0, 0); });
-        sec.appendChild(b);
+    var atual = CAT.porId(estado.id);
+    (CAT.SECOES || []).forEach(function(secao){
+      var gs = CAT.GRUPOS.filter(function(g){ return g.secao === secao && g.itens.some(CAT.disponivel); });
+      if(!gs.length) return;
+      var sec = el("div", {class:"st-secao"}, [el("p", {class:"st-secao-nome", text:secao === "Mercado" ? "Mercado" : secao === "On-chain" ? "On-chain" : secao})]);
+      gs.forEach(function(g){
+        var com = g.itens.filter(CAT.disponivel), k = chavePasta(g);
+        var aberta = !!pastasAbertas[k] || (atual && g.itens.indexOf(atual) >= 0);
+        var bt = el("button", {type:"button", class:"st-pasta-bt", "aria-expanded":String(aberta)}, [el("i", {class:"st-pasta-ico", "aria-hidden":"true"}), el("span", {text:g.nome}), el("small", {text:String(com.length)})]);
+        var corpo = el("div", {class:"st-pasta-corpo"}); corpo.hidden = !aberta;
+        var pasta = el("div", {class:"st-pasta", "data-pasta":k, "data-busca":sem(g.nome + " " + secao)}, [bt, corpo]);
+        bt.addEventListener("click", function(){ var on = bt.getAttribute("aria-expanded") !== "true"; abrirPasta(pasta, on); if(on) pastasAbertas[k] = 1; else delete pastasAbertas[k]; guardarPastas(); });
+        var subAtual = null;
+        com.forEach(function(m){
+          if(m.sub && m.sub !== subAtual){ subAtual = m.sub; corpo.appendChild(el("p", {class:"st-sub", "data-sub":m.sub, text:m.sub})); }
+          var b = el("button", {type:"button", class:"st-item" + (m.sub ? " st-item-sub" : ""), "data-id":m.id, "data-sub":m.sub || "", "data-busca":sem(m.nome + " " + g.nome + " " + (m.sub || "") + " " + secao + " " + m.id)}, [el("span", {text:m.nome}), CAT.ehPro(m) || CAT.ehConta(m) ? tier(m) : null]);
+          b.addEventListener("click", function(){ estado.id = m.id; if(estado.cmp === m.id) estado.cmp = ""; estado.linhasTab = 30; desenhar(); if(window.EBPL && innerWidth <= 980) window.EBPL.fechar(); window.scrollTo(0, 0); });
+          corpo.appendChild(b);
+        });
+        sec.appendChild(pasta);
       });
       lista.appendChild(sec);
     });
     var breve = CAT.EM_BREVE || [];
     if(breve.length){
-      var sb = el("div", {class:"st-grupo st-breve"}, [el("p", {class:"pl-gnome", text:"Em breve"})]);
+      var sb = el("div", {class:"st-grupo st-breve"}, [el("p", {class:"pl-gnome", text:"Sem fonte com licença (ainda)"})]);
       breve.forEach(function(t){ sb.appendChild(el("span", {text:t})); });
       lista.appendChild(sb);
     }
     selCmp.innerHTML = "";
     selCmp.appendChild(el("option", {value:"", text:CAT.estado.pro ? "Comparar com..." : "Comparar com... (EB Pro)"}));
     CAT.GRUPOS.forEach(function(g){
-      var og = el("optgroup", {label:g.nome});
-      g.itens.filter(function(m){ return !CAT.bloqueada(m) && CAT.temDado(m) && !m.ondas && !m.tabela; }).forEach(function(m){ og.appendChild(el("option", {value:m.id, text:m.nome})); });
+      var og = el("optgroup", {label:g.secao + " · " + g.nome});
+      g.itens.filter(function(m){ return !CAT.bloqueada(m) && (CAT.temDado(m) || m.bvd) && !m.ondas && !m.tabela && !m.urpd && !m.pilha; }).forEach(function(m){ og.appendChild(el("option", {value:m.id, text:m.nome})); });
       if(og.children.length) selCmp.appendChild(og);
     });
   }
   busca.addEventListener("input", function(){
     var t = sem(busca.value.trim()), algum = false;
-    lista.querySelectorAll(".st-grupo").forEach(function(sec){
-      var vis = 0;
-      sec.querySelectorAll(".st-item").forEach(function(b){ var ok = !t || t.split(/\s+/).every(function(p){ return b.getAttribute("data-busca").indexOf(p) >= 0; }); b.hidden = !ok; if(ok) vis++; });
-      sec.hidden = sec.classList.contains("st-breve") ? !!t : !vis; if(vis) algum = true;
+    lista.querySelectorAll(".st-pasta").forEach(function(pasta){
+      var vis = 0, k = pasta.getAttribute("data-pasta");
+      pasta.querySelectorAll(".st-item").forEach(function(b){ var ok = !t || t.split(/\s+/).every(function(p){ return b.getAttribute("data-busca").indexOf(p) >= 0; }); b.hidden = !ok; if(ok) vis++; });
+      pasta.querySelectorAll(".st-sub").forEach(function(sub){ var n = sub.getAttribute("data-sub"); sub.hidden = !Array.prototype.some.call(pasta.querySelectorAll('.st-item[data-sub="' + n.replace(/"/g, "") + '"]'), function(b){ return !b.hidden; }); });
+      pasta.hidden = !vis; if(vis) algum = true;
+      abrirPasta(pasta, t ? vis > 0 : !!pastasAbertas[k] || !!pasta.querySelector('.st-item[aria-current="true"]'));
     });
+    lista.querySelectorAll(".st-secao").forEach(function(sec){ sec.hidden = !sec.querySelector(".st-pasta:not([hidden])"); });
+    var sb = lista.querySelector(".st-breve"); if(sb) sb.hidden = !!t;
     nada.hidden = algum;
   });
   busca.addEventListener("keydown", function(e){ if(e.key !== "Enter") return; var b = lista.querySelector(".st-item:not([hidden])"); if(b){ e.preventDefault(); b.click(); } });
@@ -176,7 +201,7 @@
     if(estado.dias === -2){ u.searchParams.set("de", estado.de); u.searchParams.set("ate", estado.ate); } else { u.searchParams.delete("de"); u.searchParams.delete("ate"); }
     history.replaceState(null, "", u);
   }
-  function grupoDe(m){ var n = ""; CAT.GRUPOS.forEach(function(g){ if(g.itens.indexOf(m) >= 0) n = g.nome; }); return n; }
+  function grupoDe(m){ return m ? [m.secao, m.pasta, m.sub].filter(Boolean).join(" › ") : ""; }
 
   /* Métrica do EB Pro para quem não assina: prévia desfocada e o convite */
   function cadeado(m){
@@ -222,7 +247,7 @@
     if(!m || !CAT.disponivel(m)){ m = CAT.porId("mvrv"); if(!CAT.disponivel(m)) m = CAT.TODAS.filter(CAT.disponivel)[0]; estado.id = m.id; }
     var bloq = CAT.bloqueada(m), pro = CAT.estado.pro;
     if(bloq || !pro) estado.cmp = "";
-    lista.querySelectorAll(".st-item").forEach(function(b){ var on = b.getAttribute("data-id") === m.id; b.setAttribute("aria-current", on ? "true" : "false"); });
+    lista.querySelectorAll(".st-item").forEach(function(b){ var on = b.getAttribute("data-id") === m.id; b.setAttribute("aria-current", on ? "true" : "false"); if(on){ var p = b.closest(".st-pasta"); if(p && !busca.value.trim()) abrirPasta(p, true); } });
     btLista.innerHTML = ""; btLista.appendChild(el("span", {class:"st-abrir-r", text:"Métricas · " + grupoDe(m)})); btLista.appendChild(el("span", {text:m.nome}));
     trilha.innerHTML = ""; trilha.appendChild(el("a", {href:RAIZ + "graficos/", text:"Gráficos"})); trilha.appendChild(document.createTextNode(" / " + grupoDe(m)));
     titulo.innerHTML = ""; titulo.appendChild(document.createTextNode(m.nome + " ")); titulo.appendChild(tier(m));
@@ -246,8 +271,13 @@
       if(estado.est === "colunas") esc = "lin";
       var vis = {res:estado.r, mm:Number(estado.mm) || 0, log:esc === "log", estilo:m.ondas ? "linha" : estado.est, marca:"Estratégia Bitcoin", semBotoes:true};
       if(m.ondas) vis.mm = 0;
-      atual = CAT.grafico(fig, m.id, {cmp:estado.cmp, dias:0, roda:true, vis:vis});
-      navegador(); aplicarPeriodo(); vigiarZoom(); posJanela();
+      var cmpM = estado.cmp ? CAT.porId(estado.cmp) : null;
+      if(cmpM && cmpM.bvd && !CAT.temDado(cmpM)){ var idC = m.id; CAT.quando(cmpM.id).then(function(){ if(estado.id === idC) desenhar(); }).catch(function(){}); }
+      atual = CAT.grafico(fig, m.id, {cmp:estado.cmp, dias:0, roda:true, vis:vis, auto:false});
+      if(atual && atual.carregando){
+        var idM = m.id; navBox.hidden = true;
+        CAT.quando(m.id).then(function(){ if(estado.id === idM) desenhar(); }).catch(function(){ if(estado.id === idM) fig.innerHTML = "<p class='suave' style='padding:16px'>Não deu para carregar este gráfico do Bitview agora. Tente de novo em alguns minutos.</p>"; });
+      } else { navegador(); aplicarPeriodo(); vigiarZoom(); posJanela(); }
     }
     fig.classList.toggle("st-graf-tab", !!(atual && atual.tabela));
     legenda.innerHTML = "";
@@ -335,25 +365,26 @@
 
   /* Imagem PNG: título, valor, gráfico e rodapé com a fonte e o endereço do site */
   function baixarImagem(){
+    var TC = window.EBTEMA ? EBTEMA.cor : function(x){ return x; }, CL = !!(window.EBTEMA && EBTEMA.claro());
     var c = fig._eb, m = atual && atual.m; if(!c || !m) return;
     var shot = c.takeScreenshot(), r = shot.width / Math.max(1, fig.clientWidth);
     var top = Math.round(78 * r), pe = Math.round(44 * r), pad = Math.round(20 * r);
     var cv = document.createElement("canvas"); cv.width = shot.width + pad * 2; cv.height = shot.height + top + pe;
     var g = cv.getContext("2d");
-    g.fillStyle = "#0d0e10"; g.fillRect(0, 0, cv.width, cv.height);
-    g.fillStyle = "#f4f4f5"; g.font = "800 " + Math.round(21 * r) + "px 'Inter Tight', Inter, sans-serif"; g.textBaseline = "alphabetic";
+    g.fillStyle = CL ? "#f5f6f8" : "#0d0e10"; g.fillRect(0, 0, cv.width, cv.height);
+    g.fillStyle = TC("#f4f4f5"); g.font = "800 " + Math.round(21 * r) + "px 'Inter Tight', Inter, sans-serif"; g.textBaseline = "alphabetic";
     g.fillText(m.nome, pad, Math.round(34 * r));
-    g.fillStyle = "#a1a3ab"; g.font = "500 " + Math.round(13 * r) + "px Inter, sans-serif";
+    g.fillStyle = TC("#a1a3ab"); g.font = "500 " + Math.round(13 * r) + "px Inter, sans-serif";
     var leg = (atual.legenda || []).map(function(l){ return l.nome; }).join(" · ");
     var rg = c.timeScale().getVisibleRange(), per = rg ? EB.data(isoT(rg.from)) + " a " + EB.data(isoT(rg.to)) : "";
     var detalhes = [valor.textContent ? "Hoje: " + valor.textContent : "", per, OPCOES.r.filter(function(o){ return o[0] === estado.r; })[0][1] + (estado.mm !== "0" ? ", média de " + estado.mm + " dias" : "")].filter(Boolean).join("  ·  ");
     g.fillText(detalhes, pad, Math.round(56 * r));
-    if(leg){ g.fillStyle = "#6f7178"; g.font = "500 " + Math.round(11 * r) + "px Inter, sans-serif"; g.fillText(leg, pad, Math.round(72 * r)); }
+    if(leg){ g.fillStyle = TC("#6f7178"); g.font = "500 " + Math.round(11 * r) + "px Inter, sans-serif"; g.fillText(leg, pad, Math.round(72 * r)); }
     g.drawImage(shot, pad, top);
     g.fillStyle = "#fddd10"; g.fillRect(pad, cv.height - pe + Math.round(12 * r), Math.round(6 * r), Math.round(18 * r));
-    g.fillStyle = "#f4f4f5"; g.font = "700 " + Math.round(13 * r) + "px Inter, sans-serif";
+    g.fillStyle = TC("#f4f4f5"); g.font = "700 " + Math.round(13 * r) + "px Inter, sans-serif";
     g.fillText("Estratégia Bitcoin · estrategiabitcoin.com.br", pad + Math.round(14 * r), cv.height - Math.round(16 * r));
-    var fonte = "Fonte: " + CAT.fonteDe(m) + " · Gráfico: TradingView"; g.fillStyle = "#6f7178"; g.font = "500 " + Math.round(11 * r) + "px Inter, sans-serif";
+    var fonte = "Fonte: " + CAT.fonteDe(m) + " · Gráfico: TradingView"; g.fillStyle = TC("#6f7178"); g.font = "500 " + Math.round(11 * r) + "px Inter, sans-serif";
     g.textAlign = "right"; g.fillText(fonte, cv.width - pad, cv.height - Math.round(16 * r));
     cv.toBlob(function(b){
       if(!b) return;

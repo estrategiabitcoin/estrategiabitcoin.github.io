@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/tema.js?v=7c2ecbf5"></script>
 <link rel="preconnect" href="https://zufdshtgqfosnxvjyoms.supabase.co" crossorigin>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="../assets/marca/favicon.png">
@@ -13,11 +15,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="../assets/pro/pro.css?v=d53c313d">
-<style>
+<link rel="stylesheet" href="../assets/pro/pro.css?v=015f6a34">
+<style>:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
 .hero-pro{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;padding:40px 0 72px}
 .hero-pro h1.disp{font-size:clamp(2.4rem,5vw,3.8rem);margin-top:14px}
-.hero-pro .u{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-thickness:.09em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.hero-pro .u{text-decoration:underline;text-decoration-color:var(--amarelo-ouro);text-decoration-color:light-dark(#887600, var(--amarelo-ouro));text-decoration-thickness:.09em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 .hero-pro .lead{font-size:1.12rem;color:var(--texto-suave);max-width:56ch}
 .oferta{background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--amarelo-ouro);border-radius:8px;padding:28px}
 .oferta .preco{font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1.05}
