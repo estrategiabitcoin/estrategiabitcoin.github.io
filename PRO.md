@@ -21,7 +21,7 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 | `entrar/`, `membros/`, `membros/conteudo/`, `pro/` | Páginas: login, área Pro, texto, lista de espera provisória |
 
 ## Regras de acesso (testadas)
-- Visitante vê só a zona do dia, os planos publicados e os alertas com 7 dias de atraso.
+- Visitante (sem conta) vê só as páginas do site (home com a zona do dia, planos, /pro/ com os alertas com 7 dias de atraso, Biblioteca, Relatório); desde 20/12/2026 a Plataforma fica fechada atrás do convite da conta grátis (data-plano em assets/tema.js, trava em assets/plataforma.css e plataforma.js; /membros/ tem a própria trava, body.pl-livre). A trava é só de exibição: as séries seguem nos JSON públicos.
 - Painel Richter completo, textos Pro e arquivos: só com acesso ativo e no prazo a um plano com `da_pro`.
 - Teste fechado (desde 14/12/2026, migration `acesso_manual`): o beta grátis está fechado e o Pro só abre para e-mails liberados pelo fundador em /membros/admin/ (`admin_liberar_pro`, `admin_revogar_pro`, `admin_membros`, só admin). E-mail sem conta fica em `liberacoes` e vira acesso `cortesia` (produto `pro-cortesia`, não publicado) no primeiro login.
 - Depois do pagamento automático: o acesso comprado é liberado pelo webhook do pagamento; estorno revoga; evento repetido não duplica.

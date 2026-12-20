@@ -137,6 +137,22 @@
     if(main && main.nextSibling) main.parentNode.insertBefore(rod, main.nextSibling); else document.body.appendChild(rod);
     marcarAtual(); nesta();
     if(LADO === "proprio"){ var meu = document.querySelector("[data-pl-lado]"); if(meu){ lado.insertBefore(meu, daSecao); } }
+    if(plano === "visitante" && main && !document.body.classList.contains("pl-livre")) parede(main);
+  }
+  /* Sem conta, a Plataforma fica fechada: o conteúdo fica borrado (assets/plataforma.css) e inerte, e o convite da conta
+     grátis fica por cima. Volta para esta mesma página depois do cadastro. */
+  function parede(main){
+    main.inert = true; main.setAttribute("aria-hidden", "true");
+    var aqui = encodeURIComponent(location.pathname + location.search + location.hash);
+    document.body.appendChild(el("div", {class:"pl-parede"}, [el("div", {class:"pl-parede-c", role:"dialog", "aria-modal":"false", "aria-labelledby":"pl-parede-t"}, [
+      el("span", {class:"pl-tier gratis", text:"Grátis"}),
+      el("h2", {id:"pl-parede-t", text:"Crie sua conta grátis para abrir a plataforma"}),
+      el("p", {text:"Só o seu e-mail, sem cartão. Na hora você vê:"}),
+      el("ul", {}, [el("li", {text:"A leitura do dia: Zona Richter, Termômetro e macro"}), el("li", {text:"As métricas abertas, com 4 anos de histórico"}),
+        el("li", {text:"Os insights do EB: Prêmio Brasil, Bitcoin × CDI, fundos brasileiros e mais"}), el("li", {text:"Um texto pago da newsletter por mês"})]),
+      el("a", {class:"pl-bt pl-bt-pro", href:RAIZ + "cadastro/?volta=" + aqui, text:"Criar conta grátis"}),
+      el("p", {class:"pl-parede-p"}, ["Já criou em outro aparelho? Use o mesmo e-mail. Cliente EB Pro? ", el("a", {href:RAIZ + "entrar/", text:"Entrar"}), "."])
+    ])]));
   }
   /* "Nesta página": as seções com título viram atalhos, com a atual marcada */
   function nesta(){
