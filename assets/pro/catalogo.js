@@ -639,12 +639,12 @@
   function stTotal(){ return uma("stl", function(){ return getJ("https://stablecoins.llama.fi/stablecoincharts/all").then(function(L){ var M = {}; L.forEach(function(x){ var v = x.totalCirculatingUSD && x.totalCirculatingUSD.peggedUSD; if(v) M[diaDe(Number(x.date) * 1000)] = v / 1e9; }); return M; }); }); }
   /* ciclos: fundos e topos (máximas históricas) de cada ciclo, achados no preço diário (fechamento) */
   var FUNDOS = [["2011-11-18", "2011"], ["2015-01-14", "2015"], ["2018-12-15", "2018"], ["2022-11-21", "2022"]], TOPOS = [["2013-12-04", "2013"], ["2017-12-17", "2017"], ["2021-11-10", "2021"], ["2025-10-06", "2025"]];
-  function ciclosRows(M, marcos, modo){
+  function ciclosRows(M, marcos, modo, maxDias){
     var ds = Object.keys(M).sort(), base = Date.UTC(2000, 0, 1), por = {};
     marcos.forEach(function(mk, j){ var t0 = Date.parse(mk[0] + "T00:00:00Z"), i0 = -1, best = null;
       ds.forEach(function(d, i){ var v = M[d]; if(v > 0 && Math.abs(Date.parse(d + "T00:00:00Z") - t0) <= 10 * 864e5 && (best == null || (modo === "min" ? v < best : v > best))){ best = v; i0 = i; } });
       if(i0 < 0) return;
-      for(var k = i0; k < ds.length && k - i0 <= 1460; k++){ var v = M[ds[k]]; if(!(v > 0)) continue; var dd = new Date(base + (k - i0) * 864e5).toISOString().slice(0, 10); (por[dd] = por[dd] || [dd, null, null, null, null])[j + 1] = (v / best - 1) * 100; } });
+      for(var k = i0; k < ds.length && k - i0 <= (maxDias || 1460); k++){ var v = M[ds[k]]; if(!(v > 0)) continue; var dd = new Date(base + (k - i0) * 864e5).toISOString().slice(0, 10); (por[dd] = por[dd] || [dd, null, null, null, null])[j + 1] = (v / best - 1) * 100; } });
     return Object.keys(por).sort().map(function(k){ return por[k]; });
   }
   function eixoDias(o){ o.semCorte = true; o.eixoDias = true; return o; }
@@ -654,11 +654,11 @@
     BVM({id:"retornos-curtos", lugar:["Mercado", "À vista", "Desempenho"], nome:"Retorno em 24 horas e em 1 semana", fmt:sinal, zero:true, bvd:[["price_return_24h", "24 horas", C.cinza, 1], ["price_return_1w", "1 semana", C.ouro]], texto:"Quanto o preço mudou no último dia e na última semana, dia a dia. Junto com o retorno de 1, 3 e 12 meses, mostra a força do movimento em cada prazo."}),
     BVM({id:"faixa-curta", destaque:0, lugar:["Mercado", "À vista", "Desempenho"], nome:"Faixa de preço de 7 e de 30 dias", fmt:usd, log:true, bvd:[["price_close", "Preço", C.branco, 1], ["price_max_1w", "Máxima de 7 dias", C.verde, 1], ["price_min_1w", "Mínima de 7 dias", C.verm, 1], ["price_max_1m", "Máxima de 30 dias", C.verde], ["price_min_1m", "Mínima de 30 dias", C.verm]], texto:"O preço entre a máxima e a mínima da última semana e do último mês. Faixas que se fecham mostram mercado parado; o rompimento de uma faixa de 30 dias costuma puxar o movimento seguinte."}),
     APIM(eixoDias({id:"ciclos-fundo", nivel:2, lugar:["Mercado", "À vista", "Desempenho"], nome:"Ciclos comparados: desde o fundo", fmt:sinal, fonteTxt:"Bitview (bitview.space), CC BY 4.0; cálculo do EB",
-      carga:function(){ return bvMapa("price_close", 0).then(function(M){ return ciclosRows(M, FUNDOS, "min"); }); },
+      carga:function(){ return bvMapa("price_close", 0).then(function(M){ return ciclosRows(M, FUNDOS, "min", 1200); }); },
       calc:function(d, c){ var cores = [C.cinza, C.azul, C.roxo, C.ouro]; return FUNDOS.map(function(f, j){ return {nome:"Desde o fundo de " + f[1], cor:cores[j], v:c(j)}; }); },
       texto:"Quanto o preço subiu a partir do fundo de cada ciclo (2011, 2015, 2018 e 2022), dia a dia, em %. Mostra se o ciclo atual anda mais rápido ou mais devagar que os anteriores. O eixo de baixo conta os dias desde o fundo."})),
     APIM(eixoDias({id:"ciclos-topo", nivel:2, lugar:["Mercado", "À vista", "Desempenho"], nome:"Ciclos comparados: desde o topo", fmt:sinal, fonteTxt:"Bitview (bitview.space), CC BY 4.0; cálculo do EB",
-      carga:function(){ return bvMapa("price_close", 0).then(function(M){ return ciclosRows(M, TOPOS, "max"); }); },
+      carga:function(){ return bvMapa("price_close", 0).then(function(M){ return ciclosRows(M, TOPOS, "max", 1100); }); },
       calc:function(d, c){ var cores = [C.cinza, C.azul, C.roxo, C.verm]; return TOPOS.map(function(f, j){ return {nome:"Desde o topo de " + f[1], cor:cores[j], v:c(j)}; }); },
       texto:"Quanto o preço caiu a partir da máxima de cada ciclo (2013, 2017, 2021 e 2025), dia a dia, em %. É a comparação dos mercados de baixa: a profundidade e a duração de cada queda. O eixo de baixo conta os dias desde o topo."})),
     BVC({id:"repiques", nivel:2, lugar:["Mercado", "À vista", "Técnica"], nome:"Repiques dentro do mercado de baixa", fmt:sinal, tudo:true, bvd:[["price_close", "Preço", C.branco], ["price_ath", "Máxima", C.ouro]],
@@ -1025,6 +1025,9 @@
   function valor(id){
     var m = porId(id); if(bloqueada(m)) return {texto:"EB Pro", data:null};
     if(m && m.foto){ var df = dadosDe(m); return df[0] && df[0][1] ? {texto:m.valorTxt(df[0][1]), data:df[0][0]} : {texto:"sem dado", data:null}; }
+    /* ciclos comparados: o valor é o do ciclo atual (última linha), no dia do ciclo em que ele está; o eixo não é de datas */
+    if(m && m.eixoDias && temDado(m)){ var de = dadosDe(m), le = linhasDe(m, de), la = le[le.length - 1], ka = la.v.length - 1; while(ka >= 0 && la.v[ka] == null) ka--;
+      return {texto:ka >= 0 ? m.fmt(la.v[ka]) + " no dia " + num(Math.round((Date.parse(de[ka][0] + "T00:00:00Z") - Date.UTC(2000, 0, 1)) / 864e5), 0) : "sem dado", data:null}; }
     if(m && m.valorTxt && temDado(m)){ var dv = dadosDe(m); return {texto:m.valorTxt(), data:dv.length ? dv[dv.length - 1][0] : null}; }
     var d = m ? dadosDe(m) : [], ult = d[d.length - 1];
     if(!ult) return {texto:"sem dado", data:null};
