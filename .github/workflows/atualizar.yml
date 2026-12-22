@@ -46,6 +46,10 @@ jobs:
       - name: Bitview e stablecoins (arquivo do dia para os painéis abrirem rápido)
         continue-on-error: true
         run: python scripts/bitview_json.py --saida painel/bitview.json
+      - name: Ciclo (sinais de fundo, de topo e de recuperação, direto do Bitview)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/ciclo.py --saida painel/ciclo.json
       - name: Pontos de virada da tendência (ruptures, a partir do preço semanal)
         if: github.event.schedule != '47 */3 * * *'
         continue-on-error: true

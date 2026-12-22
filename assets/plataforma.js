@@ -17,7 +17,7 @@
      url "paineis/#x" = um painel em grade (assets/paineis.js). pro:1 = só no EB Pro. */
   var ARVORE = [
     {id:"indicadores", nome:"Visão geral", url:"indicadores/", ico:"casa"},
-    {grupo:"On-chain", ico:"cubo", itens:[{id:"p-ciclo", nome:"Ciclo e Escala de Richter", url:"paineis/#ciclo"}, {id:"p-lucro", nome:"Lucro, prejuízo e holders", url:"paineis/#lucro"}, {id:"p-holders", nome:"Holders e SOPR", url:"paineis/#holders"}, {id:"p-rede", nome:"Rede e mineração", url:"paineis/#rede"}]},
+    {grupo:"On-chain", ico:"cubo", itens:[{id:"p-ciclo", nome:"Ciclo e Escala de Richter", url:"paineis/#ciclo"}, {id:"ciclo", nome:"Topo, fundo e recuperação", url:"ciclo/"}, {id:"p-lucro", nome:"Lucro, prejuízo e holders", url:"paineis/#lucro"}, {id:"p-holders", nome:"Holders e SOPR", url:"paineis/#holders"}, {id:"p-rede", nome:"Rede e mineração", url:"paineis/#rede"}]},
     {grupo:"Mercado", ico:"linha", itens:[{id:"p-preco", nome:"Preço e tendência", url:"paineis/#preco"}, {id:"p-etfs", nome:"ETFs dos EUA", url:"paineis/#etfs"}, {id:"etfs", nome:"ETFs: pregão a pregão", url:"etfs/"}, {id:"p-stable", nome:"Stablecoins", url:"paineis/#stablecoins"}]},
     {grupo:"Brasil", ico:"bandeira", itens:[{id:"p-brasil", nome:"Painel Brasil", url:"paineis/#brasil"}, {id:"brasil", nome:"Prêmio ao vivo, imposto e leis", url:"brasil/"}, {id:"impostos-brasil", nome:"Impostos do Brasil", url:"membros/impostos-brasil/", pro:1}]},
     {grupo:"Macro", ico:"globo", itens:[{id:"p-macro", nome:"Juros, câmbio e liquidez", url:"paineis/#macro"}]},
