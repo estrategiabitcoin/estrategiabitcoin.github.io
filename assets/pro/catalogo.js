@@ -563,7 +563,7 @@
   function diaDe(ms){ return new Date(ms).toISOString().slice(0, 10); }
   function juntaDias(mapas){ var ks = {}; mapas.forEach(function(M){ for(var k in M) ks[k] = 1; }); return Object.keys(ks).sort().map(function(d){ return [d].concat(mapas.map(function(M){ var v = M[d]; return v == null || !isFinite(v) ? null : v; })); }); }
   function APIM(o){ o.bvd = true; o.api = true; o.fonte = "bvd"; o.linhas = function(d){ return o.calc(d, function(j){ return col(d, j + 1); }); }; return o; }
-  function FOTO(o){ o.bvd = true; o.api = true; o.foto = true; o.fonte = "bvd"; o.semCorte = true; o.linhas = function(){ return []; }; return o; }
+  function FOTO(o){ o.bvd = true; o.api = true; o.foto = true; o.tabela = true; o.fonte = "bvd"; o.semCorte = true; o.linhas = function(){ return []; }; return o; }
   function BVC(o){ o = BVM(o); o.linhas = function(d){ return o.calc(d, function(j){ return col(d, j + 1); }); }; return o; }
   function dif(v, n){ return v.map(function(x, i){ return i >= n && x != null && v[i - n] != null ? x - v[i - n] : null; }); }
   function somaJan(v, n){ var out = [], s = 0, q = 0; for(var i = 0; i < v.length; i++){ if(v[i] != null){ s += v[i]; q++; } if(i >= n && v[i - n] != null){ s -= v[i - n]; q--; } out.push(i >= n - 1 && q >= n * .8 ? s : null); } return out; }
@@ -1155,7 +1155,7 @@
     if(!f.linha) mn = Math.min(mn, 0); else { var folga = (mx - mn) * .15 || 1; mn -= folga; mx += folga; }
     if(mx === mn) mx = mn + 1; mx += (mx - mn) * .05;
     var y = function(v){ return topo + (H - topo - pe) * (1 - (v - mn) / (mx - mn)); }, bw = (W - esq - dir) / n, passo = Math.max(1, Math.ceil(n / 22));
-    var svg = "<svg viewBox='0 0 " + W + " " + H + "' preserveAspectRatio='none' style='width:100%;height:100%;display:block' role='img' aria-label='" + escH(m.nome) + "'>";
+    var svg = "<svg class='eb-foto' viewBox='0 0 " + W + " " + H + "' preserveAspectRatio='none' style='width:100%;height:100%;display:block' role='img' aria-label='" + escH(m.nome) + "'>";
     for(var t = 0; t <= 4; t++){ var v = mn + (mx - mn) * t / 4, yy = y(v); svg += "<line x1='" + esq + "' x2='" + (W - dir) + "' y1='" + yy + "' y2='" + yy + "' stroke='#2b2b2b'/><text x='" + (W - dir + 6) + "' y='" + (yy + 5) + "' fill='#8a8a8a' font-size='16'>" + escH(fy(v)) + "</text>"; }
     if(mn < 0 && mx > 0) svg += "<line x1='" + esq + "' x2='" + (W - dir) + "' y1='" + y(0) + "' y2='" + y(0) + "' stroke='#6b6b6b'/>";
     f.cats.forEach(function(c, i){ var x = esq + i * bw, base = 0;
