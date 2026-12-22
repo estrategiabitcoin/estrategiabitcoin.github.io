@@ -1,10 +1,7 @@
 {
- "gerado_em": "2026-12-22T17:35+00:00",
+ "gerado_em": "2026-12-22T21:15+00:00",
  "fontes": "Câmara dos Deputados e Senado Federal, dados abertos.",
- "avisos": [
-  "Câmara: <urlopen error timed out>; mantida a lista anterior",
-  "Senado: nenhuma matéria lida; mantida a lista anterior"
- ],
+ "avisos": [],
  "camara": [
   {
    "casa": "Câmara",
@@ -62,7 +59,7 @@
    "ano": 2026,
    "ementa": "Altera a Lei nº 6.830, de 22 de setembro de 1980, para dispor sobre o alcance da indisponibilidade de ativos na execução fiscal, o dever de resposta discriminada das instituições destinatárias das ordens e a responsabilidade pelo valor não tornado indisponível, e dispõe sobre a identificação do beneficiário final das pessoas jurídicas e das entidades sem personalidade jurídica.",
    "apresentacao": "2026-12-16",
-   "situacao": "Aguardando Despacho do Presidente da Câmara dos Deputados",
+   "situacao": "Aguardando Autorização do Despacho",
    "andamento": "Apresentação de Proposição",
    "despacho": "Apresentação do PL n. 6361/2026 (Projeto de Lei), pelos Deputados Julio Lopes (PP/RJ) e Vitor Lippi PSD       , que \"Altera a Lei nº 6.830, de 22 de setembro de 1980, para dispor sobre o alcance da indisponibilidade de ativos na execução fiscal, o dever de resposta discriminada das instituições dest",
    "orgao": "MESA",
@@ -94,7 +91,7 @@
    "ano": 2026,
    "ementa": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para tipificar a pirâmide financeira e readequar proporcionalmente as penas das fraudes praticadas contra número indeterminado de pessoas, e revoga o inciso IX do art. 2º da Lei nº 1.521, de 26 de dezembro de 1951.",
    "apresentacao": "2026-12-03",
-   "situacao": "Aguardando Autorização do Despacho",
+   "situacao": "Aguardando Chancela e Publicação do Despacho",
    "andamento": "Apresentação de Proposição",
    "despacho": "Apresentação do PL n. 6084/2026 (Projeto de Lei), pelo Deputado Alencar Santana (PT/SP -Fdr PT-PCdoB-PV), que \"Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para tipificar a pirâmide financeira e readequar proporcionalmente as penas das fraudes praticadas contra número inde",
    "orgao": "MESA",
@@ -919,11 +916,8 @@
   }
  ],
  "teste_senado": [
-  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PL&tramitando=S -> erro <urlopen error [Errno 110] Connection timed out>",
-  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PLP&tramitando=S -> erro <urlopen error [Errno 110] Connection timed out>",
-  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PEC&tramitando=S -> erro <urlopen error [Errno 110] Connection timed out>",
-  "https://legis.senado.leg.br/dadosabertos/processo?sigla=MPV&tramitando=S -> erro <urlopen error [Errno 110] Connection timed out>",
-  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PDL&tramitando=S -> erro <urlopen error [Errno 110] Connection timed out>",
-  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PRS&tramitando=S -> erro <urlopen error [Errno 110] Connection timed out>"
+  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PL&tramitando=S -> 5369 itens; exemplo: {\"autoria\": \"Câmara dos Deputados\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 135090, \"dataApresentacao\": \"2018-12-12\", \"dataSituacaoAtual\": \"2021-03-22\", \"dataUltimaAtualizacao\": \"2026-12-21T15:07:59.953\", \"ementa\": \"Concede anistia aos militares do Estado do Espírito Santo, aos militares do Estado do Ceará e aos militares, policiais civis e agentes penitenciários do Estado de Minas Gerais por atuação em movimentos reivindicatórios ocorridos de 1º de janeiro de 2011 a 7 de maio de 2018.\", \"enteIdentificador\": \"SF\", \"id\": 7704346, \"identificacao\": \"PL 395/2019\", \"objetivo\": \"Revisora\", \"sit",
+  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PLP&tramitando=S -> 344 itens; exemplo: {\"autoria\": \"Senador Alvaro Dias (PODEMOS/PR)\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 135131, \"dataApresentacao\": \"2019-02-05\", \"dataSituacaoAtual\": \"2023-07-07\", \"ementa\": \"Exclui os espetáculos circenses da incidência do Imposto Sobre Serviços de Qualquer Natureza.\", \"enteIdentificador\": \"SF\", \"id\": 7714049, \"identificacao\": \"PLP 17/2019\", \"objetivo\": \"Iniciadora\", \"situacaoAtual\": \"PRONTO PARA DELIBERAÇÃO DO PLENÁRIO\", \"tipoConteudo\": \"Norma Geral\", \"tipoDocumento\": \"Projeto de Lei Complementar\", \"tramitando\": \"Sim\", \"urlDocumento\": \"https://legis.senado.gov.br/sdleg-getter/dadosaber",
+  "detalhe 8154585 -> chaves: ['ano', 'casaidentificadora', 'codigomateria', 'comissaompv', 'conteudo.ementa', 'conteudo.id', 'conteudo.idtipo', 'conteudo.siglatipo', 'conteudo.tipo', 'conteudo.tiponormaindicada', 'datainicioefetivo', 'datasituacaoatual', 'descricaosigla', 'documento.casaleitura', 'documento.dataapresentacao', 'documento.dataleitura', 'documento.id', 'documento.indexacao', 'documento.resumoautoria', 'documento.siglatipo', 'documento.tipo', 'documento.url', 'dthultimaatualizacao', 'id', 'identificacao', 'identificacaoprocessoinicial', 'idprocessocasainicial', 'numero', 'objetivo', 'sigla', 'siglacasainiciadora', 'siglaenteidentificador', 'siglasituacaoatual', 'situacaoatual', 'tramitando', 'ultimainformacaoatualizada']"
  ]
 }
