@@ -274,6 +274,9 @@ a.pl-card:hover{border-color:var(--linha-forte);background:var(--superficie-2)}
 .pn-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 .pn-card{position:relative;background:var(--superficie);border:1px solid var(--linha);border-radius:12px;padding:14px 14px 12px;min-width:0;display:flex;flex-direction:column}
 .pn-card.largo{grid-column:1/-1}
+.pn-breve{border-style:dashed;background:transparent;min-height:110px}
+.pn-breve .pn-t{color:var(--texto-suave)}
+.pn-breve .pn-sobre{margin-top:10px}
 .pn-cab{display:flex;align-items:center;gap:8px}
 .pn-t{flex:1;font-family:var(--display);font-weight:700;font-size:.98rem;color:var(--texto);text-decoration:none;line-height:1.25}
 .pn-t:hover{color:var(--amarelo-ouro);color:light-dark(#887600, var(--amarelo-ouro))}
