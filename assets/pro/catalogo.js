@@ -651,12 +651,12 @@
   function stTotal(){ return uma("stl", function(){ return getJ("https://stablecoins.llama.fi/stablecoincharts/all").then(function(L){ var M = {}; L.forEach(function(x){ var v = x.totalCirculatingUSD && x.totalCirculatingUSD.peggedUSD; if(v) M[diaDe(Number(x.date) * 1000)] = v / 1e9; }); return M; }); }); }
   /* ciclos: fundos e topos (máximas históricas) de cada ciclo, achados no preço diário (fechamento) */
   var FUNDOS = [["2011-11-18", "2011"], ["2015-01-14", "2015"], ["2018-12-15", "2018"], ["2022-11-21", "2022"]], TOPOS = [["2011-06-08", "2011"], ["2013-12-04", "2013"], ["2017-12-17", "2017"], ["2021-11-10", "2021"], ["2025-10-06", "2025"]];
-  function ciclosRows(M, marcos, modo, maxDias){
+  function ciclosRows(M, marcos, modo, maxDias, ateVoltar){
     var ds = Object.keys(M).sort(), base = Date.UTC(2000, 0, 1), por = {};
     marcos.forEach(function(mk, j){ var t0 = Date.parse(mk[0] + "T00:00:00Z"), i0 = -1, best = null;
       ds.forEach(function(d, i){ var v = M[d]; if(v > 0 && Math.abs(Date.parse(d + "T00:00:00Z") - t0) <= 10 * 864e5 && (best == null || (modo === "min" ? v < best : v > best))){ best = v; i0 = i; } });
       if(i0 < 0) return;
-      for(var k = i0; k < ds.length && k - i0 <= (maxDias || 1460); k++){ var v = M[ds[k]]; if(!(v > 0)) continue; var dd = new Date(base + (k - i0) * 864e5).toISOString().slice(0, 10); (por[dd] = por[dd] || [dd, null, null, null, null])[j + 1] = (v / best - 1) * 100; } });
+      for(var k = i0; k < ds.length && k - i0 <= (maxDias || 1460); k++){ var v = M[ds[k]]; if(!(v > 0)) continue; if(ateVoltar && k > i0 && v >= best) break; var dd = new Date(base + (k - i0) * 864e5).toISOString().slice(0, 10); (por[dd] = por[dd] || [dd, null, null, null, null])[j + 1] = (v / best - 1) * 100; } });
     return Object.keys(por).sort().map(function(k){ return por[k]; });
   }
   /* posição do fechamento máximo (ou mínimo) a até 10 dias de uma data */
@@ -668,15 +668,17 @@
     de.forEach(function(mk){ var a = marcoIdx(d, p, mk[0], modoDe); if(a < 0) return; var prox = ate.filter(function(x){ return x[0] > mk[0]; })[0], b = prox ? marcoIdx(d, p, prox[0], modoAte) : d.length - 1; if(b > a) out.push([a, b]); });
     return out; }
   /* média e desvio acumulados (de todo o histórico até cada dia) e média móvel exponencial */
-  function mediaAcum(v){ var s = 0, q = 0; return v.map(function(x){ if(x != null){ s += x; q++; } return q ? s / q : null; }); }
-  function desvioAcum(v){ var s = 0, s2 = 0, q = 0; return v.map(function(x){ if(x != null){ s += x; s2 += x * x; q++; } return q > 1 ? Math.sqrt(Math.max(0, s2 / q - (s / q) * (s / q))) : null; }); }
+  function mediaAcum(v, ini){ var s = 0, q = 0; return v.map(function(x, i){ if(x != null && i >= (ini || 0)){ s += x; q++; } return q ? s / q : null; }); }
+  function desvioAcum(v, ini){ var s = 0, s2 = 0, q = 0; return v.map(function(x, i){ if(x != null && i >= (ini || 0)){ s += x; s2 += x * x; q++; } return q > 1 ? Math.sqrt(Math.max(0, s2 / q - (s / q) * (s / q))) : null; }); }
+  /* o MVRV dos primeiros meses de 2010 (capitalização realizada ainda se formando) passa de 70: a régua de todo o histórico começa em 2011 */
+  function ini2011(d){ for(var i = 0; i < d.length; i++) if(d[i][0] >= "2011-01-01") return i; return 0; }
   function mme(v, n){ var k = 2 / (n + 1), e = null, q = 0; return v.map(function(x){ if(x != null){ e = e == null ? x : e + k * (x - e); q++; } return q >= n ? e : null; }); }
   function banda(m, s, k){ return m.map(function(x, i){ return x == null || s[i] == null ? null : x + k * s[i]; }); }
   var pp = function(v){ return v == null || isNaN(v) ? "sem dado" : (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), 2) + " p.p."; };
   var de8 = function(v){ return v == null || isNaN(v) ? "sem dado" : num(v, 0) + " de 8"; };
   /* sinal de extremo de cada oscilador: +1 acima da faixa de cima, −1 abaixo da de baixo, 0 dentro */
   function fora(v, cima, baixo){ return v.map(function(x, i){ return x == null || cima[i] == null || baixo[i] == null ? null : x > cima[i] ? 1 : x < baixo[i] ? -1 : 0; }); }
-  function extremos(c){ var mv = c(0), ma = mediaAcum(mv), sa = desvioAcum(mv), as = mme(c(1), 30), am = media(as, 1460), asd = desvio(as, 1460),
+  function extremos(d, c){ var mv = c(0), i0 = ini2011(d), ma = mediaAcum(mv, i0), sa = desvioAcum(mv, i0), as = mme(c(1), 30), am = media(as, 1460), asd = desvio(as, 1460),
       pu = media(c(2), 7), pm = media(pu, 1460), psd = desvio(pu, 1460), rr = razaoV(c(3), media(c(3), 365)), rm = media(rr, 1460), rsd = desvio(rr, 1460);
     return {mvrv:fora(mv, banda(ma, sa, 1), banda(ma, sa, -1)), asopr:fora(as, banda(am, asd, 1), banda(am, asd, -1)), puell:fora(pu, banda(pm, psd, 1), banda(pm, psd, -.8)), rr:fora(rr, banda(rm, rsd, 1), banda(rm, rsd, -1)), rrv:rr, rrm:rm, rrs:rsd}; }
   function eixoDias(o){ o.semCorte = true; o.eixoDias = true; return o; }
@@ -690,9 +692,9 @@
       calc:function(d, c){ var cores = [C.cinza, C.azul, C.roxo, C.ouro]; return FUNDOS.map(function(f, j){ return {nome:"Desde o fundo de " + f[1], cor:cores[j], v:c(j)}; }); },
       texto:"Quanto o preço subiu a partir do fundo de cada ciclo (2011, 2015, 2018 e 2022), dia a dia, em %. Mostra se o ciclo atual anda mais rápido ou mais devagar que os anteriores. O eixo de baixo conta os dias desde o fundo."})),
     APIM(eixoDias({id:"ciclos-topo", nivel:2, lugar:["Mercado", "À vista", "Desempenho"], nome:"Ciclos comparados: desde o topo", fmt:sinal, fonteTxt:"Bitview (bitview.space), CC BY 4.0; cálculo do EB",
-      carga:function(){ return bvMapa("price_close", 0).then(function(M){ return ciclosRows(M, TOPOS, "max", 1100); }); },
+      carga:function(){ return bvMapa("price_close", 0).then(function(M){ return ciclosRows(M, TOPOS, "max", 1100, true); }); },
       calc:function(d, c){ var cores = ["#a1a1aa", C.cinza, C.azul, C.roxo, C.verm]; return TOPOS.map(function(f, j){ return {nome:"Desde o topo de " + f[1], cor:cores[j], v:c(j)}; }); },
-      texto:"Quanto o preço caiu a partir da máxima de cada ciclo (2011, 2013, 2017, 2021 e 2025), dia a dia, em %. É a comparação dos mercados de baixa: a profundidade e a duração de cada queda. O eixo de baixo conta os dias desde o topo."})),
+      texto:"Quanto o preço caiu a partir da máxima de cada ciclo (2011, 2013, 2017, 2021 e 2025), dia a dia, em %. É a comparação dos mercados de baixa: a profundidade e a duração de cada queda. Cada linha para no dia em que o preço voltou à máxima daquele ciclo. O eixo de baixo conta os dias desde o topo."})),
     BVC({id:"repiques", nivel:2, lugar:["Mercado", "À vista", "Técnica"], nome:"Repiques dentro dos mercados de baixa", fmt:sinal, tudo:true, barras:true, bvd:[["price_close", "Preço", C.branco]],
       calc:function(d, c){ var p = c(0), out = p.map(function(){ return null; });
         janelasCiclo(d, p, TOPOS, FUNDOS, "max").forEach(function(w){ var mn = null; for(var i = w[0]; i <= w[1]; i++){ if(p[i] == null) continue; mn = mn == null ? p[i] : Math.min(mn, p[i]); out[i] = (p[i] / mn - 1) * 100; } });
@@ -878,8 +880,8 @@
 
     /* ---------- Ciclo ---------- */
     BVC({id:"mvrv-extremos", nivel:2, destaque:0, lugar:["On-chain", "Indicadores", null], nome:"MVRV e bandas de desvio extremo", fmt:dois, tudo:true, bvd:[["mvrv", "MVRV", C.ouro]],
-      calc:function(d, c){ var v = c(0), m = mediaAcum(v), s = desvioAcum(v); return [{nome:"MVRV", cor:C.ouro, v:v}, {nome:"Média + 1 desvio", cor:C.verm, v:banda(m, s, 1), fina:true}, {nome:"Média + 0,5 desvio", cor:"#f97316", v:banda(m, s, .5), fina:true}, {nome:"Média de todo o histórico", cor:C.cinza, v:m, fina:true}, {nome:"Média − 0,5 desvio", cor:C.azul, v:banda(m, s, -.5), fina:true}, {nome:"Média − 1 desvio", cor:C.verde, v:banda(m, s, -1), fina:true}]; },
-      texto:"O MVRV com a régua de todo o histórico: a média de tudo desde 2010 até cada dia, e as faixas a meio e a um desvio-padrão dela. Acima de +1 desvio, lucro não realizado fora do normal, típico dos topos; abaixo de −1 desvio, prejuízo fora do normal, típico dos fundos. Como a média e o desvio usam todo o passado, as faixas mudam devagar."}),
+      calc:function(d, c){ var v = c(0), i0 = ini2011(d), m = mediaAcum(v, i0), s = desvioAcum(v, i0); return [{nome:"MVRV", cor:C.ouro, v:v}, {nome:"Média + 1 desvio", cor:C.verm, v:banda(m, s, 1), fina:true}, {nome:"Média + 0,5 desvio", cor:"#f97316", v:banda(m, s, .5), fina:true}, {nome:"Média de todo o histórico (desde 2011)", cor:C.cinza, v:m, fina:true}, {nome:"Média − 0,5 desvio", cor:C.azul, v:banda(m, s, -.5), fina:true}, {nome:"Média − 1 desvio", cor:C.verde, v:banda(m, s, -1), fina:true}]; },
+      texto:"O MVRV com a régua de todo o histórico: a média de tudo desde 2011 até cada dia, e as faixas a meio e a um desvio-padrão dela (os primeiros meses de 2010, quando a capitalização realizada ainda se formava, ficam fora da conta). Acima de +1 desvio, lucro não realizado fora do normal, típico dos topos; abaixo de −1 desvio, prejuízo fora do normal, típico dos fundos. Como a média e o desvio usam todo o passado, as faixas mudam devagar."}),
     BVC({id:"puell-extremos", nivel:2, destaque:0, lugar:["On-chain", "Indicadores", null], nome:"Puell e bandas de desvio extremo", fmt:dois, zero:true, antes:1470, bvd:[["puell_multiple", "Puell", C.ouro]],
       calc:function(d, c){ var v = media(c(0), 7).map(function(x){ return x == null ? null : x - 1; }), m = media(v, 1460), s = desvio(v, 1460); return [{nome:"Puell − 1 (média de 7 dias)", cor:C.ouro, v:v}, {nome:"Média de 4 anos + 1 desvio", cor:C.verm, v:banda(m, s, 1), fina:true}, {nome:"Média de 4 anos", cor:C.cinza, v:m, fina:true}, {nome:"Média de 4 anos − 0,8 desvio", cor:C.verde, v:banda(m, s, -.8), fina:true}]; },
       texto:"O Múltiplo de Puell (receita dos mineradores contra a média de 1 ano) menos 1, na média de 7 dias: zero é a receita igual à do último ano. As faixas são a média de 4 anos mais 1 desvio e menos 0,8 desvio (o lado de baixo é mais estreito porque o Puell cai menos do que sobe). Fora delas, a receita dos mineradores está fora do normal: muito alta perto dos topos, apertada perto dos fundos."}),
@@ -892,7 +894,7 @@
     BVC({id:"extremos-confluencia", nivel:2, destaque:0, lugar:["On-chain", "Indicadores", null], nome:"Confluência dos extremos de ciclo (MVRV, aSOPR, Puell e Reserve Risk)", fmt:dois, zero:true, tudo:true, min:-4, max:4,
       bvd:[["mvrv", "MVRV", C.ouro], ["adjusted_sopr_24h", "aSOPR", C.azul], ["puell_multiple", "Puell", C.roxo], ["reserve_risk", "Reserve Risk", C.verm]],
       faixas:[[null, -2, "rgba(22,163,74,.14)", "Dois ou mais no extremo de baixo"], [2, null, "rgba(248,113,113,.14)", "Dois ou mais no extremo de cima"]],
-      calc:function(d, c){ var e = extremos(c), soma = e.mvrv.map(function(_, i){ var t = 0, q = 0; [e.mvrv, e.asopr, e.puell, e.rr].forEach(function(v){ if(v[i] != null){ t += v[i]; q++; } }); return q === 4 ? t : null; });
+      calc:function(d, c){ var e = extremos(d, c), soma = e.mvrv.map(function(_, i){ var t = 0, q = 0; [e.mvrv, e.asopr, e.puell, e.rr].forEach(function(v){ if(v[i] != null){ t += v[i]; q++; } }); return q === 4 ? t : null; });
         return [{nome:"Soma dos quatro sinais (média exponencial de 7 dias)", cor:C.ouro, v:mme(soma, 7)}]; },
       texto:"Junta os quatro gráficos de bandas de desvio extremo (MVRV, aSOPR, Puell e Reserve Risk). Cada um vale +1 quando está acima da faixa de cima, −1 abaixo da de baixo e 0 no meio; a linha é a soma, na média exponencial de 7 dias, de −4 a +4. Quanto mais indicadores no mesmo extremo ao mesmo tempo, mais a leitura se parece com as de topo (positivo) ou de fundo (negativo) dos ciclos passados."}),
     BVC({id:"inflexao-lucro", nivel:2, destaque:0, lugar:["On-chain", "Indicadores", null], nome:"Ponto de inflexão: oferta em lucro", fmt:pp, barras:true, zero:true, antes:130, bvd:[["supply_in_profit_share", "Oferta em lucro", C.ouro]],
@@ -927,7 +929,7 @@
       texto:"Quanto dinheiro em stablecoin entrou ou saiu do mercado nos últimos 30 dias. Emissão forte costuma vir antes ou junto das altas; resgates líquidos, nas quedas."}),
     APIM({id:"st-variacao-pct", lugar:["Mercado", "Stablecoins", null], nome:"Variação das stablecoins em 30 dias (%)", fmt:sinal, barras:true, zero:true, fonteTxt:"API pública da DefiLlama, lida pelo seu navegador; cálculo do EB",
       carga:function(){ return stTotal().then(function(M){ return juntaDias([M]); }); },
-      calc:function(d, c){ var v = c(0); return [{nome:"Variação em 30 dias (%)", cor:C.verde, v:v.map(function(x, i){ return i >= 30 && x != null && v[i - 30] ? (x / v[i - 30] - 1) * 100 : null; })}]; },
+      calc:function(d, c){ var v = c(0); return [{nome:"Variação em 30 dias (%)", cor:C.verde, v:v.map(function(x, i){ return i >= 30 && x != null && v[i - 30] >= 2 ? (x / v[i - 30] - 1) * 100 : null; })}]; },
       texto:"A mesma variação de 30 dias das stablecoins, em % do total de 30 dias antes. Em porcentagem dá para comparar épocas com totais muito diferentes: o mesmo valor em dólares pesa menos hoje do que quando o mercado de stablecoins era menor."}),
     APIM({id:"ssr-oscilador", nivel:2, lugar:["Mercado", "Stablecoins", null], nome:"Oscilador do SSR", fmt:dois, zero:true, fonteTxt:"Bitview (valor de mercado, CC BY 4.0) e DefiLlama (stablecoins), lidos pelo seu navegador; cálculo do EB",
       carga:function(){ return Promise.all([stTotal(), bvMapa("market_cap", 0)]).then(function(r){ return juntaDias(r); }); },
