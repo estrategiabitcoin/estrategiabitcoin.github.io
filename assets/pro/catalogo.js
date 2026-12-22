@@ -1201,7 +1201,7 @@
     return g;
   }
   /* ===== Bitview direto: baixa as séries de uma métrica na hora em que ela abre =====
-     A API aceita até ~320 mil de "peso" por pedido (8 por ponto): as séries vão em lotes. Visitante: 13 meses; conta grátis: 4 anos; EB Pro: tudo. */
+     A API aceita até ~320 mil de "peso" por pedido (8 a 16 por ponto, conforme o tipo): as séries vão em lotes de até 18 mil pontos. Visitante: 13 meses; conta grátis: 4 anos; EB Pro: tudo. */
   var BVD_URL = "https://bitview.space/api/series/bulk", DIA0 = Date.UTC(2009, 0, 1), bvdProm = {};
   function bvdIds(m){ var ids = []; m.bvd.forEach(function(s){ (Array.isArray(s[0]) ? s[0] : [s[0]]).concat(s[5] ? [s[5]] : []).forEach(function(x){ if(ids.indexOf(x) < 0) ids.push(x); }); }); return ids; }
   function quando(id){
@@ -1217,7 +1217,7 @@
         .catch(function(e){ delete bvdProm[chave]; estado.bvdErro[m.id] = true; throw e; });
       return bvdProm[chave];
     }
-    var ids = bvdIds(m), pontos = jan || 7000, porLote = Math.max(1, Math.floor(36000 / pontos)), lotes = [];
+    var ids = bvdIds(m), pontos = jan || 7000, porLote = Math.max(1, Math.floor(18000 / pontos)), lotes = [];
     for(var i = 0; i < ids.length; i += porLote) lotes.push(ids.slice(i, i + porLote));
     bvdProm[chave] = Promise.all(lotes.map(function(l){
       return getJ(BVD_URL + "?series=" + l.join(",") + "&index=day1&start=" + (jan ? -jan : 0));
