@@ -22,6 +22,7 @@
 
   function frase(L){
     var n = L.acesas, t = L.total, q = CURTO[L.id];
+    if(n === t) return "Todos os sinais " + q + " estão acesos.";
     if(n >= 6) return L.id === "rec" ? "A maioria dos sinais de recuperação está acesa." : "Quase todos os sinais " + q + " estão acesos.";
     if(n >= 3) return "Parte dos sinais " + q + " está acesa (" + n + " de " + t + ").";
     if(n >= 1) return "Poucos sinais " + q + " acesos.";
@@ -89,13 +90,18 @@
     var ns = []; L.condicoes.forEach(function(c, k){ if(b & (1 << k)) ns.push(c.nome); });
     return ns;
   }
+  function periodos(eps){
+    var ps = eps.map(function(e){ var a = mesAno(e.de), b = mesAno(e.ate); if(a === b) return a; return e.de.slice(0, 4) === e.ate.slice(0, 4) ? a.replace(/ \d{4}$/, "") + " a " + b : a + " a " + b; });
+    return ps.length > 1 ? ps.slice(0, -1).join(", ") + " e " + ps[ps.length - 1] : ps[0];
+  }
   function textoEpisodios(L){
-    if(!L.k || !L.episodios || !L.episodios.length){
-      return "Hoje: " + L.acesas + " de " + L.total + ". Passe o mouse ou o dedo no gráfico para ver quantos e quais sinais " + CURTO[L.id] + " estavam acesos em cada dia.";
-    }
-    var ps = L.episodios.map(function(e){ var a = mesAno(e.de), b = mesAno(e.ate); return a === b ? a : a + " a " + b; });
-    var junta = ps.length > 1 ? ps.slice(0, -1).join(", ") + " e " + ps[ps.length - 1] : ps[0];
-    return "Desde 2011, " + L.k + " ou mais sinais " + CURTO[L.id] + " acesos ao mesmo tempo só aconteceram em " + junta + ". Hoje são " + L.acesas + ".";
+    var q = CURTO[L.id];
+    if(!L.k) return "Hoje: " + L.acesas + " de " + L.total + ". Passe o mouse ou o dedo no gráfico para ver quantos e quais sinais " + q + " estavam acesos em cada dia.";
+    var t = !L.episodios.length ? "Desde 2011, nunca antes houve " + L.k + " ou mais sinais " + q + " acesos ao mesmo tempo."
+      : L.k === L.total ? "Desde 2011, os " + L.total + " sinais " + q + " só estiveram acesos juntos em " + periodos(L.episodios) + "."
+      : "Desde 2011, " + L.k + " ou mais sinais " + q + " acesos ao mesmo tempo só aconteceram em " + periodos(L.episodios) + ".";
+    if(L.episodios_perto && L.episodios_perto.length > L.episodios.length) t += " Com " + (L.k - 1) + " ou mais: " + periodos(L.episodios_perto) + ".";
+    return t + " Hoje são " + L.acesas + ". Passe o mouse ou o dedo no gráfico para ver quais sinais estavam acesos em cada dia.";
   }
   function grafico(){
     var L = lista(aba), box = $("cc-graf"), nota = $("cc-hist-nota");

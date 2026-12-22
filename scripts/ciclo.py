@@ -14,7 +14,8 @@ mesma conta de supabase/migrations/20261219020000_tecnicos.sql.
 Grava painel/ciclo.json:
   listas: [{id, nome, pergunta, acesas, com_dado, total, condicoes:[...], episodios:[...]}]
     condição: {id, nome, indicador, limite, metrica, valor, valor_txt, acesa, desde, data, freq, explica}
-    episódios (para o EB Pro): períodos desde 2011 com tantos sinais acesos quanto hoje (só quando há 4 ou mais)
+    episódios (para o EB Pro): períodos desde 2011 com tantos sinais acesos quanto hoje (só quando há 4 ou mais);
+    episodios_perto: o mesmo com um sinal a menos
   cols, serie: [dia, preço, fundo, topo, recuperação, bits do fundo, bits do topo, bits da recuperação]
     dia a dia desde HIST_DE; bit i = sinal i da lista aceso.
 
@@ -66,7 +67,7 @@ LISTAS = [
         ("asopr", "asopr28", ">=", 1.05, "tres", "asopr", "Vendas com lucro alto por semanas", "aSOPR, média de 4 semanas",
          "Na média de 4 semanas, as moedas vendidas saem com 5% ou mais de lucro sobre o preço de compra: o mercado está realizando lucro sem parar."),
         ("cdd", "lthcdd", ">=", 2, "vezes", "cdd", "Moedas antigas voltando a circular", "Dias-moeda destruídos do longo prazo: média de 4 semanas ÷ média de 1 ano",
-         "Quando moedas paradas há muito tempo se mexem, quem segura há anos está vendendo. O dobro do normal do último ano apareceu perto de todos os topos."),
+         "Quando moedas paradas há muito tempo se mexem, quem segura há anos está vendendo. O dobro do normal do último ano apareceu perto de todos os topos, mas também aparece em quedas fortes, quando antigos desistem: por isso vale junto com os outros sinais."),
         ("mayer", "mayer", ">=", 2.4, "dois", "mayer", "Preço muito acima da média de 200 dias", "Múltiplo de Mayer (preço ÷ média de 200 dias)",
          "Com o preço 2,4 vezes a média de 200 dias ou mais, a alta ficou esticada demais para a tendência. Limite do próprio Trace Mayer."),
         ("puell", "puell", ">=", 2.5, "dois", "puell", "Receita dos mineradores muito acima do normal", "Puell Multiple (emissão do dia em dólar ÷ média de 1 ano)",
@@ -303,8 +304,9 @@ def montar(dias, cols, agora=None):
                           "freq": round(100 * sum(base) / len(base), 1) if base else None, "explica": explica})
         k = acesas if acesas >= 4 else None
         listas.append({"id": L["id"], "nome": L["nome"], "pergunta": L["pergunta"], "acesas": acesas, "com_dado": com_dado,
-                       "total": len(L["sinais"]), "condicoes": conds,
-                       "episodios": episodios(dias, n, k, dias[hoje_i]) if k else [], "k": k})
+                       "total": len(L["sinais"]), "condicoes": conds, "k": k,
+                       "episodios": episodios(dias, n, k, dias[hoje_i]) if k else [],
+                       "episodios_perto": episodios(dias, n, k - 1, dias[hoje_i]) if k and k > 4 else []})
     serie = []
     for i, d in enumerate(dias):
         if d < HIST_DE or ind["preco"][i] is None:
