@@ -110,7 +110,7 @@ img{max-width:100%;display:block}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:640px){.met dl{grid-template-columns:1fr}.met .a{grid-row:auto;grid-column:1;justify-self:start}}
 </style>
-<link rel="stylesheet" href="../assets/plataforma.css?v=b9b6c0ea">
+<link rel="stylesheet" href="../assets/plataforma.css?v=f346581c">
 </head>
 <body class="pl">
 <main id="topo">
@@ -250,7 +250,7 @@ document.addEventListener("DOMContentLoaded", function(){
     if(vistos[c.id])return;
     var mx=/^mx:/.test(c.fonte||"");
     L.push({sec:g.secao,pasta:g.nome,nome:c.nome,mede:c.texto||"",conta:"",ler:"",fonte:fonte(c),
-            atualiza:c.bvd?"Todo dia; a série vem do Bitview quando o gráfico abre":mx?"Todo dia às 7h17 (a série sai mensal, trimestral, semanal ou diária)":"Todo dia às 7h17",
+            atualiza:c.foto?"Retrato de agora, buscado na hora em que o gráfico abre":c.api?"Na hora em que o gráfico abre, direto da fonte pública":c.bvd?"Todo dia; a série vem do Bitview quando o gráfico abre":mx?"Todo dia às 7h17 (a série sai mensal, trimestral, semanal ou diária)":"Todo dia às 7h17",
             url:"../graficos/?m="+c.id,nivel:nivel(c),acesso:ACESSO[nivel(c)],ord:ordem[c.id]});
   });});
   L.sort(function(a,b){return (SEC.indexOf(a.sec)-SEC.indexOf(b.sec))||(a.ord-b.ord);});
@@ -273,7 +273,7 @@ document.addEventListener("DOMContentLoaded", function(){
   pintar();
 });
 </script>
-<script src="../assets/pro/catalogo.js?v=45c57783" defer></script>
-<script src="../assets/plataforma.js?v=b2525647" defer data-pagina="metricas"></script>
+<script src="../assets/pro/catalogo.js?v=b8a9a9e9" defer></script>
+<script src="../assets/plataforma.js?v=abde6f62" defer data-pagina="metricas"></script>
 </body>
 </html>

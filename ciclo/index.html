@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/tema.js?v=63fb3cdd"></script>
+<link rel="preconnect" href="https://zufdshtgqfosnxvjyoms.supabase.co" crossorigin>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="../assets/marca/favicon.png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topo, fundo e recuperação · Plataforma · Estratégia Bitcoin</title>
+<meta name="description" content="Três listas de sinais do ciclo do bitcoin: quantos sinais de fundo, de topo e de recuperação estão acesos hoje, com o valor de cada indicador, o limite e desde quando.">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/pro/pro.css?v=0812f4a8">
+<link rel="stylesheet" href="../assets/plataforma.css?v=f346581c">
+<style>
+/* /ciclo/: resumo em três cartões, três tabelas de sinais e o histórico (EB Pro). Cor de cada lista em --cc. */
+.cc-resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.cc-card{display:flex;flex-direction:column;gap:9px;padding:16px 16px 14px;background:var(--superficie);border:1px solid var(--linha);border-top:3px solid var(--cc);border-radius:12px;color:inherit;text-decoration:none}
+.cc-card:hover{border-color:var(--linha-forte);border-top-color:var(--cc)}
+.cc-rot{font:500 .68rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--texto-fraco)}
+.cc-n{font-family:var(--display);font-weight:800;font-size:2.5rem;line-height:1;letter-spacing:-.02em}
+.cc-n small{font-size:1rem;font-weight:700;color:var(--texto-suave);margin-left:7px;letter-spacing:0}
+.cc-pontos{display:flex;gap:6px}
+.cc-pontos i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--linha-forte)}
+.cc-pontos i.on{background:var(--cc);border-color:var(--cc)}
+.cc-pontos i.sem{border-style:dashed}
+.cc-frase{font-size:.88rem;line-height:1.45;color:var(--texto-suave)}
+.cc-fraco{color:var(--texto-fraco)}
+.pl section.cc-sec{margin-top:30px;scroll-margin-top:calc(var(--pl-topo) + 12px)}
+.cc-sec h2{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:10px}
+.cc-sec h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cc,var(--amarelo-ouro));flex:none}
+.cc-perg{color:var(--texto-suave);font-size:.94rem;margin:6px 0 12px}
+.cc-perg b{color:var(--texto)}
+.cc-tab-box{background:var(--superficie);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+.cc-tab{width:100%;border-collapse:collapse;font-size:.9rem}
+.cc-tab th{font:500 .66rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--texto-fraco);text-align:left;padding:12px 12px 10px;border-bottom:1px solid var(--linha)}
+.cc-tab td{padding:12px;border-bottom:1px solid var(--linha);vertical-align:middle}
+.cc-tab tbody tr:last-child td{border-bottom:0}
+.cc-tab tr.on td{background:light-dark(rgba(0,0,0,.015), rgba(255,255,255,.02))}
+.cc-luz{width:34px;padding-right:0!important}
+.cc-luz i{display:block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--linha-forte)}
+.cc-tab tr.on .cc-luz i{background:var(--cc);border-color:var(--cc);box-shadow:0 0 0 4px light-dark(rgba(0,0,0,.04), rgba(255,255,255,.04))}
+.cc-tab tr.sem .cc-luz i{border-style:dashed}
+.cc-nome{display:flex;align-items:center;gap:8px}
+.cc-nome b{font-weight:600}
+.cc-sinal small{display:block;margin-top:3px;font-size:.8rem;color:var(--texto-fraco)}
+.cc-hoje b{font-family:var(--display);font-size:1.05rem;font-weight:800}
+.cc-tab tr.on .cc-hoje b{color:var(--cc)}
+.cc-hoje small{display:block;font-size:.74rem}
+.cc-hoje{width:120px}
+.cc-lim{width:150px;color:var(--texto-suave);white-space:nowrap}
+.cc-fim{width:200px;white-space:nowrap}
+.cc-sit{display:block;font-size:.82rem;color:var(--texto-suave)}
+.cc-graf{display:inline-block;margin-top:4px;font:500 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--texto-fraco);text-decoration:none}
+.cc-graf:hover{color:var(--texto)}
+.cc-graf::after{content:" ↗"}
+.cc-exp td{background:light-dark(#f7f8fa, #131417);padding-top:4px}
+.cc-exp p{margin:6px 0 4px 34px;max-width:78ch;font-size:.86rem;line-height:1.55;color:var(--texto-suave)}
+.cc-rot-m,.cc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cc-hist-card{margin-top:4px}
+.cc-abas{margin-top:12px}
+.pl .grafico.cc-grafico{height:420px;margin-top:2px;background:#121316;background:light-dark(#f2f3f5, #121316);border-radius:8px}
+.cc-hist-nota{margin:12px 0 0;font-size:.92rem;line-height:1.5}
+.cc-leg{margin:8px 0 0;font-size:.8rem;line-height:1.5}
+.cc-ler{margin:0;padding:0 0 0 18px;max-width:80ch;color:var(--texto-suave);font-size:.92rem;line-height:1.6}
+.cc-ler li{margin:0 0 8px}
+.cc-ler b{color:var(--texto)}
+@media (max-width:860px){
+  .cc-resumo{grid-template-columns:1fr}
+  .cc-card{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .cc-card .cc-rot{width:100%}
+  .cc-card .cc-frase{width:100%}
+  .cc-tab thead{display:none}
+  .cc-tab,.cc-tab tbody{display:block}
+  .cc-tab tr{display:grid;grid-template-columns:30px 1fr auto;column-gap:8px;padding:12px;border-bottom:1px solid var(--linha)}
+  .cc-tab tbody tr:last-child{border-bottom:0}
+  .cc-tab td{display:block;width:auto;padding:0;border:0;background:transparent!important}
+  .cc-luz{grid-row:1/4;padding-top:3px!important}
+  .cc-sinal{grid-column:2/4}
+  .cc-hoje{grid-column:2;margin-top:8px}
+  .cc-hoje .cc-rot-m,.cc-lim .cc-rot-m{position:static;width:auto;height:auto;clip:auto;font:500 .62rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--texto-fraco);margin-right:4px}
+  .cc-lim{grid-column:3;margin-top:8px;text-align:right;font-size:.84rem}
+  .cc-fim{grid-column:2/4;margin-top:6px;display:flex!important;justify-content:space-between;align-items:baseline;white-space:normal}
+  .cc-exp{display:block!important}
+  .cc-exp[hidden]{display:none!important}
+  .cc-exp p{margin-left:0}
+  .pl .grafico.cc-grafico{height:320px}
+}
+</style>
+</head>
+<body class="pl">
+<main class="pn-main">
+  <div class="wrap pn-corpo">
+    <header class="pl-cab pn-topo">
+      <p class="pl-trilha">On-chain · Ciclo</p>
+      <h1 class="pl-h1">Topo, fundo e recuperação</h1>
+      <p class="pl-desc">Três listas de oito sinais feitos com indicadores conhecidos do ciclo do bitcoin. Cada sinal acende quando o indicador passa do limite. Nenhum deles sozinho marca topo ou fundo: a leitura é quantos acendem juntos.</p>
+      <p class="pl-meta" id="cc-meta">Carregando a leitura do dia...</p>
+    </header>
+
+    <section class="cc-sec" id="hoje" data-curto="Hoje">
+      <h2>Hoje</h2>
+      <div class="cc-resumo" id="cc-resumo-cards"><p class="suave">Carregando...</p></div>
+    </section>
+
+    <section class="cc-sec" id="fundo" style="--cc:#16a34a">
+      <h2>Sinais de fundo</h2>
+      <div id="cc-fundo"></div>
+    </section>
+
+    <section class="cc-sec" id="topo" style="--cc:#f87171">
+      <h2>Sinais de topo</h2>
+      <div id="cc-topo"></div>
+    </section>
+
+    <section class="cc-sec" id="rec" style="--cc:#60a5fa" data-curto="Sinais de recuperação">
+      <h2>Sinais de recuperação</h2>
+      <div id="cc-rec"></div>
+    </section>
+
+    <section class="cc-sec" id="historico" data-curto="Histórico desde 2011">
+      <h2>Histórico desde 2011</h2>
+      <div id="cc-hist"></div>
+    </section>
+
+    <section class="cc-sec" id="como-ler" data-curto="Como ler">
+      <h2>Como ler</h2>
+      <ul class="cc-ler">
+        <li><b>Conte os sinais, não olhe um só.</b> Cada indicador erra sozinho de vez em quando. Vários acesos ao mesmo tempo, vindos de lugares diferentes (preço, custo de quem guarda, vendas na rede, mineradores), dizem mais.</li>
+        <li><b>Os limites.</b> Quando existe um limite clássico, ele foi mantido: MVRV 1 e 3 da Escala de Richter, Múltiplo de Mayer 0,8 e 2,4, Puell 0,5, RSI 80, Pi Cycle e Hash Ribbons. Nos outros, o EB escolheu o limite olhando os ciclos de 2011 a 2025. Em cada sinal, o botão "i" mostra em quantos % dos dias ele acendeu desde 2012.</li>
+        <li><b>Os topos ficaram mais fracos.</b> A cada ciclo, o bitcoin sobe menos no topo, e os limites clássicos acendem menos. Nos topos de novembro de 2021 e de 2025, quase nenhum sinal de topo acendeu. Por isso, poucos sinais de topo acesos não querem dizer que o topo ainda está por vir.</li>
+        <li><b>Recuperação confirma, não antecipa.</b> Os sinais de recuperação acendem depois que o fundo já passou. Servem para separar um repique dentro da queda de uma saída do mercado de baixa.</li>
+        <li><b>O dado.</b> Diário, do Bitview (bitview.space), CC BY 4.0, desde 2010. "Curto prazo" são as moedas que se mexeram nos últimos 155 dias; "longo prazo", as paradas há 155 dias ou mais. As médias semanais usam semanas fechadas, de segunda a domingo. Atualiza todo dia.</li>
+        <li>Conteúdo educacional. Não é recomendação de compra ou de venda.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<script src="../assets/lightweight-charts.standalone.production.js?v=0d188aa8"></script>
+<script src="../assets/graficos.js?v=297672e3"></script>
+<script src="../assets/pro/config.js?v=cf94ac13"></script>
+<script src="../assets/pro/cliente.js?v=a41d0fb9" defer data-raiz="../"></script>
+<script src="../assets/plataforma.js?v=abde6f62" defer data-pagina="ciclo"></script>
+<script src="../assets/ciclo.js?v=b33c4522" defer></script>
+</body>
+</html>
