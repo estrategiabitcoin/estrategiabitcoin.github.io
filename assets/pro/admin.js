@@ -58,6 +58,28 @@
     }).catch(function(e){ EB.aviso(contas, MSG[e && e.codigo] || "Não foi possível carregar as contas grátis.", "erro"); });
   }
 
+  /* Vendas do site (Asaas). O acesso no site abre sozinho; os textos pagos no Substack são liberados à mão. */
+  var vendas = el("div");
+  function carregarVendas(){
+    vendas.innerHTML = "";
+    EB.rpc("admin_vendas").then(function(vs){
+      vs = vs || [];
+      var ST = {pago:"pago", aguardando:"aguardando pagamento", estornado:"devolvido"};
+      var faltam = vs.filter(function(v){ return v.status === "pago" && !v.textos_liberados_em && v.slug !== "teste-compra"; }).length;
+      vendas.appendChild(el("h2", {class:"disp", text:"Vendas (" + vs.filter(function(v){ return v.status === "pago"; }).length + " pagas, " + faltam + " sem os textos)"}));
+      vendas.appendChild(el("p", {class:"suave pequeno", text:"O acesso no site abre sozinho. Os textos pagos, não: no Substack, inclua o e-mail como assinante com cortesia de 1 ano (Subscribers, Add subscribers) e marque aqui. A página promete até 1 dia útil. Se devolver uma venda, tire também a cortesia no Substack."}));
+      if(!vs.length){ vendas.appendChild(el("p", {class:"suave", text:"Nenhuma ainda."})); return; }
+      vendas.appendChild(tabela(["Quando", "Nome", "Cliente", "Plano", "Situação", "Textos no Substack"], vs.map(function(v){
+        var t = "–";
+        if(v.status === "pago" && v.slug !== "teste-compra"){
+          t = el("input", {type:"checkbox", "aria-label":"Textos liberados para " + v.email}); t.checked = !!v.textos_liberados_em;
+          t.addEventListener("change", function(){ EB.rpc("admin_textos_liberados", {p_pedido:v.id, p_feito:t.checked}).then(carregarVendas).catch(function(){ alert("Não foi possível salvar agora."); carregarVendas(); }); });
+        }
+        return [EB.data(v.criado_em), v.nome || "–", v.email, v.produto + " · " + EB.reais(v.valor_centavos) + (v.forma === "PIX" ? " no Pix" : " em " + v.parcelas + "x"), ST[v.status] || v.status, t];
+      })));
+    }).catch(function(){ EB.aviso(vendas, "Não foi possível carregar as vendas.", "erro"); });
+  }
+
   function prazo(v){ return v ? "até " + EB.data(v) : "sem prazo"; }
 
   function carregar(){
@@ -135,14 +157,16 @@
     return EB.rpc("meu_perfil").then(function(p){
       box.innerHTML = "";
       if(!p || p.papel !== "admin"){ EB.aviso(box, "Esta página é só do fundador.", "erro"); return; }
-      box.appendChild(el("p", {class:"rotulo", text:"EB Pro · teste fechado"}));
+      box.appendChild(el("p", {class:"rotulo", text:"Área do fundador"}));
       box.appendChild(el("h1", {class:"disp", text:"Clientes e pedidos"}));
-      box.appendChild(el("p", {class:"suave", text:"Enquanto o pagamento não é automático, o Pro só abre para os e-mails que você liberar aqui. A pessoa entra em estrategiabitcoin.com.br/entrar/ com esse e-mail e recebe o link de acesso."}));
+      box.appendChild(el("p", {class:"suave", text:"As compras no site abrem o acesso sozinhas. Aqui você também libera o Pro à mão. A pessoa entra em estrategiabitcoin.com.br/entrar/ com esse e-mail e recebe o link de acesso."}));
+      box.appendChild(vendas);
       box.appendChild(conversas);
       box.appendChild(contas);
       box.appendChild(el("h2", {class:"disp", text:"Liberar acesso"}));
       box.appendChild(formulario());
       box.appendChild(lista);
+      carregarVendas();
       carregarConversas();
       carregarContas();
       carregar();

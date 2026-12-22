@@ -32,7 +32,8 @@
   var ICO = {casa:"M3 9.5L10 4l7 5.5V16H3z", cubo:"M10 3l6 3.5v7L10 17l-6-3.5v-7zM4 6.5l6 3.5 6-3.5M10 10v7", linha:"M3 15l4-5 3 3 6-8", bandeira:"M5 17V3M5 4h9l-2 3 2 3H5", globo:"M10 3a7 7 0 100 14 7 7 0 000-14zM3 10h14M10 3c2.5 2.6 2.5 11.4 0 14M10 3c-2.5 2.6-2.5 11.4 0 14", chave:"M4 16l6-6M12.5 3.5a3.5 3.5 0 110 7 3.5 3.5 0 010-7z", lupa:"M8.5 3a5.5 5.5 0 110 11 5.5 5.5 0 010-11zM13 13l4 4", estrela:"M10 3l2.1 4.4 4.9.6-3.6 3.3.9 4.8L10 13.8 5.7 16.1l.9-4.8L3 8l4.9-.6z"};
   /* conta: Pro (sessão do Supabase) > conta grátis (cadastro) > visitante */
   var conta = null, logado = false; try{ logado = !!localStorage.getItem("eb-sessao"); conta = JSON.parse(localStorage.getItem("eb-conta") || "null"); }catch(e){}
-  var plano = logado ? "pro" : conta ? "gratis" : "visitante";
+  var semPro = false; try{ semPro = localStorage.getItem("eb-nivel") === "conta"; }catch(e){}   // logado sem Pro (conta grátis ou Essencial)
+  var plano = logado ? (semPro ? "gratis" : "pro") : conta ? "gratis" : "visitante";
   document.documentElement.setAttribute("data-plano", plano);
   function el(t, a, f){ var e = document.createElement(t); if(a) for(var k in a){ if(a[k] == null) continue; if(k === "class") e.className = a[k]; else if(k === "text") e.textContent = a[k]; else e.setAttribute(k, a[k]); }
     (f || []).forEach(function(x){ if(x) e.appendChild(typeof x === "string" ? document.createTextNode(x) : x); }); return e; }
@@ -50,7 +51,7 @@
   var busca = el("div", {class:"pl-busca", role:"search"}, [inp, el("kbd", {text:"/"}), res]);
   busca.insertAdjacentHTML("afterbegin", '<svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
   var caixaConta = el("div", {class:"pl-conta"}, plano === "pro" ? [el("span", {class:"pl-tier pro", text:"Pro"}), el("a", {class:"pl-bt", href:RAIZ + "membros/", text:"Minha conta"})]
-    : plano === "gratis" ? [el("span", {class:"pl-plano", text:"Conta grátis"}), el("a", {class:"pl-bt pl-bt-pro", href:RAIZ + "planos/?utm_source=plataforma&utm_medium=topo", text:"Conhecer o Pro"})]
+    : plano === "gratis" ? [logado ? el("a", {class:"pl-bt", href:RAIZ + "membros/", text:"Minha conta"}) : el("span", {class:"pl-plano", text:"Conta grátis"}), el("a", {class:"pl-bt pl-bt-pro", href:RAIZ + "planos/?utm_source=plataforma&utm_medium=topo", text:"Conhecer o Pro"})]
     : [el("a", {class:"pl-bt", href:RAIZ + "entrar/", text:"Entrar"}), el("a", {class:"pl-bt pl-bt-pro", href:RAIZ + "cadastro/?volta=" + encodeURIComponent(location.pathname + location.search + location.hash), text:"Criar conta grátis"})]);
   var topo = el("header", {class:"pl-topo"}, [bMenu, marca, busca, secoes, caixaConta]);
 

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="../assets/tema.js?v=63fb3cdd"></script>
+<script src="../assets/tema.js?v=5972efb1"></script>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="../assets/marca/favicon.png">
 <link rel="apple-touch-icon" href="../assets/marca/favicon.png">
@@ -51,6 +51,7 @@
 .sem-conta{margin-top:18px;text-align:center;font-size:.9rem;color:var(--texto-suave)}.sem-conta a{color:var(--texto);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:900px){.planos{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){.pl-h{padding-top:40px}}
+.plano [hidden],.nota [hidden]{display:none}
 </style>
 </head>
 <body>
@@ -79,16 +80,16 @@
         <a class="bt bt-1" href="../cadastro/">Criar conta grátis</a></div>
       <div class="plano"><span class="tier breve">Novo</span><h2>EB Essencial</h2><div class="p">R$ 1.200 <small>por ano</small></div><p class="d">Para o investidor pessoa física que quer a pesquisa inteira.</p>
         <ul><li>Tudo da conta grátis</li><li>Todos os textos pagos da newsletter, no seu e-mail</li><li>O arquivo dos textos pagos já publicados</li><li>A partir de março: Painel Richter com 1 ano de histórico, alerta quando a zona muda, alocação, imposto e o clube de leitura</li></ul>
-        <a class="bt bt-1" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=planos&amp;utm_campaign=essencial" target="_blank" rel="noopener">Assinar o Essencial</a><p class="d" style="margin:10px 0 0;font-size:.82rem">No cartão, pelo Substack, onde a newsletter é publicada. Cancele quando quiser.</p></div>
+        <a class="bt bt-1" data-compra="eb-essencial" data-href="../assinar/?plano=essencial" href="https://estrategiabitcoin.substack.com/subscribe?utm_source=site&amp;utm_medium=planos&amp;utm_campaign=essencial" target="_blank" rel="noopener">Assinar o Essencial</a><p class="d" data-se-aberto="eb-essencial" hidden style="margin:10px 0 0;font-size:.82rem">Pix ou cartão em até 12x de R$ 100. Pagamento único, sem renovação automática.</p><p class="d" data-se-fechado="eb-essencial" style="margin:10px 0 0;font-size:.82rem">No cartão, pelo Substack, onde a newsletter é publicada. Cancele quando quiser.</p></div>
       <div class="plano dest"><span class="tier pro">EB Pro</span><h2>Plataforma, pesquisa e analista</h2><div class="p">R$ 12 mil <small>por ano</small></div><p class="d">Para gestoras, family offices, assessorias, empresas e investidores com patrimônio relevante.</p>
         <ul><li>Painel Richter: os níveis da Escala, a distância do preço e os alertas</li><li>Todas as métricas, desde 2010, dia a dia; comparar, tabela e painel pessoal</li><li>Alertas no Telegram na hora em que o preço cruza um nível da Escala</li><li>Alocação, imposto e a carta do mês com a sua marca</li><li>Relatório mensal, carta semanal e o analista</li><li>Terminal de operações em beta, para clientes Pro em 2027</li></ul>
-        <a class="bt bt-1" href="../pro/#conversa">Pedir uma conversa</a></div>
+        <a class="bt bt-1" data-compra="eb-inteligencia" data-href="../assinar/?plano=pro" hidden>Assinar o EB Pro</a><p class="d" data-se-aberto="eb-inteligencia" hidden style="margin:10px 0 12px;font-size:.82rem;min-height:0">Pix ou cartão em até 12x de R$ 1.000. Garantia de 30 dias.</p><a class="bt bt-1" data-se-fechado="eb-inteligencia" href="../pro/#conversa">Pedir uma conversa</a><a class="bt bt-2" data-se-aberto="eb-inteligencia" hidden href="../pro/#conversa">Pedir uma conversa antes</a></div>
     </div>
     <p class="sem-conta">A plataforma abre com a conta grátis: só o seu e-mail, sem cartão. <a href="../cadastro/">Criar conta grátis</a></p>
     <div class="cmp">
       <h2>Lado a lado</h2>
       <div class="cmp-w"><table><thead><tr><th>O que você tem</th><th>Conta grátis</th><th>Essencial</th><th>EB Pro</th></tr></thead><tbody><tr><th scope='row'>Textos grátis da newsletter e a Biblioteca</th><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Leitura do dia: Zona Richter, nota do Termômetro, preço e macro</th><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Métricas abertas: MVRV, preço realizado, NUPL, Puell, Pi Cycle, média de 200 semanas, ETFs, Selic, dólar, M2</th><td>Últimos 4 anos</td><td>Últimos 4 anos</td><td>Desde 2010, dia a dia</td></tr><tr><th scope='row'>Insights do EB: Prêmio Brasil, Bitcoin × CDI, fundos brasileiros, oscilador do MVRV, lei de potência, momentum da adoção</th><td>Últimos 4 anos</td><td>Últimos 4 anos</td><td>Desde 2010, dia a dia</td></tr><tr><th scope='row'>Detalhe do Termômetro (7 indicadores) e a Escala de Richter desde 2012</th><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Textos pagos da newsletter</th><td>1 por mês</td><td>Todos</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Painel Richter: níveis de curto e longo prazo, distância do preço e alertas</th><td>Borrado</td><td>1 ano de histórico e alerta de zona, a partir de março</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>MVRV Z-Score, oferta em lucro, ondas HODL e MVRV de curto e de longo prazo</th><td>Borrado</td><td>Borrado</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Custo médio dos ETFs e fundos brasileiros fundo a fundo</th><td>Borrado</td><td>Borrado</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Comparar duas métricas, tabela dia a dia e painel pessoal</th><td><span class="n">Não</span></td><td><span class="n">Não</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Calculadora DCA e Academia</th><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Simulador de alocação, imposto e carta do mês com a sua marca</th><td><span class="n">Não</span></td><td>Alocação e imposto, a partir de março</td><td><span class="s">Sim</span></td></tr><tr><th scope='row'>Relatório mensal, carta semanal e o analista</th><td><span class="n">Não</span></td><td><span class="n">Não</span></td><td><span class="s">Sim</span></td></tr></tbody></table></div>
-      <p class="nota">Conteúdo educativo e informativo. Não é recomendação de investimento. O mesmo preço para todos os clientes do EB Pro. O Essencial é cobrado no cartão pelo Substack; as ferramentas do Essencial no site chegam a partir de março de 2027.</p>
+      <p class="nota">Conteúdo educativo e informativo. Não é recomendação de investimento. O mesmo preço para todos os clientes do EB Pro. <span data-se-fechado="eb-essencial">O Essencial é cobrado no cartão pelo Substack; as</span><span data-se-aberto="eb-essencial" hidden>Os pagamentos são processados pelo Asaas; as</span> ferramentas do Essencial no site chegam a partir de março de 2027.</p>
     </div>
   </div></section>
 </main>
@@ -105,7 +106,8 @@
   </div>
 </footer>
 <script src="../assets/pro/config.js?v=cf94ac13"></script>
-<script src="../assets/pro/cliente.js?v=a41d0fb9" data-raiz="../"></script>
+<script src="../assets/pro/cliente.js?v=4edb2a52" data-raiz="../"></script>
+<script src="../assets/pro/abertura.js?v=05f03f70"></script>
 <script>
 /* Lista de espera do EB Essencial (origem "essencial"). Repetir o e-mail não duplica. */
 (function(){

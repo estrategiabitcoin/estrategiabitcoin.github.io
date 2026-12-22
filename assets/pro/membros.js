@@ -70,10 +70,14 @@
     box.appendChild(el("p", {class:"rotulo", text:"EB Pro"}));
     box.appendChild(el("h1", {class:"disp", text:"Olá, " + (p.nome || p.email)}));
     var pend = area.pedidos_abertos || [];
+    var ess = (area.planos || []).filter(function(x){ return x.slug === "eb-essencial" && !x.expirado; })[0];
+    if(ess) box.appendChild(el("div", {class:"aviso-box ok", style:"margin:16px 0"}, [el("b", {text:"EB Essencial ativo" + (ess.expira_em ? " até " + EB.data(ess.expira_em) : "") + ". "}),
+      "Os textos pagos chegam pelo Substack neste e-mail; a liberação leva até 1 dia útil depois da compra. As ferramentas do Essencial no site chegam a partir de março de 2027. ",
+      el("a", {class:"link", href:"https://estrategiabitcoin.substack.com/archive", target:"_blank", rel:"noopener", text:"Abrir os textos"})]));
     if(pend.length){
       box.appendChild(el("div", {class:"aviso-box", style:"margin:16px 0"}, ["Seu pagamento de ", el("b", {text:pend[0].produto}), " ainda não foi confirmado. Pix leva alguns segundos; cartão, alguns minutos. ",
         pend[0].link ? el("a", {class:"link", href:pend[0].link, target:"_blank", rel:"noopener", text:"Abrir a cobrança"}) : null]));
-    } else {
+    } else if(!ess){
       var venc = (area.planos || []).some(function(x){ return x.da_pro && x.expirado; });
       box.appendChild(el("p", {text: venc ? "Seu acesso ao Pro venceu. Renove para voltar a ver o Painel Richter completo e receber os alertas."
                                           : "Sua conta está criada, mas o Pro ainda não está ativo neste e-mail."}));

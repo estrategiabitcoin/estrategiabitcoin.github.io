@@ -21,7 +21,7 @@
 
   /* ---------- Sessão ---------- */
   function lerSessao(){ try{ return JSON.parse(localStorage.getItem(K_SESSAO) || "null"); }catch(e){ return null; } }
-  function gravarSessao(s){ try{ if(s) localStorage.setItem(K_SESSAO, JSON.stringify(s)); else localStorage.removeItem(K_SESSAO); }catch(e){} }
+  function gravarSessao(s){ try{ if(s) localStorage.setItem(K_SESSAO, JSON.stringify(s)); else { localStorage.removeItem(K_SESSAO); localStorage.removeItem("eb-nivel"); } }catch(e){} }
   function agora(){ return Math.floor(Date.now() / 1000); }
 
   function renovar(s){
@@ -84,6 +84,12 @@
     location.href = raiz + "entrar/?volta=" + encodeURIComponent(volta || (location.pathname + location.search));
   }
 
+  /* Pro ou não, para a Plataforma mostrar o plano certo (só exibição; quem libera dado é o banco). */
+  function guardarNivel(fn, d){
+    var p = fn === "meu_perfil" ? d : fn === "minha_area" && d ? d.perfil : null;
+    if(p && typeof p.pro === "boolean") try{ localStorage.setItem("eb-nivel", p.pro ? "pro" : "conta"); }catch(e){}
+  }
+
   /* ---------- Banco (RPC) ---------- */
   function rpc(fn, args, tentou){
     if(!configurado()) return Promise.reject(Object.assign(new Error("nao_configurado"), {codigo:"nao_configurado"}));
@@ -92,7 +98,7 @@
         .then(function(r){
           return r.text().then(function(t){
             var d = null; try{ d = t ? JSON.parse(t) : null; }catch(e){ d = t; }
-            if(r.ok) return d;
+            if(r.ok){ if(s) guardarNivel(fn, d); return d; }
             if(r.status === 401 && s && !tentou){   // token vencido: renova uma vez
               return renovar(s).then(function(){ return rpc(fn, args, true); }, function(){ var e1 = new Error("login_necessario"); e1.codigo = "login_necessario"; throw e1; });
             }

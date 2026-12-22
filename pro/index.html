@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="../assets/tema.js?v=63fb3cdd"></script>
+<script src="../assets/tema.js?v=5972efb1"></script>
 <link rel="preconnect" href="https://zufdshtgqfosnxvjyoms.supabase.co" crossorigin>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="../assets/marca/favicon.png">
@@ -69,7 +69,12 @@
       <aside class="oferta" id="conversa">
         <p class="rotulo">Contrato anual</p>
         <div class="preco">R$ 12 mil <small>por ano</small></div>
-        <p class="suave pequeno" style="margin-bottom:18px">O mesmo preço para todos os clientes. Comece por uma conversa de 30 minutos.</p>
+        <p class="suave pequeno" data-se-fechado="eb-inteligencia" style="margin-bottom:18px">O mesmo preço para todos os clientes. Comece por uma conversa de 30 minutos.</p>
+        <div data-se-aberto="eb-inteligencia" hidden>
+          <p class="suave pequeno" style="margin-bottom:18px">O mesmo preço para todos os clientes. Pix ou cartão em até 12x de R$ 1.000. Garantia de 30 dias.</p>
+          <a class="btn btn-grande btn-bloco" data-compra="eb-inteligencia" data-href="../assinar/?plano=pro" data-meio="pro">Assinar o EB Pro</a>
+          <p class="suave pequeno" style="margin:24px 0 12px;padding-top:20px;border-top:1px solid var(--linha)">Prefere conversar antes? São 30 minutos, sem compromisso.</p>
+        </div>
         <div id="contato-box"></div>
       </aside>
     </section>
@@ -131,6 +136,7 @@
       <h2 class="disp">Antes da conversa</h2>
       <details><summary>Isso é recomendação de investimento?</summary><p>Não. O EB Pro entrega dados, leitura de mercado e um método explicado. Não diz o que comprar ou vender, e não substitui a análise de quem decide.</p></details>
       <details><summary>O preço muda conforme o tamanho do cliente?</summary><p>Não. O contrato custa R$ 12 mil por ano para todos, pessoa física ou instituição.</p></details>
+      <details><summary>Posso desistir?</summary><p>Sim. O EB Pro tem garantia de 30 dias: se não servir, devolvemos o valor inteiro pelo mesmo meio de pagamento.</p></details>
       <details><summary>De onde vêm os dados?</summary><p>De fontes públicas e de dados calculados a partir da própria blockchain do bitcoin. Cada gráfico mostra a fonte e a data do dado.</p></details>
       <details><summary>O que continua grátis no site?</summary><p>A Escala de Richter do dia, o Termômetro, o fluxo dos ETFs, o Painel Brasil e a newsletter. O EB Pro junta o que dá trabalho acompanhar sozinho: o histórico, os níveis, os alertas, a pesquisa e o analista.</p></details>
     </section>
@@ -138,7 +144,8 @@
 </main>
 <footer><div class="wrap">Estratégia Bitcoin · conteúdo educativo, não é recomendação de investimento. · <a class="link" href="../termos/">Termos</a> · <a class="link" href="../privacidade/">Privacidade</a></div></footer>
 <script src="../assets/pro/config.js?v=cf94ac13"></script>
-<script src="../assets/pro/cliente.js?v=a41d0fb9" defer data-raiz="../"></script>
+<script src="../assets/pro/cliente.js?v=4edb2a52" defer data-raiz="../"></script>
 <script src="../assets/pro/contato.js?v=195c2b08" defer></script>
+<script src="../assets/pro/abertura.js?v=05f03f70" defer></script>
 </body>
 </html>

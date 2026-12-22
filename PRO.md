@@ -15,7 +15,7 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 | `supabase/functions/ingerir` | Recebe o dia calculado pelo nó (cabeçalho `x-ingerir-token`) e grava por `ingerir_richter`. Testes: `tests/ingerir.test.ts` (4) |
 | `scripts/onchain/` | Dado próprio: `utxo.py` lê o retrato do UTXO do Bitcoin Core, `metricas.py` calcula preço realizado, custo do curto/longo prazo, MVRV, zona, oferta em lucro e ondas HODL, `coletar.py` roda no servidor todo dia. Testes: `python3 scripts/onchain/teste_onchain.py` (30) |
 | `scripts/onchain/servidor/` | `instalar.sh` monta o servidor do nó sozinho; `cloud-init.yaml` é o texto colado na Hetzner |
-| `supabase/functions/checkout`, `asaas-webhook` | Iguais às do CE, com o nome do EB; ainda NÃO publicadas (faltam as chaves do Asaas) |
+| `supabase/functions/checkout`, `asaas-webhook` | Iguais às do CE, com o nome do EB; ver "Venda no site" |
 | `assets/pro/` | Cliente (login por link mágico, RPC, checkout), CSS no brand kit do EB, scripts das páginas |
 | `membros/indicadores/` + `assets/pro/indicadores.js` | Indicadores no estilo Glassnode/LookIntoBitcoin, em 4 grupos: valor e custo (preço realizado, custos de curto/longo prazo, oferta em lucro, ondas HODL), ciclo (MVRV/Zona Richter, MVRV Z-Score, NUPL), mineração (hashrate e Hash Ribbons, dificuldade, Puell) e preço (média de 200 semanas, Pi Cycle). Dado por `serie_indicadores` (aplicada) e `serie_rede` (migration `rede_mineracao`, aplicada em 10/12; `ingerir` v2 aceita `tipo:"rede"`). Em breve: derivativos (funding, juros em aberto, liquidações, estilo Counterflow), fluxo dos ETFs, taxas e uso da rede |
 | `entrar/`, `membros/`, `membros/conteudo/`, `pro/` | Páginas: login, área Pro, texto, lista de espera provisória |
@@ -68,3 +68,12 @@ select cron.schedule('eb-boletim', '0 10 * * *', $$   -- 10h UTC = 7h em Brasíl
       (select decrypted_secret from vault.decrypted_secrets where name = 'alertas_token')),
     body := '{"modo":"boletim"}'::jsonb) $$);
 ```
+
+## Venda no site (22/12/2026)
+
+- Asaas na conta do fundador (CPF). `/assinar/?plano=essencial|pro` (assets/pro/assinar.js) → função `checkout` → Pix na tela ou cartão na página do Asaas → `asaas-webhook` → `registrar_evento_pagamento` abre o acesso.
+- Segredos (Edge Functions > Secrets): `ASAAS_API_KEY`, `ASAAS_AMBIENTE=producao`, `ASAAS_WEBHOOK_TOKEN` (o mesmo do webhook no Asaas), `SITE_ORIGINS`.
+- **Abrir**: `update produtos set publicado = true where slug in ('eb-essencial','eb-inteligencia');` **Fechar**: `false`. Os botões de /planos/, /pro/ e /obrigado/ trocam sozinhos (assets/pro/abertura.js).
+- Compra teste: publicar `teste-compra` (R$ 5), abrir `/assinar/?plano=teste`, pagar, conferir, devolver no Asaas, despublicar.
+- Textos pagos no Substack: liberados à mão; lista em /membros/admin/ > Vendas.
+- Testes: `supabase/tests/venda_teste.sql` e `deno test -A supabase/functions/tests/`.
