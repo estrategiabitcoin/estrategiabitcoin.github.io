@@ -17,7 +17,7 @@
   /* Conta, marcada aqui (antes de pintar) para a Plataforma não piscar aberta: Pro (sessão do Supabase) > conta grátis
      (cadastro) > visitante. Sem conta, a Plataforma fica fechada atrás do convite da conta grátis (decisão de 20/12/2026;
      assets/plataforma.css e assets/plataforma.js). */
-  try{ R.setAttribute("data-plano", localStorage.getItem("eb-sessao") ? "pro" : localStorage.getItem("eb-conta") ? "gratis" : "visitante"); }catch(e){}
+  try{ R.setAttribute("data-plano", localStorage.getItem("eb-sessao") ? (localStorage.getItem("eb-nivel") === "conta" ? "gratis" : "pro") : localStorage.getItem("eb-conta") ? "gratis" : "visitante"); }catch(e){}
   var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
   function claro(){ var t = R.getAttribute("data-theme"); return t ? t === "light" : !!(mq && mq.matches); }
   var ouvintes = [], ultimo = claro();
