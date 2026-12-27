@@ -170,7 +170,7 @@ def montar(cm, sth, lth, anterior):
         "semanal": semanal,
         "diario": diario,
         "fontes": "Bitview (bitview.space), CC BY 4.0: preço, MVRV, capitalização realizada, emissão (Puell), endereços ativos e transações. ",
-        "avisos": AVISOS,
+        "avisos": AVISOS + coleta.AVISOS,
     }
 
 if __name__ == "__main__":

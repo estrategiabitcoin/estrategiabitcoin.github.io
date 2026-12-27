@@ -33,21 +33,34 @@ CM_METRICS = ["PriceUSD", "CapMVRVCur", "CapMrktCurUSD", "SplyCur", "HashRate",
 
 BV = "https://bitview.space/api/series/"
 BV_MAPA = {"PriceUSD": "price_close", "CapMVRVCur": "mvrv", "SplyCur": "circulating_supply", "HashRate": "hashrate",
-           "IssTotUSD": "subsidy_sum_24h_usd", "AdrActCnt": "active_address_count_sum_24h", "TxCnt": "tx_count_sum_24h"}
+           "IssTotUSD": "subsidy_sum_24h_usd", "AdrActCnt": "active_address_count", "TxCnt": "tx_count_sum_24h"}
+
+# Só o painel usa estas três: se uma sair do ar, vira aviso e o resto do site continua atualizando.
+BV_OPCIONAIS = {"IssTotUSD", "AdrActCnt", "TxCnt"}
+# Contagem do dia do calendário (UTC): o dia de hoje ainda está incompleto e fica de fora.
+BV_DIA_FECHADO = {"AdrActCnt"}
 
 def bitview_api():
     """Dado on-chain do Bitview (bitview.space), CC BY 4.0, uso comercial com crédito. Mesmo formato da Coin Metrics.
     Índice day1 do Bitview: 0 = 2009-01-01. HashRate vira TH/s, como na Coin Metrics."""
     base = date(2009, 1, 1)
+    hoje = datetime.now(timezone.utc).date().isoformat()
     por = {}
     for chave, serie in BV_MAPA.items():
-        j = get(BV + serie + "/day1?start=0")
+        try:
+            j = get(BV + serie + "/day1?start=0")
+        except Exception as e:
+            if chave not in BV_OPCIONAIS:
+                raise RuntimeError(f"Bitview: série {serie} falhou: {e}") from e
+            print(f"aviso: Bitview, série {serie} falhou: {e}", file=sys.stderr)
+            AVISOS.append(f"bitview {serie}: {e}")
+            continue
         ini = int(j["start"])
         for i, v in enumerate(j["data"]):
             if v is None:
                 continue
             d = (base + timedelta(days=ini + i)).isoformat()
-            if d < "2010-07-18" or d > date.today().isoformat():
+            if d < "2010-07-18" or d > hoje or (d == hoje and chave in BV_DIA_FECHADO):
                 continue
             por.setdefault(d, {"d": d})[chave] = (v / 1e12) if chave == "HashRate" else v
     rows = [por[d] for d in sorted(por)]
