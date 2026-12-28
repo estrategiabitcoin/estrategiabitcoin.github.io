@@ -77,5 +77,22 @@ begin
   perform public.meu_convite_telegram(true);
   begin perform public.meu_convite_telegram(true); raise exception 'E30 quarto convite'; exception when invalid_parameter_value then n:=n+1; end;
 
+  -- Essencial na plataforma: Painel Richter com 12 meses no máximo, sem pré-alerta e sem o alerta do dia; o grátis não abre
+  perform set_config('role', 'postgres', true);
+  insert into public.richter_diario (dia, preco, preco_realizado, custo_curto, custo_longo, mvrv, zona) select current_date - k, 100, 90, 95, 80, 1.11, 'intermediaria' from generate_series(0, 800, 100) k on conflict (dia) do nothing;
+  insert into public.alertas_disparos (tipo, nivel, texto, disparado_em) values ('zona', 'mvrv_1', 'T-agora', now()), ('zona', 'mvrv_1', 'T-antes', now() - interval '3 days'), ('pre_alerta', 'mvrv_1', 'T-pre', now() - interval '3 days');
+  perform set_config('role', 'authenticated', true);
+  perform set_config('request.jwt.claims', json_build_object('sub', g, 'role', 'authenticated')::text, true);
+  begin perform public.painel_richter(30); raise exception 'E31 grátis abriu o painel'; exception when insufficient_privilege then n:=n+1; end;
+  if (public.meu_perfil()->>'essencial')::boolean then raise exception 'E32'; end if; n:=n+1;
+  perform set_config('request.jwt.claims', json_build_object('sub', e, 'role', 'authenticated')::text, true);
+  if not (public.meu_perfil()->>'essencial')::boolean or (public.meu_perfil()->>'pro')::boolean then raise exception 'E33'; end if; n:=n+1;
+  r := public.painel_richter(0);
+  if exists (select 1 from jsonb_array_elements(r->'serie') s where (s->>0)::date <= current_date - 365) or jsonb_array_length(r->'serie') < 4 then raise exception 'E34 passou de 12 meses'; end if; n:=n+1;
+  if r->'alertas' @> '[{"texto":"T-agora"}]' or r->'alertas' @> '[{"texto":"T-pre"}]' or not r->'alertas' @> '[{"texto":"T-antes"}]' then raise exception 'E35 alertas do Essencial %', r->'alertas'; end if; n:=n+1;
+  begin perform public.serie_indicadores(0); raise exception 'E36 Essencial abriu a série do Pro'; exception when insufficient_privilege then n:=n+1; end;
+  perform set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true);
+  r := public.painel_richter(0); if not r->'alertas' @> '[{"texto":"T-agora"}]' or not exists (select 1 from jsonb_array_elements(r->'serie') s where (s->>0)::date < current_date - 700) then raise exception 'E37 Pro perdeu dado'; end if; n:=n+1;
+
   raise exception 'TESTES_OK %', n;
 end $$;

@@ -89,7 +89,7 @@
   }
 
   /* Cada métrica: fonte do dado do EB Pro (on = nó/UTXO, rede = mineração) e, quando existe, "livre" = a mesma métrica
-     com o dado público (semanal). Níveis: sem marca = nível 1, aberto a todos (métricas comuns e macro); nivel:2 = com a conta grátis (os insights do EB); pro:true = só no EB Pro. linhas(dados) → [{nome, cor, v, fina}] */
+     com o dado público (semanal). Níveis: sem marca = nível 1, aberto a todos (métricas comuns e macro); nivel:2 = com a conta grátis (os insights do EB); essencial:true = a partir do EB Essencial (12 meses; no Pro, tudo); pro:true = só no EB Pro. Na tela só há três selos: Grátis, Essencial e Pro (EBCAT.selo). linhas(dados) → [{nome, cor, v, fina}] */
   var GRUPOS = [
     {nome:"Ciclo", itens:[
       {id:"mvrv", fonte:"on", nome:"MVRV e Zona Richter", fmt:dois,
@@ -103,7 +103,7 @@
        livre:function(d){ return [{nome:"Preço", cor:C.branco, v:sc(d,"preco"), fina:true}, {nome:"Preço realizado", cor:C.ouro, v:sc(d,"realizado")}]; },
        bv:function(d){ return [{nome:"Preço", cor:C.branco, v:bv(d,"preco"), fina:true}, {nome:"Preço realizado", cor:C.ouro, v:bv(d,"realizado")}]; },
        texto:"Custo médio de todo o bitcoin em circulação: cada moeda vale o preço do dia em que se moveu pela última vez. Abaixo dele, a rede inteira está no prejuízo; historicamente foi a zona de acumulação."},
-      {id:"custos", fonte:"on", pro:true, nome:"Níveis da Escala: custo de curto e longo prazo", log:true, fmt:usd, destaque:1,
+      {id:"custos", fonte:"on", essencial:true, nome:"Níveis da Escala: custo de curto e longo prazo", log:true, fmt:usd, destaque:1,
        linhas:function(d){ return [{nome:"Preço", cor:C.branco, v:col(d,1), fina:true}, {nome:"Curto prazo (< 155 dias)", cor:C.verm, v:col(d,3)}, {nome:"Longo prazo (155 dias ou mais)", cor:C.verde, v:col(d,4)}]; },
        texto:"Custo médio de quem mexeu nas moedas nos últimos 155 dias (curto prazo) e de quem segura há mais tempo (longo prazo). São os níveis da Escala de Richter: o custo do curto prazo costuma virar suporte nas altas e resistência nas quedas."},
       {id:"nupl", fonte:"on", nome:"NUPL (lucro não realizado)", fmt:pct,
@@ -969,7 +969,7 @@
   var CORES_F = ["#fddd10", "#16a34a", "#60a5fa", "#f87171", "#c084fc", "#f97316", "#14b8a6", "#a3a3a3", "#e879f9", "#84cc16"];
   var EM_BREVE = ["Derivativos das corretoras: funding, juros em aberto, liquidações e opções", "Corretoras, entidades e baleias rotuladas (dependem de rótulos pagos)", "Fluxo e saldo de cada ETF (BlackRock, Fidelity e os outros)", "Mempool e Lightning com histórico", "ETFs de bitcoin da B3 e volume de cripto declarado à Receita"];
   var PERIODOS = [["1 ano",365],["2 anos",730],["4 anos",1461],["Tudo",0]];
-  var estado = {m:TODAS[0], dias:1461, pro:false, conta:false, on:[], rede:[], faixas:[], s:[], scols:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], reais:[], mx:{}, bv:[], bvcols:[], bvPro:false, urpd:null, vir:[], virMeta:{}, bvd:{}, bvdErro:{}};
+  var estado = {m:TODAS[0], dias:1461, pro:false, essencial:false, conta:false, ess:[], on:[], rede:[], faixas:[], s:[], scols:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], reais:[], mx:{}, bv:[], bvcols:[], bvPro:false, urpd:null, vir:[], virMeta:{}, bvd:{}, bvdErro:{}};
 
   // Séries públicas do site que, no EB Pro, ganham o gráfico com todo o histórico.
   function quantil(v, p){ var s = v.filter(function(x){ return x != null && isFinite(x); }).sort(function(a, b){ return a - b; }); return s.length ? s[Math.floor((s.length - 1) * p)] : null; }
@@ -1044,7 +1044,7 @@
     "coinmetrics-community": "Coin Metrics Community (CC BY-NC 4.0)",
     "bitview": "Bitview (bitview.space), CC BY 4.0"
   };
-  var FONTES_PUB = {bvd:"Bitview (bitview.space), CC BY 4.0", "mx:cpi+nucleo_cpi":"FRED (CPIAUCSL e CPILFESL, Bureau of Labor Statistics); variação em 12 meses calculada pelo EB", "mx:pib_eua":"FRED (A191RL1Q225SBEA, Bureau of Economic Analysis)", "mx:divida_pib":"FRED (GFDEGDQ188S, Tesouro dos EUA e Fed de St. Louis)", "mx:bce_balanco":"Banco Central Europeu (Data Portal, ativos do Eurosistema; reserva: FRED ECBASSETSW)", "mx:bce_juro+fed_s":"Banco Central Europeu (Data Portal, facilidade de depósito) e FRED (DFF, Federal Reserve)", "mx:us2y+us10y_s+curva":"FRED (DGS2 e DGS10, Federal Reserve); curva calculada pelo EB", "mx:petroleo":"FRED (DCOILWTICO, U.S. Energy Information Administration)", "mx:euro":"FRED (DEXUSEU, Federal Reserve)", vir:"preço semanal do Bitview; viradas calculadas pelo EB com o ruptures", bv:"Bitview (bitview.space), CC BY 4.0", urpd:"Bitview (bitview.space), CC BY 4.0", s:"Bitview (bitview.space), CC BY 4.0, uma leitura por semana; cálculo do EB", etff:"BGeometrics (fluxo dos ETFs dos EUA)", etfs:"BGeometrics (saldo dos ETFs dos EUA)",
+  var FONTES_PUB = {bvd:"Bitview (bitview.space), CC BY 4.0", ess:"Bitview (bitview.space), CC BY 4.0", "mx:cpi+nucleo_cpi":"FRED (CPIAUCSL e CPILFESL, Bureau of Labor Statistics); variação em 12 meses calculada pelo EB", "mx:pib_eua":"FRED (A191RL1Q225SBEA, Bureau of Economic Analysis)", "mx:divida_pib":"FRED (GFDEGDQ188S, Tesouro dos EUA e Fed de St. Louis)", "mx:bce_balanco":"Banco Central Europeu (Data Portal, ativos do Eurosistema; reserva: FRED ECBASSETSW)", "mx:bce_juro+fed_s":"Banco Central Europeu (Data Portal, facilidade de depósito) e FRED (DFF, Federal Reserve)", "mx:us2y+us10y_s+curva":"FRED (DGS2 e DGS10, Federal Reserve); curva calculada pelo EB", "mx:petroleo":"FRED (DCOILWTICO, U.S. Energy Information Administration)", "mx:euro":"FRED (DEXUSEU, Federal Reserve)", vir:"preço semanal do Bitview; viradas calculadas pelo EB com o ruptures", bv:"Bitview (bitview.space), CC BY 4.0", urpd:"Bitview (bitview.space), CC BY 4.0", s:"Bitview (bitview.space), CC BY 4.0, uma leitura por semana; cálculo do EB", etff:"BGeometrics (fluxo dos ETFs dos EUA)", etfs:"BGeometrics (saldo dos ETFs dos EUA)",
     mensal:"Bitview e PTAX, CDI do Banco Central (SGS) e IPCA do IBGE", reais:"Bitview (bitview.space, CC BY 4.0) × PTAX do Banco Central", "mx:juro_real+ipca_esp":"Banco Central: Selic meta (SGS 432) e pesquisa Focus (licença ODbL); cálculo do EB", "mx:dxy":"FRED (DTWEXBGS, Federal Reserve)", "mx:juro_real_eua+infl_esp_eua":"FRED (DFII10 e T10YIE)", "mx:liquidez":"FRED (WALCL, WTREGEN e RRPONTSYD); cálculo do EB", "mx:selic+ipca12":"Banco Central (SGS 432) e IBGE", "mx:dolar":"Banco Central, PTAX de venda", "mx:fed+us10y":"FRED (Federal Reserve de St. Louis)", "mx:m2":"FRED (M2SL)", "mx:balanco":"FRED (WALCL)", br:"Mercado Bitcoin, Bitview e PTAX do Banco Central", fundos:"CVM, Informe Diário (licença ODbL)", fundos2:"CVM, Informe Diário (licença ODbL)", ranking:"CVM, Informe Diário (licença ODbL)", etf:"fluxo dos ETFs (BGeometrics) e preço (Bitview); custo estimado pelo EB"};
   function fonteDe(m){
     if(m && m.fonteTxt) return m.fonteTxt;
@@ -1061,18 +1061,22 @@
     if(!m) return "";
     if(m.bvd) return "bvd";
     if(m.fonte === "bv") return "bv";
+    if(m.essencial && !estado.on.length && estado.ess.length) return "ess";   // Essencial: os últimos 12 meses (painel_richter)
     if(estado[m.fonte] && estado[m.fonte].length) return m.fonte;
     if(m.bv && estado.bv.length) return "bv";
     if(m.livre) return "s";
     return m.fonte;
   }
   function usaLivre(m){ return fonteEf(m) === "s"; }
-  function linhasDe(m, d){ var f = fonteEf(m); return f === m.fonte ? m.linhas(d) : f === "bv" ? m.bv(d) : m.livre(d); }
+  function linhasDe(m, d){ var f = fonteEf(m); return f === m.fonte || f === "ess" ? m.linhas(d) : f === "bv" ? m.bv(d) : m.livre(d); }
   function dadosDe(m){ var f = fonteEf(m); if(f === "bvd") return estado.bvd[m.id] || []; if(f === "urpd") return (estado.urpd && estado.urpd.faixas) || []; return f.slice(0, 3) === "mx:" ? (estado.mx[f.slice(3)] || []) : (estado[f] || []); }
   function ehPro(m){ return !!(m && m.pro); }
+  function ehEssencial(m){ return !!(m && m.essencial); }
   function ehConta(m){ return !!(m && m.nivel === 2); }
-  /* "pro" = precisa do EB Pro; "conta" = precisa da conta grátis; null = aberta */
-  function trava(m){ if(ehPro(m) && !estado.pro) return "pro"; if(ehConta(m) && !estado.conta) return "conta"; return null; }
+  /* selo da métrica: o plano mais barato que a abre. Só existem três: grátis, essencial e pro. */
+  function selo(m){ return ehPro(m) ? {classe:"pro", texto:"Pro"} : ehEssencial(m) ? {classe:"essencial", texto:"Essencial"} : {classe:"gratis", texto:"Grátis"}; }
+  /* "pro" = precisa do EB Pro; "essencial" = precisa do Essencial ou do Pro; "conta" = precisa da conta grátis; null = aberta */
+  function trava(m){ if(ehPro(m) && !estado.pro) return "pro"; if(ehEssencial(m) && !estado.pro && !estado.essencial) return "essencial"; if(ehConta(m) && !estado.conta) return "conta"; return null; }
   function bloqueada(m){ return !!trava(m); }
   function disponivel(m){ return bloqueada(m) || temDado(m) || !!(m && m.bvd && !estado.bvdErro[m.id]); }
   function porId(id){ return TODAS.filter(function(m){ return m.id === id; })[0] || null; }
@@ -1087,7 +1091,7 @@
   }
   function ultimo(l){ for(var i = l.v.length - 1; i >= 0; i--) if(l.v[i] != null && isFinite(l.v[i])) return l.v[i]; return null; }
   function valor(id){
-    var m = porId(id); if(bloqueada(m)) return {texto:"EB Pro", data:null};
+    var m = porId(id); if(bloqueada(m)) return {texto:trava(m) === "essencial" ? "EB Essencial" : "EB Pro", data:null};
     if(m && m.foto){ var df = dadosDe(m); return df[0] && df[0][1] ? {texto:m.valorTxt(df[0][1]), data:df[0][0]} : {texto:"sem dado", data:null}; }
     /* ciclos comparados: o valor é o do ciclo atual (última linha), no dia do ciclo em que ele está; o eixo não é de datas */
     if(m && m.eixoDias && temDado(m)){ var de = dadosDe(m), le = linhasDe(m, de), la = le[le.length - 1], ka = la.v.length - 1; while(ka >= 0 && la.v[ka] == null) ka--;
@@ -1165,6 +1169,7 @@
     var cortado = false, janelaPlano = estado.pro ? 0 : estado.conta ? 1461 : 365;
     if(janelaPlano && !m.semCorte && rows.length){ var ultD = String(datas[datas.length - 1]); if(ultD.length === 7) ultD += "-01"; var lim = new Date(new Date(ultD.slice(0, 10) + "T00:00:00Z").getTime() - janelaPlano * 864e5).toISOString().slice(0, 10);
       var antes = rows.length; rows = rows.filter(function(r){ return String(r.d).length === 7 ? r.d + "-01" >= lim : r.d >= lim; }); cortado = rows.length < antes; }
+    if(fonteEf(m) === "ess") cortado = true;
     if(op.dias){ var corte = new Date(new Date(datas[datas.length - 1] + "T00:00:00Z").getTime() - op.dias * 864e5).toISOString().slice(0, 10); rows = rows.filter(function(r){ return r.d >= corte; }); }
     var faixas = cmp || m.ondas || m.pilha ? null : (m.faixas || []).map(function(f){ return {de:f[0] == null ? -1e9 : f[0], ate:f[1] == null ? 1e15 : f[1], cor:f[2]}; });
     (m.faixas || []).forEach(function(f){ if(!cmp) leg.push({nome:f[3], cor:f[2], bloco:true}); });
@@ -1324,7 +1329,11 @@
         EB.rpc("serie_indicadores", {p_dias:0}),
         EB.rpc("serie_rede", {p_dias:0}).catch(function(){ return null; }),
         EB.rpc("serie_premio").then(function(p){ return {premio:p}; }).catch(function(){ return null; })
-      ]).catch(function(){ return null; });
+      ]).catch(function(){
+        /* sem Pro: o Essencial recebe os níveis da Escala dos últimos 12 meses */
+        try{ if(localStorage.getItem("eb-nivel") === "conta") return null; }catch(e){}
+        return EB.rpc("painel_richter", {p_dias:365}).then(function(d){ return [null, null, null, d]; }).catch(function(){ return null; });
+      });
     }).catch(function(){ return null; });
     /* Bitview: o visitante e a conta grátis leem o arquivo do dia (painel/bitview.json, servido pela Cloudflare, rápido);
        o EB Pro lê do banco, que tem as séries do nível 3. Se o arquivo faltar ou tiver mais de 36 horas, vai ao banco. */
@@ -1347,6 +1356,7 @@
       estado.on = (on && on.serie) || []; estado.faixas = (on && on.faixas) || []; estado.rede = (rede && rede.serie) || [];
       estado.fonteOn = on && on.fonte; estado.fonteRede = rede && rede.fonte;
       estado.pro = !!(on && on.serie && on.serie.length);
+      estado.ess = (!estado.pro && X[3] && X[3].serie) || []; estado.essencial = estado.ess.length > 0;
       try{ estado.conta = estado.pro || !!localStorage.getItem("eb-conta") || !!localStorage.getItem("eb-sessao"); }catch(e){ estado.conta = estado.pro; }
       return estado;
     });
@@ -1355,5 +1365,5 @@
   var PADRAO = [{id:"realizado", dias:1461}, {id:"custos", dias:730}, {id:"mvrv", dias:0}, {id:"premio", dias:730}];
 
   window.EBCAT = {GRUPOS:GRUPOS, SECOES:SECOES, quando:quando, TODAS:TODAS, EM_BREVE:EM_BREVE, PERIODOS:PERIODOS, PADRAO:PADRAO, ONDAS_COR:ONDAS_COR, estado:estado,
-    carregar:carregar, porId:porId, temDado:temDado, dadosDe:dadosDe, ehPro:ehPro, ehConta:ehConta, trava:trava, bloqueada:bloqueada, disponivel:disponivel, usaLivre:usaLivre, valor:valor, montar:montar, grafico:grafico, fonteDe:fonteDe, FONTES_PUB:FONTES_PUB};
+    carregar:carregar, porId:porId, temDado:temDado, dadosDe:dadosDe, ehPro:ehPro, ehEssencial:ehEssencial, ehConta:ehConta, selo:selo, trava:trava, bloqueada:bloqueada, disponivel:disponivel, usaLivre:usaLivre, valor:valor, montar:montar, grafico:grafico, fonteDe:fonteDe, FONTES_PUB:FONTES_PUB};
 })();

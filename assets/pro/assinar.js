@@ -9,12 +9,11 @@
   var chave = SLUG.hasOwnProperty(q.get("plano")) ? q.get("plano") : "essencial";
   var volta = "/assinar/?plano=" + chave;
   var INFO = {
-    essencial:{nome:"EB Essencial", itens:["Todos os textos pagos da newsletter, no seu e-mail", "O arquivo dos textos pagos já publicados",
+    essencial:{nome:"EB Essencial", itens:["Painel Richter: o custo de curto e de longo prazo e a distância do preço, com os últimos 12 meses",
       "Alerta por e-mail no fechamento do dia, quando a zona muda ou o preço cruza o custo médio de curto ou de longo prazo",
-      "A partir de março: Painel Richter com 1 ano de histórico, alocação, imposto e o clube de leitura"],
+      "Simulador de alocação e imposto sobre bitcoin", "Clube de leitura, a partir de março"],
       garantia:"Você tem 7 dias para desistir, com devolução integral."},
-    pro:{nome:"EB Pro", itens:["Painel Richter, todas as métricas desde 2010 e as ferramentas do Pro", "Alertas no Telegram, por e-mail ou nos dois, cerca de 1 hora depois de o preço cruzar um nível da Escala", "Relatório mensal, carta semanal e a conversa com o analista",
-      "Todos os textos pagos da newsletter"], garantia:"Garantia de 30 dias, com devolução integral."},
+    pro:{nome:"EB Pro", itens:["Painel Richter, todas as métricas desde 2010 e as ferramentas do Pro", "Alertas no Telegram, por e-mail ou nos dois, cerca de 1 hora depois de o preço cruzar um nível da Escala", "Relatório mensal, carta semanal e a conversa com o analista"], garantia:"Garantia de 30 dias, com devolução integral."},
     teste:{nome:"Compra teste", itens:["Só para conferir a cobrança"], garantia:""}
   }[chave];
   var MSG = {cpf_cnpj_invalido:"Confira o CPF ou CNPJ.", pagamento_recusado:"O Asaas não aceitou os dados. Confira o nome e o CPF ou CNPJ.",
@@ -138,8 +137,8 @@
     topo(null);
     box.appendChild(el("div", {class:"aviso-box ok", role:"status"}, [el("b", {text:"Pagamento confirmado. "}),
       chave === "teste" ? "A cobrança e a liberação funcionaram." :
-      chave === "pro" ? "O seu EB Pro está ativo. Os textos pagos da newsletter chegam neste mesmo e-mail em até 1 dia útil." :
-      "O seu EB Essencial está ativo. Liberamos os textos pagos da newsletter neste mesmo e-mail em até 1 dia útil."]));
+      chave === "pro" ? "O seu EB Pro está ativo." :
+      "O seu EB Essencial está ativo."]));
     box.appendChild(el("p", {style:"margin-top:20px"}, [el("a", {class:"btn btn-grande", href:EB.raiz + "membros/", text:"Abrir a minha conta"})]));
     box.querySelector("h1").focus();
   }

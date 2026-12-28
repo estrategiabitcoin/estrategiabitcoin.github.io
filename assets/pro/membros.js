@@ -111,6 +111,10 @@
     }));
   }
 
+  function ferramentas(l){
+    return el("div", {class:"grade", style:"margin-top:12px"}, l.map(function(f){ return el("a", {class:"cartao", href:EB.raiz + f[0], style:"text-decoration:none;color:inherit;display:block"}, [el("b", {text:f[1]}), el("p", {class:"suave pequeno", style:"margin:6px 0 0", text:f[2]})]); }));
+  }
+
   function telaNaoPro(area){
     var p = area.perfil;
     var pend = area.pedidos_abertos || [];
@@ -118,8 +122,11 @@
     box.appendChild(el("p", {class:"rotulo", text: ess ? "Minha conta · EB Essencial" : "EB Pro"}));
     box.appendChild(el("h1", {class:"disp", text:"Olá, " + (p.nome || p.email)}));
     if(ess) box.appendChild(el("div", {class:"aviso-box ok", style:"margin:16px 0"}, [el("b", {text:"EB Essencial ativo" + (ess.expira_em ? " até " + EB.data(ess.expira_em) : "") + ". "}),
-      "Os textos pagos chegam pelo Substack neste e-mail; a liberação leva até 1 dia útil depois da compra. As ferramentas do Essencial no site chegam a partir de março de 2027. ",
-      el("a", {class:"link", href:"https://estrategiabitcoin.substack.com/archive", target:"_blank", rel:"noopener", text:"Abrir os textos"})]));
+      "O Painel Richter de hoje está na Visão geral. ", el("a", {class:"link", href:EB.raiz + "indicadores/#painel-richter", text:"Abrir a Visão geral"})]));
+    if(ess) box.appendChild(ferramentas([
+      ["graficos/?m=custos", "Níveis da Escala", "O custo de curto e de longo prazo contra o preço, nos últimos 12 meses."],
+      ["membros/alocacao/", "Simulador de alocação", "Quanto da carteira em bitcoin, com rebalanceamento, contra o CDI, em reais."],
+      ["membros/imposto/", "Imposto sobre bitcoin", "DARF do mês, imposto do exterior e o que vai na declaração."]]));
     if(ess){ box.appendChild(el("h2", {class:"disp", id:"alertas", text:"Alertas"})); box.appendChild(preferencias(p)); }
     if(pend.length){
       box.appendChild(el("div", {class:"aviso-box", style:"margin:16px 0"}, ["Seu pagamento de ", el("b", {text:pend[0].produto}), " ainda não foi confirmado. Pix leva alguns segundos; cartão, alguns minutos. ",
@@ -228,13 +235,13 @@
     box.appendChild(el("h2", {class:"disp", id:"painel", text:"Meu painel"}));
     var alvoP = el("div"); box.appendChild(alvoP); meuPainel(alvoP);
     box.appendChild(el("h2", {class:"disp", text:"Ferramentas do Pro"}));
-    box.appendChild(el("div", {class:"grade", style:"margin-top:12px"}, [
+    box.appendChild(ferramentas([
       ["graficos/", "Gráficos", "Todas as métricas com busca, comparar duas no mesmo gráfico e o histórico dia a dia."],
       ["membros/alocacao/", "Simulador de alocação", "Quanto da carteira em bitcoin, com rebalanceamento, contra o CDI, em reais."],
       ["membros/imposto/", "Imposto sobre bitcoin", "DARF do mês, imposto do exterior e o que vai na declaração."],
       ["membros/impostos-brasil/", "Impostos do Brasil", "Os impostos pagos no ano, ao vivo, a arrecadação federal ano a ano, os dias trabalhados para pagar impostos e cada tributo."],
       ["membros/carta/", "Carta do mês", "O resumo do mês para o seu cliente, com a marca da sua empresa."]
-    ].map(function(f){ return el("a", {class:"cartao", href:EB.raiz + f[0], style:"text-decoration:none;color:inherit;display:block"}, [el("b", {text:f[1]}), el("p", {class:"suave pequeno", style:"margin:6px 0 0", text:f[2]})]); })));
+    ]));
     box.appendChild(el("h2", {class:"disp", text:"Textos do Pro"}));
     box.appendChild(conteudos(area.conteudos || []));
     box.appendChild(el("h2", {class:"disp", id:"alertas", text:"Alertas"}));
