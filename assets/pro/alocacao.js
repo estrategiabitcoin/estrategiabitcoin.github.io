@@ -114,7 +114,7 @@
     calcular();
   }
 
-  window.EBTrava(box, "Simulador de alocação").then(function(){
+  window.EBTrava(box, "Simulador de alocação", "essencial").then(function(){
     return fetch(EB.raiz + "ferramentas/painel_brasil.json?h=" + Math.floor(Date.now()/36e5)).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(montar);
   }).catch(function(e){ console.error(e); EB.aviso(box, "Não foi possível carregar os dados agora. Tente recarregar a página.", "erro"); });
 })();

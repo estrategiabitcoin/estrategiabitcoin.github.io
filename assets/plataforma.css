@@ -301,7 +301,8 @@ a.pl-card:hover{border-color:var(--linha-forte);background:var(--superficie-2)}
 .pn-corte:hover b{text-decoration:underline}
 @media (max-width:860px){.pn-grade{grid-template-columns:minmax(0,1fr)}.pl .grafico.pn-graf,.pn-card.largo .grafico.pn-graf{height:260px}}
 .st-nota p.st-corte{border-left-color:#16a34a}.st-nota p.st-corte a{color:#86d39b;color:light-dark(#2e8747, #86d39b)}
-.pl-tier.conta{color:#86d39b;color:light-dark(#2e8747, #86d39b);background:transparent;box-shadow:inset 0 0 0 1px rgba(22,163,74,.55);box-shadow:inset 0 0 0 1px light-dark(rgba(22,163,74,.55), rgba(22,163,74,.55))}
+.pl-tier.essencial{color:#9cc4ff;color:light-dark(#1d4f9c, #9cc4ff);background:rgba(96,165,250,.16);background:light-dark(rgba(37,99,235,.14), rgba(96,165,250,.16))}
+.pl-tier.breve{color:var(--texto-suave);background:transparent;box-shadow:inset 0 0 0 1px var(--linha)}
 .st-cad-mini{font-size:.8rem!important;color:var(--texto-fraco)!important;margin-top:-8px!important}
 
 /* ===== Painel Richter dentro da Visão geral ===== */

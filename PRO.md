@@ -8,7 +8,8 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 | Supabase `estrategiabitcoin` (ref zufdshtgqfosnxvjyoms, São Paulo) | Banco do EB Pro. Aplicadas: `nucleo_pro`, `arquivo_conteudo`, `motor_alertas` (WhatsApp), `dado_proprio_beta`. Função `ingerir` publicada |
 | `supabase/migrations/` | Núcleo (produtos com prazo, acessos, pedidos, pagamentos, conteúdos, lista de espera, Painel Richter, alertas) e arquivo de conteúdo |
 | `supabase/tests/nucleo_teste.sql` | 31 verificações de acesso; rodam e desfazem tudo (saída esperada: `TESTES_OK 31`) |
-| `supabase/tests/alertas_teste.sql` | 31 verificações do motor de alertas e do WhatsApp (`TESTES_OK 31`) |
+| `supabase/tests/alertas_teste.sql` | 35 verificações do motor de alertas e do WhatsApp (`TESTES_OK 35`) |
+| `supabase/tests/alertas_email_teste.sql` | 37 verificações do e-mail do fechamento, das preferências, do convite do Telegram e do Essencial na plataforma (`TESTES_OK 37`) |
 | `supabase/tests/rede_teste.sql` | 10 verificações da rede/mineração (`TESTES_OK 10`) |
 | `supabase/tests/beta_teste.sql` | 23 verificações da entrada do dado do nó e do beta grátis (`TESTES_OK 23`) |
 | `supabase/functions/alertas`, `whatsapp-webhook` | Busca o preço, pede ao banco os alertas novos e envia (WhatsApp por modelo aprovado e e-mail); webhook que liga o número à conta ("ATIVAR código") e desliga ("PARAR"). Testes: `node --experimental-transform-types supabase/functions/tests/alertas.test.ts` (10) |
@@ -50,6 +51,26 @@ Para testar com o sócio sem pagar nada: sem servidor, sem WhatsApp pago, sem do
 5. Alertas pelo WhatsApp (Cloud API da Meta, ~R$ 0,035 por mensagem de utilidade): número dedicado, modelo "alerta_richter"; segredos WHATSAPP_TOKEN, WHATSAPP_NUMERO_ID, WHATSAPP_MODELO, WHATSAPP_APP_SECRET, WHATSAPP_VERIFICACAO, ALERTAS_TOKEN, RESEND_API_KEY, EMAIL_REMETENTE, SITE_URL; deploy de `alertas` e `whatsapp-webhook`; `WHATSAPP_NUMERO` em assets/pro/config.js; agendamento abaixo.
 6. Domínio e hospedagem (11/12/2026): estrategiabitcoin.com.br servido pelo Cloudflare Pages (projeto `estrategiabitcoin`, conta contato.estrategiabitcoin@gmail.com, ligado a este repositório, branch main, sem build; cada commit publica sozinho). www redireciona para a raiz por Redirect Rule. O arquivo CNAME continua no repositório só para o GitHub Pages redirecionar estrategiabitcoin.github.io para o domínio. Falta: SMTP com o domínio (Resend).
 7. Venda (2027, com CNPJ): gateway, `checkout` e `asaas-webhook`; publicar `pro-fundador`/`pro-anual`; fechar o beta com `venda_ate`.
+
+## Alertas por plano (28/12/2026, vale acima do que está abaixo)
+| Plano | Canal | Quando | O quê |
+|---|---|---|---|
+| Grátis | /pro/ (`assets/pro/amostra.js`, `alertas_publicos`) | 7 dias depois | amostra dos últimos alertas do Pro |
+| Essencial | e-mail | uma vez por dia no máximo, no fechamento (21h de Brasília) | zona e cruzamento do custo de curto e de longo prazo |
+| Pro | Telegram, e-mail ou os dois (Minha conta) | cerca de 1 hora depois do cruzamento | os mesmos, mais pré-alerta a 5% e boletim das 7h (por e-mail, só se a pessoa ligar) |
+
+- Migração `20261228120000_alertas_email.sql`; função `alertas` com os modos `alertas`, `boletim`, `fechamento`, `telegram_ligar`, `email_ligar`, `convite` e `estado`.
+- Ligar o e-mail: segredo `RESEND_API_KEY` (Edge Functions, Secrets) e `select public._chamar_alertas('email_ligar');` (manda um teste ao fundador e grava `email_ligado = sim`). Desligar: `delete from public.alertas_config where chave = 'email_ligado';`
+- Ligar o Telegram: bot do @BotFather como administrador do canal (publicar e convidar), segredo `TELEGRAM_BOT_TOKEN` e, em até 24 h, `select public._chamar_alertas('telegram_ligar');`
+- Convite do Telegram: `meu_convite_telegram()`, uma pessoa por convite, até 3 por cliente. Quando um contrato acaba, a pessoa ainda precisa ser tirada do canal à mão.
+- Pré-alerta: só quando o preço entra na faixa de 5%; volta a valer depois de se afastar mais de 7%.
+- Resend grátis: 100 e-mails por dia, somados aos links de login. Trocar de plano antes de passar de uns 80 assinantes do Essencial.
+
+## Três planos, três selos, e o Substack à parte (28/12/2026)
+- Selos do site: Grátis, Essencial e Pro, sempre o plano mais barato que abre o item (`EBCAT.selo` no catálogo, `tier` em plataforma.js). Não existe mais "Conta" nem "Aberto". Métrica do Essencial: `essencial:true` no catálogo; ferramenta: `pro:2` na ARVORE e `EBTrava(..., "essencial")`. Mudou o catálogo: `node scripts/metricas_busca.js` e `python3 scripts/versao.py`.
+- Essencial hoje: Painel Richter e gráfico dos níveis com 12 meses (`painel_richter`), alerta por e-mail, simulador de alocação e imposto. Migração `20261228130000_essencial_no_site.sql`.
+- A newsletter paga do Substack é outro produto: o site não vende, não libera e não promete os textos pagos dela em nenhum plano. Fica no site só o texto pago do mês da conta grátis.
+
 
 ## Motor de alertas
 Regras no banco (`avaliar_alertas`): níveis do dia em `richter_diario` (preço realizado = MVRV 1, 3x ele = MVRV 3, custo do curto e do longo prazo); o cruzamento só vale depois de 1 hora do lado novo; cada nível dispara no máximo 1 vez a cada 24 h; pré-alerta a 5% (só WhatsApp, 1 por dia por nível); boletim das 7h (`boletim_diario`). O texto descreve e nunca recomenda.

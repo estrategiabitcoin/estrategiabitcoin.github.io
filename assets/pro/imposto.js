@@ -166,5 +166,5 @@
     tudo();
   }
 
-  window.EBTrava(box, "Imposto sobre bitcoin").then(montar);
+  window.EBTrava(box, "Imposto sobre bitcoin", "essencial").then(montar);
 })();

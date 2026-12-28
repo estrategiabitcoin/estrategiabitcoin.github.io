@@ -58,24 +58,18 @@
     }).catch(function(e){ EB.aviso(contas, MSG[e && e.codigo] || "Não foi possível carregar as contas grátis.", "erro"); });
   }
 
-  /* Vendas do site (Asaas). O acesso no site abre sozinho; os textos pagos no Substack são liberados à mão. */
+  /* Vendas do site (Asaas). O acesso abre sozinho. A newsletter paga do Substack é outro produto (decisão de 28/12/2026): nada a liberar lá. */
   var vendas = el("div");
   function carregarVendas(){
     vendas.innerHTML = "";
     EB.rpc("admin_vendas").then(function(vs){
       vs = vs || [];
       var ST = {pago:"pago", aguardando:"aguardando pagamento", estornado:"devolvido"};
-      var faltam = vs.filter(function(v){ return v.status === "pago" && !v.textos_liberados_em && v.slug !== "teste-compra"; }).length;
-      vendas.appendChild(el("h2", {class:"disp", text:"Vendas (" + vs.filter(function(v){ return v.status === "pago"; }).length + " pagas, " + faltam + " sem os textos)"}));
-      vendas.appendChild(el("p", {class:"suave pequeno", text:"O acesso no site abre sozinho. Os textos pagos, não: no Substack, inclua o e-mail como assinante com cortesia de 1 ano (Subscribers, Add subscribers) e marque aqui. A página promete até 1 dia útil. Se devolver uma venda, tire também a cortesia no Substack."}));
+      vendas.appendChild(el("h2", {class:"disp", text:"Vendas (" + vs.filter(function(v){ return v.status === "pago"; }).length + " pagas)"}));
+      vendas.appendChild(el("p", {class:"suave pequeno", text:"O acesso no site abre sozinho quando o pagamento cai e fecha sozinho na devolução. A assinatura da newsletter no Substack é separada."}));
       if(!vs.length){ vendas.appendChild(el("p", {class:"suave", text:"Nenhuma ainda."})); return; }
-      vendas.appendChild(tabela(["Quando", "Nome", "Cliente", "Plano", "Situação", "Textos no Substack"], vs.map(function(v){
-        var t = "–";
-        if(v.status === "pago" && v.slug !== "teste-compra"){
-          t = el("input", {type:"checkbox", "aria-label":"Textos liberados para " + v.email}); t.checked = !!v.textos_liberados_em;
-          t.addEventListener("change", function(){ EB.rpc("admin_textos_liberados", {p_pedido:v.id, p_feito:t.checked}).then(carregarVendas).catch(function(){ alert("Não foi possível salvar agora."); carregarVendas(); }); });
-        }
-        return [EB.data(v.criado_em), v.nome || "–", v.email, v.produto + " · " + EB.reais(v.valor_centavos) + (v.forma === "PIX" ? " no Pix" : " em " + v.parcelas + "x"), ST[v.status] || v.status, t];
+      vendas.appendChild(tabela(["Quando", "Nome", "Cliente", "Plano", "Situação"], vs.map(function(v){
+        return [EB.data(v.criado_em), v.nome || "–", v.email, v.produto + " · " + EB.reais(v.valor_centavos) + (v.forma === "PIX" ? " no Pix" : " em " + v.parcelas + "x"), ST[v.status] || v.status];
       })));
     }).catch(function(){ EB.aviso(vendas, "Não foi possível carregar as vendas.", "erro"); });
   }

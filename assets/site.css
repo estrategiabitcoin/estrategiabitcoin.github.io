@@ -68,7 +68,7 @@ h1,h2,h3,h4,p{margin:0}
 a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s,background .15s}
 a.card:hover{border-color:var(--linha-forte);background:var(--superficie-2)}
 .tier{display:inline-block;font:600 .6rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 5px;border-radius:4px}
-.tier.gratis{color:#a1a3ab;color:light-dark(#53565f, #a1a3ab);background:rgba(255,255,255,.06);background:light-dark(rgba(15,23,42,0.054), rgba(255,255,255,.06))} .tier.conta{color:#86d39b;color:light-dark(#2e8747, #86d39b);box-shadow:inset 0 0 0 1px rgba(22,163,74,.55);box-shadow:inset 0 0 0 1px light-dark(rgba(22,163,74,.55), rgba(22,163,74,.55))} .tier.pro{color:#111;background:var(--amarelo)}
+.tier.gratis{color:#86d39b;color:light-dark(#2e8747, #86d39b);background:rgba(22,163,74,.12);background:light-dark(rgba(22,163,74,0.18), rgba(22,163,74,.12))} .tier.essencial{color:#9cc4ff;color:light-dark(#1d4f9c, #9cc4ff);background:rgba(96,165,250,.16);background:light-dark(rgba(37,99,235,.14), rgba(96,165,250,.16))} .tier.pro{color:#111;background:var(--amarelo)}
 
 /* Rodapé */
 .rod{border-top:1px solid var(--linha);padding:56px 0 36px;background:var(--fundo-2);font-size:.9rem}

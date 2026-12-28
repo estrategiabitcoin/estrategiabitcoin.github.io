@@ -1,5 +1,5 @@
 /* Visão geral (/indicadores/): o Painel Richter dentro da página e os detalhes que pedem a conta grátis.
-   EB Pro (sessão do Supabase com acesso): os níveis de custo de curto e longo prazo, a distância do preço até cada um e os últimos alertas,
+   EB Essencial e EB Pro (sessão do Supabase com acesso): os níveis de custo de curto e longo prazo, a distância do preço até cada um e os últimos alertas,
    pela função painel_richter. Os outros: o mesmo bloco borrado, com o convite (o dado do Pro nunca vem para quem não é Pro).
    Visitante sem conta: o detalhe do Termômetro (os 7 indicadores) e o gráfico da Escala desde 2012 ficam borrados, com o convite da conta grátis.
    A leitura do dia (zona, nota, preço, macro) fica aberta para todos. */
@@ -47,9 +47,9 @@
       el("div", {class:"pr-alertas"}, [el("p", {class:"pl-trilha", text:"Últimos alertas"}), el("p", {class:"pr-al", text:"00/00/0000 O preço cruzou o custo de longo prazo"}), el("p", {class:"pr-al", text:"00/00/0000 A Zona Richter mudou"})])
     ]);
     box.appendChild(el("div", {class:"pr-trava"}, [falso, el("div", {class:"pr-convite"}, [
-      el("span", {class:"pl-tier pro", text:"EB Pro"}),
+      el("span", {class:"pl-tier essencial", text:"EB Essencial"}),
       el("h3", {text:"Os níveis da Escala, hoje"}),
-      el("p", {text:"O custo médio de quem chegou nos últimos 155 dias e de quem segura há mais tempo, a distância do preço até cada nível e o alerta na hora em que a zona muda. É a estratégia do EB em cima do dado público."}),
+      el("p", {text:"O custo médio de quem chegou nos últimos 155 dias e de quem segura há mais tempo, a distância do preço até cada nível e o alerta quando a zona muda. É a estratégia do EB em cima do dado público."}),
       el("div", {class:"st-cad-bts"}, [el("a", {class:"st-bt", href:RAIZ + "planos/?utm_source=plataforma&utm_medium=painel-richter", text:"Ver os planos"}), el("a", {class:"st-bt2", href:RAIZ + "entrar/?volta=" + volta, text:"Já assino: entrar"})])
     ])]));
   }
@@ -62,7 +62,7 @@
       var w = sec.querySelector(".wrap"), cab = w && w.querySelector(".sec-head"); if(!w) return;
       sec.classList.add("nv2");
       var aviso = el("div", {class:"nv2-aviso"}, [
-        el("div", {}, [el("span", {class:"pl-tier conta", text:"Conta grátis"}), el("b", {text:id === "termometro" ? " Os 7 indicadores do Termômetro, um por um, e a nota ao longo dos ciclos" : " A Escala de Richter desde 2012, com a zona de cada dia"}), el("p", {text:"A leitura de hoje está aberta no topo da página. O detalhe é um insight do EB, liberado com a conta grátis: só o e-mail, sem cartão."})]),
+        el("div", {}, [el("span", {class:"pl-tier gratis", text:"Conta grátis"}), el("b", {text:id === "termometro" ? " Os 7 indicadores do Termômetro, um por um, e a nota ao longo dos ciclos" : " A Escala de Richter desde 2012, com a zona de cada dia"}), el("p", {text:"A leitura de hoje está aberta no topo da página. O detalhe é um insight do EB, liberado com a conta grátis: só o e-mail, sem cartão."})]),
         el("a", {class:"st-bt", href:RAIZ + "cadastro/?volta=" + volta + "%23" + id, text:"Criar conta grátis"})
       ]);
       if(cab && cab.nextSibling) w.insertBefore(aviso, cab.nextSibling); else w.insertBefore(aviso, w.firstChild);
@@ -70,7 +70,7 @@
   }
 
   nivel2();
-  if(plano !== "pro" || !EB.configurado()){ borrado(); return; }
+  if((plano !== "pro" && plano !== "essencial") || !EB.configurado()){ borrado(); return; }
   box.appendChild(el("p", {class:"pl-desc", text:"Carregando o Painel Richter..."}));
   EB.rpc("painel_richter", {p_dias:30}).then(aberto).catch(function(){ borrado(); });
 })();

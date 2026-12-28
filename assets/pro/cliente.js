@@ -84,10 +84,10 @@
     location.href = raiz + "entrar/?volta=" + encodeURIComponent(volta || (location.pathname + location.search));
   }
 
-  /* Pro ou não, para a Plataforma mostrar o plano certo (só exibição; quem libera dado é o banco). */
+  /* Pro, Essencial ou grátis, para a Plataforma mostrar o plano certo (só exibição; quem libera dado é o banco). */
   function guardarNivel(fn, d){
     var p = fn === "meu_perfil" ? d : fn === "minha_area" && d ? d.perfil : null;
-    if(p && typeof p.pro === "boolean") try{ localStorage.setItem("eb-nivel", p.pro ? "pro" : "conta"); }catch(e){}
+    if(p && typeof p.pro === "boolean") try{ localStorage.setItem("eb-nivel", p.pro ? "pro" : p.essencial ? "essencial" : "conta"); }catch(e){}
   }
 
   /* ---------- Banco (RPC) ---------- */

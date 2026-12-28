@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="assets/tema.js?v=5972efb1"></script>
+<script src="assets/tema.js?v=d6265111"></script>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="assets/marca/favicon.png">
 <link rel="apple-touch-icon" href="assets/marca/favicon.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=a7452b5c">
+<link rel="stylesheet" href="assets/site.css?v=f2d4b6b5">
 <style>
 /* Home no formato do glassnode.com: promessa, plataforma, sinal, Brasil, pesquisa, EB Pro, dúvidas. */
 :root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -370,8 +370,8 @@
     svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("preserveAspectRatio","none");svg.innerHTML=h;
   }
   function cartao(o){
-    var a=document.createElement("a");a.className="card mc"+(o.pro?" bloq":"");a.href="graficos/?m="+o.id+(o.d!=null?"&d="+o.d:"");
-    a.innerHTML="<div class='t'><span>"+o.nome+"</span><span class='tier "+(o.pro?"pro'>Pro":o.conta?"conta'>Conta grátis":"gratis'>Aberto")+"</span></div><div class='v num'>"+o.v+"</div><div class='s'>"+o.s+"</div><svg aria-hidden='true'></svg>";
+    var a=document.createElement("a");a.className="card mc"+(o.pro||o.ess?" bloq":"");a.href="graficos/?m="+o.id+(o.d!=null?"&d="+o.d:"");
+    a.innerHTML="<div class='t'><span>"+o.nome+"</span><span class='tier "+(o.pro?"pro'>Pro":o.ess?"essencial'>Essencial":"gratis'>Grátis")+"</span></div><div class='v num'>"+o.v+"</div><div class='s'>"+o.s+"</div><svg aria-hidden='true'></svg>";
     $("metr").appendChild(a);spark(a.querySelector("svg"),o.series,o.op);
   }
   Promise.all([j("painel/series.json"),j("termometro/dados.json"),j("ferramentas/etf.json"),j("ferramentas/painel_brasil.json"),j("ferramentas/brasil.json"),j("painel/zonas_dia.json")]).then(function(r){
@@ -400,7 +400,7 @@
       cartao({id:"btc-cdi",conta:1,d:0,nome:"Bitcoin × CDI desde 2015",v:"R$ "+br(bt[bt.length-1],0),s:"o que R$ 100 viraram; no CDI, R$ "+br(cdi,0),series:[{v:bt,c:"#fddd10"},{v:cd,c:"#16a34a"}],op:{log:true}});}
     /* duas métricas do EB Pro, com a prévia desfocada */
     if(S&&S.semanal){var c3=S.cols,i3=c3.indexOf("realizado"),i4=c3.indexOf("preco"),W3=S.semanal.slice(-156);
-      cartao({id:"custos",pro:1,nome:"Níveis da Escala de Richter",v:"US$ 00.000",s:"custo de curto e de longo prazo",series:[{v:W3.map(function(x){return x[i4];}),c:"#ffffff",w:1.2},{v:W3.map(function(x){return x[i3]*1.25;}),c:"#f87171"},{v:W3.map(function(x){return x[i3]*.92;}),c:"#16a34a"}],op:{log:true}});}
+      cartao({id:"custos",ess:1,nome:"Níveis da Escala de Richter",v:"US$ 00.000",s:"custo de curto e de longo prazo",series:[{v:W3.map(function(x){return x[i4];}),c:"#ffffff",w:1.2},{v:W3.map(function(x){return x[i3]*1.25;}),c:"#f87171"},{v:W3.map(function(x){return x[i3]*.92;}),c:"#16a34a"}],op:{log:true}});}
     if(E&&E.fluxos){var cpr=E.fluxos.slice(-200).map(function(x){return x[2];});
       cartao({id:"etf-custo",pro:1,nome:"Custo médio dos ETFs",v:"US$ 00.000",s:"a que preço os ETFs compraram",series:[{v:cpr,c:"#ffffff",w:1.2},{v:cpr.map(function(v,i,a){return a.slice(0,i+1).reduce(function(s,x){return s+x;},0)/(i+1);}),c:"#fddd10"}],op:{log:true}});}
     /* 3. O sinal: história das zonas, semana a semana desde 2011 */

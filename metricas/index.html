@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<script src="../assets/tema.js?v=5972efb1"></script>
+<script src="../assets/tema.js?v=d6265111"></script>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="../assets/marca/favicon.png">
 <link rel="apple-touch-icon" href="../assets/marca/favicon.png">
@@ -100,7 +100,7 @@ img{max-width:100%;display:block}
 .met .n{font-family:var(--display);font-weight:800;font-size:1.15rem;grid-column:1}
 .met .m{color:var(--texto-suave);font-size:.92rem;grid-column:1}
 .met .a{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid #4cbf7a;color:#86d39b;color:light-dark(#2e8747, #86d39b);white-space:nowrap}
-.met .a.cta{border-color:#d4a72c;color:#e8c35a;color:light-dark(#8a6a00, #e8c35a)}
+.met .a.cta{border-color:#4f7fc4;color:#9cc4ff;color:light-dark(#1d4f9c, #9cc4ff)}
 .met .a.pro{border-color:#a78bfa;color:#c4b5fd;color:light-dark(#7a58ff, #c4b5fd)}
 .met dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0;padding:0 18px 18px;font-size:.92rem}
 .met dt{color:var(--texto-suave);font-weight:600}
@@ -110,7 +110,7 @@ img{max-width:100%;display:block}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:640px){.met dl{grid-template-columns:1fr}.met .a{grid-row:auto;grid-column:1;justify-self:start}}
 </style>
-<link rel="stylesheet" href="../assets/plataforma.css?v=f346581c">
+<link rel="stylesheet" href="../assets/plataforma.css?v=7160a6bb">
 </head>
 <body class="pl">
 <main id="topo">
@@ -163,7 +163,7 @@ var METRICAS=[
 ["Rede","Último bloco, taxas e fila","O estado da rede neste minuto.","Altura do último bloco, taxa recomendada em sat/vB e transações esperando na fila.","Fila cheia e taxa alta: muita gente querendo usar a rede ao mesmo tempo.","Bitview (bitview.space), nó próprio deles; depois, o nó do EB","Ao vivo, a cada 30 segundos","../indicadores/","Grátis"],
 ["ETFs","Fluxo dos ETFs dos EUA","Se os ETFs de bitcoin à vista estão comprando ou vendendo.","Criações menos resgates de cotas de todos os ETFs, convertidos em BTC; em dólar, pelo preço do dia.","Entradas fortes costumam acompanhar altas, mas parte é arbitragem, não convicção.","BGeometrics e Bitview","Todo dia às 7h17","../etfs/","Grátis"],
 ["ETFs","Custo médio estimado dos ETFs","O preço médio das moedas que entraram pelos ETFs desde 11/01/2024.","Entrada líquida tratada como compra ao preço do dia; saída, como venda ao custo médio.","Preço abaixo do custo médio: quem entrou pelos ETFs está, em média, no prejuízo.","BGeometrics e Bitview","Todo dia às 7h17","../etfs/","Lucro ou prejuízo de hoje grátis; o custo médio, a distância e o gráfico no EB Pro"],
-["Brasil","Prêmio Brasil","Se o bitcoin está mais caro ou mais barato no Brasil do que lá fora.","Preço nas corretoras brasileiras ÷ (preço global × dólar) − 1. No histórico, a mediana de 30 dias.","Faixa normal desde 2020: de cerca de +0,2% a +1,0%. Acima, procura brasileira forte; abaixo, procura fraca ou venda local.","Mercado Bitcoin, Binance, Foxbit, Bitview, AwesomeAPI e Banco Central","Ao vivo e todo dia às 7h17","../brasil/#premio","Ao vivo e mediana do dia grátis; histórico desde 2020 e alerta no EB Pro"],
+["Brasil","Prêmio Brasil","Se o bitcoin está mais caro ou mais barato no Brasil do que lá fora.","Preço nas corretoras brasileiras ÷ (preço global × dólar) − 1. No histórico, a mediana de 30 dias.","Faixa normal desde 2020: de cerca de +0,2% a +1,0%. Acima, procura brasileira forte; abaixo, procura fraca ou venda local.","Mercado Bitcoin, Binance, Foxbit, Bitview, AwesomeAPI e Banco Central","Ao vivo e todo dia às 7h17","../brasil/#premio","Ao vivo e mediana do dia grátis; histórico desde 2020 no EB Pro"],
 ["Brasil","Bitcoin × investimentos brasileiros","Como o bitcoin se saiu contra CDI, Selic, poupança, dólar e inflação.","Valor aplicado no fim de um mês e resgatado no fim de outro, sem imposto nem taxa.","Mostra o resultado e também a queda máxima no caminho, que é o preço de ter bitcoin.","Bitview e Banco Central (SGS)","Todo dia às 7h17","../brasil/#comparador","Grátis"],
 ["Brasil","Fundos de bitcoin no Brasil","Se o investidor brasileiro está aplicando ou resgatando dos fundos de bitcoin.","Captação menos resgate dos fundos abertos ao público, pelo Informe Diário entregue à CVM.","Entrada líquida positiva: dinheiro novo chegando pelos fundos.","CVM, Dados Abertos (ODbL)","Todo dia às 7h17","../etfs/#brasil","Total grátis; fundo a fundo e patrimônio por fundo no EB Pro"],
 ["Brasil","Calculadora de Imposto de Renda","Quanto imposto se paga ao vender bitcoin.","Corretora no Brasil: isenção até R$ 35 mil de vendas no mês e 15% a 22,5% sobre o lucro acima disso. Exterior: 15% sobre o lucro do ano.","É estimativa. Para o seu caso, fale com um contador.","Leis 13.259/2016 e 14.754/2023","Revisada a cada quinze dias","../brasil/#imposto","Grátis"],
@@ -221,11 +221,11 @@ document.addEventListener("DOMContentLoaded", function(){
   function norm(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
   var CAT=window.EBCAT, SEC=CAT?CAT.SECOES:["Modelos EB","Brasil","Mercado","On-chain"];
   var ANTIGO={"Ciclo":"On-chain","Preço":"Mercado","Rede":"On-chain","ETFs":"Mercado","Brasil":"Brasil","Macro":"Mercado","Holders":"On-chain","Derivativos":"Mercado"};
-  var ROT={0:"Aberta",2:"Conta grátis",3:"EB Pro"};
-  var ACESSO={0:"Aberta: com a conta grátis (só o e-mail), os últimos 4 anos; no EB Pro, o histórico inteiro, dia a dia.",
-              2:"Conta grátis (só o e-mail): 4 anos de histórico. No EB Pro, o histórico inteiro, dia a dia.",
+  var ROT={0:"Grátis",2:"Essencial",3:"Pro"};
+  var ACESSO={0:"Grátis, com a conta (só o e-mail): os últimos 4 anos. No EB Pro, o histórico inteiro, dia a dia.",
+              2:"A partir do EB Essencial, com os últimos 12 meses. No EB Pro, o histórico inteiro, dia a dia.",
               3:"Só no EB Pro, com o histórico inteiro, dia a dia."};
-  function nivel(c){return c.pro?3:c.nivel===2?2:0;}
+  function nivel(c){return c.pro?3:c.essencial?2:0;}
   function fonte(c){
     if(c.fonteTxt)return c.fonteTxt;
     var P=(CAT&&CAT.FONTES_PUB)||{}, k=c.bvd?"bvd":c.fonte;
@@ -273,7 +273,7 @@ document.addEventListener("DOMContentLoaded", function(){
   pintar();
 });
 </script>
-<script src="../assets/pro/catalogo.js?v=2e949edb" defer></script>
-<script src="../assets/plataforma.js?v=4727c3f8" defer data-pagina="metricas"></script>
+<script src="../assets/pro/catalogo.js?v=1b30fa16" defer></script>
+<script src="../assets/plataforma.js?v=40be0f3b" defer data-pagina="metricas"></script>
 </body>
 </html>

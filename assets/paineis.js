@@ -63,7 +63,7 @@
     var fig = el("div", {class:"grafico pn-graf"});
     art.appendChild(el("header", {class:"pn-cab"}, [
       el("a", {class:"pn-t", href:RAIZ + "graficos/?m=" + id, title:"Abrir em tela cheia"}, [m.nome]),
-      CAT.ehPro(m) ? el("span", {class:"pl-tier pro", text:"Pro"}) : CAT.ehConta(m) ? el("span", {class:"pl-tier conta", text:"Conta"}) : null, info
+      el("span", {class:"pl-tier " + CAT.selo(m).classe, text:CAT.selo(m).texto}), info
     ]));
     if(!bloq){ var vb = el("b", {class:"num", text:v.texto}), vd = el("span", {text:v.data ? dataCurta(v.data) : ""});
       art.appendChild(el("div", {class:"pn-v"}, [vb, vd]));
@@ -76,7 +76,7 @@
       if(bloq && tipo === "conta"){
         CAT.grafico(fig, /fundos/.test(m.id) ? "btc-brl" : "realizado", {dias:0, vis:{semBotoes:true}}); fig.classList.add("st-bloq");
         fig.appendChild(el("div", {class:"st-cadeado"}, [el("div", {class:"st-cad-in pn-cad"}, [
-          el("span", {class:"pl-tier conta", text:"Conta grátis"}),
+          el("span", {class:"pl-tier gratis", text:"Conta grátis"}),
           el("h3", {text:"Insight do EB, com a conta grátis"}),
           el("p", {text:m.texto.split(". ")[0] + "."}),
           el("div", {class:"st-cad-bts"}, [el("a", {class:"st-bt", href:RAIZ + "cadastro/?volta=" + volta(), text:"Criar conta grátis"}), el("a", {class:"st-bt2", href:RAIZ + "planos/", text:"Ver os planos"})])
@@ -87,8 +87,8 @@
         var base = CAT.porId(m.id === "etf-custo" ? "etf-saldo" : m.fonte === "rede" ? "atividade" : /fundos/.test(m.id) ? "fundos-pl" : "realizado");
         CAT.grafico(fig, base.id, {dias:0, vis:{semBotoes:true}}); fig.classList.add("st-bloq");
         fig.appendChild(el("div", {class:"st-cadeado"}, [el("div", {class:"st-cad-in pn-cad"}, [
-          el("span", {class:"pl-tier pro", text:"EB Pro"}),
-          el("h3", {text:"Disponível no EB Pro"}),
+          tipo === "essencial" ? el("span", {class:"pl-tier essencial", text:"EB Essencial"}) : el("span", {class:"pl-tier pro", text:"EB Pro"}),
+          el("h3", {text:tipo === "essencial" ? "A partir do EB Essencial" : "Disponível no EB Pro"}),
           el("p", {text:m.texto.split(". ")[0] + "."}),
           el("div", {class:"st-cad-bts"}, [el("a", {class:"st-bt", href:RAIZ + "planos/?utm_source=plataforma&utm_medium=paywall&utm_campaign=" + m.id, text:"Ver os planos"}), el("a", {class:"st-bt2", href:RAIZ + "entrar/?volta=" + volta(), text:"Já assino"})])
         ])]));
@@ -96,8 +96,9 @@
       }
       g = CAT.grafico(fig, id, {dias:0, janela:dias});
       if(g && g.cortado) per.hidden = true;
-      if(g && g.cortado) art.appendChild(CAT.estado.conta
-        ? el("a", {class:"pn-corte", href:RAIZ + "planos/?utm_source=plataforma&utm_medium=historico"}, [el("span", {text:"Conta grátis: os últimos 4 anos."}), el("b", {text:"Desde 2010, dia a dia, no EB Pro"})])
+      if(g && g.cortado && CAT.ehEssencial(m)) art.appendChild(el("a", {class:"pn-corte", href:RAIZ + "planos/?utm_source=plataforma&utm_medium=historico"}, [el("span", {text:"EB Essencial: os últimos 12 meses."}), el("b", {text:"Desde 2010, dia a dia, no EB Pro"})]));
+      else if(g && g.cortado) art.appendChild(CAT.estado.conta
+        ? el("a", {class:"pn-corte", href:RAIZ + "planos/?utm_source=plataforma&utm_medium=historico"}, [el("span", {text:(CAT.estado.essencial ? "EB Essencial" : "Conta grátis") + ": os últimos 4 anos."}), el("b", {text:"Desde 2010, dia a dia, no EB Pro"})])
         : el("a", {class:"pn-corte", href:RAIZ + "cadastro/?volta=" + volta()}, [el("span", {text:"Você vê os últimos 12 meses."}), el("b", {text:"4 anos e os insights do EB com a conta grátis"})]));
     }
     art._desenha = function(){ if(art._feito) return; art._feito = true; desenha(); if(art._valor) art._valor(); };
@@ -124,7 +125,7 @@
     var cards = P.m.map(function(mid, i){ return cartao(mid, i === 0); }).filter(Boolean);
     /* "em breve": o que o painel do Glassnode tem e o EB ainda não, com o motivo */
     (P.breve || []).forEach(function(b){ grade.appendChild(el("article", {class:"pn-card pn-breve"}, [
-      el("header", {class:"pn-cab"}, [el("span", {class:"pn-t", text:b[0]}), el("span", {class:"pl-tier conta", text:"Em breve"})]),
+      el("header", {class:"pn-cab"}, [el("span", {class:"pn-t", text:b[0]}), el("span", {class:"pl-tier breve", text:"Em breve"})]),
       el("p", {class:"pn-sobre", text:b[1]})])); });
     var breves = Array.prototype.slice.call(grade.children); breves.forEach(function(b){ grade.removeChild(b); });
     cards.forEach(function(c){ grade.appendChild(c); });
