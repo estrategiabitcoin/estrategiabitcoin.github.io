@@ -19,5 +19,6 @@ Deno.serve(criarHandlerAlertas({
   whatsappLigado: !!(env("WHATSAPP_TOKEN") && env("WHATSAPP_NUMERO_ID") && env("WHATSAPP_MODELO")),
   emailChave: !!env("RESEND_API_KEY"),
   token: env("ALERTAS_TOKEN"),
+  funcoesUrl: env("SUPABASE_URL") ? `${env("SUPABASE_URL").replace(/\/+$/, "")}/functions/v1` : "",
   autorizar: (t) => banco.rpc<boolean>("alertas_token_confere", { p_token: t }),
 }));

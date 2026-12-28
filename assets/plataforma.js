@@ -17,6 +17,7 @@
      url "paineis/#x" = um painel em grade (assets/paineis.js). pro:2 = a partir do Essencial, pro:3 = só no EB Pro. */
   var ARVORE = [
     {id:"indicadores", nome:"Visão geral", url:"indicadores/", ico:"casa"},
+    {id:"alertas", nome:"Alertas", url:"alertas/", ico:"sino"},
     {grupo:"Ciclo", ico:"estrela", itens:[{id:"p-ciclo", nome:"Ciclo e Escala de Richter", url:"paineis/#ciclo"}, {id:"ciclo", nome:"Topo, fundo e recuperação", url:"ciclo/"}, {id:"p-topos", nome:"Topos e fundos de ciclo", url:"paineis/#topos"}, {id:"p-recuperacao", nome:"Recuperação do mercado de baixa", url:"paineis/#recuperacao"}, {id:"p-modelos", nome:"Modelos e sinais do EB", url:"paineis/#modelos"}]},
     {grupo:"Mercado à vista", ico:"linha", itens:[{id:"p-mercado", nome:"Mercado", url:"paineis/#mercado"}, {id:"p-volume", nome:"Volume", url:"paineis/#volume"}, {id:"p-tecnica", nome:"Análise técnica", url:"paineis/#tecnica"}]},
     {grupo:"Derivativos", ico:"linha", itens:[{id:"p-funding", nome:"Funding dos perpétuos", url:"paineis/#funding"}, {id:"p-futuros", nome:"Futuros: base, estrutura e volume", url:"paineis/#futuros"}, {id:"p-cme", nome:"Futuros da CME", url:"paineis/#cme"}, {id:"p-opcoes", nome:"Opções", url:"paineis/#opcoes"}]},
@@ -29,7 +30,7 @@
     {grupo:"Explorar", ico:"lupa", itens:[{id:"graficos", nome:"Todas as métricas", url:"graficos/"}, {id:"metricas", nome:"Catálogo de métricas", url:"metricas/"}, {id:"aprenda", nome:"Aprenda on-chain", url:"aprenda/"}]},
     {id:"painel", nome:"Minha conta", url:"membros/", ico:"estrela"}
   ];
-  var ICO = {casa:"M3 9.5L10 4l7 5.5V16H3z", cubo:"M10 3l6 3.5v7L10 17l-6-3.5v-7zM4 6.5l6 3.5 6-3.5M10 10v7", linha:"M3 15l4-5 3 3 6-8", bandeira:"M5 17V3M5 4h9l-2 3 2 3H5", globo:"M10 3a7 7 0 100 14 7 7 0 000-14zM3 10h14M10 3c2.5 2.6 2.5 11.4 0 14M10 3c-2.5 2.6-2.5 11.4 0 14", chave:"M4 16l6-6M12.5 3.5a3.5 3.5 0 110 7 3.5 3.5 0 010-7z", lupa:"M8.5 3a5.5 5.5 0 110 11 5.5 5.5 0 010-11zM13 13l4 4", estrela:"M10 3l2.1 4.4 4.9.6-3.6 3.3.9 4.8L10 13.8 5.7 16.1l.9-4.8L3 8l4.9-.6z"};
+  var ICO = {sino:"M10 3a4.5 4.5 0 00-4.5 4.5c0 4-1.5 5.5-1.5 5.5h12s-1.5-1.5-1.5-5.5A4.5 4.5 0 0010 3zM8.5 16a1.5 1.5 0 003 0", casa:"M3 9.5L10 4l7 5.5V16H3z", cubo:"M10 3l6 3.5v7L10 17l-6-3.5v-7zM4 6.5l6 3.5 6-3.5M10 10v7", linha:"M3 15l4-5 3 3 6-8", bandeira:"M5 17V3M5 4h9l-2 3 2 3H5", globo:"M10 3a7 7 0 100 14 7 7 0 000-14zM3 10h14M10 3c2.5 2.6 2.5 11.4 0 14M10 3c-2.5 2.6-2.5 11.4 0 14", chave:"M4 16l6-6M12.5 3.5a3.5 3.5 0 110 7 3.5 3.5 0 010-7z", lupa:"M8.5 3a5.5 5.5 0 110 11 5.5 5.5 0 010-11zM13 13l4 4", estrela:"M10 3l2.1 4.4 4.9.6-3.6 3.3.9 4.8L10 13.8 5.7 16.1l.9-4.8L3 8l4.9-.6z"};
   /* conta: Pro (sessão do Supabase) > conta grátis (cadastro) > visitante */
   var conta = null, logado = false; try{ logado = !!localStorage.getItem("eb-sessao"); conta = JSON.parse(localStorage.getItem("eb-conta") || "null"); }catch(e){}
   var nv = null; try{ nv = localStorage.getItem("eb-nivel"); }catch(e){}   // logado: "conta" (grátis), "essencial" ou "pro"

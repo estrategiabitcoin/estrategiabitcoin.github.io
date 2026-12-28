@@ -10,10 +10,10 @@
   var volta = "/assinar/?plano=" + chave;
   var INFO = {
     essencial:{nome:"EB Essencial", itens:["Painel Richter: o custo de curto e de longo prazo e a distância do preço, com os últimos 12 meses",
-      "Alerta por e-mail no fechamento do dia, quando a zona muda ou o preço cruza o custo médio de curto ou de longo prazo",
+      "Alerta automático por e-mail no fechamento do dia, quando a zona muda ou o preço cruza o custo médio de curto ou de longo prazo", "10 alertas à sua escolha, por e-mail ou no Telegram",
       "Simulador de alocação e imposto sobre bitcoin", "Clube de leitura, a partir de março"],
       garantia:"Você tem 7 dias para desistir, com devolução integral."},
-    pro:{nome:"EB Pro", itens:["Painel Richter, todas as métricas desde 2010 e as ferramentas do Pro", "Alertas no Telegram, por e-mail ou nos dois, cerca de 1 hora depois de o preço cruzar um nível da Escala", "Relatório mensal, carta semanal e a conversa com o analista"], garantia:"Garantia de 30 dias, com devolução integral."},
+    pro:{nome:"EB Pro", itens:["Painel Richter, todas as métricas desde 2010 e as ferramentas do Pro", "Alertas no Telegram, por e-mail ou nos dois, cerca de 1 hora depois de o preço cruzar um nível da Escala, e 100 alertas à sua escolha", "Relatório mensal, carta semanal e a conversa com o analista"], garantia:"Garantia de 30 dias, com devolução integral."},
     teste:{nome:"Compra teste", itens:["Só para conferir a cobrança"], garantia:""}
   }[chave];
   var MSG = {cpf_cnpj_invalido:"Confira o CPF ou CNPJ.", pagamento_recusado:"O Asaas não aceitou os dados. Confira o nome e o CPF ou CNPJ.",

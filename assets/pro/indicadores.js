@@ -46,6 +46,10 @@
   var periodos = el("div", {class:"st-periodos", role:"group", "aria-label":"Período"});
   var selCmp = el("select", {"aria-label":"Comparar com outra métrica", class:"st-sel"});
   var btFixar = el("button", {type:"button", class:"st-bt", text:"Fixar no meu painel"});
+  /* Métricas que aceitam alerta em /alertas/ (tabela alertas_metricas: a chave de lá para cada gráfico daqui) */
+  var ALERTA = {velas:"preco", "btc-brl":"preco_brl", queda:"queda", retornos:"var30", mayer:"mayer", mm200s:"sobre_200s", pi:"pi", rsi:"rsi", mvrv:"mvrv", nupl:"nupl", sopr:"sopr", "sopr-coortes":"sth_sopr", nrpl:"nrpl", nvt:"nvt", puell:"puell", hashrate:"hash_ribbons", hashprice:"hashprice", dolar:"dolar",
+    zscore:"mvrv_z", "sth-mvrv":"sth_mvrv", "lth-mvrv":"lth_mvrv", lucro:"lucro", "lp-razao":"lp_razao", "reserve-risk":"reserve_risk", rhodl:"rhodl"};
+  var btAlerta = el("a", {class:"st-bt", href:RAIZ + "alertas/", text:"Criar alerta"});
   var msg = el("span", {class:"pequeno suave st-msg", role:"status"});
   var fig = el("div", {class:"grafico st-graf"}), legenda = el("ul", {class:"legenda"});
   var sobre = el("p", {class:"st-sobre"});
@@ -256,6 +260,7 @@
     var simples = !m.ondas; sels.est.disabled = !simples; sels.mm.disabled = !simples;
     Object.keys(sels).forEach(function(k){ sels[k].value = estado[k]; });
     btFixar.hidden = !pro;
+    btAlerta.hidden = bloq || !ALERTA[m.id]; btAlerta.href = RAIZ + "alertas/?metrica=" + (ALERTA[m.id] || "");
     var v = CAT.valor(m.id); valor.textContent = bloq ? "" : v.texto; valor.hidden = bloq;
     quando.textContent = bloq ? "" : (v.data ? "Último dado: " + dataLonga(v.data) + " · " : "") + "Fonte: " + CAT.fonteDe(m);
     /* crédito pedido pela licença CC BY 4.0 do Bitview: nome, link do site e da licença */
@@ -417,7 +422,7 @@
     tabBox.appendChild(el("div", {class:"tab-wrap"}, [tab])); tabBox.appendChild(maisBt);
     [btLista, trilha,
      el("div", {class:"st-cab"}, [titulo, el("div", {class:"st-linha"}, [valor, quando])]),
-     el("div", {class:"st-barra"}, [opBox, el("div", {class:"st-acoes"}, [selCmp, btFixar])]),
+     el("div", {class:"st-barra"}, [opBox, el("div", {class:"st-acoes"}, [selCmp, btAlerta, btFixar])]),
      el("div", {class:"st-barra st-barra2"}, [periodos, el("div", {class:"st-ferr"}, [btCal, btFoto]), cal]),
      msg, fig, navBox,
      dica,

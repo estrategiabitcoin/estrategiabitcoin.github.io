@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { criarHandlerAlertas } from "../alertas/handler.ts";
 import { criarHandlerWhatsapp } from "../whatsapp-webhook/handler.ts";
 import { criarBuscarPreco, criarEmails, criarTelegram, criarWhatsapp, montarEmail, textoParaModelo } from "../_shared/avisos/index.ts";
+import { criarHandlerTelegram } from "../telegram/handler.ts";
 import { emailDoPro, mensagemTelegram } from "../alertas/handler.ts";
 import type { Banco } from "../_shared/supabase.ts";
 
@@ -151,11 +152,15 @@ await teste("preço: fechamento do dia no Bitview; recusa dado velho", async () 
   await assert.rejects(fora(), /preco_indisponivel/);
 });
 
-function tgFalso(canal: { id: string; titulo: string } | null = { id: "-1001", titulo: "EB Pro · Alertas" }) {
-  const enviados: { chat: string; html: string }[] = [], convites: (number | undefined)[] = [];
-  return { enviados, convites, tg: { configurado: () => true, enviar: async (chat: string, html: string) => { enviados.push({ chat, html }); return true; },
-    descobrirCanal: async () => canal, criarConvite: async (_c: string, s?: number) => { convites.push(s); return "https://t.me/+abc"; }, nomeDoBot: async () => "EBAlertasBot" } };
+function tgFalso(situacao = "administrator", pessoal: Record<string, "ok" | "bloqueado" | "falhou"> = {}) {
+  const enviados: { chat: string; html: string }[] = [], convites: (number | undefined)[] = [], webhooks: unknown[] = [];
+  return { enviados, convites, webhooks, tg: { configurado: () => true, enviar: async (chat: string, html: string) => { enviados.push({ chat, html }); return true; },
+    enviarPessoal: async (chat: string, html: string) => { enviados.push({ chat, html }); return pessoal[chat] ?? "ok" as const; },
+    ligarWebhook: async (url: string, segredo: string, conversas: boolean) => { webhooks.push([url, segredo, conversas]); return true; },
+    situacaoWebhook: async () => ({ url: "https://f/telegram", pendentes: 0, erro: null }), situacaoNoChat: async () => situacao,
+    criarConvite: async (_c: string, s?: number) => { convites.push(s); return "https://t.me/+abc"; }, nomeDoBot: async () => "EBAlertasBot" } };
 }
+const CANAL = { id: "-1001234", tipo: "channel", titulo: "EB Pro · Alertas", situacao: "administrator" };
 
 await teste("Telegram: um envio por alerta no canal, com título e link do painel", async () => {
   const { enviados, tg } = tgFalso();
@@ -184,40 +189,112 @@ await teste("sem nenhum canal ligado, não avalia (nenhum alerta é gasto)", asy
   assert.deepEqual(chamadas.map((c) => c.fn), ["alertas_config"]);
 });
 
-await teste("telegram_ligar: acha o canal, guarda, confere a permissão de convidar e manda as boas-vindas; convite por cliente", async () => {
+await teste("telegram_ligar: confere o canal, guarda, testa o convite e manda as boas-vindas; convite por cliente", async () => {
   const { enviados, convites, tg } = tgFalso();
   const gravados: Record<string, string> = {};
-  const { b } = banco({ alertas_config: () => ({}), alertas_config_gravar: (a) => { gravados[a.p_chave] = a.p_valor; return null; } });
-  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, emails: emOk, telegram: tg, token: "seg" });
-  const r = await (await h(req({ modo: "telegram_ligar" }, { "x-alertas-token": "seg" }))).json();
-  assert.deepEqual(r, { ok: true, canal: "EB Pro · Alertas", pode_convidar: true }); assert.deepEqual(convites, [60]);
-  assert.deepEqual(gravados, { tg_chat_id: "-1001", tg_titulo: "EB Pro · Alertas" });
+  const liga = (vistos: unknown[], t = tg) => criarHandlerAlertas({ banco: banco({ alertas_config: () => ({}), telegram_chats_vistos: () => vistos,
+    alertas_config_gravar: (a) => { gravados[a.p_chave] = a.p_valor; return null; } }).b, buscarPreco: async () => 1, whatsapp: async () => true, emails: emOk, telegram: t, token: "seg" });
+  const pede = async (h: any, corpo: unknown) => await (await h(req(corpo, { "x-alertas-token": "seg" }))).json();
+  const grupo = { id: "-55512", tipo: "supergroup", titulo: "EB Pro · Alertas", situacao: "administrator" };
+  const outro = { id: "-1009999", tipo: "channel", titulo: "Canal de outra pessoa", situacao: "administrator" };
+  // só um grupo: não liga, e diz onde o bot está
+  assert.deepEqual(await pede(liga([grupo]), { modo: "telegram_ligar" }), { ok: false, motivo: "canal_nao_encontrado", bot: "EBAlertasBot", vistos: [grupo] });
+  // dois canais: não escolhe sozinho
+  assert.equal((await pede(liga([outro, CANAL]), { modo: "telegram_ligar" })).motivo, "mais_de_um_canal");
+  assert.equal((await pede(liga([CANAL], tgFalso("member").tg), { modo: "telegram_ligar" })).motivo, "bot_nao_e_administrador");
+  assert.deepEqual(gravados, {}); assert.equal(enviados.length, 0);
+  assert.deepEqual(await pede(liga([outro, CANAL]), { modo: "telegram_ligar", chat_id: "-1001234" }), { ok: true, canal: "EB Pro · Alertas", pode_convidar: true });
+  assert.deepEqual(convites, [60]);
+  assert.deepEqual(gravados, { tg_chat_id: "-1001234", tg_titulo: "EB Pro · Alertas" });
   assert.match(enviados[0].html, /^Canal ligado/);
   const com = criarHandlerAlertas({ banco: banco({ alertas_config: () => ({ tg_chat_id: "-1001" }) }).b, buscarPreco: async () => 1, whatsapp: async () => true, emails: emOk, telegram: tg, token: "seg" });
-  assert.deepEqual(await (await com(req({ modo: "convite" }, { "x-alertas-token": "seg" }))).json(), { ok: true, link: "https://t.me/+abc" });
+  assert.deepEqual(await pede(com, { modo: "convite" }), { ok: true, link: "https://t.me/+abc" });
   assert.equal((await com(req({ modo: "convite" }, { "x-alertas-token": "errado" }))).status, 401);
-  assert.equal((await (await h(req({ modo: "convite" }, { "x-alertas-token": "seg" }))).json()).motivo, "sem_canal");
-  const semCanal = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, emails: emOk, telegram: tgFalso(null).tg, token: "seg" });
-  assert.deepEqual(await (await semCanal(req({ modo: "telegram_ligar" }, { "x-alertas-token": "seg" }))).json(), { ok: false, motivo: "canal_nao_encontrado", bot: "EBAlertasBot" });
+  assert.equal((await pede(liga([]), { modo: "convite" })).motivo, "sem_canal");
 });
 
-await teste("Telegram: descobre o canal em que o bot virou administrador; ignora grupo e canal de onde saiu", async () => {
-  const ups = [
-    { my_chat_member: { chat: { id: -1002, type: "channel", title: "Velho" }, new_chat_member: { status: "administrator" } } },
-    { my_chat_member: { chat: { id: -1002, type: "channel", title: "Velho" }, new_chat_member: { status: "left" } } },
-    { my_chat_member: { chat: { id: -5, type: "group", title: "Grupo" }, new_chat_member: { status: "administrator" } } },
-    { my_chat_member: { chat: { id: -1001, type: "channel", title: "EB Pro · Alertas" }, new_chat_member: { status: "administrator" } } },
-  ];
-  const pedidos: any[] = [];
-  const t = criarTelegram("123:abc", (async (u: string, o: any) => { pedidos.push({ u, corpo: JSON.parse(o.body) });
-    return new Response(JSON.stringify({ ok: true, result: String(u).endsWith("/getUpdates") ? ups : { message_id: 1 } })); }) as any);
-  assert.deepEqual(await t.descobrirCanal(), { id: "-1001", titulo: "EB Pro · Alertas" });
-  assert.equal(await t.enviar("-1001", "<b>x</b>"), true);
-  assert.equal(pedidos[1].u, "https://api.telegram.org/bot123:abc/sendMessage");
-  assert.equal(pedidos[1].corpo.parse_mode, "HTML");
-  await t.criarConvite("-1001"); assert.equal(pedidos[2].corpo.member_limit, 1);
-  const sem = criarTelegram("", (async () => { throw new Error("não devia chamar"); }) as any);
-  assert.equal(sem.configurado(), false); assert.equal(await sem.enviar("1", "x"), false);
+await teste("telegram_webhook: registra o receptor com o segredo do vault e guarda o nome do bot", async () => {
+  const { webhooks, tg } = tgFalso(); const gravados: Record<string, string> = {};
+  const { b } = banco({ alertas_config: () => ({}), telegram_webhook_segredo: () => "s3gr", alertas_config_gravar: (a) => { gravados[a.p_chave] = a.p_valor; return null; } });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, emails: emOk, telegram: tg, token: "seg", funcoesUrl: "https://f" });
+  assert.equal((await (await h(req({ modo: "telegram_webhook" }, { "x-alertas-token": "seg" }))).json()).ok, true);
+  await h(req({ modo: "telegram_webhook", conversas: true }, { "x-alertas-token": "seg" }));
+  assert.deepEqual(webhooks, [["https://f/telegram", "s3gr", false], ["https://f/telegram", "s3gr", true]]);
+  assert.deepEqual(gravados, { tg_bot: "EBAlertasBot" });
+});
+
+await teste("clientes: um e-mail por pessoa, Telegram pessoal, bloqueio desliga, adiado espera", async () => {
+  const { enviados, tg } = tgFalso("administrator", { "9": "bloqueado" });
+  const av = (id: number, titulo: string, pagina: string | null = "mvrv") => ({ id, titulo, texto: `Texto ${id} <x>`, pagina });
+  const lotes: { msgs: any[]; chave: string }[] = [];
+  const { b, chamadas } = banco({ ...ligado, avisos_enviados: () => null, telegram_desvincular: () => true, avisos_a_enviar: () => [
+    { email: "p@x.com", email_avisos: [av(1, "MVRV abaixo de 1")], adiado: false, chat: "7", telegram_avisos: [av(1, "MVRV abaixo de 1")] },
+    { email: "e@x.com", email_avisos: [av(2, "A"), av(3, "B")], adiado: false, chat: null, telegram_avisos: null },
+    { email: null, email_avisos: null, adiado: true, chat: "9", telegram_avisos: [av(4, "C", null)] } ] });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => { throw new Error("não precisa de preço"); }, whatsapp: async () => true,
+    emails: async (msgs, chave) => { lotes.push({ msgs, chave }); return msgs.length; }, emailChave: true, telegram: tg, token: "seg", siteUrl: "https://eb/" });
+  const r = await (await h(req({ modo: "clientes" }, { "x-alertas-token": "seg" }))).json();
+  assert.deepEqual(r, { ok: true, modo: "clientes", pessoas: 3, emails: 2, telegram: 1, adiados: 1, bloqueados: 1, falhas: 0 });
+  assert.equal(lotes[0].chave, "clientes-1-3-3");
+  assert.equal(lotes[0].msgs[0].assunto, "Alerta: MVRV abaixo de 1"); assert.match(lotes[0].msgs[0].html, /graficos\/\?m=mvrv/); assert.match(lotes[0].msgs[0].html, /&lt;x&gt;/);
+  assert.equal(lotes[0].msgs[1].assunto, "2 dos seus alertas dispararam"); assert.match(lotes[0].msgs[1].texto, /https:\/\/eb\/alertas\//);
+  assert.match(enviados[0].html, /^<b>MVRV abaixo de 1<\/b>\nTexto 1 &lt;x&gt;/);
+  assert.deepEqual(chamadas.filter((c) => c.fn === "avisos_enviados").map((c) => c.args), [{ p_ids: [1, 2, 3], p_canal: "email" }, { p_ids: [1], p_canal: "telegram" }]);
+  assert.deepEqual(chamadas.find((c) => c.fn === "telegram_desvincular")?.args, { p_chat_id: 9 });
+});
+await teste("clientes: e-mail recusado não é marcado como enviado; e-mail desligado manda só no Telegram", async () => {
+  const pend = () => [{ email: "p@x.com", email_avisos: [{ id: 1, titulo: "T", texto: "x", pagina: null }], adiado: false, chat: "7", telegram_avisos: [{ id: 1, titulo: "T", texto: "x", pagina: null }] }];
+  const roda = async (cfg: any, aceita: number) => { const { b, chamadas } = banco({ alertas_config: () => cfg, avisos_enviados: () => null, avisos_a_enviar: pend });
+    const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, emails: async () => aceita, emailChave: true, telegram: tgFalso().tg, token: "seg" });
+    return { r: await (await h(req({ modo: "clientes" }, { "x-alertas-token": "seg" }))).json(), canais: chamadas.filter((c) => c.fn === "avisos_enviados").map((c) => c.args.p_canal) }; };
+  const a = await roda({ email_ligado: "sim" }, 0); assert.equal(a.r.ok, false); assert.equal(a.r.falhas, 1); assert.deepEqual(a.canais, ["telegram"]);
+  const b2 = await roda({}, 1); assert.equal(b2.r.ok, true); assert.equal(b2.r.emails, 0); assert.deepEqual(b2.canais, ["telegram"]);
+});
+
+function receptor(respostas: Record<string, (a: any) => unknown> = {}) {
+  const { enviados, tg } = tgFalso();
+  const { b, chamadas } = banco({ telegram_webhook_confere: (a) => a.p_token === "s", telegram_chat_visto: () => null, telegram_vincular: (a) => ({ ok: a.p_codigo === "ab".repeat(16) }), telegram_desvincular: () => true, ...respostas });
+  const h = criarHandlerTelegram({ banco: b, telegram: tg, siteUrl: "https://eb/" });
+  return { enviados, chamadas, manda: (u: unknown, s = "s") => h(req(u, { "x-telegram-bot-api-secret-token": s })) };
+}
+await teste("receptor: recusa chamada sem o segredo", async () => {
+  const { chamadas, manda } = receptor();
+  assert.equal((await manda({ message: { chat: { id: 1, type: "private" }, text: "/start" } }, "errado")).status, 401);
+  assert.deepEqual(chamadas.map((c) => c.fn), ["telegram_webhook_confere"]);
+});
+await teste("receptor: anota canal e grupo, sem responder neles", async () => {
+  const { enviados, chamadas, manda } = receptor();
+  await manda({ my_chat_member: { chat: { id: -100, type: "channel", title: "EB Pro · Alertas" }, new_chat_member: { status: "administrator" } } });
+  await manda({ channel_post: { chat: { id: -100, type: "channel", title: "EB Pro · Alertas" }, text: "teste" } });
+  await manda({ my_chat_member: { chat: { id: -7, type: "group", title: "G" }, new_chat_member: { status: "member" } } });
+  assert.deepEqual(chamadas.filter((c) => c.fn === "telegram_chat_visto").map((c) => [c.args.p_chat_id, c.args.p_tipo, c.args.p_situacao]), [[-100, "channel", "administrator"], [-100, "channel", null], [-7, "group", "member"]]);
+  assert.equal(enviados.length, 0);
+});
+await teste("receptor: /start com código liga a conta; código velho avisa; /parar e bloqueio desligam", async () => {
+  const { enviados, chamadas, manda } = receptor();
+  const msg = (text: string) => ({ message: { chat: { id: 42, type: "private" }, text } });
+  await manda(msg("/start " + "ab".repeat(16))); assert.match(enviados[0].html, /está ligado/); assert.equal(enviados[0].chat, "42");
+  await manda(msg("/start " + "cd".repeat(16))); assert.match(enviados[1].html, /expirou/);
+  await manda(msg("oi")); assert.match(enviados[2].html, /Ligar o meu Telegram/);
+  await manda(msg("/parar")); assert.match(enviados[3].html, /não chegam mais/);
+  await manda({ my_chat_member: { chat: { id: 42, type: "private" }, new_chat_member: { status: "kicked" } } });
+  assert.equal(chamadas.filter((c) => c.fn === "telegram_desvincular").length, 2); assert.equal(enviados.length, 4);
+});
+await teste("receptor: banco fora do ar devolve erro, para o Telegram reenviar", async () => {
+  const { manda } = receptor({ telegram_chat_visto: () => { throw new Error("fora"); } });
+  assert.equal((await manda({ my_chat_member: { chat: { id: -1, type: "channel", title: "x" }, new_chat_member: { status: "administrator" } } })).status, 500);
+});
+
+await teste("Telegram: webhook só de canais antes do lançamento; conversa direta diz quando foi bloqueada", async () => {
+  const pedidos: { url: string; corpo: any }[] = [];
+  const t = criarTelegram("T", (async (u: string, i: any) => { const corpo = JSON.parse(i.body); pedidos.push({ url: String(u), corpo });
+    if (corpo.chat_id === "9") return new Response(JSON.stringify({ ok: false, description: "Forbidden: bot was blocked by the user" }), { status: 403 });
+    return new Response(JSON.stringify({ ok: true, result: { username: "EBAlertasBot", id: 1, status: "administrator", invite_link: "https://t.me/+x" } })); }) as any);
+  assert.equal(await t.enviarPessoal("9", "oi"), "bloqueado"); assert.equal(await t.enviarPessoal("8", "oi"), "ok");
+  assert.equal(await t.situacaoNoChat("-1"), "administrator");
+  await t.ligarWebhook("https://f/telegram", "s", false); assert.deepEqual(pedidos.at(-1)!.corpo.allowed_updates, ["my_chat_member", "channel_post"]);
+  await t.ligarWebhook("https://f/telegram", "s", true); assert.ok(pedidos.at(-1)!.corpo.allowed_updates.includes("message"));
+  await t.criarConvite("-1001"); assert.equal(pedidos.at(-1)!.corpo.member_limit, 1);
 });
 
 await teste("boletim vai sem título extra; pré-alerta leva o título", async () => {

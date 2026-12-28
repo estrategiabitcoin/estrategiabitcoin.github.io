@@ -9,6 +9,7 @@ Cópia enxuta da escola do ConstruExpert (XCIX-XCIX/construexpert). O CE não fo
 | `supabase/migrations/` | Núcleo (produtos com prazo, acessos, pedidos, pagamentos, conteúdos, lista de espera, Painel Richter, alertas) e arquivo de conteúdo |
 | `supabase/tests/nucleo_teste.sql` | 31 verificações de acesso; rodam e desfazem tudo (saída esperada: `TESTES_OK 31`) |
 | `supabase/tests/alertas_teste.sql` | 35 verificações do motor de alertas e do WhatsApp (`TESTES_OK 35`) |
+| `supabase/tests/alertas_cliente_teste.sql` | 26 verificações dos alertas criados pelo cliente (`TESTES_OK 26`) |
 | `supabase/tests/alertas_email_teste.sql` | 37 verificações do e-mail do fechamento, das preferências, do convite do Telegram e do Essencial na plataforma (`TESTES_OK 37`) |
 | `supabase/tests/rede_teste.sql` | 10 verificações da rede/mineração (`TESTES_OK 10`) |
 | `supabase/tests/beta_teste.sql` | 23 verificações da entrada do dado do nó e do beta grátis (`TESTES_OK 23`) |
@@ -52,6 +53,14 @@ Para testar com o sócio sem pagar nada: sem servidor, sem WhatsApp pago, sem do
 6. Domínio e hospedagem (11/12/2026): estrategiabitcoin.com.br servido pelo Cloudflare Pages (projeto `estrategiabitcoin`, conta contato.estrategiabitcoin@gmail.com, ligado a este repositório, branch main, sem build; cada commit publica sozinho). www redireciona para a raiz por Redirect Rule. O arquivo CNAME continua no repositório só para o GitHub Pages redirecionar estrategiabitcoin.github.io para o domínio. Falta: SMTP com o domínio (Resend).
 7. Venda (2027, com CNPJ): gateway, `checkout` e `asaas-webhook`; publicar `pro-fundador`/`pro-anual`; fechar o beta com `venda_ate`.
 
+## Alertas à escolha do cliente (28/12/2026)
+- Página `/alertas/` (`assets/pro/alertas.js`). Lista pronta (25, `alertas_modelos`) e alerta próprio em 26 métricas (`alertas_metricas`: 19 grátis, 7 só do Pro). Limite: Grátis 1, Essencial 10, Pro 100 (`_limite_alertas`). Os da Escala são automáticos nos planos pagos e não contam.
+- Regra: avaliação no fechamento do dia (cron `eb-alertas-clientes`, 21h25 a 22h55 de Brasília), só quando o valor cruza o limite. `alertas_catalogo` não mostra valor nem data das métricas do Pro a quem não tem o Pro.
+- Envio: função `alertas`, modo `clientes` (`clientes.ts`): um e-mail por pessoa por dia e a conversa direta no Telegram. `email_teto_dia` em `alertas_config` (padrão 60) segura os e-mails no plano grátis do Resend, com Pro e Essencial na frente. Aumentar: `select public.alertas_config_gravar('email_teto_dia', '1000');`
+- Telegram pessoal: função `telegram` (webhook). `select public._chamar_alertas('telegram_webhook', '{"conversas":true}');` liga também a conversa direta. Canal do Pro: `telegram_chats` lista onde o bot entrou e `select public._chamar_alertas('telegram_ligar', '{"chat_id":"..."}');` liga.
+- Conta grátis precisa entrar por link de e-mail para ligar um alerta (o e-mail fica confirmado).
+- Métrica nova: linha em `alertas_metricas` (e, se for calculada, um caso em `_alerta_serie`) e no mapa `ALERTA` de `assets/pro/indicadores.js`.
+
 ## Alertas por plano (28/12/2026, vale acima do que está abaixo)
 | Plano | Canal | Quando | O quê |
 |---|---|---|---|
@@ -61,7 +70,7 @@ Para testar com o sócio sem pagar nada: sem servidor, sem WhatsApp pago, sem do
 
 - Migração `20261228120000_alertas_email.sql`; função `alertas` com os modos `alertas`, `boletim`, `fechamento`, `telegram_ligar`, `email_ligar`, `convite` e `estado`.
 - Ligar o e-mail: segredo `RESEND_API_KEY` (Edge Functions, Secrets) e `select public._chamar_alertas('email_ligar');` (manda um teste ao fundador e grava `email_ligado = sim`). Desligar: `delete from public.alertas_config where chave = 'email_ligado';`
-- Ligar o Telegram: bot do @BotFather como administrador do canal (publicar e convidar), segredo `TELEGRAM_BOT_TOKEN` e, em até 24 h, `select public._chamar_alertas('telegram_ligar');`
+- Ligar o Telegram: bot do @BotFather como administrador do canal (publicar e convidar), segredo `TELEGRAM_BOT_TOKEN` e `telegram_ligar` (acima). LIGADO em 28/12/2026 no canal "EB Pro • Alertas".
 - Convite do Telegram: `meu_convite_telegram()`, uma pessoa por convite, até 3 por cliente. Quando um contrato acaba, a pessoa ainda precisa ser tirada do canal à mão.
 - Pré-alerta: só quando o preço entra na faixa de 5%; volta a valer depois de se afastar mais de 7%.
 - Resend grátis: 100 e-mails por dia, somados aos links de login. Trocar de plano antes de passar de uns 80 assinantes do Essencial.

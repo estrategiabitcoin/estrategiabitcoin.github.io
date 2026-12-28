@@ -3,13 +3,16 @@
 // (avaliar_alertas e boletim_diario); aqui só busca o preço, pede os alertas novos e envia.
 // Pro: canal privado do Telegram (um envio por alerta), e-mail na hora, ou os dois; cada pessoa escolhe em Minha conta.
 // Essencial: modo "fechamento", um e-mail por dia no máximo, só quando houve mudança (fechamento_diario).
-// Outros modos: "telegram_ligar" (acha o canal em que o bot virou administrador, guarda e manda as boas-vindas),
+// Alertas que o cliente criou: modo "clientes" (clientes.ts), chamado pela rotina _alertas_clientes do banco.
+// Outros modos: "telegram_webhook" (liga o receptor do bot, função telegram), "telegram_chats" (onde o bot entrou),
+// "telegram_ligar" (confere o canal do Pro, manda as boas-vindas e guarda),
 // "email_ligar" (manda um teste ao fundador e liga o e-mail), "convite" (convite do canal para uma pessoa só) e
 // "estado" (o que está ligado). Sem nenhum canal ligado, o motor não avalia nada: nenhum alerta é gasto à toa.
 import { json } from "../_shared/http.ts";
 import type { Banco } from "../_shared/supabase.ts";
-import type { BuscarPreco, EnviarEmails, EnviarWhatsapp, MensagemEmail, Telegram } from "../_shared/avisos/index.ts";
+import type { BuscarPreco, ChatTelegram, EnviarEmails, EnviarWhatsapp, MensagemEmail, Telegram } from "../_shared/avisos/index.ts";
 import { escaparHtml, montarEmail } from "../_shared/avisos/index.ts";
+import { enviarAvisosClientes } from "./clientes.ts";
 
 export interface DepsAlertas {
   banco: Banco;
@@ -22,6 +25,7 @@ export interface DepsAlertas {
   token?: string;             // ALERTAS_TOKEN, se existir como segredo da função
   autorizar?: (t: string) => Promise<boolean>;   // senão: confere com o vault ("alertas_token"), pelo banco
   siteUrl?: string;
+  funcoesUrl?: string;        // endereço das funções, para o webhook do Telegram
 }
 
 interface Novo { id: string; tipo: string; texto: string; canais: string[] }
@@ -76,10 +80,12 @@ export function criarHandlerAlertas(deps: DepsAlertas) {
       else if (deps.autorizar) { try { autorizado = await deps.autorizar(recebido); } catch (_) { autorizado = false; } }
     }
     if (!autorizado) return json({ erro: "nao_autorizado" }, 401);
-    let modo = "alertas";
+    let modo = "alertas", chatPedido = "", conversas = false;
     try {
-      const m = (await req.json())?.modo;
-      if (["boletim", "fechamento", "telegram_ligar", "email_ligar", "convite", "estado"].includes(m)) modo = m;
+      const c = await req.json(), m = c?.modo;
+      if (["boletim", "fechamento", "clientes", "telegram_webhook", "telegram_chats", "telegram_ligar", "email_ligar", "convite", "estado"].includes(m)) modo = m;
+      if (/^-?\d{5,20}$/.test(String(c?.chat_id ?? ""))) chatPedido = String(c.chat_id);
+      conversas = c?.conversas === true;
     } catch (_) { /* padrão */ }
 
     const tg = deps.telegram;
@@ -92,14 +98,38 @@ export function criarHandlerAlertas(deps: DepsAlertas) {
                     whatsapp: !!deps.whatsappLigado, email_chave: !!deps.emailChave, email: emailLigado }, 200);
     }
 
+    // Liga o receptor do bot (função telegram). Ao ligar, o Telegram entrega o que aconteceu nas últimas 24 horas.
+    if (modo === "telegram_webhook") {
+      if (!tg?.configurado()) return json({ ok: false, motivo: "sem_token_telegram" }, 200);
+      const segredo = await deps.banco.rpc<string | null>("telegram_webhook_segredo", {});
+      if (!segredo || !deps.funcoesUrl) return json({ ok: false, motivo: "sem_segredo" }, 200);
+      const ok = await tg.ligarWebhook(`${deps.funcoesUrl}/telegram`, segredo, conversas);
+      const bot = await tg.nomeDoBot();
+      if (ok && bot) await deps.banco.rpc("alertas_config_gravar", { p_chave: "tg_bot", p_valor: bot });
+      return json({ ok, bot, webhook: await tg.situacaoWebhook() }, 200);
+    }
+
+    if (modo === "telegram_chats") {
+      if (!tg?.configurado()) return json({ ok: false, motivo: "sem_token_telegram" }, 200);
+      return json({ ok: true, bot: await tg.nomeDoBot(), webhook: await tg.situacaoWebhook(), chats: await deps.banco.rpc<ChatTelegram[]>("telegram_chats_vistos", {}) }, 200);
+    }
+
+    // Liga o canal do Pro. Sem chat_id, só escolhe sozinho se o bot for administrador de um único canal:
+    // qualquer pessoa pode pôr o bot num canal dela.
     if (modo === "telegram_ligar") {
       if (!tg?.configurado()) return json({ ok: false, motivo: "sem_token_telegram" }, 200);
-      const canal = await tg.descobrirCanal();
-      if (!canal) return json({ ok: false, motivo: "canal_nao_encontrado", bot: await tg.nomeDoBot() }, 200);
+      const vistos = (await deps.banco.rpc<ChatTelegram[]>("telegram_chats_vistos", {})) ?? [];
+      const canais = vistos.filter((c) => c.tipo === "channel" && (chatPedido ? c.id === chatPedido : c.situacao !== "left" && c.situacao !== "kicked"));
+      if (canais.length !== 1) return json({ ok: false, motivo: canais.length ? "mais_de_um_canal" : "canal_nao_encontrado", bot: await tg.nomeDoBot(), vistos }, 200);
+      const canal = canais[0];
+      const situacao = await tg.situacaoNoChat(canal.id);
+      if (situacao !== "administrator") return json({ ok: false, motivo: "bot_nao_e_administrador", canal: canal.titulo, situacao }, 200);
       const convite = await tg.criarConvite(canal.id, 60);   // só confere a permissão de convidar; vale 1 minuto
-      await deps.banco.rpc("alertas_config_gravar", { p_chave: "tg_chat_id", p_valor: canal.id });
-      await deps.banco.rpc("alertas_config_gravar", { p_chave: "tg_titulo", p_valor: canal.titulo });
       const enviado = await tg.enviar(canal.id, escaparHtml(BOAS_VINDAS));
+      if (enviado) {
+        await deps.banco.rpc("alertas_config_gravar", { p_chave: "tg_chat_id", p_valor: canal.id });
+        await deps.banco.rpc("alertas_config_gravar", { p_chave: "tg_titulo", p_valor: canal.titulo });
+      }
       return json({ ok: enviado, canal: canal.titulo, pode_convidar: !!convite }, 200);
     }
 
@@ -121,6 +151,8 @@ export function criarHandlerAlertas(deps: DepsAlertas) {
       await deps.banco.rpc("alertas_config_gravar", { p_chave: "email_ligado", p_valor: "sim" });
       return json({ ok: true }, 200);
     }
+
+    if (modo === "clientes") return json(await enviarAvisosClientes({ banco: deps.banco, emails: deps.emails, emailLigado, telegram: tg, site }), 200);
 
     if (modo === "fechamento") {
       if (!emailLigado) return json({ ok: true, modo, motivo: "sem_canal" }, 200);

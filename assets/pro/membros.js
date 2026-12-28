@@ -127,7 +127,9 @@
       ["graficos/?m=custos", "Níveis da Escala", "O custo de curto e de longo prazo contra o preço, nos últimos 12 meses."],
       ["membros/alocacao/", "Simulador de alocação", "Quanto da carteira em bitcoin, com rebalanceamento, contra o CDI, em reais."],
       ["membros/imposto/", "Imposto sobre bitcoin", "DARF do mês, imposto do exterior e o que vai na declaração."]]));
-    if(ess){ box.appendChild(el("h2", {class:"disp", id:"alertas", text:"Alertas"})); box.appendChild(preferencias(p)); }
+    box.appendChild(el("h2", {class:"disp", id:"alertas", text:ess ? "Alertas da Escala" : "Alertas"}));
+    if(ess) box.appendChild(preferencias(p));
+    box.appendChild(ferramentas([["alertas/", "Os meus alertas", ess ? "Até 10 alertas à sua escolha, por e-mail ou no Telegram." : "Escolha 1 alerta grátis: MVRV, média de 200 semanas, RSI, preço em reais e mais."]]));
     if(pend.length){
       box.appendChild(el("div", {class:"aviso-box", style:"margin:16px 0"}, ["Seu pagamento de ", el("b", {text:pend[0].produto}), " ainda não foi confirmado. Pix leva alguns segundos; cartão, alguns minutos. ",
         pend[0].link ? el("a", {class:"link", href:pend[0].link, target:"_blank", rel:"noopener", text:"Abrir a cobrança"}) : null]));
@@ -244,8 +246,9 @@
     ]));
     box.appendChild(el("h2", {class:"disp", text:"Textos do Pro"}));
     box.appendChild(conteudos(area.conteudos || []));
-    box.appendChild(el("h2", {class:"disp", id:"alertas", text:"Alertas"}));
+    box.appendChild(el("h2", {class:"disp", id:"alertas", text:"Alertas da Escala"}));
     box.appendChild(preferencias(p));
+    box.appendChild(ferramentas([["alertas/", "Os meus alertas", "Até 100 alertas à sua escolha, em 26 métricas, por e-mail ou no Telegram."]]));
     if(p.papel === "admin") box.appendChild(el("div", {class:"aviso-box", style:"margin-top:32px"}, [
       el("b", {text:"Área do fundador: "}), el("a", {class:"link", href:EB.raiz + "membros/admin/", text:"liberar e revogar acessos ao Pro"})]));
   }
