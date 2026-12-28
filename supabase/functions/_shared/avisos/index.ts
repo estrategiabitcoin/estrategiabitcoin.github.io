@@ -4,7 +4,10 @@
 // modelo: mensagem de modelo aprovado pela Meta (alertas e boletim: começa a conversa);
 // texto: resposta livre, só dentro das 24 h depois de a pessoa escrever (ativação, PARAR).
 export type EnviarWhatsapp = (waId: string, texto: string, tipo: "modelo" | "texto") => Promise<boolean>;
-export type EnviarEmail = (para: string, assunto: string, texto: string) => Promise<boolean>;
+export interface MensagemEmail { para: string; assunto: string; texto: string; html?: string }
+// Envia vários de uma vez (um e-mail por pessoa, ninguém vê os outros). Devolve quantos o Resend aceitou.
+// chave: identifica o envio; repetida em 24 h, o Resend não manda de novo.
+export type EnviarEmails = (msgs: MensagemEmail[], chave: string) => Promise<number>;
 export type BuscarPreco = () => Promise<number>;
 
 export interface ConfigWhatsapp {
@@ -37,16 +40,51 @@ export function criarWhatsapp(cfg: ConfigWhatsapp, fetchFn: typeof fetch = fetch
   };
 }
 
-export function criarEmail(apiKey: string, remetente: string, fetchFn: typeof fetch = fetch): EnviarEmail {
-  return async (para, assunto, texto) => {
-    if (!apiKey || !remetente) return false;
-    const r = await fetchFn("https://api.resend.com/emails", {
-      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({ from: remetente, to: [para], subject: assunto, text: texto }),
-    });
-    if (!r.ok) console.error("[email] envio recusado", r.status);
-    return r.ok;
+// Resend, envio em lote (até 100 por chamada). Plano grátis: 100 e-mails por dia, somados aos links de login.
+export const RESPONDER_PARA = "contato.estrategiabitcoin@gmail.com";
+export function criarEmails(apiKey: string, remetente: string, fetchFn: typeof fetch = fetch): EnviarEmails {
+  return async (msgs, chave) => {
+    if (!apiKey || !remetente) return 0;
+    let aceitos = 0;
+    for (let i = 0; i < msgs.length; i += 100) {
+      const lote = msgs.slice(i, i + 100);
+      try {
+        const r = await fetchFn("https://api.resend.com/emails/batch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}`, "Idempotency-Key": `${chave}-${i / 100}`.slice(0, 256) },
+          body: JSON.stringify(lote.map((m) => ({ from: remetente, to: [m.para], reply_to: RESPONDER_PARA, subject: m.assunto, text: m.texto, ...(m.html ? { html: m.html } : {}) }))),
+        });
+        if (r.ok) aceitos += lote.length;
+        else console.error("[email] lote recusado", r.status, (await r.text().catch(() => "")).slice(0, 200));
+      } catch (e) { console.error("[email] sem resposta", e instanceof Error ? e.message : e); }
+    }
+    return aceitos;
   };
+}
+
+export interface CorpoEmail { titulo: string; linhas: string[]; botao: { texto: string; url: string }; rodape: string; contaUrl: string }
+
+// O mesmo desenho dos e-mails de login (faixa preta, linha amarela, botão amarelo), sem imagem obrigatória.
+export function montarEmail(c: CorpoEmail, siteUrl: string): { texto: string; html: string } {
+  const f = "font-family:Arial,Helvetica,sans-serif;";
+  const aviso = "Conteúdo educativo e informativo; não é recomendação de investimento.";
+  const e = escaparHtml;
+  const texto = [c.titulo, ...c.linhas, `${c.botao.texto}: ${c.botao.url}`, `${c.rodape} Para mudar ou parar: ${c.contaUrl}`, aviso].join("\n\n");
+  const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>${e(c.titulo)}</title></head>
+<body style="margin:0;padding:0;background:#f2f3f5;"><div style="display:none;max-height:0;overflow:hidden;opacity:0;">${e(c.linhas[0] ?? "")}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f2f3f5"><tr><td align="center" style="padding:32px 14px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background:#ffffff;border:1px solid #e3e5e9;border-radius:14px;overflow:hidden;">
+<tr><td bgcolor="#0d0e10" style="background:#0d0e10;padding:18px 28px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="vertical-align:middle;"><img src="${siteUrl}assets/marca/logo.png" width="40" height="29" alt="" style="display:block;border:0;border-radius:2px;"></td>
+<td style="vertical-align:middle;padding-left:11px;${f}font-size:17px;font-weight:bold;color:#ffffff;">Estratégia Bitcoin</td></tr></table></td></tr>
+<tr><td bgcolor="#fddd10" style="background:#fddd10;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
+<tr><td style="padding:32px 28px 26px;"><h1 style="margin:0 0 16px;${f}font-size:22px;line-height:1.3;color:#131416;">${e(c.titulo)}</h1>
+${c.linhas.map((l) => `<p style="margin:0 0 14px;${f}font-size:15px;line-height:1.6;color:#3f424a;">${e(l).replace(/\n/g, "<br>")}</p>`).join("\n")}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;"><tr><td bgcolor="#fddd10" style="border-radius:9px;background:#fddd10;"><a href="${e(c.botao.url)}" target="_blank" style="display:inline-block;padding:14px 28px;${f}font-size:15px;font-weight:bold;line-height:1;color:#111111;text-decoration:none;border-radius:9px;">${e(c.botao.texto)}</a></td></tr></table></td></tr>
+<tr><td style="padding:0 28px 28px;"><p style="margin:0;padding-top:16px;border-top:1px solid #e3e5e9;${f}font-size:13px;line-height:1.6;color:#5d626d;">${e(c.rodape)} <a href="${e(c.contaUrl)}" target="_blank" style="color:#21428b;">Mudar ou parar os avisos</a></p></td></tr></table>
+<p style="margin:20px 0 0;max-width:520px;${f}font-size:12px;line-height:1.6;color:#6d727e;text-align:center;">Estratégia Bitcoin · <a href="${siteUrl}" target="_blank" style="color:#6d727e;">estrategiabitcoin.com.br</a><br>${aviso}</p>
+</td></tr></table></body></html>`;
+  return { texto, html };
 }
 
 // Preço em dólar: o fechamento do dia no Bitview (dado CC BY 4.0, uso comercial com crédito), que anda a cada bloco.
@@ -74,7 +112,7 @@ export interface Telegram {
   configurado(): boolean;
   enviar(chatId: string, html: string): Promise<boolean>;
   descobrirCanal(): Promise<CanalTelegram | null>;
-  criarConvite(chatId: string): Promise<string | null>;
+  criarConvite(chatId: string, validadeSegundos?: number): Promise<string | null>;   // cada convite aceita uma pessoa só
   nomeDoBot(): Promise<string | null>;
 }
 
@@ -111,8 +149,9 @@ export function criarTelegram(token: string, fetchFn: typeof fetch = fetch): Tel
       }
       return achado;
     },
-    async criarConvite(chatId) {
-      const res = await api("createChatInviteLink", { chat_id: chatId, name: "EB Pro" }) as { invite_link?: string } | null;
+    async criarConvite(chatId, validadeSegundos) {
+      const res = await api("createChatInviteLink", { chat_id: chatId, name: "EB Pro", member_limit: 1,
+        ...(validadeSegundos ? { expire_date: Math.floor(Date.now() / 1000) + validadeSegundos } : {}) }) as { invite_link?: string } | null;
       return res?.invite_link ?? null;
     },
     async nomeDoBot() {

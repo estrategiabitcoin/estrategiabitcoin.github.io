@@ -10,9 +10,10 @@
   var volta = "/assinar/?plano=" + chave;
   var INFO = {
     essencial:{nome:"EB Essencial", itens:["Todos os textos pagos da newsletter, no seu e-mail", "O arquivo dos textos pagos já publicados",
-      "A partir de março: Painel Richter com 1 ano de histórico, alerta quando a zona muda, alocação, imposto e o clube de leitura"],
+      "Alerta por e-mail no fechamento do dia, quando a zona muda ou o preço cruza o custo médio de curto ou de longo prazo",
+      "A partir de março: Painel Richter com 1 ano de histórico, alocação, imposto e o clube de leitura"],
       garantia:"Você tem 7 dias para desistir, com devolução integral."},
-    pro:{nome:"EB Pro", itens:["Painel Richter, todas as métricas desde 2010 e as ferramentas do Pro", "Relatório mensal, carta semanal e a conversa com o analista",
+    pro:{nome:"EB Pro", itens:["Painel Richter, todas as métricas desde 2010 e as ferramentas do Pro", "Alertas no Telegram, por e-mail ou nos dois, cerca de 1 hora depois de o preço cruzar um nível da Escala", "Relatório mensal, carta semanal e a conversa com o analista",
       "Todos os textos pagos da newsletter"], garantia:"Garantia de 30 dias, com devolução integral."},
     teste:{nome:"Compra teste", itens:["Só para conferir a cobrança"], garantia:""}
   }[chave];

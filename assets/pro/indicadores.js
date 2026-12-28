@@ -290,7 +290,7 @@
       ? el("p", {class:"st-corte"}, ["Conta grátis: os últimos 4 anos, um ciclo inteiro. No ", el("a", {href:RAIZ + "planos/?utm_source=plataforma&utm_medium=nota-historico", text:"EB Pro"}), ", o histórico desde 2010, dia a dia."])
       : el("p", {class:"st-corte"}, ["Você vê os últimos 12 meses. ", el("a", {href:RAIZ + "cadastro/?volta=" + encodeURIComponent(location.pathname + location.search), text:"Crie sua conta grátis"}), " para ver 4 anos e os insights do EB."]));
     else if(!bloq && !pro && CAT.usaLivre(m)) nota.appendChild(el("p", {}, ["Uma leitura por semana. No ", el("a", {href:RAIZ + "planos/?utm_source=plataforma&utm_medium=nota", text:"EB Pro"}), ", dia a dia desde 2010, com comparação, tabela e painel pessoal."]));
-    if(!bloq && !pro && m.id === "premio") nota.appendChild(el("p", {}, ["Grátis: os últimos 45 dias. No ", el("a", {href:RAIZ + "pro/?utm_source=plataforma&utm_medium=nota-premio", text:"EB Pro"}), ", o histórico desde 2020 e o alerta quando o prêmio sai da faixa normal."]));
+    if(!bloq && !pro && m.id === "premio") nota.appendChild(el("p", {}, ["Grátis: os últimos 45 dias. No ", el("a", {href:RAIZ + "pro/?utm_source=plataforma&utm_medium=nota-premio", text:"EB Pro"}), ", o histórico desde 2020."]));
     msg.textContent = "";
     tabela(); gravarUrl();
     document.title = m.nome + " · Gráficos · Estratégia Bitcoin";

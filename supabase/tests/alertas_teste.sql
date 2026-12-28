@@ -13,13 +13,13 @@ begin
   r := public.avaliar_alertas(88000, t0 + interval '10 min'); if jsonb_array_length(r) <> 0 then raise exception 'A3 cruzou sem esperar 1h %', r; end if; n:=n+1;
   r := public.avaliar_alertas(91000, t0 + interval '40 min');
   if jsonb_array_length(r) <> 1 or r->0->>'tipo' <> 'pre_alerta' then raise exception 'A4 pré-alerta %', r; end if; n:=n+1;
-  if (r->0->'canais') <> '["whatsapp"]'::jsonb then raise exception 'A5 pré-alerta só WhatsApp'; end if; n:=n+1;
+  if (r->0->'canais') <> '["telegram","whatsapp","email"]'::jsonb then raise exception 'A5 canais do pré-alerta'; end if; n:=n+1;
   r := public.avaliar_alertas(91500, t0 + interval '45 min'); if jsonb_array_length(r) <> 0 then raise exception 'A6 pré-alerta repetido %', r; end if; n:=n+1;
   r := public.avaliar_alertas(88000, t0 + interval '50 min'); if jsonb_array_length(r) <> 0 then raise exception 'A7'; end if; n:=n+1;
   r := public.avaliar_alertas(88500, t0 + interval '100 min'); if jsonb_array_length(r) <> 0 then raise exception 'A8 confirmou com 50 min'; end if; n:=n+1;
   r := public.avaliar_alertas(88000, t0 + interval '115 min');
   if jsonb_array_length(r) <> 1 or r->0->>'tipo' <> 'custo_curto' then raise exception 'A9 cruzamento %', r; end if; n:=n+1;
-  if r->0->>'texto' not like 'O preço cruzou o custo médio dos holders de curto prazo (US$ 90.000) para baixo às 13h55%Zona: Intermediária.%' then raise exception 'A10 texto: %', r->0->>'texto'; end if; n:=n+1;
+  if r->0->>'texto' not like 'O preço cruzou para baixo o custo médio dos holders de curto prazo (US$ 90.000) e está em US$ 88.000 às 13h55. Zona: Intermediária.%' then raise exception 'A10 texto: %', r->0->>'texto'; end if; n:=n+1;
   if r->0->>'texto' ~* '(compr|vend|alvo|previs)' then raise exception 'A11 texto recomenda'; end if; n:=n+1;
   r := public.avaliar_alertas(91000, t0 + interval '3 hours');
   r := public.avaliar_alertas(91000, t0 + interval '4 hours 5 min'); if jsonb_array_length(r) <> 0 then raise exception 'A12 disparou 2x em 24h %', r; end if; n:=n+1;
@@ -27,15 +27,23 @@ begin
   r := public.avaliar_alertas(85000, t0 + interval '30 hours');
   r := public.avaliar_alertas(85000, t0 + interval '31 hours 10 min');
   if jsonb_array_length(r) <> 1 or r->0->>'tipo' <> 'custo_curto' then raise exception 'A14 depois de 24h %', r; end if; n:=n+1;
+  -- pré-alerta: não repete enquanto o preço fica na faixa; volta a valer depois de se afastar mais de 7%
+  update public.alertas_estado set ultimo_disparo = null where nivel = 'custo_curto';
+  r := public.avaliar_alertas(87000, t0 + interval '60 hours'); if jsonb_array_length(r) <> 0 then raise exception 'A14b pré-alerta logo depois de cruzar %', r; end if; n:=n+1;
+  r := public.avaliar_alertas(82000, t0 + interval '61 hours');   -- 8,9% abaixo: rearma
+  r := public.avaliar_alertas(87000, t0 + interval '62 hours'); if jsonb_array_length(r) <> 1 or r->0->>'tipo' <> 'pre_alerta' then raise exception 'A14c não rearmou %', r; end if; n:=n+1;
+  r := public.avaliar_alertas(87000, t0 + interval '90 hours'); if jsonb_array_length(r) <> 0 then raise exception 'A14d repetiu na faixa depois de 24 h %', r; end if; n:=n+1;
+  r := public.avaliar_alertas(85000, t0 + interval '91 hours'); r := public.avaliar_alertas(86500, t0 + interval '120 hours');
+  if jsonb_array_length(r) <> 0 then raise exception 'A14e balanço entre 5%% e 7%% disparou %', r; end if; n:=n+1;
   -- mudança de zona: cai abaixo do preço realizado
-  r := public.avaliar_alertas(49000, t0 + interval '40 hours');
-  r := public.avaliar_alertas(49000, t0 + interval '41 hours 5 min');
-  if not exists (select 1 from jsonb_array_elements(r) e where e->>'tipo' = 'zona' and e->>'texto' like '%Zona: Acumulação.%') then raise exception 'A15 zona %', r; end if; n:=n+1;
+  r := public.avaliar_alertas(49000, t0 + interval '140 hours');
+  r := public.avaliar_alertas(49000, t0 + interval '141 hours 5 min');
+  if not exists (select 1 from jsonb_array_elements(r) e where e->>'tipo' = 'zona' and e->>'texto' like '%mudou de zona: agora é Acumulação.%') then raise exception 'A15 zona %', r; end if; n:=n+1;
   begin perform public.avaliar_alertas(0); raise exception 'A16 preço zero'; exception when invalid_parameter_value then n:=n+1; end;
 
-  r := public.boletim_diario(95000, t0 + interval '50 hours');
+  r := public.boletim_diario(95000, t0 + interval '150 hours');
   if jsonb_array_length(r) <> 1 or r->0->>'texto' not like '%MVRV: 1,90 · Zona: Intermediária%Curto prazo: US$ 90.000 (5,6% acima)%' then raise exception 'A17 boletim %', r->0->>'texto'; end if; n:=n+1;
-  r := public.boletim_diario(95000, t0 + interval '50 hours 30 min'); if jsonb_array_length(r) <> 0 then raise exception 'A18 boletim 2x no dia'; end if; n:=n+1;
+  r := public.boletim_diario(95000, t0 + interval '150 hours 30 min'); if jsonb_array_length(r) <> 0 then raise exception 'A18 boletim 2x no dia'; end if; n:=n+1;
 
   -- destinatários e WhatsApp
   perform set_config('role', 'postgres', true);

@@ -3,8 +3,8 @@
 import assert from "node:assert/strict";
 import { criarHandlerAlertas } from "../alertas/handler.ts";
 import { criarHandlerWhatsapp } from "../whatsapp-webhook/handler.ts";
-import { criarBuscarPreco, criarTelegram, criarWhatsapp, textoParaModelo } from "../_shared/avisos/index.ts";
-import { mensagemTelegram } from "../alertas/handler.ts";
+import { criarBuscarPreco, criarEmails, criarTelegram, criarWhatsapp, montarEmail, textoParaModelo } from "../_shared/avisos/index.ts";
+import { emailDoPro, mensagemTelegram } from "../alertas/handler.ts";
 import type { Banco } from "../_shared/supabase.ts";
 
 function banco(respostas: Record<string, (a: any) => unknown>) {
@@ -16,6 +16,8 @@ function banco(respostas: Record<string, (a: any) => unknown>) {
   return { b, chamadas };
 }
 const req = (corpo: unknown, h: Record<string, string> = {}) => new Request("http://x/", { method: "POST", headers: { "Content-Type": "application/json", ...h }, body: JSON.stringify(corpo) });
+const emOk = async (m: { para: string }[]) => m.length;   // e-mail falso: aceita tudo
+const ligado = { alertas_config: () => ({ email_ligado: "sim" }) };
 let n = 0;
 async function teste(nome: string, fn: () => Promise<void>) { await fn(); n++; console.log("ok -", nome); }
 
@@ -27,29 +29,29 @@ const destinos = [
 
 await teste("sem ALERTAS_TOKEN, confere o token com o banco (vault)", async () => {
   const { b } = banco({ alertas_config: () => ({}) });
-  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, email: async () => true, autorizar: async (t) => t === "do-vault" });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, emails: emOk, autorizar: async (t) => t === "do-vault" });
   assert.equal((await h(req({ modo: "estado" }, { "x-alertas-token": "do-vault" }))).status, 200);
   assert.equal((await h(req({ modo: "estado" }, { "x-alertas-token": "outro" }))).status, 401);
   assert.equal((await h(req({ modo: "estado" }))).status, 401);
-  const quebra = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, email: async () => true, autorizar: async () => { throw new Error("banco fora"); } });
+  const quebra = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, emails: emOk, autorizar: async () => { throw new Error("banco fora"); } });
   assert.equal((await quebra(req({}, { "x-alertas-token": "x" }))).status, 401);
 });
 
 await teste("recusa sem token do agendador", async () => {
   const { b } = banco({});
-  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, email: async () => true, token: "seg" });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, emails: emOk, token: "seg" });
   assert.equal((await h(req({}, { "x-alertas-token": "errado" }))).status, 401);
   assert.equal((await h(req({}))).status, 401);
 });
 
 await teste("cruzamento vai por WhatsApp (modelo) e e-mail, conforme as preferências", async () => {
   const tg: string[] = [], em: string[] = [];
-  const { b, chamadas } = banco({
+  const { b, chamadas } = banco({ ...ligado,
     avaliar_alertas: (a) => { assert.equal(a.p_preco, 88000); return [{ id: "d1", tipo: "custo_curto", texto: "O preço cruzou…", canais: ["whatsapp", "email"] }]; },
     destinatarios_alerta: (a) => { assert.equal(a.p_tipo, "custo_curto"); return destinos; },
     registrar_envio_alerta: () => null,
   });
-  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 88000, whatsapp: async (c, _t, tipo) => { tg.push(c + ":" + tipo); return true; }, email: async (p, s) => { em.push(p + "|" + s); return true; }, whatsappLigado: true, emailLigado: true, token: "seg" });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 88000, whatsapp: async (c, _t, tipo) => { tg.push(c + ":" + tipo); return true; }, emails: async (ms, chave) => { assert.equal(chave, "alerta-d1"); ms.forEach((m) => em.push(m.para + "|" + m.assunto)); return ms.length; }, whatsappLigado: true, emailChave: true, token: "seg" });
   const r = await h(req({ modo: "alertas" }, { "x-alertas-token": "seg" }));
   assert.equal(r.status, 200);
   assert.deepEqual(tg, ["5511:modelo", "5533:modelo"]);
@@ -57,32 +59,81 @@ await teste("cruzamento vai por WhatsApp (modelo) e e-mail, conforme as preferê
   assert.deepEqual(chamadas.at(-1), { fn: "registrar_envio_alerta", args: { p_id: "d1", p_whatsapp: 2, p_email: 2, p_telegram: 0 } });
 });
 
-await teste("pré-alerta e boletim não vão por e-mail", async () => {
+await teste("boletim por e-mail só para quem pediu", async () => {
   const em: string[] = [];
-  const { b, chamadas } = banco({
-    boletim_diario: () => [{ id: "b1", tipo: "boletim", texto: "Bom dia", canais: ["whatsapp"] }],
-    destinatarios_alerta: () => destinos.map((d) => ({ ...d, email_ok: true })),
+  const { b, chamadas } = banco({ ...ligado,
+    boletim_diario: () => [{ id: "b1", tipo: "boletim", texto: "Bom dia. Boletim Richter de 28/12.\nPreço: US$ 48.414\nConteúdo educativo, não é recomendação.", canais: ["telegram", "whatsapp", "email"] }],
+    destinatarios_alerta: () => destinos,
     registrar_envio_alerta: () => null,
   });
-  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 95000, whatsapp: async () => true, email: async (p) => { em.push(p); return true; }, whatsappLigado: true, emailLigado: true, token: "seg" });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 95000, whatsapp: async () => true, emails: async (ms) => { ms.forEach((m) => em.push(m.para + "|" + m.assunto)); return ms.length; }, emailChave: true, token: "seg" });
   await h(req({ modo: "boletim" }, { "x-alertas-token": "seg" }));
-  assert.deepEqual(em, []);
-  assert.equal(chamadas[0].fn, "boletim_diario");
+  assert.deepEqual(em, ["a@x.com|Boletim Richter", "b@x.com|Boletim Richter"]);   // c@x.com tem email_ok false
+  assert.deepEqual(chamadas.at(-1)?.args, { p_id: "b1", p_whatsapp: 0, p_email: 2, p_telegram: 0 });
+});
+
+await teste("com a chave do Resend mas sem ligar o e-mail, nada sai nem é avaliado", async () => {
+  const { b, chamadas } = banco({ alertas_config: () => ({}) });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => { throw new Error("não devia buscar"); }, whatsapp: async () => true, emails: async () => { throw new Error("não devia enviar"); }, emailChave: true, token: "seg" });
+  for (const modo of ["alertas", "boletim", "fechamento"]) assert.equal((await (await h(req({ modo }, { "x-alertas-token": "seg" }))).json()).motivo, "sem_canal");
+  assert.deepEqual([...new Set(chamadas.map((c) => c.fn))], ["alertas_config"]);
+});
+
+await teste("fechamento: um e-mail por assinante do Essencial, só quando houve novidade", async () => {
+  const envios: { chave: string; para: string[]; m: any }[] = [];
+  let sit = "novo";
+  const { b, chamadas } = banco({ ...ligado,
+    fechamento_diario: () => sit === "novo" ? { situacao: "novo", dia: "2026-12-26", assunto: "Escala de Richter: a zona mudou para Acumulação", titulo: "A zona mudou para Acumulação", linhas: ["No fechamento de 26/12, às 21h de Brasília, o preço estava em US$ 49.171."] } : { situacao: sit, dia: "2026-12-27" },
+    destinatarios_fechamento: () => ["e1@x.com", "e2@x.com"], registrar_fechamento: () => null,
+  });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => { throw new Error("fechamento não usa preço ao vivo"); }, whatsapp: async () => true, emails: async (ms, chave) => { envios.push({ chave, para: ms.map((x) => x.para), m: ms[0] }); return ms.length; }, emailChave: true, token: "seg" });
+  const r = await (await h(req({ modo: "fechamento" }, { "x-alertas-token": "seg" }))).json();
+  assert.deepEqual(r, { ok: true, modo: "fechamento", situacao: "novo", dia: "2026-12-26", destinos: 2, enviados: 2 });
+  assert.equal(envios[0].chave, "fechamento-2026-12-26"); assert.deepEqual(envios[0].para, ["e1@x.com", "e2@x.com"]);
+  assert.match(envios[0].m.html, /EB Essencial/); assert.match(envios[0].m.texto, /membros\/#alertas/);
+  assert.deepEqual(chamadas.at(-1), { fn: "registrar_fechamento", args: { p_dia: "2026-12-26", p_enviados: 2 } });
+  for (sit of ["sem_novidade", "sem_dado", "ja_feito"]) await h(req({ modo: "fechamento" }, { "x-alertas-token": "seg" }));
+  assert.equal(envios.length, 1);
+});
+
+await teste("email_ligar: manda o teste ao fundador e só então liga", async () => {
+  const gravados: Record<string, string> = {}; let aceita = 0;
+  const { b } = banco({ alertas_config: () => ({}), alertas_email_teste: () => "fundador@x.com", alertas_config_gravar: (a) => { gravados[a.p_chave] = a.p_valor; return null; } });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, emails: async (ms) => { assert.equal(ms[0].para, "fundador@x.com"); return aceita; }, emailChave: true, token: "seg" });
+  assert.equal((await (await h(req({ modo: "email_ligar" }, { "x-alertas-token": "seg" }))).json()).motivo, "envio_recusado"); assert.deepEqual(gravados, {});
+  aceita = 1; assert.equal((await (await h(req({ modo: "email_ligar" }, { "x-alertas-token": "seg" }))).json()).ok, true); assert.deepEqual(gravados, { email_ligado: "sim" });
+});
+
+await teste("Resend: lote de até 100, uma pessoa por e-mail, chave contra repetição; falha não conta", async () => {
+  const pedidos: any[] = []; let status = 200;
+  const f = (async (u: string, o: any) => { pedidos.push({ u, h: o.headers, c: JSON.parse(o.body) }); return new Response("{}", { status }); }) as any;
+  const env = criarEmails("re_x", "EB <alertas@eb.com.br>", f);
+  assert.equal(await env(Array.from({ length: 130 }, (_, i) => ({ para: `p${i}@x.com`, assunto: "s", texto: "t", html: "<p>t</p>" })), "alerta-1"), 130);
+  assert.equal(pedidos.length, 2); assert.equal(pedidos[0].u, "https://api.resend.com/emails/batch"); assert.equal(pedidos[0].c.length, 100);
+  assert.deepEqual(pedidos[0].c[0].to, ["p0@x.com"]); assert.equal(pedidos[1].h["Idempotency-Key"], "alerta-1-1");
+  status = 429; assert.equal(await env([{ para: "a@x.com", assunto: "s", texto: "t" }], "k"), 0);
+  assert.equal(await criarEmails("", "x", f)([{ para: "a@x.com", assunto: "s", texto: "t" }], "k"), 0);
+});
+
+await teste("e-mail do Pro: texto escapado e aviso legal uma vez só", async () => {
+  const m = emailDoPro({ id: "1", tipo: "zona", texto: "O preço <cruzou> para cima. Conteúdo educativo, não é recomendação.", canais: [] }, "https://eb/");
+  assert.equal(m.assunto, "Alerta Richter: mudança de zona"); assert.match(m.html!, /&lt;cruzou&gt;/); assert.equal(m.html!.match(/recomendação/g)!.length, 1);
+  assert.ok(montarEmail({ titulo: "t", linhas: ["a\nb"], botao: { texto: "b", url: "https://eb/" }, rodape: "r", contaUrl: "https://eb/c" }, "https://eb/").html.includes("a<br>b"));
 });
 
 await teste("uma falha de envio não derruba os outros", async () => {
-  const { b, chamadas } = banco({
+  const { b, chamadas } = banco({ ...ligado,
     avaliar_alertas: () => [{ id: "d2", tipo: "zona", texto: "t", canais: ["whatsapp", "email"] }],
     destinatarios_alerta: () => destinos, registrar_envio_alerta: () => null,
   });
-  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async (c) => { if (c === "5511") throw new Error("rede"); return true; }, email: async () => false, whatsappLigado: true, emailLigado: true, token: "seg" });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async (c) => { if (c === "5511") throw new Error("rede"); return true; }, emails: async () => 0, whatsappLigado: true, emailChave: true, token: "seg" });
   assert.equal((await h(req({}, { "x-alertas-token": "seg" }))).status, 200);
   assert.deepEqual(chamadas.at(-1)?.args, { p_id: "d2", p_whatsapp: 1, p_email: 0, p_telegram: 0 });
 });
 
 await teste("sem preço, responde 503 e não chama o banco", async () => {
   const { b, chamadas } = banco({});
-  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => { throw new Error("x"); }, whatsapp: async () => true, email: async () => true, whatsappLigado: true, token: "seg" });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => { throw new Error("x"); }, whatsapp: async () => true, emails: emOk, whatsappLigado: true, token: "seg" });
   assert.equal((await h(req({}, { "x-alertas-token": "seg" }))).status, 503);
   assert.equal(chamadas.length, 0);
 });
@@ -101,9 +152,9 @@ await teste("preço: fechamento do dia no Bitview; recusa dado velho", async () 
 });
 
 function tgFalso(canal: { id: string; titulo: string } | null = { id: "-1001", titulo: "EB Pro · Alertas" }) {
-  const enviados: { chat: string; html: string }[] = [];
-  return { enviados, tg: { configurado: () => true, enviar: async (chat: string, html: string) => { enviados.push({ chat, html }); return true; },
-    descobrirCanal: async () => canal, criarConvite: async () => "https://t.me/+abc", nomeDoBot: async () => "EBAlertasBot" } };
+  const enviados: { chat: string; html: string }[] = [], convites: (number | undefined)[] = [];
+  return { enviados, convites, tg: { configurado: () => true, enviar: async (chat: string, html: string) => { enviados.push({ chat, html }); return true; },
+    descobrirCanal: async () => canal, criarConvite: async (_c: string, s?: number) => { convites.push(s); return "https://t.me/+abc"; }, nomeDoBot: async () => "EBAlertasBot" } };
 }
 
 await teste("Telegram: um envio por alerta no canal, com título e link do painel", async () => {
@@ -113,7 +164,7 @@ await teste("Telegram: um envio por alerta no canal, com título e link do paine
     avaliar_alertas: () => [{ id: "d9", tipo: "custo_longo", texto: "O preço cruzou para baixo o custo médio (US$ 46.668) <teste>.", canais: ["telegram", "whatsapp", "email"] }],
     registrar_envio_alerta: () => null,
   });
-  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 46500, whatsapp: async () => true, email: async () => true, telegram: tg, token: "seg" });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 46500, whatsapp: async () => true, emails: emOk, telegram: tg, token: "seg" });
   const r = await (await h(req({ modo: "alertas" }, { "x-alertas-token": "seg" }))).json();
   assert.equal(r.alertas[0].telegram, 1);
   assert.equal(enviados.length, 1); assert.equal(enviados[0].chat, "-1001");
@@ -127,22 +178,26 @@ await teste("Telegram: um envio por alerta no canal, com título e link do paine
 await teste("sem nenhum canal ligado, não avalia (nenhum alerta é gasto)", async () => {
   const { b, chamadas } = banco({ alertas_config: () => ({}) });
   const { tg } = tgFalso();
-  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => { throw new Error("não devia buscar"); }, whatsapp: async () => true, email: async () => true, telegram: tg, token: "seg" });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => { throw new Error("não devia buscar"); }, whatsapp: async () => true, emails: emOk, telegram: tg, token: "seg" });
   const r = await (await h(req({ modo: "alertas" }, { "x-alertas-token": "seg" }))).json();
   assert.equal(r.motivo, "sem_canal");
   assert.deepEqual(chamadas.map((c) => c.fn), ["alertas_config"]);
 });
 
-await teste("telegram_ligar: acha o canal, guarda, cria o convite e manda as boas-vindas", async () => {
-  const { enviados, tg } = tgFalso();
+await teste("telegram_ligar: acha o canal, guarda, confere a permissão de convidar e manda as boas-vindas; convite por cliente", async () => {
+  const { enviados, convites, tg } = tgFalso();
   const gravados: Record<string, string> = {};
   const { b } = banco({ alertas_config: () => ({}), alertas_config_gravar: (a) => { gravados[a.p_chave] = a.p_valor; return null; } });
-  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, email: async () => true, telegram: tg, token: "seg" });
+  const h = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, emails: emOk, telegram: tg, token: "seg" });
   const r = await (await h(req({ modo: "telegram_ligar" }, { "x-alertas-token": "seg" }))).json();
-  assert.deepEqual(r, { ok: true, canal: "EB Pro · Alertas", convite: true });
-  assert.deepEqual(gravados, { tg_chat_id: "-1001", tg_titulo: "EB Pro · Alertas", tg_convite: "https://t.me/+abc" });
+  assert.deepEqual(r, { ok: true, canal: "EB Pro · Alertas", pode_convidar: true }); assert.deepEqual(convites, [60]);
+  assert.deepEqual(gravados, { tg_chat_id: "-1001", tg_titulo: "EB Pro · Alertas" });
   assert.match(enviados[0].html, /^Canal ligado/);
-  const semCanal = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, email: async () => true, telegram: tgFalso(null).tg, token: "seg" });
+  const com = criarHandlerAlertas({ banco: banco({ alertas_config: () => ({ tg_chat_id: "-1001" }) }).b, buscarPreco: async () => 1, whatsapp: async () => true, emails: emOk, telegram: tg, token: "seg" });
+  assert.deepEqual(await (await com(req({ modo: "convite" }, { "x-alertas-token": "seg" }))).json(), { ok: true, link: "https://t.me/+abc" });
+  assert.equal((await com(req({ modo: "convite" }, { "x-alertas-token": "errado" }))).status, 401);
+  assert.equal((await (await h(req({ modo: "convite" }, { "x-alertas-token": "seg" }))).json()).motivo, "sem_canal");
+  const semCanal = criarHandlerAlertas({ banco: b, buscarPreco: async () => 1, whatsapp: async () => true, emails: emOk, telegram: tgFalso(null).tg, token: "seg" });
   assert.deepEqual(await (await semCanal(req({ modo: "telegram_ligar" }, { "x-alertas-token": "seg" }))).json(), { ok: false, motivo: "canal_nao_encontrado", bot: "EBAlertasBot" });
 });
 
@@ -160,6 +215,7 @@ await teste("Telegram: descobre o canal em que o bot virou administrador; ignora
   assert.equal(await t.enviar("-1001", "<b>x</b>"), true);
   assert.equal(pedidos[1].u, "https://api.telegram.org/bot123:abc/sendMessage");
   assert.equal(pedidos[1].corpo.parse_mode, "HTML");
+  await t.criarConvite("-1001"); assert.equal(pedidos[2].corpo.member_limit, 1);
   const sem = criarTelegram("", (async () => { throw new Error("não devia chamar"); }) as any);
   assert.equal(sem.configurado(), false); assert.equal(await sem.enviar("1", "x"), false);
 });

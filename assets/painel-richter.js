@@ -49,7 +49,7 @@
     box.appendChild(el("div", {class:"pr-trava"}, [falso, el("div", {class:"pr-convite"}, [
       el("span", {class:"pl-tier pro", text:"EB Pro"}),
       el("h3", {text:"Os níveis da Escala, hoje"}),
-      el("p", {text:"O custo médio de quem chegou nos últimos 155 dias e de quem segura há mais tempo, a distância do preço até cada nível e o alerta na hora em que a zona muda. É a estratégia do EB em cima do dado público."}),
+      el("p", {text:"O custo médio de quem chegou nos últimos 155 dias e de quem segura há mais tempo, a distância do preço até cada nível e o alerta quando a zona muda. É a estratégia do EB em cima do dado público."}),
       el("div", {class:"st-cad-bts"}, [el("a", {class:"st-bt", href:RAIZ + "planos/?utm_source=plataforma&utm_medium=painel-richter", text:"Ver os planos"}), el("a", {class:"st-bt2", href:RAIZ + "entrar/?volta=" + volta, text:"Já assino: entrar"})])
     ])]));
   }

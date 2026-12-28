@@ -37,21 +37,67 @@
     }).catch(function(){ alvo.innerHTML = ""; EB.aviso(alvo, "Não foi possível carregar o painel agora. Tente de novo em instantes.", "erro"); });
   }
 
-  /* Alertas do Pro: desde 19/12/2026 chegam no canal privado do Telegram (um canal para todos os membros Pro).
-     O convite vem do banco (canal_alertas, só Pro). E-mail e WhatsApp entram depois; as preferências deles voltam junto. */
-  function preferencias(p){
-    var corpo = el("div", {}, [el("p", {class:"suave pequeno", text:"Carregando…"})]);
-    EB.rpc("canal_alertas").then(function(c){
-      corpo.innerHTML = "";
-      if(c && c.liberado && c.link){
-        corpo.appendChild(el("p", {text:"Os alertas do Pro chegam no canal privado do Telegram" + (c.canal ? " \u201c" + c.canal + "\u201d" : "") + ": mudança de zona da Escala, cruzamento do custo dos holders de curto e de longo prazo, pré-alerta a 5% de um nível e o boletim das 7h."}));
-        corpo.appendChild(el("a", {class:"btn", href:c.link, target:"_blank", rel:"noopener", style:"margin-top:8px", text:"Entrar no canal de alertas"}));
-        corpo.appendChild(el("p", {class:"pequeno suave", style:"margin-top:10px", text:"O convite é seu: não repasse. Para parar de receber, é só sair do canal."}));
+  /* Alertas (28/12/2026): o Pro escolhe Telegram, e-mail ou os dois; o Essencial recebe um e-mail no fechamento do dia.
+     Tudo vem de meus_alertas(); salvar_alertas() grava a escolha do e-mail; meu_convite_telegram() cria um convite
+     do canal que aceita uma pessoa só (até 3 por cliente). */
+  var MSG_CONVITE = {limite_convites:"Você já usou os 3 convites. Escreva para contato.estrategiabitcoin@gmail.com e liberamos outro.",
+                     canal_desligado:"O canal do Telegram ainda está sendo ligado."};
+  function marca(chave, texto, nota, ligado, msg){
+    var i = el("input", {type:"checkbox"}); i.checked = !!ligado;
+    i.addEventListener("change", function(){
+      var d = {}; d[chave] = i.checked; i.disabled = true; msg.textContent = "Salvando…";
+      EB.rpc("salvar_alertas", {p_alertas:d}).then(function(){ msg.textContent = "Salvo."; })
+        .catch(function(){ i.checked = !i.checked; msg.textContent = "Não foi possível salvar agora. Tente de novo."; })
+        .then(function(){ i.disabled = false; });
+    });
+    return el("label", {class:"al-op"}, [i, el("span", {}, [el("b", {text:texto}), nota ? el("span", {class:"suave pequeno", text:nota}) : null])]);
+  }
+  function caixaEmail(a, email){
+    var msg = el("p", {class:"pequeno suave al-msg", role:"status"});
+    var ops = a.plano === "pro"
+      ? [marca("email", "Mudança de zona e cruzamento de custo", "Cerca de 1 hora depois do cruzamento.", a.email, msg),
+         marca("email_pre", "Pré-alerta", "Quando o preço entra na faixa de 5% de um nível.", a.email_pre, msg),
+         marca("email_boletim", "Boletim das 7h", "Todo dia: preço, zona e a distância até cada nível.", a.email_boletim, msg)]
+      : [marca("email", "Receber o alerta por e-mail", "No fechamento do dia (21h), só quando a zona muda ou o preço cruza o custo médio de curto ou de longo prazo.", a.email, msg)];
+    return el("div", {class:"cartao"}, [el("p", {class:"rotulo", text:"Por e-mail"}), el("p", {class:"suave pequeno", text:"Enviado para " + email + "."})]
+      .concat(ops, [msg, a.email_ligado ? null : el("p", {class:"pequeno suave", text:"Os envios por e-mail ainda estão sendo ligados. A sua escolha já fica salva."})]));
+  }
+  function caixaTelegram(a){
+    var cx = el("div", {class:"cartao"}), erro = el("p", {class:"erro-form", role:"alert"});
+    function pedir(novo, bt, rotulo){
+      bt.disabled = true; bt.textContent = "Criando o convite…"; erro.textContent = "";
+      EB.rpc("meu_convite_telegram", {p_novo:novo}).then(function(n){ a = n; desenhar(); })
+        .catch(function(e){ bt.disabled = false; bt.textContent = rotulo; erro.textContent = MSG_CONVITE[e && e.codigo] || "Não foi possível criar o convite agora. Tente de novo em instantes."; });
+    }
+    function desenhar(){
+      cx.innerHTML = ""; erro.textContent = "";
+      cx.appendChild(el("p", {class:"rotulo", text:"No Telegram"}));
+      if(!a.telegram_ligado){ cx.appendChild(el("p", {class:"suave", text:"O canal do Telegram está sendo ligado. O seu convite aparece aqui assim que ele estiver no ar."})); return; }
+      cx.appendChild(el("p", {text:"Canal privado do Pro: mudança de zona, cruzamento do custo de curto e de longo prazo, pré-alerta a 5% de um nível e o boletim das 7h."}));
+      if(!a.convite){
+        var b = el("button", {class:"btn", type:"button", text:"Criar o meu convite"});
+        b.addEventListener("click", function(){ pedir(false, b, "Criar o meu convite"); }); cx.appendChild(b);
       } else {
-        corpo.appendChild(el("p", {class:"suave", text:"Os alertas no Telegram estão sendo ligados. O convite do canal aparece aqui assim que ele estiver no ar."}));
+        cx.appendChild(el("a", {class:"btn", href:a.convite, target:"_blank", rel:"noopener", text:"Entrar no canal"}));
+        cx.appendChild(el("p", {class:"pequeno suave", style:"margin-top:10px", text:"O convite funciona uma vez, para uma pessoa. Para parar de receber, é só sair do canal."}));
+        if(a.convites_restantes > 0){
+          var n = el("button", {class:"btn btn-contorno", type:"button", text:"Pedir outro convite"});
+          n.addEventListener("click", function(){ pedir(true, n, "Pedir outro convite"); }); cx.appendChild(n);
+        }
       }
-    }).catch(function(){ corpo.innerHTML = ""; corpo.appendChild(el("p", {class:"suave", text:"Os alertas no Telegram estão sendo ligados. O convite do canal aparece aqui assim que ele estiver no ar."})); });
-    return el("div", {class:"cartao"}, [el("p", {class:"rotulo", text:"Seus alertas"}), corpo]);
+      cx.appendChild(erro);
+    }
+    desenhar(); return cx;
+  }
+  function preferencias(p){
+    var corpo = el("div", {class:"al-grade"}, [el("p", {class:"suave pequeno", text:"Carregando…"})]);
+    EB.rpc("meus_alertas").then(function(a){
+      corpo.innerHTML = "";
+      if(!a || !a.plano) return;
+      if(a.plano === "pro") corpo.appendChild(caixaTelegram(a));
+      corpo.appendChild(caixaEmail(a, p.email));
+    }).catch(function(){ corpo.innerHTML = ""; EB.aviso(corpo, "Não foi possível carregar os seus alertas agora. Tente de novo em instantes.", "erro"); });
+    return corpo;
   }
 
   function conteudos(lista){
@@ -67,13 +113,14 @@
 
   function telaNaoPro(area){
     var p = area.perfil;
-    box.appendChild(el("p", {class:"rotulo", text:"EB Pro"}));
-    box.appendChild(el("h1", {class:"disp", text:"Olá, " + (p.nome || p.email)}));
     var pend = area.pedidos_abertos || [];
     var ess = (area.planos || []).filter(function(x){ return x.slug === "eb-essencial" && !x.expirado; })[0];
+    box.appendChild(el("p", {class:"rotulo", text: ess ? "Minha conta · EB Essencial" : "EB Pro"}));
+    box.appendChild(el("h1", {class:"disp", text:"Olá, " + (p.nome || p.email)}));
     if(ess) box.appendChild(el("div", {class:"aviso-box ok", style:"margin:16px 0"}, [el("b", {text:"EB Essencial ativo" + (ess.expira_em ? " até " + EB.data(ess.expira_em) : "") + ". "}),
       "Os textos pagos chegam pelo Substack neste e-mail; a liberação leva até 1 dia útil depois da compra. As ferramentas do Essencial no site chegam a partir de março de 2027. ",
       el("a", {class:"link", href:"https://estrategiabitcoin.substack.com/archive", target:"_blank", rel:"noopener", text:"Abrir os textos"})]));
+    if(ess){ box.appendChild(el("h2", {class:"disp", id:"alertas", text:"Alertas"})); box.appendChild(preferencias(p)); }
     if(pend.length){
       box.appendChild(el("div", {class:"aviso-box", style:"margin:16px 0"}, ["Seu pagamento de ", el("b", {text:pend[0].produto}), " ainda não foi confirmado. Pix leva alguns segundos; cartão, alguns minutos. ",
         pend[0].link ? el("a", {class:"link", href:pend[0].link, target:"_blank", rel:"noopener", text:"Abrir a cobrança"}) : null]));
@@ -190,7 +237,7 @@
     ].map(function(f){ return el("a", {class:"cartao", href:EB.raiz + f[0], style:"text-decoration:none;color:inherit;display:block"}, [el("b", {text:f[1]}), el("p", {class:"suave pequeno", style:"margin:6px 0 0", text:f[2]})]); })));
     box.appendChild(el("h2", {class:"disp", text:"Textos do Pro"}));
     box.appendChild(conteudos(area.conteudos || []));
-    box.appendChild(el("h2", {class:"disp", text:"Alertas"}));
+    box.appendChild(el("h2", {class:"disp", id:"alertas", text:"Alertas"}));
     box.appendChild(preferencias(p));
     if(p.papel === "admin") box.appendChild(el("div", {class:"aviso-box", style:"margin-top:32px"}, [
       el("b", {text:"Área do fundador: "}), el("a", {class:"link", href:EB.raiz + "membros/admin/", text:"liberar e revogar acessos ao Pro"})]));
@@ -207,6 +254,7 @@
       sair.addEventListener("click", function(){ EB.sair(); location.href = EB.raiz + "entrar/"; });
       box.appendChild(el("div", {}, [el("a", {class:"link pequeno", href:EB.raiz + "entrar/?completar=1", text:"Meus dados"})]));
       box.appendChild(sair);
+      if(location.hash === "#alertas"){ var al = document.getElementById("alertas"); if(al) al.scrollIntoView(); }   // link "Mudar ou parar os avisos" dos e-mails
     });
   }).catch(function(e){
     if(e && e.codigo === "login_necessario"){ EB.irParaLogin(); return; }
