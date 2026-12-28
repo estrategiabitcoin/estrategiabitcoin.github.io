@@ -38,6 +38,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/painel_brasil.py --saida ferramentas/painel_brasil.json
+      - name: Páginas abertas (Bitcoin x CDI, Prêmio Brasil) e sitemap
+        if: github.event.schedule != '47 */3 * * *'
+        continue-on-error: true
+        run: python scripts/paginas_abertas.py
       - name: Macro do mundo (FRED e BCE - inflação, PIB, curva de juros, petróleo e euro)
         if: github.event.schedule != '47 */3 * * *'
         continue-on-error: true
@@ -62,7 +66,7 @@ jobs:
         run: |
           git config user.name "termometro-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add termometro/dados.json painel/ ferramentas/ brasil/ biblioteca/ index.html
+          git add termometro/dados.json painel/ ferramentas/ brasil/ biblioteca/ index.html bitcoin-x-cdi/ premio-brasil/ sitemap.xml
           git diff --cached --quiet || git commit -m "Site: atualização de $(date -u +%F)"
           git pull --rebase --autostash
           git push

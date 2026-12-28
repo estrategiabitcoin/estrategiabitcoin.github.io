@@ -19,8 +19,9 @@
     var e = email.value.trim().toLowerCase();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ erro.textContent = "Confira o e-mail."; email.focus(); return; }
     bt.disabled = true; bt.textContent = "Enviando…";
+    var og = (window.ebOrigem ? window.ebOrigem() : {}) || {};
     EB.rpc("entrar_lista_espera", {p_email:e, p_nome:nome.value.trim() || null, p_origem:"pro",
-      p_utm_source:q.get("utm_source"), p_utm_medium:q.get("utm_medium"), p_utm_campaign:q.get("utm_campaign")})
+      p_utm_source:og.utm_source, p_utm_medium:og.utm_medium, p_utm_campaign:og.utm_campaign})
       .then(function(){ EB.track("lista_espera", {}); box.innerHTML = ""; EB.aviso(box, "Pronto! Você está na lista. Avisamos por e-mail quando o lote de fundador abrir.", "ok"); })
       .catch(function(){ bt.disabled = false; bt.textContent = "Entrar na lista de espera"; erro.textContent = "Não foi possível enviar agora. Tente de novo."; });
   });

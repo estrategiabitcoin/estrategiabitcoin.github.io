@@ -35,7 +35,7 @@ def header(p, atual):
             f'    <a class="btn-pro" href="{p}cadastro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=topo">Criar conta grátis</a>\n'
             f'    <button class="menu-eb" type="button" aria-expanded="false" aria-controls="menu-eb" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>\n'
             f'  </div>\n  <nav class="menu-mob" id="menu-eb" aria-label="Menu" hidden>{mob}</nav>\n</header>')
-PAGINAS = {"biblioteca": "biblioteca", "relatorio": "relatorio", "obrigado": ""}  # as páginas de dados estão na Plataforma (scripts/plataforma.py)
+PAGINAS = {"biblioteca": "biblioteca", "relatorio": "relatorio", "obrigado": "", "bitcoin-x-cdi": "brasil", "premio-brasil": "brasil"}  # as páginas de dados estão na Plataforma (scripts/plataforma.py)
 for pasta, atual in PAGINAS.items():
     f = f"{pasta}/index.html"; h = open(f, encoding="utf-8").read()
     h, n = re.subn(r'<header class="top">.*?</header>', lambda _: header("../", atual), h, count=1, flags=re.S); assert n == 1, f

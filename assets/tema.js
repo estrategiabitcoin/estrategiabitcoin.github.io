@@ -18,6 +18,24 @@
      (cadastro) > visitante. Sem conta, a Plataforma fica fechada atrás do convite da conta grátis (decisão de 20/12/2026;
      assets/plataforma.css e assets/plataforma.js). */
   try{ R.setAttribute("data-plano", localStorage.getItem("eb-sessao") ? (({conta:"gratis", essencial:"essencial"})[localStorage.getItem("eb-nivel")] || "pro") : localStorage.getItem("eb-conta") ? "gratis" : "visitante"); }catch(e){}
+  /* De onde a pessoa veio (dez/2026): guarda por 30 dias o primeiro link de fora (utm ou site que indicou), para o cadastro
+     saber a origem mesmo quando ela entra por outra página. utm interno (site, plataforma) não apaga a de fora. */
+  var CO = "eb-origem", INTERNO = /^(site|plataforma)$/;
+  try{
+    var qo = new URLSearchParams(location.search), us = qo.get("utm_source"), ho = "";
+    try{ ho = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; }catch(e){}
+    if(/(^|\.)estrategiabitcoin\.(com\.br|github\.io|pages\.dev)$/.test(ho) || /asaas\.com$|supabase\.co$/.test(ho)) ho = "";
+    var ant = null; try{ ant = JSON.parse(localStorage.getItem(CO) || "null"); }catch(e){}
+    if(ant && Date.now() - ant.em > 2592e6) ant = null;
+    var nova = us && !INTERNO.test(us) ? {utm_source:us, utm_medium:qo.get("utm_medium"), utm_campaign:qo.get("utm_campaign")} : ho ? {utm_source:ho, utm_medium:"indicacao", utm_campaign:null} : null;
+    if(nova && (!ant || (us && ant.utm_medium === "indicacao"))){ nova.pagina = location.pathname; nova.em = Date.now(); localStorage.setItem(CO, JSON.stringify(nova)); }
+    else if(!ant) localStorage.removeItem(CO);
+  }catch(e){}
+  window.ebOrigem = function(){
+    var g = null, p = new URLSearchParams(location.search), s = p.get("utm_source"); try{ g = JSON.parse(localStorage.getItem(CO) || "null"); }catch(e){}
+    if(g) return {utm_source:g.utm_source, utm_medium:g.utm_medium, utm_campaign:g.utm_campaign, referrer:null};
+    return {utm_source:s, utm_medium:p.get("utm_medium"), utm_campaign:p.get("utm_campaign"), referrer:null};
+  };
   var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
   function claro(){ var t = R.getAttribute("data-theme"); return t ? t === "light" : !!(mq && mq.matches); }
   var ouvintes = [], ultimo = claro();

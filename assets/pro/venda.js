@@ -39,7 +39,7 @@
       el("div", {class:"campo"}, [el("label", {for:"c-cpf", text:"CPF (para a cobrança)"}), cpf]),
       el("div", {class:"formas"}, [el("label", {}, [pix, "Pix"]), el("label", {}, [cartao, "Cartão"])]),
       erro, bt,
-      el("p", {class:"pequeno suave", text:"Pagamento pelo Asaas. Garantia de 7 dias. Ao pagar, você concorda com os Termos de uso."})]);
+      el("p", {class:"pequeno suave", text:"Pagamento pelo Asaas. Garantia de 30 dias. Ao pagar, você concorda com os Termos de uso."})]);
     f.addEventListener("submit", function(ev){
       ev.preventDefault();
       var doc = cpf.value.replace(/\D/g, "");

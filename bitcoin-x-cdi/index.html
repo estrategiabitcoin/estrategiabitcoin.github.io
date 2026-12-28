@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/tema.js?v=962a457a"></script>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="../assets/marca/favicon.png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin x CDI: quanto renderam R$ 100 em 1, 3, 5 e 10 anos</title>
+<meta name="description" content="Quanto R$ 100 viraram em bitcoin e no CDI, em reais, com a conta atualizada todo dia. Simule o seu valor, com aporte mensal, desde 2015.">
+<link rel="canonical" href="https://estrategiabitcoin.com.br/bitcoin-x-cdi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bitcoin x CDI: quanto renderam R$ 100 em 1, 3, 5 e 10 anos">
+<meta property="og:description" content="Quanto R$ 100 viraram em bitcoin e no CDI, em reais, com a conta atualizada todo dia. Simule o seu valor, com aporte mensal, desde 2015.">
+<meta property="og:image" content="https://estrategiabitcoin.com.br/assets/marca/og.png">
+<meta property="og:url" content="https://estrategiabitcoin.com.br/bitcoin-x-cdi/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/pro/pro.css?v=0bbc9268">
+<style>
+/* Páginas abertas do EB (sem conta): Bitcoin x CDI e Prêmio Brasil. Os números entre marcadores AUTO vêm de scripts/paginas_abertas.py. */
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--btc:light-dark(#b45f06,#f5a524);--cdi:light-dark(#1d4ed8,#8fb0ee)}
+.aberta{max-width:860px;margin:0 auto}
+.aberta h1.disp{font-size:clamp(2rem,5.6vw,3rem)} .aberta .lide{font-size:1.14rem;max-width:40em;margin:0 0 8px}
+.aberta section{margin-top:48px} .aberta h2.disp{margin-top:0}
+.tb-w{overflow-x:auto} .aberta table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:12px}
+.aberta th,.aberta td{padding:12px 10px;border-bottom:1px solid var(--linha);text-align:right;white-space:nowrap} .aberta th:first-child,.aberta td:first-child{text-align:left}
+.aberta thead th{font-size:.82rem;color:var(--texto-suave);font-weight:600} .aberta td b{font-weight:700} .aberta .g{font-weight:700}
+.c-btc{color:var(--btc)} .c-cdi{color:var(--cdi)}
+.convite{border:1px solid var(--linha);border-left:4px solid var(--amarelo-ouro);border-radius:12px;background:var(--superficie);padding:24px;margin-top:48px} .convite p{margin:0 0 16px}
+.aberta details{border-top:1px solid var(--linha);padding:14px 0} .aberta summary{cursor:pointer;font-weight:600} .aberta details p{margin:10px 0 0;color:var(--texto-suave)}
+.calc{border:1px solid var(--linha);border-radius:14px;background:var(--superficie);padding:24px}
+.campos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.campos label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px} .campos input,.campos select{width:100%;min-height:48px;padding:0 12px;font:inherit;color:var(--texto);background:var(--fundo);border:1.5px solid var(--linha);border-radius:8px}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px} .res div{border-top:3px solid var(--linha);padding-top:10px} .res b{display:block;font-family:var(--display);font-size:1.45rem;line-height:1.15;font-variant-numeric:tabular-nums} .res span{font-size:.86rem;color:var(--texto-suave)} .res .r-btc{border-color:var(--btc)} .res .r-cdi{border-color:var(--cdi)}
+#c-graf{margin-top:20px} #c-graf svg{width:100%;height:auto;display:block} #c-frase{margin:16px 0 0}
+@media(max-width:700px){.campos{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{padding:18px}}
+</style>
+<style id="cab-eb">
+/* Cabeçalho único do site: mesmos valores de assets/eb.css (brand kit). Não editar página por página. */
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.top{position:sticky;top:0;z-index:30;background:rgba(13,14,16,.9);background:light-dark(rgba(255,255,255,0.9), rgba(13,14,16,.9));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #26272c;border-bottom:1px solid light-dark(#e3e5e9, #26272c)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px;min-height:0;max-width:1180px;margin:0 auto;padding:0 24px}
+.top .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;color:light-dark(#131416, #fff)}
+.top .logo img{width:40px;height:auto;border-radius:2px}
+.top .logo b{font-family:"Inter Tight","SF Pro Display",system-ui,sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.top .nav{display:flex;gap:26px;margin-left:auto;font-size:.92rem}
+.top .nav a{font-weight:600;font-size:.92rem;text-decoration:none;color:#a3a3a3;color:light-dark(#565962, #a3a3a3)}
+.top .nav a:hover,.top .nav a[aria-current]{color:#fff;color:light-dark(#131416, #fff)}
+.top .btn-pro{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-family:Inter,"SF Pro Text",system-ui,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid rgba(255,255,255,.45);border:1.5px solid light-dark(rgba(15,23,42,0.405), rgba(255,255,255,.45));color:#fff;color:light-dark(#131416, #fff);white-space:nowrap}
+.top .btn-pro:hover{border-color:#fff;border-color:light-dark(#858b93, #fff);background:rgba(255,255,255,.06);background:light-dark(rgba(15,23,42,0.054), rgba(255,255,255,.06))}
+.top .menu-eb{display:none;margin-left:auto;width:44px;height:44px;place-items:center;background:transparent;border:1px solid #333;border:1px solid light-dark(#d6d9de, #333);border-radius:8px;color:#fff;color:light-dark(#131416, #fff);cursor:pointer}
+.top .menu-mob{display:block;margin:0;border-top:1px solid #26272c;border-top:1px solid light-dark(#e3e5e9, #26272c);padding:8px 24px 16px;background:#0d0e10;background:light-dark(#f5f6f8, #0d0e10)}
+.top .menu-mob[hidden]{display:none}
+.top .menu-mob a{display:block;padding:12px 0;border-bottom:1px solid #333;border-bottom:1px solid light-dark(#d6d9de, #333);text-decoration:none;font-weight:600;color:#fff;color:light-dark(#131416, #fff)}
+.top .menu-mob a:last-child{border-bottom:0}
+@media (max-width:860px){.top .nav,.top .btn-pro{display:none}.top .menu-eb{display:grid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Estratégia Bitcoin, início"><img src="../assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
+    <nav class="nav" aria-label="Principal"><a href="../indicadores/">Plataforma</a><a href="../paineis/#brasil" aria-current="page">Brasil</a><a href="../#pesquisa">Pesquisa</a><a href="../biblioteca/">Biblioteca</a><a href="../planos/">Planos</a></nav>
+    <a class="btn-pro" href="../cadastro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=topo">Criar conta grátis</a>
+    <button class="menu-eb" type="button" aria-expanded="false" aria-controls="menu-eb" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav class="menu-mob" id="menu-eb" aria-label="Menu" hidden><a href="../indicadores/">Plataforma: o ciclo hoje</a><a href="../graficos/">Gráficos: todas as métricas</a><a href="../brasil/">Bitcoin no Brasil</a><a href="../etfs/">ETFs de bitcoin</a><a href="../#pesquisa">Pesquisa e textos</a><a href="../biblioteca/">Biblioteca gratuita</a><a href="../relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">Relatório 2027 grátis</a><a href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">EB Pro</a></nav>
+</header>
+<main><div class="wrap"><div class="aberta">
+
+  <h1 class="disp">Bitcoin x CDI: quem rendeu mais?</h1>
+  <p class="lide"><!--AUTO:lide-->Em 5 anos, R$ 100 viraram R$ 108 em bitcoin e R$ 183 no CDI. A conta muda com o prazo. Em 10 anos, R$ 100 viraram R$ 8.860 em bitcoin e R$ 244 no CDI.<!--/AUTO:lide--></p>
+  <p class="suave pequeno"><!--AUTO:data-->Conta de 27 de dezembro de 2026, sem imposto nem taxas. O mês atual ainda está em aberto. Dados: Banco Central e Bitview.<!--/AUTO:data--></p>
+  <section aria-labelledby="t-prazo"><h2 class="disp" id="t-prazo">Cada R$ 100, por prazo</h2>
+    <div class="tb-w"><!--AUTO:prazos--><table><thead><tr><th scope="col">Há</th><th scope="col">Em bitcoin</th><th scope="col">No CDI</th><th scope="col">Rendeu mais</th></tr></thead><tbody><tr><td>1 ano</td><td>R$ 58</td><td>R$ 114</td><td><span class="c-cdi g">CDI</span></td></tr><tr><td>3 anos</td><td>R$ 136</td><td>R$ 144</td><td><span class="c-cdi g">CDI</span></td></tr><tr><td>5 anos</td><td>R$ 108</td><td>R$ 183</td><td><span class="c-cdi g">CDI</span></td></tr><tr><td>10 anos</td><td>R$ 8.860</td><td>R$ 244</td><td><span class="c-btc g">Bitcoin</span></td></tr></tbody></table><!--/AUTO:prazos--></div>
+  </section>
+  <section aria-labelledby="t-calc"><h2 class="disp" id="t-calc">Faça a conta com o seu valor</h2>
+    <div class="calc">
+      <div class="campos">
+        <div><label for="c-ini">Valor no começo (R$)</label><input id="c-ini" inputmode="numeric" value="1.000" autocomplete="off"></div>
+        <div><label for="c-mes">Mais, por mês (R$)</label><input id="c-mes" inputmode="numeric" value="100" autocomplete="off"></div>
+        <div><label for="c-de">Desde o fim de</label><select id="c-de"></select></div>
+      </div>
+      <div class="res" aria-live="polite"><div class="r-btc"><b id="r-btc">...</b><span>em bitcoin</span></div><div class="r-cdi"><b id="r-cdi">...</b><span>no CDI</span></div><div><b id="r-pou">...</b><span>na poupança</span></div><div><b id="r-ipc">...</b><span>só para empatar com a inflação</span></div></div>
+      <p id="c-frase"></p>
+      <div id="c-graf"></div>
+      <noscript><p>A calculadora precisa de JavaScript. A tabela acima funciona sem ele.</p></noscript>
+    </div>
+  </section>
+  <section aria-labelledby="t-ano"><h2 class="disp" id="t-ano">Tudo depende de quando você entrou</h2>
+    <p class="suave">R$ 100 aplicados no fim de cada ano, até hoje.</p>
+    <div class="tb-w"><!--AUTO:anos--><table><thead><tr><th scope="col">Fim de</th><th scope="col">Em bitcoin</th><th scope="col">No CDI</th><th scope="col">Rendeu mais</th></tr></thead><tbody><tr><td>2025</td><td>R$ 58</td><td>R$ 114</td><td><span class="c-cdi g">CDI</span></td></tr><tr><td>2024</td><td>R$ 48</td><td>R$ 130</td><td><span class="c-cdi g">CDI</span></td></tr><tr><td>2023</td><td>R$ 136</td><td>R$ 144</td><td><span class="c-cdi g">CDI</span></td></tr><tr><td>2022</td><td>R$ 323</td><td>R$ 163</td><td><span class="c-btc g">Bitcoin</span></td></tr><tr><td>2021</td><td>R$ 108</td><td>R$ 183</td><td><span class="c-cdi g">CDI</span></td></tr><tr><td>2020</td><td>R$ 185</td><td>R$ 191</td><td><span class="c-cdi g">CDI</span></td></tr><tr><td>2019</td><td>R$ 965</td><td>R$ 197</td><td><span class="c-btc g">Bitcoin</span></td></tr><tr><td>2018</td><td>R$ 1.940</td><td>R$ 208</td><td><span class="c-btc g">Bitcoin</span></td></tr><tr><td>2017</td><td>R$ 603</td><td>R$ 222</td><td><span class="c-btc g">Bitcoin</span></td></tr><tr><td>2016</td><td>R$ 8.860</td><td>R$ 244</td><td><span class="c-btc g">Bitcoin</span></td></tr><tr><td>2015</td><td>R$ 16.542</td><td>R$ 278</td><td><span class="c-btc g">Bitcoin</span></td></tr></tbody></table><!--/AUTO:anos--></div>
+  </section>
+  <div class="convite"><p><b>Esta é uma das contas do Painel Brasil.</b> Com a conta grátis você também vê quanto o brasileiro paga a mais pelo bitcoin, os fundos daqui e em que fase do ciclo o preço está. Só o e-mail, sem cartão.</p><a class="btn" href="../cadastro/?utm_source=site&amp;utm_medium=pagina-aberta&amp;utm_campaign=bitcoin-x-cdi">Criar conta grátis</a></div>
+  <section aria-labelledby="t-como"><h2 class="disp" id="t-como">Como a conta é feita</h2>
+    <details><summary>De onde vêm os números?</summary><p>O preço do bitcoin em dólar é o último fechamento do mês no Bitview (bitview.space, CC BY 4.0), convertido pelo dólar de venda do fim do mês do Banco Central. CDI, poupança e IPCA são as taxas mensais publicadas pelo Banco Central. O mês atual ainda está em aberto e muda todo dia.</p></details>
+    <details><summary>A conta desconta imposto e taxas?</summary><p>Não. Os dois lados aparecem sem imposto, taxa de corretora ou spread. O CDI está em 100% da taxa, sem o imposto de renda da aplicação. Na vida real, os dois rendem menos do que aqui.</p></details>
+    <details><summary>Como funciona o aporte mensal?</summary><p>O primeiro valor entra no fim do mês escolhido. Depois, o valor mensal entra no fim de cada mês, até o mês passado. O mesmo dinheiro vai para o bitcoin, para o CDI e para a poupança, nas mesmas datas.</p></details>
+    <details><summary>O bitcoin vai ganhar do CDI daqui para a frente?</summary><p>Ninguém sabe. O CDI rende um pouco todo mês. O bitcoin já caiu mais de 70% em reais duas vezes desde 2015 e pode cair de novo. Esta página mostra o passado, e o passado não garante o futuro.</p></details>
+  </section>
+  <p class="educativo suave pequeno" style="margin-top:32px">Conteúdo educativo, não é recomendação de investimento.</p>
+</div></div></main>
+<footer><div class="wrap">Estratégia Bitcoin · conteúdo educativo, não é recomendação de investimento. <a class="link" href="../termos/">Termos</a> · <a class="link" href="../privacidade/">Privacidade</a></div></footer>
+<script src="../assets/abertas.js?v=27ac7262" defer></script>
+<script id="cab-eb-js">(function(){var b=document.querySelector('.menu-eb'),m=document.getElementById('menu-eb');if(!b||!m)return;
+b.addEventListener('click',function(){var a=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',a?'false':'true');m.hidden=a;});
+m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.hidden=true;b.setAttribute('aria-expanded','false');}});})();</script>
+</body>
+</html>
