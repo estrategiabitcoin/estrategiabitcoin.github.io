@@ -19,3 +19,7 @@ verify_jwt = false
 [functions.ingerir]
 # Quem chama é o servidor do nó do EB, com o cabeçalho x-ingerir-token (segredo INGERIR_TOKEN).
 verify_jwt = false
+
+[functions.telegram]
+# Quem chama é o Telegram; a função confere o cabeçalho X-Telegram-Bot-Api-Secret-Token com o vault.
+verify_jwt = false

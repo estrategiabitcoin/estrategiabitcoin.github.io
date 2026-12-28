@@ -107,11 +107,16 @@ export function criarBuscarPreco(fetchFn: typeof fetch = fetch, agora: () => Dat
 }
 
 // Telegram: o bot posta no canal privado "EB Pro · Alertas". O token fica no segredo TELEGRAM_BOT_TOKEN.
-export interface CanalTelegram { id: string; titulo: string }
+export interface ChatTelegram { id: string; tipo: string; titulo: string; situacao: string }
 export interface Telegram {
   configurado(): boolean;
   enviar(chatId: string, html: string): Promise<boolean>;
-  descobrirCanal(): Promise<CanalTelegram | null>;
+  // Conversa direta: diz também quando a pessoa bloqueou o bot, para o sistema parar de tentar.
+  enviarPessoal(chatId: string, html: string): Promise<"ok" | "bloqueado" | "falhou">;
+  // conversas: false = só canais e grupos (antes de a página /alertas/ estar no ar); true = também a conversa direta.
+  ligarWebhook(url: string, segredo: string, conversas: boolean): Promise<boolean>;
+  situacaoWebhook(): Promise<{ url: string; pendentes: number; erro: string | null } | null>;
+  situacaoNoChat(chatId: string): Promise<string | null>;   // administrator, member, left… do próprio bot
   criarConvite(chatId: string, validadeSegundos?: number): Promise<string | null>;   // cada convite aceita uma pessoa só
   nomeDoBot(): Promise<string | null>;
 }
@@ -121,33 +126,43 @@ export function escaparHtml(t: string): string {
 }
 
 export function criarTelegram(token: string, fetchFn: typeof fetch = fetch): Telegram {
-  const api = async (metodo: string, corpo: Record<string, unknown> = {}) => {
+  const chamar = async (metodo: string, corpo: Record<string, unknown> = {}) => {
     const r = await fetchFn(`https://api.telegram.org/bot${token}/${metodo}`, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo),
     });
     const j = await r.json().catch(() => null) as { ok?: boolean; result?: unknown; description?: string } | null;
-    if (!r.ok || !j?.ok) { console.error("[telegram]", metodo, r.status, j?.description ?? ""); return null; }
-    return j.result;
+    const ok = r.ok && !!j?.ok;
+    if (!ok) console.error("[telegram]", metodo, r.status, j?.description ?? "");
+    return { ok, status: r.status, result: ok ? j!.result : null };
   };
+  const api = async (metodo: string, corpo: Record<string, unknown> = {}) => (await chamar(metodo, corpo)).result;
+  const mensagem = (chatId: string, html: string) => ({ chat_id: chatId, text: html.slice(0, 4000), parse_mode: "HTML", link_preview_options: { is_disabled: true } });
   return {
     configurado: () => !!token,
     async enviar(chatId, html) {
       if (!token || !chatId) return false;
-      const res = await api("sendMessage", { chat_id: chatId, text: html.slice(0, 4000), parse_mode: "HTML", link_preview_options: { is_disabled: true } });
-      return res != null;
+      return (await chamar("sendMessage", mensagem(chatId, html))).ok;
     },
-    // O canal em que o bot virou administrador (ou o último canal em que ele leu uma mensagem), nas últimas 24 horas.
-    async descobrirCanal() {
-      if (!token) return null;
-      const ups = await api("getUpdates", { allowed_updates: ["my_chat_member", "channel_post"], limit: 100 }) as any[] | null;
-      let achado: CanalTelegram | null = null;
-      for (const u of ups ?? []) {
-        const m = u.my_chat_member, c = m?.chat ?? u.channel_post?.chat;
-        if (!c || c.type !== "channel") continue;
-        if (m && !["administrator", "creator"].includes(m.new_chat_member?.status)) { if (achado?.id === String(c.id)) achado = null; continue; }
-        achado = { id: String(c.id), titulo: String(c.title ?? "") };
-      }
-      return achado;
+    async enviarPessoal(chatId, html) {
+      if (!token || !chatId) return "falhou";
+      try {
+        const r = await chamar("sendMessage", mensagem(chatId, html));
+        return r.ok ? "ok" : r.status === 403 ? "bloqueado" : "falhou";
+      } catch (_) { return "falhou"; }
+    },
+    async ligarWebhook(url, segredo, conversas) {
+      if (!token) return false;
+      return (await chamar("setWebhook", { url, secret_token: segredo, allowed_updates: ["my_chat_member", "channel_post", ...(conversas ? ["message"] : [])], max_connections: 10 })).ok;
+    },
+    async situacaoWebhook() {
+      const r = await api("getWebhookInfo") as { url?: string; pending_update_count?: number; last_error_message?: string } | null;
+      return r ? { url: r.url ?? "", pendentes: r.pending_update_count ?? 0, erro: r.last_error_message ?? null } : null;
+    },
+    async situacaoNoChat(chatId) {
+      const eu = await api("getMe") as { id?: number } | null;
+      if (!eu?.id) return null;
+      const m = await api("getChatMember", { chat_id: chatId, user_id: eu.id }) as { status?: string } | null;
+      return m?.status ?? null;
     },
     async criarConvite(chatId, validadeSegundos) {
       const res = await api("createChatInviteLink", { chat_id: chatId, name: "EB Pro", member_limit: 1,

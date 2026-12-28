@@ -33,9 +33,9 @@
           erro.textContent = e.status === 429 ? "Muitas tentativas. Espere um minuto e tente de novo." : "Não foi possível enviar agora. Tente de novo.";
         });
     });
-    box.appendChild(el("p", {class:"rotulo", text:"EB Pro"}));
-    box.appendChild(titulo("Entrar na área Pro"));
-    box.appendChild(el("p", {text:"Sem senha: digite o e-mail que você usou na compra e enviamos um link de acesso."}));
+    box.appendChild(el("p", {class:"rotulo", text:"Estratégia Bitcoin"}));
+    box.appendChild(titulo("Entrar"));
+    box.appendChild(el("p", {text:"Sem senha: digite o seu e-mail e enviamos um link de acesso. Se você comprou um plano, use o e-mail da compra."}));
     box.appendChild(el("div", {style:"margin-top:20px"}, [f]));
     input.focus();
   }
