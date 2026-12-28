@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-28T14:55+00:00",
+ "gerado_em": "2026-12-28T20:51+00:00",
  "fontes": "Câmara dos Deputados e Senado Federal, dados abertos.",
  "avisos": [],
  "camara": [
@@ -918,6 +918,6 @@
  "teste_senado": [
   "https://legis.senado.leg.br/dadosabertos/processo?sigla=PL&tramitando=S -> 4554 itens; exemplo: {\"autoria\": \"Câmara dos Deputados\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 140552, \"dataApresentacao\": \"2019-11-07\", \"dataSituacaoAtual\": \"2026-04-14\", \"dataUltimaAtualizacao\": \"2026-12-17T12:44:27.971\", \"ementa\": \"Altera a Lei nº 9.074, de 7 de julho de 1995, para estabelecer indenização mínima de 20% (vinte por cento) do valor da terra nua no caso da instituição de servidão administrativa para a implantação de linha de transmissão ou de distribuição de energia elétrica em área rural.\", \"enteIdentificador\": \"SF\", \"id\": 7834913, \"identificacao\": \"PL 168/2020\", \"objetivo\": \"Revisora\", \"si",
   "https://legis.senado.leg.br/dadosabertos/processo?sigla=PLP&tramitando=S -> 294 itens; exemplo: {\"autoria\": \"Senador Jorginho Mello (PL/SC)\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 140516, \"dataApresentacao\": \"2019-12-19\", \"dataSituacaoAtual\": \"2023-02-02\", \"dataUltimaAtualizacao\": \"2026-12-17T12:44:27.975\", \"ementa\": \"Altera a Lei 4.595, de 31 de dezembro de 1964, que dispõe sobre a Política e as Instituições Monetárias, Bancárias e Creditícias, Cria o Conselho Monetário Nacional e dá outras providências, para vedar a instituição, no Sistema Financeiro Nacional, de cobrança de tarifas por disponibilização de serviços sem a efetiva utilização pelo usuário.\", \"enteIdentificador\": \"S",
-  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PDL&tramitando=S -> erro HTTP Error 503: Service Unavailable"
+  "detalhe 8154585 -> chaves: ['ano', 'casaidentificadora', 'codigomateria', 'comissaompv', 'conteudo.ementa', 'conteudo.id', 'conteudo.idtipo', 'conteudo.siglatipo', 'conteudo.tipo', 'conteudo.tiponormaindicada', 'datainicioefetivo', 'datasituacaoatual', 'descricaosigla', 'documento.casaleitura', 'documento.dataapresentacao', 'documento.dataleitura', 'documento.id', 'documento.indexacao', 'documento.resumoautoria', 'documento.siglatipo', 'documento.tipo', 'documento.url', 'dthultimaatualizacao', 'id', 'identificacao', 'identificacaoprocessoinicial', 'idprocessocasainicial', 'numero', 'objetivo', 'sigla', 'siglacasainiciadora', 'siglaenteidentificador', 'siglasituacaoatual', 'situacaoatual', 'tramitando', 'ultimainformacaoatualizada']"
  ]
 }
