@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>try{var t=localStorage.getItem("eb-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="../assets/tema.js?v=962a457a"></script>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="../assets/marca/favicon.png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prêmio Brasil: quanto o bitcoin custa a mais no Brasil hoje</title>
+<meta name="description" content="A diferença entre o preço do bitcoin nas corretoras brasileiras e o preço lá fora, em porcentagem, atualizada todo dia.">
+<link rel="canonical" href="https://estrategiabitcoin.com.br/premio-brasil/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prêmio Brasil: quanto o bitcoin custa a mais no Brasil hoje">
+<meta property="og:description" content="A diferença entre o preço do bitcoin nas corretoras brasileiras e o preço lá fora, em porcentagem, atualizada todo dia.">
+<meta property="og:image" content="https://estrategiabitcoin.com.br/assets/marca/og.png">
+<meta property="og:url" content="https://estrategiabitcoin.com.br/premio-brasil/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/pro/pro.css?v=0bbc9268">
+<style>
+/* Páginas abertas do EB (sem conta): Bitcoin x CDI e Prêmio Brasil. Os números entre marcadores AUTO vêm de scripts/paginas_abertas.py. */
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--btc:light-dark(#b45f06,#f5a524);--cdi:light-dark(#1d4ed8,#8fb0ee)}
+.aberta{max-width:860px;margin:0 auto}
+.aberta h1.disp{font-size:clamp(2rem,5.6vw,3rem)} .aberta .lide{font-size:1.14rem;max-width:40em;margin:0 0 8px}
+.aberta section{margin-top:48px} .aberta h2.disp{margin-top:0}
+.tb-w{overflow-x:auto} .aberta table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:12px}
+.aberta th,.aberta td{padding:12px 10px;border-bottom:1px solid var(--linha);text-align:right;white-space:nowrap} .aberta th:first-child,.aberta td:first-child{text-align:left}
+.aberta thead th{font-size:.82rem;color:var(--texto-suave);font-weight:600} .aberta td b{font-weight:700} .aberta .g{font-weight:700}
+.c-btc{color:var(--btc)} .c-cdi{color:var(--cdi)}
+.convite{border:1px solid var(--linha);border-left:4px solid var(--amarelo-ouro);border-radius:12px;background:var(--superficie);padding:24px;margin-top:48px} .convite p{margin:0 0 16px}
+.aberta details{border-top:1px solid var(--linha);padding:14px 0} .aberta summary{cursor:pointer;font-weight:600} .aberta details p{margin:10px 0 0;color:var(--texto-suave)}
+.hoje{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px} .hoje .numero b{font-size:2.1rem}
+.fig svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.hoje{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style id="cab-eb">
+/* Cabeçalho único do site: mesmos valores de assets/eb.css (brand kit). Não editar página por página. */
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.top{position:sticky;top:0;z-index:30;background:rgba(13,14,16,.9);background:light-dark(rgba(255,255,255,0.9), rgba(13,14,16,.9));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #26272c;border-bottom:1px solid light-dark(#e3e5e9, #26272c)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px;min-height:0;max-width:1180px;margin:0 auto;padding:0 24px}
+.top .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;color:light-dark(#131416, #fff)}
+.top .logo img{width:40px;height:auto;border-radius:2px}
+.top .logo b{font-family:"Inter Tight","SF Pro Display",system-ui,sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.top .nav{display:flex;gap:26px;margin-left:auto;font-size:.92rem}
+.top .nav a{font-weight:600;font-size:.92rem;text-decoration:none;color:#a3a3a3;color:light-dark(#565962, #a3a3a3)}
+.top .nav a:hover,.top .nav a[aria-current]{color:#fff;color:light-dark(#131416, #fff)}
+.top .btn-pro{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-family:Inter,"SF Pro Text",system-ui,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:8px;border:1.5px solid rgba(255,255,255,.45);border:1.5px solid light-dark(rgba(15,23,42,0.405), rgba(255,255,255,.45));color:#fff;color:light-dark(#131416, #fff);white-space:nowrap}
+.top .btn-pro:hover{border-color:#fff;border-color:light-dark(#858b93, #fff);background:rgba(255,255,255,.06);background:light-dark(rgba(15,23,42,0.054), rgba(255,255,255,.06))}
+.top .menu-eb{display:none;margin-left:auto;width:44px;height:44px;place-items:center;background:transparent;border:1px solid #333;border:1px solid light-dark(#d6d9de, #333);border-radius:8px;color:#fff;color:light-dark(#131416, #fff);cursor:pointer}
+.top .menu-mob{display:block;margin:0;border-top:1px solid #26272c;border-top:1px solid light-dark(#e3e5e9, #26272c);padding:8px 24px 16px;background:#0d0e10;background:light-dark(#f5f6f8, #0d0e10)}
+.top .menu-mob[hidden]{display:none}
+.top .menu-mob a{display:block;padding:12px 0;border-bottom:1px solid #333;border-bottom:1px solid light-dark(#d6d9de, #333);text-decoration:none;font-weight:600;color:#fff;color:light-dark(#131416, #fff)}
+.top .menu-mob a:last-child{border-bottom:0}
+@media (max-width:860px){.top .nav,.top .btn-pro{display:none}.top .menu-eb{display:grid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Estratégia Bitcoin, início"><img src="../assets/marca/logo.png" alt="" width="40" height="29"><b>Estratégia Bitcoin</b></a>
+    <nav class="nav" aria-label="Principal"><a href="../indicadores/">Plataforma</a><a href="../paineis/#brasil" aria-current="page">Brasil</a><a href="../#pesquisa">Pesquisa</a><a href="../biblioteca/">Biblioteca</a><a href="../planos/">Planos</a></nav>
+    <a class="btn-pro" href="../cadastro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=topo">Criar conta grátis</a>
+    <button class="menu-eb" type="button" aria-expanded="false" aria-controls="menu-eb" aria-label="Abrir menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav class="menu-mob" id="menu-eb" aria-label="Menu" hidden><a href="../indicadores/">Plataforma: o ciclo hoje</a><a href="../graficos/">Gráficos: todas as métricas</a><a href="../brasil/">Bitcoin no Brasil</a><a href="../etfs/">ETFs de bitcoin</a><a href="../#pesquisa">Pesquisa e textos</a><a href="../biblioteca/">Biblioteca gratuita</a><a href="../relatorio/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">Relatório 2027 grátis</a><a href="../pro/?utm_source=site&amp;utm_medium=eb&amp;utm_campaign=menu">EB Pro</a></nav>
+</header>
+<main><div class="wrap"><div class="aberta">
+
+  <h1 class="disp">Prêmio Brasil: o bitcoin está mais caro aqui?</h1>
+  <p class="lide"><!--AUTO:lide-->Nos últimos 30 dias, o bitcoin custou em geral 0,89% mais caro no Brasil do que lá fora. Está dentro do normal.<!--/AUTO:lide--></p>
+  <p class="suave pequeno"><!--AUTO:data-->Leitura de 27 de dezembro de 2026, atualizada todo dia. Histórico desde 2020.<!--/AUTO:data--></p>
+  <!--AUTO:cartoes--><div class="hoje"><div class="cartao numero"><b>+0,89%</b><span>mediana dos últimos 30 dias</span></div><div class="cartao numero"><b>+0,2% a +1,0%</b><span>faixa normal desde 2020</span></div></div><!--/AUTO:cartoes-->
+  <section aria-labelledby="t-45"><h2 class="disp" id="t-45">Onde estamos na régua</h2>
+    <div class="fig"><!--AUTO:grafico--><svg viewBox="0 0 860 150" role="img" aria-label="Régua do Prêmio Brasil: +0,89%, com a faixa normal de +0,2% a +1,0%"><rect x="24" y="64" width="812" height="28" rx="6" fill="var(--linha)"/><rect x="274.1" y="64" width="160.0" height="28" fill="var(--cdi)" opacity=".55"/><rect x="404.1" y="52" width="6" height="52" rx="3" fill="var(--btc)"/><text x="407.1" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="var(--btc)">+0,89%</text><line x1="24.0" x2="24.0" y1="92" y2="100" stroke="var(--texto-suave)"/><text x="24.0" y="122" text-anchor="middle" font-size="15" fill="var(--texto-suave)">−1%</text><line x1="227.0" x2="227.0" y1="92" y2="100" stroke="var(--texto-suave)"/><text x="227.0" y="122" text-anchor="middle" font-size="15" fill="var(--texto-suave)">0%</text><line x1="430.0" x2="430.0" y1="92" y2="100" stroke="var(--texto-suave)"/><text x="430.0" y="122" text-anchor="middle" font-size="15" fill="var(--texto-suave)">+1%</text><line x1="633.0" x2="633.0" y1="92" y2="100" stroke="var(--texto-suave)"/><text x="633.0" y="122" text-anchor="middle" font-size="15" fill="var(--texto-suave)">+2%</text><line x1="836.0" x2="836.0" y1="92" y2="100" stroke="var(--texto-suave)"/><text x="836.0" y="122" text-anchor="middle" font-size="15" fill="var(--texto-suave)">+3%</text></svg><!--/AUTO:grafico--></div>
+    <p class="suave pequeno">A faixa azul é o normal: desde 2020, a mediana de 30 dias ficou dentro dela em 8 de cada 10 dias.</p>
+  </section>
+  <section aria-labelledby="t-ex"><h2 class="disp" id="t-ex">O que isso muda no seu bolso</h2><!--AUTO:exemplo--><p>Numa compra de R$ 1.000 feita aqui, isso dá cerca de R$ 9 a mais do que o preço de fora. A taxa da corretora e o spread entram por cima. Compare o preço final entre corretoras antes de comprar.</p><!--/AUTO:exemplo--></section>
+  <div class="convite"><p><b>Quer ver mais?</b> A conta grátis abre o Painel Brasil, com o bitcoin contra o CDI, os fundos brasileiros e 1 alerta à sua escolha. Só o e-mail, sem cartão.</p><a class="btn" href="../cadastro/?utm_source=site&amp;utm_medium=pagina-aberta&amp;utm_campaign=premio-brasil">Criar conta grátis</a></div>
+  <section aria-labelledby="t-como"><h2 class="disp" id="t-como">Como a conta é feita</h2>
+    <details><summary>Qual é a fórmula?</summary><p>Prêmio = preço do bitcoin em reais no Mercado Bitcoin ÷ (preço global em dólar × dólar do dia no Banco Central) − 1. O preço global é o fechamento diário do Bitview (bitview.space, CC BY 4.0). O indicador é próprio do Estratégia Bitcoin.</p></details>
+    <details><summary>Por que a mediana de 30 dias?</summary><p>O dólar do Banco Central sai no começo da tarde e o preço das corretoras fecha às 21h. Num dia agitado, só essa diferença de horário já cria um prêmio falso, para cima ou para baixo. A mediana de 30 dias tira esse ruído.</p></details>
+    <details><summary>Por que o bitcoin custa mais no Brasil?</summary><p>Trazer bitcoin de fora custa: câmbio, impostos e a margem de quem faz a ponte. Quando a procura aqui sobe mais rápido do que essa ponte consegue atender, a diferença aumenta. Quando muita gente vende em reais, ela encolhe e pode ficar negativa.</p></details>
+    <details><summary>Prêmio baixo é hora de comprar?</summary><p>Não é o que o número diz. Ele mostra se o preço em reais está colado no preço de fora. Não mostra se o bitcoin vai subir ou cair.</p></details>
+    <details><summary>Posso citar este número?</summary><p>Pode, com o crédito "Prêmio Brasil, Estratégia Bitcoin" e o link desta página.</p></details>
+  </section>
+  <p class="suave pequeno" style="margin-top:32px">Veja também: <a class="link" href="../bitcoin-x-cdi/">Bitcoin x CDI, em 1, 3, 5 e 10 anos</a>. Conteúdo educativo, não é recomendação de investimento.</p>
+</div></div></main>
+<footer><div class="wrap">Estratégia Bitcoin · conteúdo educativo, não é recomendação de investimento. <a class="link" href="../termos/">Termos</a> · <a class="link" href="../privacidade/">Privacidade</a></div></footer>
+<script id="cab-eb-js">(function(){var b=document.querySelector('.menu-eb'),m=document.getElementById('menu-eb');if(!b||!m)return;
+b.addEventListener('click',function(){var a=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',a?'false':'true');m.hidden=a;});
+m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.hidden=true;b.setAttribute('aria-expanded','false');}});})();</script>
+</body>
+</html>
