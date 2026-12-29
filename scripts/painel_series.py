@@ -77,6 +77,8 @@ def montar(cm, sth, lth, anterior):
     iss = [num(r, "IssTotUSD") for r in cm]
     iss365 = media_movel(iss, 365)
     puell = [iss[i] / iss365[i] if iss[i] is not None and iss365[i] else None for i in range(len(cm))]
+    if datas and datas[-1] >= datetime.now(timezone.utc).date().isoformat():
+        puell[-1] = None   # a emissão do dia em andamento é parcial: o Puell só vale com o dia (UTC) fechado
     adr = [num(r, "AdrActCnt") for r in cm]
     adr7 = media_movel(adr, 7)
     tx7 = media_movel([num(r, "TxCnt") for r in cm], 7)
@@ -216,10 +218,18 @@ if __name__ == "__main__":
         Z = json.load(open(p_z))
     except Exception:
         Z = {"desde": u["data"], "cols": ["d", "zona", "mvrv", "preco", "realizado", "gravado_em"], "linhas": []}
-    if not Z["linhas"] or Z["linhas"][-1][0] < u["data"]:
-        Z["linhas"].append([u["data"], u["zona"], u["mvrv"], u["preco"], u["realizado"], dados["gerado_em"]])
-        Z["nota"] = ("Cada linha é gravada no dia e não muda depois, mesmo que a fonte revise o dado: "
-                     "é o que a Escala de Richter dizia naquele dia.")
+    # Grava todo dia já fechado (UTC) que ainda não tem linha, com o valor do fechamento. Assim um dia em que o robô
+    # não rodou entra na execução seguinte. Linha que já existe nunca é tocada.
+    tem = {r[0] for r in Z["linhas"]}
+    hoje_utc = datetime.now(timezone.utc).date().isoformat()
+    novas = [[r[0], zona(r[1] / r[2]), r[3], r[1], r[2], dados["gerado_em"]] for r in dados["diario"]
+             if Z["desde"] <= r[0] < min(u["data"], hoje_utc) and r[0] not in tem and r[1] and r[2]]
+    if novas:
+        Z["linhas"] = sorted(Z["linhas"] + novas, key=lambda r: r[0])
+        Z["nota"] = ("Cada linha é gravada uma vez e não muda depois, mesmo que a fonte revise o dado. Até 29/12/2026 a "
+                     "leitura era feita durante o dia; desde 30/12/2026 é a do fechamento do dia (UTC). Os dias 24, 25 e "
+                     "26/12/2026, em que a atualização falhou, entraram em 29/12/2026 com o valor do fechamento. "
+                     "gravado_em diz quando cada linha foi escrita.")
         with open(p_z, "w") as f:
             json.dump(Z, f, ensure_ascii=False, separators=(",", ":"))
     print(f"ok: {u['data']} · preço {u['preco']} · realizado {u['realizado']} · MVRV {u['mvrv']} · zona {u['zona']} · {len(dados['semanal'])} semanas")

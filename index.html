@@ -222,7 +222,7 @@
         <thead><tr><th>Dia</th><th>Zona gravada</th><th class="n">MVRV</th><th class="n">Preço</th></tr></thead>
         <tbody id="cong"><tr><td colspan="4" style="color:var(--texto-fraco)">Carregando a leitura congelada.</td></tr></tbody>
       </table>
-      <p class="hist-n" id="cong-n">A zona de cada dia é gravada no próprio dia e nunca mais muda: é o registro público do que a Escala dizia em cada data.</p>
+      <p class="hist-n" id="cong-n">A zona de cada dia é gravada depois do fechamento (UTC) e nunca mais muda: é o registro público do que a Escala dizia em cada data.</p>
     </div>
     <div class="card hist">
       <p class="rot" style="margin-bottom:12px">Preço do bitcoin e a zona de cada semana, desde 2011 (escala log)</p>
@@ -240,7 +240,7 @@
       <p class="l">Quem investe em reais tem outras perguntas: o brasileiro está pagando mais caro? O bitcoin ganhou do CDI? Quanto se paga de imposto? Os fundos daqui estão captando? A plataforma responde com dado público, atualizado sozinho.</p>
     </div>
     <div class="br-g">
-      <div class="card"><span class="rot">Bitcoin em reais</span><b class="num" id="b-brl">...</b><span class="s" id="b-brl-s">fim do mês, Bitview × PTAX</span></div>
+      <div class="card"><span class="rot">Bitcoin em reais</span><b class="num" id="b-brl">...</b><span class="s" id="b-brl-s">fechamento do dia, Bitview × PTAX</span></div>
       <div class="card"><span class="rot">Prêmio Brasil</span><b class="num" id="b-pr">...</b><span class="s" id="b-pr-s">mediana de 30 dias</span></div>
       <div class="card"><span class="rot">Fundos de bitcoin no Brasil</span><b class="num" id="b-fu">...</b><span class="s" id="b-fu-s">patrimônio somado, CVM</span></div>
       <div class="card"><span class="rot">Selic e juro real</span><b class="num" id="b-se">...</b><span class="s" id="b-se-s">Banco Central e IBGE</span></div>
@@ -393,7 +393,7 @@
       cartao({id:"realizado",nome:"Preço realizado",v:usd(u2.realizado),s:"preço "+sinal(u2.desvio_pct)+" em relação a ele",series:[{v:col("preco"),c:"#ffffff",w:1.2},{v:col("realizado"),c:"#fddd10"}],op:{log:true}});
     }
     if(E&&E.fluxos){var fl=E.fluxos.slice(-60),f30=E.fluxos.slice(-30).reduce(function(a,x){return a+Number(x[1]||0);},0);
-      cartao({id:"etf-fluxo",d:365,nome:"Fluxo dos ETFs dos EUA",v:(f30>0?"+":"−")+br(Math.abs(f30),0)+" BTC",s:(f30>0?"entrada":"saída")+" líquida em 30 dias",series:[{v:fl.map(function(x){return x[1];})}],op:{barras:true}});}
+      cartao({id:"etf-fluxo",d:365,nome:"Fluxo dos ETFs dos EUA",v:(f30>0?"+":"−")+br(Math.abs(f30),0)+" BTC",s:(f30>0?"entrada":"saída")+" líquida em 30 pregões",series:[{v:fl.map(function(x){return x[1];})}],op:{barras:true}});}
     if(P&&P.premio){var pc=P.premio.cols,ip=pc.indexOf("premio_pct"),pr=P.premio.linhas.map(function(x){return x[ip];}),rs=P.premio.resumo||{};
       cartao({id:"premio",conta:1,nome:"Prêmio Brasil",v:rs.m30!=null?sinal(rs.m30,2):"sem dado",s:"mediana de 30 dias · faixa normal "+(rs.p10!=null?sinal(rs.p10,1)+" a "+sinal(rs.p90,1):""),series:[{v:pr,c:"#fddd10"}],op:{linhas:[{v:0,c:"#6e717a"}]}});}
     if(S&&S.semanal){var u3=S.ultimo,ip2=S.cols.indexOf("puell");
@@ -418,16 +418,18 @@
       var ano="";H.forEach(function(x,i){var a=x[0].slice(0,4);if(a!==ano){ano=a;if(+a%2===1)g+="<text x='"+(i*bw).toFixed(1)+"' y='"+(Hd-6)+"' fill='#6e717a' font-size='10' font-family='IBM Plex Mono'>"+a+"</text>";}});
       $("hist").innerHTML=g;
       var at=zonaDe(H[n-1][iM]),k=n-1;while(k>0&&zonaDe(H[k-1][iM])===at)k--;
-      $("est").innerHTML="<div><b>"+br(cont.acumulacao/n*100,0)+"%</b><span>das semanas em acumulação</span></div><div><b>"+br(cont.euforia/n*100,0)+"%</b><span>das semanas em euforia</span></div><div><b class='dt'>"+dm(H[k][0])+"</b><span>início da fase atual ("+ZN[at].n.toLowerCase()+")</span></div>";
+      /* o dia da virada sai da série diária; a semanal só entra se a fase for mais longa que ela */
+      var ini=H[k][0],D=S.diario||[];if(D.length){var q=D.length-1;while(q>0&&zonaDe(D[q-1][iM])===at)q--;if(q>0)ini=D[q][0];}
+      $("est").innerHTML="<div><b>"+br(cont.acumulacao/n*100,0)+"%</b><span>das semanas em acumulação</span></div><div><b>"+br(cont.euforia/n*100,0)+"%</b><span>das semanas em euforia</span></div><div><b class='dt'>"+dm(ini)+"</b><span>início da fase atual ("+ZN[at].n.toLowerCase()+")</span></div>";
     }
     if(Z&&Z.linhas){var zc=Z.cols,L2=Z.linhas.map(function(a){var o={};zc.forEach(function(kk,i){o[kk]=a[i];});return o;}).reverse().slice(0,5);
       $("cong").innerHTML=L2.map(function(o){var z=ZN[o.zona]||ZN.intermediaria;return "<tr><td>"+dm(o.d)+"</td><td style='color:"+z.c+";font-weight:600'>"+z.n+"</td><td class='n'>"+br(o.mvrv,3)+"</td><td class='n'>"+usd(o.preco)+"</td></tr>";}).join("");
-      $("cong-n").textContent="A zona de cada dia é gravada no próprio dia e nunca mais muda, mesmo que a fonte revise o dado depois. Gravando desde "+dm(Z.desde)+".";}
+      $("cong-n").textContent="A zona de cada dia é gravada depois do fechamento (UTC) e nunca mais muda, mesmo que a fonte revise o dado. Gravando desde "+dm(Z.desde)+"; até 29/12/2026 a leitura era feita durante o dia, e 24 a 26/12/2026 entraram depois.";}
     /* 4. Brasil */
-    if(P&&P.mensal){var mc2=P.mensal.cols,ib2=mc2.indexOf("btc_brl"),ul=P.mensal.linhas[P.mensal.linhas.length-1];$("b-brl").textContent="R$ "+br(ul[ib2],0);}
+    if(P&&P.reais&&P.reais.linhas.length){var ul=P.reais.linhas[P.reais.linhas.length-1];$("b-brl").textContent="R$ "+br(ul[P.reais.cols.indexOf("btc_brl")],0);$("b-brl-s").textContent="fechamento de "+dm(ul[0])+", Bitview × PTAX";}
     if(P&&P.premio&&P.premio.resumo){var rs2=P.premio.resumo;$("b-pr").textContent=sinal(rs2.m30,2);$("b-pr-s").textContent="mediana de 30 dias; normal de "+sinal(rs2.p10,1)+" a "+sinal(rs2.p90,1);}
     if(B&&B.fundos){var pl=B.fundos.reduce(function(a,f){return a+(f.pl||0);},0);$("b-fu").textContent="R$ "+br(pl/1e6,0)+" mi";$("b-fu-s").textContent=B.fundos.length+" fundos abertos ao público, CVM";}
-    if(P&&P.hoje){$("b-se").textContent=br(P.hoje.selic_meta,2)+"%";$("b-se-s").textContent="juro real de "+br(P.hoje.juro_real,1)+"% ao ano";}
+    if(P&&P.hoje){$("b-se").textContent=br(P.hoje.selic_meta,2)+"%";$("b-se-s").textContent="juro real de "+br(P.hoje.juro_real,1)+"%, descontado o IPCA dos últimos 12 meses";}
   });
 })();
 </script>

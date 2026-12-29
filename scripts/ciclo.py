@@ -136,6 +136,8 @@ def calendario(brutos, hoje):
         dias.pop()
         for k in cols:
             cols[k].pop()
+    if dias and dias[-1] >= hoje.isoformat() and "puell" in cols:
+        cols["puell"][-1] = None                       # emissão parcial: o Puell só vale com o dia (UTC) fechado
     return dias, cols
 
 # ------------------------------------------------------------------ contas
@@ -280,6 +282,11 @@ def montar(dias, cols, agora=None):
     listas, contagem, bits = [], {}, {}
     for L in LISTAS:
         estados = [acesos(ind, s) for s in L["sinais"]]
+        for s, e in zip(L["sinais"], estados):         # indicador sem valor hoje: vale o último, como na lista de sinais
+            if e[hoje_i] is None:
+                pos, _ = ultimo(ind[s[1]], hoje_i)
+                if pos is not None:
+                    e[hoje_i] = e[pos]
         n = [None] * len(dias)
         b = [0] * len(dias)
         for i in range(len(dias)):

@@ -79,6 +79,16 @@
   /* série do COT da CME convertida de contratos (5 BTC cada) para BTC */
   function cme(d, k){ return bv(d, k).map(function(v){ return v == null ? null : v * 5; }); }
   function soma(ls){ return ls[0].map(function(_, i){ var t = 0, ok = false; ls.forEach(function(l){ if(l[i] != null){ t += l[i]; ok = true; } }); return ok ? t : null; }); }
+  /* tira o dia em andamento (UTC): a emissão do dia só fecha à meia-noite, então o Puell de hoje seria parcial */
+  function fechado(d, v){ var h = new Date().toISOString().slice(0, 10); return v.map(function(x, i){ return String(d[i][0]).slice(0, 10) >= h ? null : x; }); }
+  /* tempo na zona com o dia exato da troca nos últimos 400 dias (série diária); antes disso, a semanal */
+  function tempoZonaFina(d){
+    var iM = estado.scols.indexOf("mvrv"), dia = estado.sd || [];
+    if(iM < 0 || !dia.length) return tempoZona(d, sc(d, "mvrv"));
+    var tudo = d.filter(function(r){ return r[0] < dia[0][0]; }).concat(dia), t = tempoZona(tudo, col(tudo, iM)), mapa = {};
+    tudo.forEach(function(r, i){ mapa[r[0]] = t[i]; });
+    return d.map(function(r){ return mapa[r[0]] == null ? null : mapa[r[0]]; });
+  }
   /* dias seguidos na mesma zona da Escala de Richter (MVRV < 1, de 1 a 3, 3 ou mais), contados nas datas da série */
   function tempoZona(d, mv){
     var out = [], z0 = null, ini = null;
@@ -157,7 +167,7 @@
        linhas:function(d){ return [{nome:"Percentil do MVRV", cor:C.ouro, v:sc(d,"mvrv_pct")}]; },
        texto:"Em que ponto da história o MVRV de hoje está: 10% quer dizer que em só 10% dos dias até aquela data ele esteve mais baixo. Tira o efeito de o MVRV de cada ciclo ser menor que o do anterior."},
       {id:"tempo-zona", nivel:2, fonte:"s", nome:"Tempo na zona da Escala de Richter", fmt:dias, min:0, destaque:0,
-       linhas:function(d){ return [{nome:"Dias seguidos na zona", cor:C.ouro, v:tempoZona(d, sc(d,"mvrv"))}]; },
+       linhas:function(d){ return [{nome:"Dias seguidos na zona", cor:C.ouro, v:tempoZonaFina(d)}]; },
        texto:"Há quantos dias o MVRV está na mesma zona da Escala de Richter (acumulação abaixo de 1, intermediária de 1 a 3, euforia de 3 ou mais). Quedas para zero marcam a troca de zona. As fases de acumulação duraram de meses a mais de um ano."},
       {id:"sharpe", nivel:2, fonte:"s", nome:"Sharpe de 1 ano", fmt:dois, destaque:0,
        faixas:[[null,0,"rgba(248,113,113,.10)","Retorno negativo no ano"],[2,null,"rgba(22,163,74,.10)","Ano excepcional"]],
@@ -313,10 +323,10 @@
        texto:"Quantos endereços aparecem em transações e quantas transações a rede confirma por dia, em média de 7 dias. Uso da rede subindo com o preço confirma a alta; preço subindo com uso caindo pede cuidado."},
       {id:"puell", fonte:"rede", nome:"Puell Multiple", fmt:dois,
        faixas:[[null,.5,"rgba(22,163,74,.14)","Mineradores apertados"],[4,null,"rgba(248,113,113,.14)","Mineradores folgados"]],
-       linhas:function(d){ var u = d.map(function(r){ return r[4] != null && r[5] != null ? r[4] * r[5] : null; }), m = media(u, 365); return [{nome:"Puell Multiple", cor:C.ouro, v:u.map(function(x, i){ return x != null && m[i] ? x / m[i] : null; })}]; },
-       livre:function(d){ return [{nome:"Puell Multiple", cor:C.ouro, v:sc(d,"puell")}]; },
-       bv:function(d){ return [{nome:"Puell Multiple", cor:C.ouro, v:bv(d,"puell")}]; },
-       texto:"Valor em dólar das moedas novas emitidas por dia, dividido pela média do último ano. Abaixo de 0,5 a receita dos mineradores está espremida (fundo de ciclo); acima de 4, folgada (topo)."},
+       linhas:function(d){ var u = fechado(d, d.map(function(r){ return r[4] != null && r[5] != null ? r[4] * r[5] : null; })), m = media(u, 365); return [{nome:"Puell Multiple", cor:C.ouro, v:u.map(function(x, i){ return x != null && m[i] ? x / m[i] : null; })}]; },
+       livre:function(d){ return [{nome:"Puell Multiple", cor:C.ouro, v:fechado(d, sc(d,"puell"))}]; },
+       bv:function(d){ return [{nome:"Puell Multiple", cor:C.ouro, v:fechado(d, bv(d,"puell"))}]; },
+       texto:"Valor em dólar das moedas novas emitidas por dia, dividido pela média do último ano. Abaixo de 0,5 a receita dos mineradores está espremida (fundo de ciclo); acima de 4, folgada (topo). Só entram dias já fechados (UTC)."},
       {id:"hashrate", fonte:"rede", nome:"Hashrate e Hash Ribbons", log:true, fmt:ehs, destaque:0,
        bv:function(d){ return [{nome:"Hashrate", cor:C.branco, v:bv(d,"hashrate")}]; },
        linhas:function(d){ var h = col(d,1); return [{nome:"Hashrate (média 7 dias)", cor:C.branco, v:media(h,7), fina:true}, {nome:"Média 30 dias", cor:C.verde, v:media(h,30)}, {nome:"Média 60 dias", cor:C.verm, v:media(h,60)}]; },
@@ -383,13 +393,13 @@
     {nome:"Stablecoins", itens:[
       {id:"st-oferta", fonte:"bv", fonteTxt:"Tether (página de transparência) e Circle (API pública do USDC): números publicados pelos emissores", nome:"Stablecoins em dólar: USDT e USDC", fmt:usbi, destaque:2,
        linhas:function(d){ return [{nome:"USDT", cor:C.verde, v:bv(d,"st_usdt")}, {nome:"USDC", cor:C.azul, v:bv(d,"st_usdc")}, {nome:"USDT + USDC", cor:C.branco, v:bv(d,"st_total")}]; },
-       texto:"Quanto dinheiro existe em dólar digital, em bilhões: é o caixa parado dentro do mercado cripto, pronto para comprar. Números publicados pelos próprios emissores (Tether e Circle), que juntos são mais de 85% das stablecoins em dólar. A série começa em 15/12/2026, quando o EB trocou de fonte."},
+       texto:"Quanto dinheiro existe em dólar digital, em bilhões: é o caixa parado dentro do mercado cripto, pronto para comprar. Números publicados pelos próprios emissores (Tether e Circle), que juntos são mais de 85% das stablecoins em dólar. A série começa em 15/12/2026, quando o EB trocou de fonte; para o histórico longo, veja o gráfico \"Todas as stablecoins em dólar\"."},
       {id:"usdt-premio", nivel:2, fonte:"bv", fonteTxt:"Binance (USDT/BRL) e PTAX do Banco Central; cálculo do EB", nome:"Prêmio do dólar cripto (USDT no Brasil)", fmt:sinal, destaque:1,
        linhas:function(d){ var p = bv(d,"usdt_premio"); return [{nome:"Prêmio do dia", cor:C.cinza, v:p, fina:true}, {nome:"Média de 7 leituras", cor:C.ouro, v:media(p, 7)}]; },
        texto:"Quanto o brasileiro paga pelo dólar digital (USDT) acima do dólar oficial (PTAX de venda do Banco Central). Prêmio alto: corrida para o dólar por fora do banco, sinal de medo do real ou de procura por cripto. Prêmio negativo: gente vendendo dólar digital para voltar ao real. Indicador próprio do EB."},
       {id:"ssr", nivel:2, fonte:"bv", fonteTxt:"Bitview (valor de mercado do bitcoin), Tether e Circle (stablecoins); cálculo do EB", nome:"SSR: o poder de compra das stablecoins", fmt:dois,
        linhas:function(d){ return [{nome:"SSR", cor:C.ouro, v:bv(d,"ssr")}]; },
-       texto:"Valor de mercado do bitcoin dividido pelo total de stablecoins em dólar. Quanto mais baixo, mais poder de compra as stablecoins têm contra o bitcoin: muita pólvora seca. SSR subindo rápido: o bitcoin subiu mais do que o caixa disponível para sustentar a alta."}
+       texto:"Valor de mercado do bitcoin dividido pelo total de stablecoins em dólar. Quanto mais baixo, mais poder de compra as stablecoins têm contra o bitcoin: muita pólvora seca. SSR subindo rápido: o bitcoin subiu mais do que o caixa disponível para sustentar a alta. A série começa em 15/12/2026, quando o EB trocou de fonte; para o histórico longo, veja o gráfico \"Oscilador do SSR\"."}
     ]},
     {nome:"Brasil", itens:[
       {id:"premio", nivel:2, fonte:"br", nome:"Prêmio Brasil", fmt:sinal, destaque:1,
@@ -417,7 +427,7 @@
        texto:"O preço do bitcoin em reais todo dia (Bitview × PTAX do Banco Central) e a maior marca em reais até cada data. Por causa do dólar, a máxima em reais muitas vezes vem antes ou depois da máxima em dólar."},
       {id:"juro-real-br", fonte:"mx:juro_real+ipca_esp", nome:"Juro real brasileiro", fmt:pctaa, destaque:0,
        linhas:function(d){ return [{nome:"Juro real (Selic ÷ IPCA esperado)", cor:C.ouro, v:col(d,1)}, {nome:"IPCA esperado em 12 meses (Focus)", cor:C.verm, v:col(d,2), fina:true}]; },
-       texto:"A Selic descontada da inflação que o mercado espera para os próximos 12 meses (pesquisa Focus do Banco Central). Juro real alto deixa o CDI muito competitivo e costuma frear o apetite do brasileiro por risco."}
+       texto:"A Selic descontada da inflação que o mercado espera para os próximos 12 meses (pesquisa Focus do Banco Central). Juro real alto deixa o CDI muito competitivo e costuma frear o apetite do brasileiro por risco. Na página Brasil e na inicial o juro real desconta o IPCA já ocorrido nos últimos 12 meses, por isso o número é outro."}
     ]},
     {nome:"Macro", itens:[
       {id:"juros-br", fonte:"mx:selic+ipca12", nome:"Selic e inflação (IPCA 12 meses)", fmt:pctaa, destaque:0,
@@ -975,13 +985,20 @@
   var CORES_F = ["#fddd10", "#16a34a", "#60a5fa", "#f87171", "#c084fc", "#f97316", "#14b8a6", "#a3a3a3", "#e879f9", "#84cc16"];
   var EM_BREVE = ["Derivativos das corretoras: funding, juros em aberto, liquidações e opções", "Corretoras, entidades e baleias rotuladas (dependem de rótulos pagos)", "Fluxo e saldo de cada ETF (BlackRock, Fidelity e os outros)", "Mempool e Lightning com histórico", "ETFs de bitcoin da B3 e volume de cripto declarado à Receita"];
   var PERIODOS = [["1 ano",365],["2 anos",730],["4 anos",1461],["Tudo",0]];
-  var estado = {m:TODAS[0], dias:1461, pro:false, essencial:false, conta:false, ess:[], on:[], rede:[], faixas:[], s:[], scols:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], reais:[], mx:{}, bv:[], bvcols:[], bvPro:false, urpd:null, vir:[], virMeta:{}, bvd:{}, bvdErro:{}};
+  var estado = {m:TODAS[0], dias:1461, pro:false, essencial:false, conta:false, ess:[], on:[], rede:[], faixas:[], s:[], scols:[], sd:[], br:[], fundos:[], fundos2:[], nomesFundos:[], ranking:[], etf:[], etff:[], etfs:[], mensal:[], reais:[], mx:{}, bv:[], bvcols:[], bvPro:false, urpd:null, vir:[], virMeta:{}, bvd:{}, bvdErro:{}};
 
   // Séries públicas do site que, no EB Pro, ganham o gráfico com todo o histórico.
   function quantil(v, p){ var s = v.filter(function(x){ return x != null && isFinite(x); }).sort(function(a, b){ return a - b; }); return s.length ? s[Math.floor((s.length - 1) * p)] : null; }
   function mediana(v){ return quantil(v, .5); }
+  /* o banco do Pro recebe o prêmio duas vezes por dia; os dias que só o arquivo público já tem entram no fim */
+  function premioAteHoje(pro, pub){
+    if(!pro || !pro.premio || !pro.premio.linhas.length) return pub;
+    if(!pub || !pub.premio) return pro;
+    var a = pro.premio, b = pub.premio, fim = a.linhas[a.linhas.length - 1][0];
+    return {premio:{cols:a.cols, linhas:a.linhas.concat(b.linhas.filter(function(r){ return r[0] > fim; }).map(function(r){ return a.cols.map(function(c){ var i = b.cols.indexOf(c); return i < 0 ? null : r[i]; }); }))}};
+  }
   function publicas(S, P, B){
-    if(S && S.semanal){ estado.scols = S.cols; estado.s = S.semanal.filter(function(r){ return r[1] != null && r[1] > 0; }); }
+    if(S && S.semanal){ estado.scols = S.cols; estado.s = S.semanal.filter(function(r){ return r[1] != null && r[1] > 0; }); estado.sd = S.diario || []; }
     if(P && P.premio){ var pc = P.premio.cols, ip = pc.indexOf("premio_pct");
       var rows = P.premio.linhas.map(function(a){ return [a[0], a[ip]]; });
       var lo = quantil(rows.map(function(r){ return r[1]; }), .01), hi = quantil(rows.map(function(r){ return r[1]; }), .99);
@@ -1334,7 +1351,7 @@
       return Promise.all([
         EB.rpc("serie_indicadores", {p_dias:0}),
         EB.rpc("serie_rede", {p_dias:0}).catch(function(){ return null; }),
-        EB.rpc("serie_premio").then(function(p){ return {premio:p}; }).catch(function(){ return null; })
+        EB.rpc("serie_premio").then(function(p){ return p && p.linhas ? {premio:p} : null; }).catch(function(){ return null; })
       ]).catch(function(){
         /* sem Pro: o Essencial recebe os níveis da Escala dos últimos 12 meses */
         try{ if(localStorage.getItem("eb-nivel") === "conta") return null; }catch(e){}
@@ -1356,7 +1373,7 @@
       var P = r[0], X = r[1] || [], B = r[2];
       if(B && B.serie && B.chaves){ estado.bv = B.serie; estado.bvcols = B.chaves; estado.bvPro = !!B.pro; }
       estado.urpd = r[3] || null;
-      publicas(P[0], X[2] || P[1], P[2]); extras(P[3], P[2]); mensais(P[1], P[4], P[6]);
+      publicas(P[0], premioAteHoje(X[2], P[1]), P[2]); extras(P[3], P[2]); mensais(P[1], P[4], P[6]);
       if(P[5] && P[5].serie){ estado.vir = P[5].serie; estado.virMeta = {viradas:P[5].viradas || [], trechos:P[5].trechos || [], metodo:P[5].metodo}; }
       var on = X[0], rede = X[1];
       estado.on = (on && on.serie) || []; estado.faixas = (on && on.faixas) || []; estado.rede = (rede && rede.serie) || [];

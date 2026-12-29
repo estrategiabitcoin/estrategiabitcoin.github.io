@@ -208,7 +208,7 @@ img{max-width:100%;display:block}
     <div class="kpis" id="kpis">
       <div><p class="rotulo">Bitcoin em reais</p><div class="v num" id="k-brl">–</div><p class="d" id="k-brl-d">carregando</p></div>
       <div><p class="rotulo">Prêmio Brasil agora</p><div class="v num" id="k-pr">–</div><p class="d" id="k-pr-d">carregando</p></div>
-      <div><p class="rotulo">Dólar comercial</p><div class="v num" id="k-usd">–</div><p class="d" id="k-usd-d">carregando</p></div>
+      <div><p class="rotulo">Dólar PTAX</p><div class="v num" id="k-usd">–</div><p class="d" id="k-usd-d">carregando</p></div>
       <div><p class="rotulo">Selic e juro real</p><div class="v num" id="k-selic">–</div><p class="d" id="k-selic-d">carregando</p></div>
     </div>
   </div>
@@ -341,7 +341,7 @@ img{max-width:100%;display:block}
     <div class="metodo2">
       <div>
         <h3>Prêmio Brasil</h3>
-        <p><b>A conta.</b> Preço do bitcoin em reais numa corretora brasileira, dividido pelo preço global em dólar vezes o dólar do mesmo momento, menos 1. Ao vivo, o dólar é o comercial; no histórico, a PTAX de venda do Banco Central.</p>
+        <p><b>A conta.</b> Preço do bitcoin em reais numa corretora brasileira, dividido pelo preço global em dólar vezes o dólar do mesmo momento, menos 1. O dólar é a PTAX de venda do Banco Central: ao vivo, o último boletim publicado (saem quatro por dia útil, até o começo da tarde); no histórico, a do dia.</p>
         <p><b>Por que existe.</b> Mandar reais para uma corretora de fora custa tempo, câmbio e IOF. Enquanto esse custo existir, o preço daqui pode descolar do de fora, e o tamanho do descolamento mostra se o brasileiro está mais comprador ou mais vendedor que o resto do mundo.</p>
         <p><b>Limites.</b> No histórico, o preço das corretoras é o fechamento do dia (21h de Brasília) e a PTAX é das 13h; o dólar anda nesse intervalo, por isso a leitura certa é a mediana de 30 dias. Em corretora com pouco volume, o último negócio pode estar velho.</p>
         <h3 style="margin-top:20px">Bitcoin × investimentos</h3>
@@ -487,7 +487,7 @@ var EBC=(function(){
     var hoje=new Date(),f=function(d){return ("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+"-"+d.getFullYear();};
     var ptax="https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@moeda='USD'&@dataInicial='"+f(new Date(hoje.getTime()-7*864e5))+"'&@dataFinalCotacao='"+f(hoje)+"'&$format=json";
     var pedidos=[j("https://bitview.space/api/v1/prices").then(function(x){var v=+x.USD;if(v>1000)vivo.usd=v;}),
-      j(encodeURI(ptax)).then(function(x){var a=(x&&x.value)||[],u=a[a.length-1];if(u&&+u.cotacaoVenda>1)vivo.dolar=+u.cotacaoVenda;})];
+      j(encodeURI(ptax)).then(function(x){var a=(x&&x.value)||[],u=a[a.length-1];if(u&&+u.cotacaoVenda>1){vivo.dolar=+u.cotacaoVenda;vivo.dolarEm=String(u.dataHoraCotacao||"");}})];
     CORRETORAS.forEach(function(c){pedidos.push(j(c.u).then(function(x){var v=c.p(x);if(v>1000)vivo.brl[c.n]=v;}));});
     Promise.allSettled(pedidos).then(function(){vivo.hora=new Date();pintarVivo();});
   }
@@ -503,7 +503,7 @@ var EBC=(function(){
     if(mb){el("k-brl").textContent=reais(mb,0);el("k-brl-d").textContent=(vivo.brl["Mercado Bitcoin"]?"Mercado Bitcoin":"corretora brasileira")+", às "+h;}
     else if(glob){el("k-brl").textContent=reais(glob,0);el("k-brl-d").textContent="preço global convertido, às "+h;}
     if(prs.length){var m=prs.reduce(function(s,x){return s+x;},0)/prs.length;el("k-pr").textContent=pct(m);el("k-pr").className="v num "+(m>0?"pos":m<0?"neg":"");el("k-pr-d").textContent="média de "+prs.length+(prs.length>1?" corretoras":" corretora")+" contra o preço global × dólar";}
-    if(vivo.dolar){el("k-usd").textContent=reais(vivo.dolar,2);el("k-usd-d").textContent="comercial, às "+h;}
+    if(vivo.dolar){el("k-usd").textContent=reais(vivo.dolar,2);var q=vivo.dolarEm||"";el("k-usd-d").textContent="venda, Banco Central"+(q.length>=16?", boletim de "+q.slice(8,10)+"/"+q.slice(5,7)+" às "+q.slice(11,16):"");}
   }
   function iniciar(){if(timer)return;rodada();timer=setInterval(rodada,30000);}
   function parar(){clearInterval(timer);timer=null;}
@@ -556,7 +556,7 @@ var EBC=(function(){
   j("../ferramentas/painel_brasil.json?h="+Math.floor(Date.now()/36e5)).then(function(D){
     DADOS=D;
     var h=D.hoje;
-    if(h){el("k-selic").textContent=br(h.selic_meta,2)+"%";el("k-selic-d").textContent="juro real de "+br(h.juro_real,1)+"% ao ano (IPCA de 12 meses: "+br(h.ipca_12m,2)+"%)";}
+    if(h){el("k-selic").textContent=br(h.selic_meta,2)+"%";el("k-selic-d").textContent="juro real de "+br(h.juro_real,1)+"% ao ano, descontado o IPCA dos últimos 12 meses ("+br(h.ipca_12m,2)+"%)";}
     if(D.premio){
       var c=D.premio.cols, rows=D.premio.linhas.map(function(a){var o={};c.forEach(function(k,i){o[k]=a[i];});return {d:o.d,p:o.premio_pct,brl:o.mb_brl,glob:o.global_usd*o.ptax};});
       rows.forEach(function(r,i){var jan=rows.slice(Math.max(0,i-29),i+1).map(function(x){return x.p;});r.m30=jan.length>=10?mediana(jan):null;});

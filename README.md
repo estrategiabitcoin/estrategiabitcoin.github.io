@@ -18,7 +18,7 @@ Endereço: https://estrategiabitcoin.com.br, hospedado no Cloudflare Pages (proj
 - Origem do cadastro: `assets/tema.js` guarda por 30 dias o primeiro link de fora (`eb-origem`) e `ebOrigem()` entrega isso ao cadastro, ao relatório e ao login.
 - `metricas/`: catálogo de métricas. Monta a lista com todas as métricas de `assets/pro/catalogo.js` (seção, pasta, nível de acesso e fonte) e junta as fichas escritas à mão na própria página (a conta e como ler). Métrica nova em Gráficos aparece ali sozinha; ficha à mão é opcional.
 - `aprenda/`: Guia do holder em 5 perguntas (respostas calculadas com o dado do dia) e as aulas 1 e 2. Lê `painel/series.json`.
-- `painel/zonas_dia.json`: leitura congelada da Escala de Richter, uma linha por dia gravada por `painel_series.py` e nunca reescrita. Não edite à mão.
+- `painel/zonas_dia.json`: leitura congelada da Escala de Richter, uma linha por dia, gravada por `painel_series.py` depois do fechamento (UTC) e nunca reescrita. Dia em que o robô falhou entra na execução seguinte. Não edite à mão.
 - `scripts/painel_brasil.py`: grava `ferramentas/painel_brasil.json` (Coinbase, Mercado Bitcoin e Banco Central/SGS). Teste sem internet: `--teste pasta_de_fixtures`.
 - `scripts/ferramentas.py`: grava `ferramentas/etf.json` (BGeometrics + Coin Metrics) e `ferramentas/dolar.json` (Banco Central, SGS 3698).
 - `scripts/montar_site.py`: monta o acervo, as capas e a lista de textos a partir do feed do Substack.
