@@ -61,7 +61,7 @@ def premio():
         "exemplo": f'<p>Numa compra de R$ 1.000 feita aqui, isso dá cerca de {fora} {"a mais" if v >= 0 else "a menos"} do que o preço de fora. A taxa da corretora e o spread entram por cima. Compare o preço final entre corretoras antes de comprar.</p>'})
 
 def sitemap():
-    hoje = D["gerado_em"][:10]; fixas = ["", "bitcoin-x-cdi/", "premio-brasil/", "relatorio/", "biblioteca/", "planos/", "pro/", "cadastro/", "metricas/", "aprenda/"]
+    hoje = D["gerado_em"][:10]; fixas = ["", "bitcoin-x-cdi/", "premio-brasil/", "relatorio/", "biblioteca/", "planos/", "pro/", "cadastro/", "metricas/", "aprenda/", "textos/"]
     diarias = {"", "bitcoin-x-cdi/", "premio-brasil/"}
     itens = "".join(f'  <url><loc>https://estrategiabitcoin.com.br/{p}</loc>{f"<lastmod>{hoje}</lastmod>" if p in diarias else ""}</url>\n' for p in fixas)
     (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + itens + "</urlset>\n", encoding="utf-8")
