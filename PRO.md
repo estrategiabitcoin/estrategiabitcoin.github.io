@@ -78,7 +78,7 @@ Para testar com o sócio sem pagar nada: sem servidor, sem WhatsApp pago, sem do
 ## Três planos, três selos, e o Substack à parte (28/12/2026)
 - Selos do site: Grátis, Essencial e Pro, sempre o plano mais barato que abre o item (`EBCAT.selo` no catálogo, `tier` em plataforma.js). Não existe mais "Conta" nem "Aberto". Métrica do Essencial: `essencial:true` no catálogo; ferramenta: `pro:2` na ARVORE e `EBTrava(..., "essencial")`. Mudou o catálogo: `node scripts/metricas_busca.js` e `python3 scripts/versao.py`.
 - Essencial hoje: Painel Richter e gráfico dos níveis com 12 meses (`painel_richter`), alerta por e-mail, simulador de alocação e imposto. Migração `20261228130000_essencial_no_site.sql`.
-- A newsletter paga do Substack é outro produto: o site não vende, não libera e não promete os textos pagos dela em nenhum plano. Fica no site só o texto pago do mês da conta grátis.
+- A newsletter paga do Substack é outro produto: o site não vende a assinatura do Substack. Desde 29/12/2026 o EB Pro lê os textos pagos em /textos/; a conta grátis segue com o texto pago do mês.
 
 
 ## Motor de alertas
