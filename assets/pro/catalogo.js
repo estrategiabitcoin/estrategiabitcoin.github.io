@@ -79,8 +79,14 @@
   /* série do COT da CME convertida de contratos (5 BTC cada) para BTC */
   function cme(d, k){ return bv(d, k).map(function(v){ return v == null ? null : v * 5; }); }
   function soma(ls){ return ls[0].map(function(_, i){ var t = 0, ok = false; ls.forEach(function(l){ if(l[i] != null){ t += l[i]; ok = true; } }); return ok ? t : null; }); }
-  /* tira o dia em andamento (UTC): a emissão do dia só fecha à meia-noite, então o Puell de hoje seria parcial */
-  function fechado(d, v){ var h = new Date().toISOString().slice(0, 10); return v.map(function(x, i){ return String(d[i][0]).slice(0, 10) >= h ? null : x; }); }
+  /* Puell só com dias fechados (UTC) e igual em todas as telas: nos últimos 400 dias vale a série pública diária, que o
+     robô relê a cada 3 horas; a coleta do banco guarda a emissão parcial do dia até a madrugada seguinte */
+  function puellFechado(d, v){
+    var h = new Date().toISOString().slice(0, 10), iP = estado.scols.indexOf("puell"), S = iP < 0 ? [] : (estado.sd || []), mapa = {};
+    S.forEach(function(r){ mapa[r[0]] = r[iP]; });
+    var fim = S.length ? S[S.length - 1][0] : null;
+    return v.map(function(x, i){ var k = String(d[i][0]).slice(0, 10); return k >= h || (fim && k > fim) ? null : mapa[k] !== undefined ? mapa[k] : x; });
+  }
   /* tempo na zona com o dia exato da troca nos últimos 400 dias (série diária); antes disso, a semanal */
   function tempoZonaFina(d){
     var iM = estado.scols.indexOf("mvrv"), dia = estado.sd || [];
@@ -323,9 +329,9 @@
        texto:"Quantos endereços aparecem em transações e quantas transações a rede confirma por dia, em média de 7 dias. Uso da rede subindo com o preço confirma a alta; preço subindo com uso caindo pede cuidado."},
       {id:"puell", fonte:"rede", nome:"Puell Multiple", fmt:dois,
        faixas:[[null,.5,"rgba(22,163,74,.14)","Mineradores apertados"],[4,null,"rgba(248,113,113,.14)","Mineradores folgados"]],
-       linhas:function(d){ var u = fechado(d, d.map(function(r){ return r[4] != null && r[5] != null ? r[4] * r[5] : null; })), m = media(u, 365); return [{nome:"Puell Multiple", cor:C.ouro, v:u.map(function(x, i){ return x != null && m[i] ? x / m[i] : null; })}]; },
-       livre:function(d){ return [{nome:"Puell Multiple", cor:C.ouro, v:fechado(d, sc(d,"puell"))}]; },
-       bv:function(d){ return [{nome:"Puell Multiple", cor:C.ouro, v:fechado(d, bv(d,"puell"))}]; },
+       linhas:function(d){ var u = d.map(function(r){ return r[4] != null && r[5] != null ? r[4] * r[5] : null; }), m = media(u, 365); return [{nome:"Puell Multiple", cor:C.ouro, v:puellFechado(d, u.map(function(x, i){ return x != null && m[i] ? x / m[i] : null; }))}]; },
+       livre:function(d){ return [{nome:"Puell Multiple", cor:C.ouro, v:puellFechado(d, sc(d,"puell"))}]; },
+       bv:function(d){ return [{nome:"Puell Multiple", cor:C.ouro, v:puellFechado(d, bv(d,"puell"))}]; },
        texto:"Valor em dólar das moedas novas emitidas por dia, dividido pela média do último ano. Abaixo de 0,5 a receita dos mineradores está espremida (fundo de ciclo); acima de 4, folgada (topo). Só entram dias já fechados (UTC)."},
       {id:"hashrate", fonte:"rede", nome:"Hashrate e Hash Ribbons", log:true, fmt:ehs, destaque:0,
        bv:function(d){ return [{nome:"Hashrate", cor:C.branco, v:bv(d,"hashrate")}]; },
