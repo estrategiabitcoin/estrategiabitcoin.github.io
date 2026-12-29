@@ -131,7 +131,7 @@
   /* ===== Rodapé ===== */
   var rod = el("footer", {class:"pl-rodape"}, [
     el("span", {text:"© " + new Date().getFullYear() + " Estratégia Bitcoin. Conteúdo educativo, não é recomendação de investimento."}),
-    el("nav", {"aria-label":"Rodapé"}, [el("a", {href:RAIZ, text:"Site"}), el("a", {href:RAIZ + "#textos", text:"Textos"}), el("a", {href:RAIZ + "relatorio/", text:"Relatório 2027"}), el("a", {href:RAIZ + "biblioteca/", text:"Biblioteca"}), el("a", {href:RAIZ + "termos/", text:"Termos"}), el("a", {href:RAIZ + "privacidade/", text:"Privacidade"})])
+    el("nav", {"aria-label":"Rodapé"}, [el("a", {href:RAIZ, text:"Site"}), el("a", {href:RAIZ + "textos/", text:"Textos"}), el("a", {href:RAIZ + "relatorio/", text:"Relatório 2027"}), el("a", {href:RAIZ + "biblioteca/", text:"Biblioteca"}), el("a", {href:RAIZ + "termos/", text:"Termos"}), el("a", {href:RAIZ + "privacidade/", text:"Privacidade"})])
   ]);
 
   function montar(){
