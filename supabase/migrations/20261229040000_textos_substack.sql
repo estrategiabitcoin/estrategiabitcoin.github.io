@@ -1,4 +1,4 @@
--- Textos do Substack no site (/textos/): os gratuitos abertos, os pagos só para quem tem plano, e o ebook.
+-- Textos do Substack no site (/textos/): os gratuitos abertos, os pagos só para o EB Pro (decisão do fundador, 29/12/2026), e o ebook.
 -- O corpo NUNCA vai para o repositório (que é público): entra pelo /membros/admin/, com o .zip exportado do Substack.
 -- As tabelas não têm permissão nenhuma para o site; tudo passa pelas funções abaixo.
 create table if not exists public.textos (
@@ -24,7 +24,7 @@ revoke all on public.textos, public.textos_corpo from public, anon, authenticate
 -- A regra de quem lê os textos pagos mora só aqui.
 create or replace function public._le_textos_pagos(p_user uuid)
 returns boolean language sql stable security definer set search_path = public, pg_temp as $$
-  select p_user is not null and (public._pro_ate(p_user) is not null or public._essencial_ate(p_user) is not null
+  select p_user is not null and (public._pro_ate(p_user) is not null
     or exists (select 1 from public.profiles where id = p_user and papel = 'admin'));
 $$;
 

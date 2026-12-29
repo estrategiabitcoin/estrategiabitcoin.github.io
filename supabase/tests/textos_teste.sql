@@ -1,4 +1,4 @@
--- Testes dos textos do Substack no site. Roda tudo e desfaz no fim. Saída esperada: ERRO "TESTES_OK 21".
+-- Testes dos textos do Substack no site. Roda tudo e desfaz no fim. Saída esperada: ERRO "TESTES_OK 22".
 do $$
 declare g uuid := gen_random_uuid(); s uuid := gen_random_uuid(); p uuid := gen_random_uuid(); a uuid := gen_random_uuid(); r jsonb; n int := 0;
   lote jsonb := '[{"slug":"tst-aberto","titulo":"Aberto","nivel":"aberto","publicado_em":"2025-05-01T12:00:00Z","palavras":3,"html":"<p>livre</p>"},
@@ -32,9 +32,11 @@ begin
   r := public.texto_ler('tst-pago'); if (r->>'liberado')::boolean or r::text like '%SEGREDO%' then raise exception 'T13'; end if; n:=n+1;
   begin perform public.textos_ebook(); raise exception 'T14'; exception when insufficient_privilege then n:=n+1; end;
   begin perform 1 from public.textos_corpo; raise exception 'T15'; exception when insufficient_privilege then n:=n+1; end;
-  -- Essencial e Pro leem; o ebook só leva os pagos e filtra o ano
+  -- Essencial não lê nem abre o ebook; Pro lê; o ebook só leva os pagos e filtra o ano
   perform set_config('request.jwt.claims', json_build_object('sub',s,'role','authenticated')::text, true);
-  if public.texto_ler('tst-pago')->>'html' <> '<p>SEGREDO</p>' then raise exception 'T16'; end if; n:=n+1;
+  r := public.texto_ler('tst-pago'); if (r->>'liberado')::boolean or r::text like '%SEGREDO%' then raise exception 'T16'; end if; n:=n+1;
+  begin perform public.textos_ebook(); raise exception 'T16b'; exception when insufficient_privilege then n:=n+1; end;
+  perform set_config('request.jwt.claims', json_build_object('sub',p,'role','authenticated')::text, true);
   r := public.textos_ebook(2025); if r::text not like '%SEGREDO%' or r::text like '%SEGREDO2%' or r::text like '%livre%' then raise exception 'T17 %', r; end if; n:=n+1;
   perform set_config('request.jwt.claims', json_build_object('sub',p,'role','authenticated')::text, true);
   if public.texto_ler('tst-pago')->>'html' <> '<p>SEGREDO</p>' then raise exception 'T18'; end if; n:=n+1;
