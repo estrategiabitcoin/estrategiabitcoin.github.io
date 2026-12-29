@@ -107,3 +107,8 @@ select cron.schedule('eb-boletim', '0 10 * * *', $$   -- 10h UTC = 7h em Brasíl
 - Compra teste: publicar `teste-compra` (R$ 5), abrir `/assinar/?plano=teste`, pagar, conferir, devolver no Asaas, despublicar.
 - Textos pagos no Substack: liberados à mão; lista em /membros/admin/ > Vendas.
 - Testes: `supabase/tests/venda_teste.sql` e `deno test -A supabase/functions/tests/`.
+
+## Textos do Substack no site (/textos/, 29/12/2026)
+- Página `/textos/` (`assets/pro/textos.js`): lista, leitura (`?t=slug`) e ebook dos pagos (`?ebook=todos` ou `?ebook=2026`, salvo em PDF pela impressão). Migração `20261229040000_textos_substack.sql`, testes `supabase/tests/textos_teste.sql` (`TESTES_OK 21`).
+- Entrada: Substack > Settings > Export (.zip) e depois /membros/admin/ > Textos do Substack. Entra como rascunho; publicar é um botão. Reimportar atualiza sem duplicar.
+- Texto pago nunca vai para este repositório (é público). Quem lê os pagos: função `_le_textos_pagos`, o único lugar da regra.

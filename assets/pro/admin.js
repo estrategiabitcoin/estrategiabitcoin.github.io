@@ -157,6 +157,7 @@
       box.appendChild(vendas);
       box.appendChild(conversas);
       box.appendChild(contas);
+      if(window.EBAdminTextos) box.appendChild(window.EBAdminTextos(tabela));
       box.appendChild(el("h2", {class:"disp", text:"Liberar acesso"}));
       box.appendChild(formulario());
       box.appendChild(lista);
