@@ -112,3 +112,4 @@ select cron.schedule('eb-boletim', '0 10 * * *', $$   -- 10h UTC = 7h em Brasíl
 - Página `/textos/` (`assets/pro/textos.js`): lista, leitura (`?t=slug`) e ebook dos pagos (`?ebook=todos` ou `?ebook=2026`, salvo em PDF pela impressão). Migração `20261229040000_textos_substack.sql`, testes `supabase/tests/textos_teste.sql` (`TESTES_OK 22`).
 - Entrada: Substack > Settings > Export (.zip) e depois /membros/admin/ > Textos do Substack. Entra como rascunho; publicar é um botão. Reimportar atualiza sem duplicar.
 - Texto pago nunca vai para este repositório (é público). Quem lê os pagos: só o EB Pro (decisão do fundador, 29/12/2026; muda a regra de 28/12 acima), pela função `_le_textos_pagos`, o único lugar da regra.
+- Textos novos: os gratuitos entram sozinhos todo dia às 19h40 de Brasília (cron `eb-textos-gratis`, função `coletar_textos_gratis`, resultado em `coleta_log` com `fonte = textos`). Os pagos entram uma vez por semana pelo Chrome do fundador.
