@@ -29,6 +29,10 @@ import coleta
 LANCAMENTO = "2024-01-11"   # primeiro pregão dos ETFs à vista nos EUA
 AVISOS = []
 
+# BTC do GBTC em 11/01/2024, dia em que virou ETF (theblock.co/post/288590)
+GBTC_NA_ESTREIA = 619220
+
+
 def fluxos_etf(path=None):
     arr = json.load(open(path)) if path else coleta.get("https://bitcoin-data.com/v1/etf-flow-btc")
     arr = arr if isinstance(arr, list) else arr.get("data", [])
@@ -91,7 +95,7 @@ def main():
             linhas.append([d, F[d], round(pr, 2)])
         etf = {"gerado_em": agora, "data_ref": linhas[-1][0], "preco_atual": round(P[max(P)], 2),
                "preco_data": max(P), "cols": ["d", "fluxo_btc", "preco"], "fluxos": linhas,
-               "fontes": "BGeometrics (fluxo líquido diário e BTC guardado nos ETFs de Bitcoin à vista dos EUA) e Bitview (bitview.space, CC BY 4.0) para o preço.",
+               "fontes": "BGeometrics (fluxo líquido diário dos ETFs de Bitcoin à vista dos EUA; o saldo soma os 619.220 BTC que o GBTC tinha na estreia) e Bitview (bitview.space, CC BY 4.0) para o preço.",
                "avisos": []}
         # BTC guardado somando todos os ETFs (dez/2026); se falhar, mantém a série anterior
         try:
@@ -100,7 +104,12 @@ def main():
             saldo = [[x["d"][:10], round(float(x["etfBtcTotal"]))] for x in arr if x.get("etfBtcTotal") not in (None, "")]
             if len(saldo) < 100:
                 raise ValueError(f"série curta ({len(saldo)})")
-            etf["saldo"] = sorted(saldo)
+            saldo.sort()
+            # A série da fonte é só o fluxo acumulado desde 11/01/2024 (começa em 14 mil BTC). Falta o que o GBTC já
+            # guardava na estreia. Se um dia a fonte passar a trazer o saldo cheio, nada é somado.
+            if saldo[0][1] < GBTC_NA_ESTREIA / 2:
+                saldo = [[d, v + GBTC_NA_ESTREIA] for d, v in saldo]
+            etf["saldo"] = saldo
         except Exception as e:
             old = anterior(p_etf) or {}
             if old.get("saldo"):

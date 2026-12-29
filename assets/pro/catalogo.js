@@ -354,7 +354,7 @@
        texto:"Quanto bitcoin os ETFs à vista dos EUA compraram (verde) ou venderam (vermelho) em cada pregão, somando todos os fundos, desde a estreia em 11/01/2024."},
       {id:"etf-saldo", fonte:"etfs", nome:"Bitcoin guardado nos ETFs", fmt:btc0, area:true,
        linhas:function(d){ return [{nome:"Saldo dos ETFs", cor:C.ouro, v:col(d,1)}]; },
-       texto:"Quanto bitcoin os ETFs à vista dos EUA guardam somados, pregão a pregão."},
+       texto:"Quanto bitcoin os ETFs à vista dos EUA guardam somados, pregão a pregão. Estimativa do EB: os 619.220 BTC que o GBTC, da Grayscale, já tinha na estreia em 11/01/2024 mais todas as entradas e menos as saídas desde então."},
       {id:"etf-custo", fonte:"etf", pro:true, nome:"Custo médio estimado dos ETFs", log:true, fmt:usd, destaque:1,
        linhas:function(d){ return [{nome:"Preço", cor:C.branco, v:col(d,1), fina:true}, {nome:"Custo médio estimado dos ETFs", cor:C.ouro, v:col(d,2)}]; },
        texto:"O preço médio das moedas que entraram pelos ETFs de bitcoin à vista dos EUA desde 11/01/2024. Cada dia de entrada líquida conta como compra ao preço do dia; cada dia de saída, como venda ao custo médio do momento. Preço abaixo da linha: quem entrou pelos ETFs está, em média, no prejuízo. Estimativa do EB."},
@@ -504,7 +504,7 @@
     BVM({id:"volume-transf", nome:"Volume transferido na rede", fmt:usdg, log:true, bvd:[["transfer_volume_sum_24h_usd","Volume transferido por dia",C.ouro]], texto:"O valor em dólares de todo o bitcoin que se moveu na rede por dia, sem descontar o troco que volta para a própria carteira."}),
     BVM({id:"tx-vbytes", nome:"Espaço usado pelas transações", fmt:mivb, bvd:[["tx_vsize_sum_24h","Espaço por dia",C.azul,0,1e-06]], texto:"O espaço total, em milhões de bytes virtuais, que as transações ocuparam nos blocos de cada dia."}),
     BVM({id:"taxas-total", nome:"Taxas pagas por dia", fmt:usdg, log:true, bvd:[["fees_sum_24h_usd","Taxas por dia",C.ouro]], texto:"Quanto os usuários pagaram de taxa aos mineradores por dia, em dólares."}),
-    BVM({id:"taxa-media", nome:"Taxa média por transação", fmt:usd2, log:true, bvd:[["fees_avg_24h_usd","Taxa média",C.ouro]], texto:"O valor médio, em dólares, da taxa de cada transação do dia."}),
+    BVM({id:"taxa-media", nome:"Taxa média por transação", fmt:usd2, log:true, bvd:[["fees_sum_24h_usd","Taxa média",C.ouro,0,1,"tx_count_sum_24h"]], texto:"O valor médio, em dólares, da taxa de cada transação: o total de taxas de 24 horas dividido pelo número de transações."}),
     BVM({id:"inscricoes", nome:"Transações com inscrições", fmt:qtd, bvd:[["inscription_tx_count_sum_24h","Transações com inscrição por dia",C.ouro]], texto:"Transações que carregam inscrições Ordinals (imagens, textos e tokens gravados na blockchain), por dia."}),
     BVM({id:"inscricoes-parte", nome:"Parte das transações com inscrições", fmt:pct, min:0, bvd:[["inscription_tx_share_24h","Parte das transações do dia",C.ouro]], texto:"A parte das transações do dia que carrega inscrições Ordinals."}),
     BVM({id:"runes", nome:"Operações de Runes", fmt:qtd, bvd:[["op_return_runes_output_count_sum_24h","Saídas de Runes por dia",C.ouro]], texto:"Operações do protocolo Runes, de tokens no bitcoin, por dia. O protocolo começou no halving de 2024."}),
@@ -513,7 +513,7 @@
     BVM({id:"blocos-dia", nome:"Blocos por dia", fmt:inteiro, bvd:[["block_count_sum_24h","Blocos por dia",C.ouro]], texto:"Quantos blocos foram minerados no dia. O alvo é 144, um a cada 10 minutos; acima disso, o hashrate está crescendo mais rápido que o ajuste de dificuldade."}),
     BVM({id:"intervalo", nome:"Tempo entre blocos", fmt:minutos, bvd:[["block_interval_avg_24h","Intervalo médio no dia",C.ouro,0,0.016666667]], texto:"O tempo médio entre um bloco e o seguinte no dia, em minutos. O alvo da rede é 10 minutos."}),
     BVM({id:"tamanho-bloco", nome:"Tamanho médio do bloco", fmt:mb, bvd:[["block_size_avg_24h","Tamanho médio",C.azul,0,1e-06]], texto:"O tamanho médio dos blocos do dia, em megabytes, contando os dados de testemunha (SegWit)."}),
-    BVM({id:"concentracao", nivel:2, nome:"Blocos dos 3 maiores pools", fmt:pct, min:0, max:100, bvd:[["top_3_pools_block_count","3 maiores pools do dia",C.verm,0,100,"block_count_sum_24h"]], texto:"A parte dos blocos do dia minerada pelos 3 maiores pools. Concentração alta é um risco para a neutralidade da rede."}),
+    BVM({id:"concentracao", nivel:2, diaFechado:true, nome:"Blocos dos 3 maiores pools", fmt:pct, min:0, max:100, bvd:[["top_3_pools_block_count","3 maiores pools do dia",C.verm,0,100,"block_count"]], texto:"A parte dos blocos do dia minerada pelos 3 maiores pools. Concentração alta é um risco para a neutralidade da rede."}),
     BVM({id:"utxos", nome:"UTXOs existentes", fmt:mi, bvd:[["utxo_count","UTXOs (milhões)",C.ouro,0,1e-06]], texto:"Quantas saídas não gastas, as “moedas” da blockchain, existem. Cresce com mais usuários e com o uso da rede para inscrições."}),
     BVM({id:"utxos-gastos", nome:"UTXOs gastos por dia", fmt:qtd, bvd:[["spent_utxo_count_sum_24h","UTXOs gastos por dia",C.verm]], texto:"Quantas saídas não gastas foram consumidas por transações em cada dia."}),
     BVM({id:"gini", nivel:2, nome:"Concentração dos UTXOs (Gini)", fmt:quatro, bvd:[["utxo_amount_gini","Gini dos valores dos UTXOs",C.ouro]], texto:"O coeficiente de Gini dos valores dos UTXOs: 0 se todas as saídas valessem o mesmo, perto de 1 se poucas concentrassem tudo. Mede saídas, não pessoas."}),
@@ -647,7 +647,13 @@
   /* faixas de taxa do mempool.space (sat/vB, piso de cada faixa) */
   var MPF = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 50, 60, 70, 80, 90, 100, 125, 150, 175, 200, 250, 300, 350, 400, 500, 600, 700, 800, 900, 1000, 1200, 1400, 1600, 1800, 2000];
   var MPG = [["Menos de 1 sat/vB", 0, 1, "#3f3f46"], ["1 a 2", 1, 2, "#60a5fa"], ["2 a 5", 2, 5, "#14b8a6"], ["5 a 10", 5, 10, "#16a34a"], ["10 a 20", 10, 20, "#fddd10"], ["20 a 50", 20, 50, "#f97316"], ["50 ou mais", 50, 1e9, "#f87171"]];
-  function lightning(){ return uma("ln", function(){ return getJ("https://mempool.space/api/v1/lightning/statistics/all"); }); }
+  /* Lightning: histórico do mempool.space; os dias depois do último dele vêm do mempool.emzy.de, que roda o mesmo programa
+     (o mempool.space parou de publicar em 30/08/2026). Se o segundo falhar ou passar de 12 segundos, fica só o histórico. */
+  function lightning(){ return uma("ln", function(){
+    return Promise.all([getJ("https://mempool.space/api/v1/lightning/statistics/all"), Promise.race([getJ("https://mempool.emzy.de/api/v1/lightning/statistics/all").catch(function(){ return []; }), new Promise(function(ok){ setTimeout(function(){ ok([]); }, 12000); })])]).then(function(r){
+      var ult = r[0].reduce(function(m, x){ return Math.max(m, x.added); }, 0);
+      return r[0].concat(r[1].filter(function(x){ return x.added > ult; }));
+    }); }); }
   function stTotal(){ return uma("stl", function(){ return getJ("https://stablecoins.llama.fi/stablecoincharts/all").then(function(L){ var M = {}; L.forEach(function(x){ var v = x.totalCirculatingUSD && x.totalCirculatingUSD.peggedUSD; if(v) M[diaDe(Number(x.date) * 1000)] = v / 1e9; }); return M; }); }); }
   /* ciclos: fundos e topos (máximas históricas) de cada ciclo, achados no preço diário (fechamento) */
   var FUNDOS = [["2011-11-18", "2011"], ["2015-01-14", "2015"], ["2018-12-15", "2018"], ["2022-11-21", "2022"]], TOPOS = [["2011-06-08", "2011"], ["2013-12-04", "2013"], ["2017-12-17", "2017"], ["2021-11-10", "2021"], ["2025-10-06", "2025"]];
@@ -832,15 +838,15 @@
         return Object.keys(por).sort().map(function(d){ return [d].concat(por[d].g.map(function(v){ return v / por[d].n; })); }); }); },
       calc:function(d, c){ return MPG.map(function(G, j){ return {nome:G[0] + (j ? " sat/vB" : ""), cor:G[3], v:c(j)}; }); },
       texto:"A fila do mempool separada pela taxa que cada transação oferece, em milhões de bytes virtuais, média do dia. As faixas de cima entram primeiro; o que fica na faixa de menos de 1 sat/vB pode esperar dias."}),
-    APIM({id:"ln-capacidade", lugar:["On-chain", "Mempool e Lightning", null], nome:"Capacidade da Lightning Network", fmt:btc0, fonteTxt:"API pública do mempool.space (estatísticas da Lightning), lida pelo seu navegador; só canais públicos",
+    APIM({id:"ln-capacidade", lugar:["On-chain", "Mempool e Lightning", null], nome:"Capacidade da Lightning Network", fmt:btc0, fonteTxt:"API pública do mempool.space e, depois de 30/08/2026, do mempool.emzy.de (estatísticas da Lightning), lida pelo seu navegador; só canais públicos",
       carga:function(){ return lightning().then(function(L){ var M = {}; L.forEach(function(x){ if(x.total_capacity > 1e11) M[diaDe(x.added * 1000)] = x.total_capacity / 1e8; }); return juntaDias([M]); }); },
       calc:function(d, c){ return [{nome:"Capacidade dos canais públicos (BTC)", cor:C.ouro, v:c(0)}]; },
       texto:"Quanto bitcoin está travado nos canais públicos da Lightning Network, a rede de pagamentos rápidos em cima do bitcoin. Canais privados não aparecem, então é um piso do tamanho real."}),
-    APIM({id:"ln-canais", lugar:["On-chain", "Mempool e Lightning", null], nome:"Canais e nós da Lightning", fmt:qtd, destaque:0, fonteTxt:"API pública do mempool.space (estatísticas da Lightning), lida pelo seu navegador; só canais e nós públicos",
+    APIM({id:"ln-canais", lugar:["On-chain", "Mempool e Lightning", null], nome:"Canais e nós da Lightning", fmt:qtd, destaque:0, fonteTxt:"API pública do mempool.space e, depois de 30/08/2026, do mempool.emzy.de (estatísticas da Lightning), lida pelo seu navegador; só canais e nós públicos",
       carga:function(){ return lightning().then(function(L){ var C1 = {}, N = {}; L.forEach(function(x){ if(!(x.total_capacity > 1e11) || !x.channel_count) return; var d = diaDe(x.added * 1000); C1[d] = x.channel_count; N[d] = (x.tor_nodes || 0) + (x.clearnet_nodes || 0) + (x.clearnet_tor_nodes || 0) + (x.unannounced_nodes || 0); }); return juntaDias([C1, N]); }); },
       calc:function(d, c){ return [{nome:"Canais públicos", cor:C.ouro, v:c(0)}, {nome:"Nós", cor:C.azul, v:c(1)}]; },
       texto:"Quantos canais e quantos nós a Lightning tem, contando os públicos. Menos canais com mais capacidade mostra a rede se concentrando em nós maiores."}),
-    APIM({id:"ln-canal-medio", lugar:["On-chain", "Mempool e Lightning", null], nome:"Tamanho médio dos canais da Lightning", fmt:btcq, fonteTxt:"API pública do mempool.space (estatísticas da Lightning), lida pelo seu navegador; cálculo do EB",
+    APIM({id:"ln-canal-medio", lugar:["On-chain", "Mempool e Lightning", null], nome:"Tamanho médio dos canais da Lightning", fmt:btcq, fonteTxt:"API pública do mempool.space e, depois de 30/08/2026, do mempool.emzy.de (estatísticas da Lightning), lida pelo seu navegador; cálculo do EB",
       carga:function(){ return lightning().then(function(L){ var M = {}; L.forEach(function(x){ if(x.channel_count && x.total_capacity > 1e11) M[diaDe(x.added * 1000)] = x.total_capacity / 1e8 / x.channel_count; }); return juntaDias([M]); }); },
       calc:function(d, c){ return [{nome:"Capacidade ÷ canais (BTC)", cor:C.ouro, v:c(0)}]; },
       texto:"O tamanho médio de um canal público da Lightning, em BTC. Canais maiores aguentam pagamentos maiores e mostram empresas e corretoras usando a rede."}),
@@ -1200,7 +1206,7 @@
     var W = 1000, H = 400, pe = 40, esq = 8, dir = 80, topo = 24, max = 0;
     F.forEach(function(f){ max = Math.max(max, f[1] + f[2]); });
     var bw = (W - esq - dir) / F.length, y = function(v){ return topo + (H - topo - pe) * (1 - v / max); };
-    var svg = "<svg viewBox='0 0 " + W + " " + H + "' preserveAspectRatio='none' style='width:100%;height:100%;display:block' role='img' aria-label='Mapa de custo do bitcoin por faixa de preço'>";
+    var svg = "<svg class='eb-foto' viewBox='0 0 " + W + " " + H + "' preserveAspectRatio='none' style='width:100%;height:100%;display:block' role='img' aria-label='Mapa de custo do bitcoin por faixa de preço'>";
     for(var t = 0; t <= 4; t++){ var v = max * t / 4, yy = y(v); svg += "<line x1='" + esq + "' x2='" + (W - dir) + "' y1='" + yy + "' y2='" + yy + "' stroke='#2b2b2b'/><text x='" + (W - dir + 6) + "' y='" + (yy + 4) + "' fill='#8a8a8a' font-size='17'>" + num(v / 1000, 0) + " mil</text>"; }
     F.forEach(function(f, i){ var x = esq + i * bw, l = y(f[2]), s = y(f[1] + f[2]);
       svg += "<rect x='" + (x + .5) + "' y='" + l + "' width='" + Math.max(1, bw - 1) + "' height='" + (H - pe - l) + "' fill='#16a34a'><title>US$ " + num(f[0] / 1000, 0) + " mil a " + num((f[0] + 2000) / 1000, 0) + " mil: " + num(f[2], 0) + " BTC de longo prazo</title></rect>";
