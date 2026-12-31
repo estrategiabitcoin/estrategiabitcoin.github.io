@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-29T18:06+00:00",
+ "gerado_em": "2026-12-31T17:56+00:00",
  "fontes": "Câmara dos Deputados e Senado Federal, dados abertos.",
  "avisos": [],
  "camara": [
@@ -91,7 +91,7 @@
    "ano": 2026,
    "ementa": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para tipificar a pirâmide financeira e readequar proporcionalmente as penas das fraudes praticadas contra número indeterminado de pessoas, e revoga o inciso IX do art. 2º da Lei nº 1.521, de 26 de dezembro de 1951.",
    "apresentacao": "2026-12-03",
-   "situacao": "Aguardando Chancela e Publicação do Despacho",
+   "situacao": "Aguardando Despacho do Presidente da Câmara dos Deputados (Chancela)",
    "andamento": "Apresentação de Proposição",
    "despacho": "Apresentação do PL n. 6084/2026 (Projeto de Lei), pelo Deputado Alencar Santana (PT/SP -Fdr PT-PCdoB-PV), que \"Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para tipificar a pirâmide financeira e readequar proporcionalmente as penas das fraudes praticadas contra número inde",
    "orgao": "MESA",
@@ -814,8 +814,8 @@
   }
  ],
  "teste_senado": [
-  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PL&tramitando=S -> 2777 itens; exemplo: {\"autoria\": \"Senador Oriovisto Guimarães (PODEMOS/PR)\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 149871, \"dataApresentacao\": \"2021-09-20\", \"dataSituacaoAtual\": \"2026-12-16\", \"dataUltimaAtualizacao\": \"2026-12-29T13:44:57.482\", \"ementa\": \"Altera a Lei nº 8.078, de 11 de setembro de 1990, para vedar as ligações telefônicas excessivas ao consumidor inadimplente.\", \"enteIdentificador\": \"SF\", \"id\": 8141141, \"identificacao\": \"PL 3221/2021\", \"objetivo\": \"Iniciadora\", \"situacaoAtual\": \"APRECIADA EM DECISÃO TERMINATIVA PELAS COMISSÕES\", \"tipoConteudo\": \"Norma Geral\", \"tipoDocumento\": \"Projeto de Lei",
-  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PLP&tramitando=S -> 154 itens; exemplo: {\"autoria\": \"Senador Rogerio Marinho (PL/RN)\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 156268, \"dataApresentacao\": \"2023-03-15\", \"dataSituacaoAtual\": \"2023-05-10\", \"dataUltimaAtualizacao\": \"2026-12-22T12:56:51.366\", \"ementa\": \"Altera a Lei Complementar nº 108, de 29 de maio de 2001, para estabelecer requisitos mínimos a serem cumpridos pelos membros do Conselho Fiscal, Conselho Deliberativo e Diretoria-Executiva de entidades fechadas de previdência complementar.\", \"enteIdentificador\": \"SF\", \"id\": 8386215, \"identificacao\": \"PLP 58/2023\", \"objetivo\": \"Iniciadora\", \"situacaoAtual\": \"MATÉRIA ",
+  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PL&tramitando=S -> 2609 itens; exemplo: {\"autoria\": \"Senador Paulo Paim (PT/RS)\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 155732, \"dataApresentacao\": \"2022-12-27\", \"dataSituacaoAtual\": \"2026-08-21\", \"dataUltimaAtualizacao\": \"2026-12-23T14:44:00.697\", \"ementa\": \"Dispõe sobre a obrigatoriedade da assinatura física das pessoas idosas em contratos de operação de crédito firmados por meio eletrônico ou telefônico.\", \"enteIdentificador\": \"SF\", \"id\": 8361297, \"identificacao\": \"PL 74/2023\", \"objetivo\": \"Iniciadora\", \"situacaoAtual\": \"AGUARDANDO DESIGNAÇÃO DO RELATOR\", \"tipoConteudo\": \"Norma Geral\", \"tipoDocumento\": \"Projeto de Lei Ordi",
+  "https://legis.senado.leg.br/dadosabertos/processo?sigla=PLP&tramitando=S -> 132 itens; exemplo: {\"autoria\": \"Senador Rogerio Marinho (PL/RN)\", \"casaIdentificadora\": \"SF\", \"codigoMateria\": 156268, \"dataApresentacao\": \"2023-03-15\", \"dataSituacaoAtual\": \"2026-12-22\", \"dataUltimaAtualizacao\": \"2026-12-30T22:45:47.64248\", \"ementa\": \"Altera a Lei Complementar nº 108, de 29 de maio de 2001, para estabelecer requisitos mínimos a serem cumpridos pelos membros do Conselho Fiscal, Conselho Deliberativo e Diretoria-Executiva de entidades fechadas de previdência complementar.\", \"enteIdentificador\": \"SF\", \"id\": 8386215, \"identificacao\": \"PLP 58/2023\", \"objetivo\": \"Iniciadora\", \"situacaoAtual\": \"AGUARD",
   "detalhe 8405082 -> chaves: ['ano', 'casaidentificadora', 'codigomateria', 'comissaompv', 'conteudo.ementa', 'conteudo.id', 'conteudo.idtipo', 'conteudo.siglatipo', 'conteudo.tipo', 'conteudo.tiponormaindicada', 'datainicioefetivo', 'datasituacaoatual', 'descricaosigla', 'documento.dataapresentacao', 'documento.id', 'documento.indexacao', 'documento.resumoautoria', 'documento.siglatipo', 'documento.tipo', 'documento.url', 'dthultimaatualizacao', 'id', 'identificacao', 'identificacaoprocessoinicial', 'idprocessocasainicial', 'numero', 'objetivo', 'sigla', 'siglacasainiciadora', 'siglaenteidentificador', 'siglasituacaoatual', 'situacaoatual', 'tramitando', 'ultimainformacaoatualizada']"
  ]
 }
