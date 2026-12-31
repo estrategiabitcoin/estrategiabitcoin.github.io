@@ -178,12 +178,14 @@ def parte_mensal(cb, ptax):
             continue
         d, p = fech[m]
         dol = usd.get(m)
-        if dol is None and pt_ult and pt_ult[0][:7] >= m:
-            dol = pt_ult[1]                    # mês corrente: a série de fim de mês ainda não saiu
+        if dol is None and pt_ult and (pt_ult[0][:7] >= m or m == max(fech)):
+            dol = pt_ult[1]                    # mês corrente: a série de fim de mês ainda não saiu (nem a PTAX, se o mês começa em feriado)
         linhas.append([m, round(p, 2), dol and round(dol, 4), dol and round(p * dol),
                        cdi.get(m), selic.get(m), poup.get(m), ipca.get(m)])
     if len(linhas) < (3 if TESTE else 100):
         raise ValueError(f"série mensal curta ({len(linhas)})")
+    if linhas[-1][3] is None:                  # sem PTAX (Banco Central fora do ar): a calculadora não pode receber o mês sem preço em reais
+        raise ValueError("mês corrente sem preço em reais")
     ult = fech[max(fech)][0]
     return {"cols": ["m", "btc_usd", "dolar", "btc_brl", "cdi", "selic", "poupanca", "ipca"],
             "linhas": linhas, "ultimo_preco": ult,
