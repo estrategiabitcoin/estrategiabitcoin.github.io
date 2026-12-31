@@ -1,15 +1,9 @@
 name: Atualizar site
 on:
-  schedule:
-    - cron: "17 10 * * *"   # todo dia, 7h17 em Brasília: Termômetro + site
-    - cron: "47 */3 * * *"  # a cada 3 horas: textos do Substack e livros
-  workflow_dispatch: {}      # botão "Run workflow" para atualizar na hora
-  push:
-    branches: [main]
-    paths: ["dados/**", "scripts/**", ".github/workflows/**"]   # roda quando livros ou código mudam
+  workflow_dispatch: {}
 permissions:
-  contents: write
-concurrency: atualizar
+  contents: read
+concurrency: teste-fila
 jobs:
   atualizar:
     runs-on: ubuntu-latest
@@ -20,54 +14,9 @@ jobs:
         with: { ref: "${{ github.ref_name }}" }   # a ponta do ramo, não o commit de quando a rodada entrou na fila: evita conflito no Publicar
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Termômetro
-        if: github.event.schedule != '47 */3 * * *'
-        run: python scripts/coleta.py --saida termometro/dados.json
-      - name: Painel on-chain (gráficos e Indicador Richter)
-        if: github.event.schedule != '47 */3 * * *'
-        run: python scripts/painel_series.py --saida painel/series.json
-      - name: Ferramentas (fluxo dos ETFs e dólar da calculadora DCA)
-        if: github.event.schedule != '47 */3 * * *'
-        run: python scripts/ferramentas.py --pasta ferramentas
-      - name: Brasil (fundos e ETFs de bitcoin na CVM, projetos de lei)
-        if: github.event.schedule != '47 */3 * * *'
-        continue-on-error: true
-        timeout-minutes: 20
-        run: python scripts/brasil.py --cvm ferramentas/brasil.json --leis brasil/projetos.json
-      - name: Painel Brasil (Prêmio Brasil, comparador e juros)
-        if: github.event.schedule != '47 */3 * * *'
-        continue-on-error: true
-        timeout-minutes: 10
-        run: python scripts/painel_brasil.py --saida ferramentas/painel_brasil.json
-      - name: Páginas abertas (Bitcoin x CDI, Prêmio Brasil) e sitemap
-        if: github.event.schedule != '47 */3 * * *'
-        continue-on-error: true
-        run: python scripts/paginas_abertas.py
-      - name: Macro do mundo (FRED e BCE - inflação, PIB, curva de juros, petróleo e euro)
-        if: github.event.schedule != '47 */3 * * *'
-        continue-on-error: true
-        timeout-minutes: 8
-        run: python scripts/macro_mais.py --saida painel/macro.json
-      - name: Bitview e stablecoins (arquivo do dia para os painéis abrirem rápido)
-        continue-on-error: true
-        run: python scripts/bitview_json.py --saida painel/bitview.json
-      - name: Ciclo (sinais de fundo, de topo e de recuperação, direto do Bitview)
-        continue-on-error: true
-        timeout-minutes: 5
-        run: python scripts/ciclo.py --saida painel/ciclo.json
-      - name: Pontos de virada da tendência (ruptures, a partir do preço semanal)
-        if: github.event.schedule != '47 */3 * * *'
-        continue-on-error: true
-        run: |
-          pip install --quiet ruptures==1.1.10 numpy
-          python scripts/viradas.py --entrada painel/bitview.json --saida painel/viradas.json
-      - name: Livros e textos do Substack
-        run: python scripts/montar_site.py
-      - name: Publicar
-        run: |
-          git config user.name "termometro-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add termometro/dados.json painel/ ferramentas/ brasil/ biblioteca/ index.html bitcoin-x-cdi/ premio-brasil/ sitemap.xml
-          git diff --cached --quiet || git commit -m "Site: atualização de $(date -u +%F)"
-          git pull --rebase --autostash
-          git push
+      - run: |
+          echo "PROVA evento=${GITHUB_SHA::7} usado=$(git rev-parse --short=7 HEAD)"
+          sleep 25
+          python scripts/painel_brasil.py --saida ferramentas/painel_brasil.json
+          python scripts/paginas_abertas.py
+          git diff --stat
